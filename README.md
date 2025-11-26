@@ -30,7 +30,7 @@ LounGet is built using a modern, scalable architecture:
 ## 📁 Project Structure
 
 The project will follow a standard monorepo-style structure, separating the frontend and backend applications:
-. ├── backend/ # Django REST Framework API application │ ├── lounget_api/ # Main project settings │ ├── lounge_access/ # App for check-in, occupancy, etc. │ ├── member_management/ # App for user/membership data │ └── manage.py ├── frontend/ # NuxtJS web application │ ├── components/ │ ├── layouts/ │ ├── pages/ │ ├── plugins/ │ └── nuxt.config.js ├── .github/ # GitHub workflows/templates (e.g., Pull Request template) ├── LICENSE └── README.md
+`. ├── backend/ # Django REST Framework API application │ ├── lounget_api/ # Main project settings │ ├── lounge_access/ # App for check-in, occupancy, etc. │ ├── member_management/ # App for user/membership data │ └── manage.py ├── frontend/ # NuxtJS web application │ ├── components/ │ ├── layouts/ │ ├── pages/ │ ├── plugins/ │ └── nuxt.config.js ├── .github/ # GitHub workflows/templates (e.g., Pull Request template) ├── LICENSE └── README.md`
 
 ## 👥 Contributing
 
