@@ -38,20 +38,3 @@ The project will follow a standard monorepo-style structure, separating the fron
    └─ app
 ```
 
-## 👥 Contributing
-
-We welcome contributions to help make LounGet the best lounge management solution!
-
-Here's how you can get started:
-
-1.  **Fork** the repository.
-2.  **Clone** your fork: `git clone https://github.com/YourUsername/LounGet.git`
-3.  **Create** a new branch: `git checkout -b feature/your-feature-name`
-4.  **Implement** your changes and **Commit** them: `git commit -am 'feat: Add [brief description of feature]'` (Please follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit messages.)
-5.  **Push** to your branch: `git push origin feature/your-feature-name`
-6.  **Open** a **Pull Request** and describe your changes clearly.
-
-Please ensure your code adheres to the project's style guidelines and includes relevant tests.
-
----
-
