@@ -38,7 +38,7 @@ The project will follow a standard monorepo-style structure, separating the fron
    └─ app
 ```
 
-## 📁 Database Schema
+## 🛢 Database Schema
 
 The project will follow the following schema:
 ```mermaid
