@@ -51,39 +51,70 @@ erDiagram
     LOUNGE }o--o{ AMENITY : provides
     AMENITY ||--o{ AMENITY_IMAGES : has
     AIRPORT ||--o{ LOUNGE : has
+    AIRPORT ||--o{ AIRPORT_IMAGES : has
     PROFILE ||--o{ BLOG_POST : makes
     BLOG_POST ||--|{ COMMENT : has
+    BLOG_POST }o--o{ BLOG_CATEGORY : belongs_to
+    BLOG_POST ||--o{ BLOG_POST_IMAGE : has
+    COMMENT ||--|{ COMMENT : replies_to
+    COMMENT ||--|{ COMMENT_FLAG : flagged_by
+    COMMENT ||--|| COMMENT_MODERATION : moderated_by
+
+    PROFILE ||--|{ COMMENT : writes
+    PROFILE ||--|{ COMMENT_FLAG : flags
+    PROFILE ||--|{ COMMENT_MODERATION : moderates
+    PROFILE ||--|{ AUDIT_LOG : performs
 
     USER {
         uuidv7 user_id
-        string email
+        varchar email
     }
     PROFILE {
         uuidv7 profile_id
         uuidv7 user_id
-        string first_name
-        string middle_name
-        string last_name
-        string profile_picture
+        varchar first_name
+        varchar middle_name
+        varchar last_name
+        varchar profile_picture
         varchar about
     }
     ROLE {
         smallint role_id
-        string role "USER / ADMIN"
+        varchar role "USER / ADMIN"
     }
     AIRPORT {
         int airport_id
-        string iata_code
-        string icao_Code
-        string airport_name
-        string city
-        string country
+        varchar(3) iata_code
+        varchar(4) icao_Code
+        varchar airport_name
+        varchar airport_time_zone
+        varchar city
+        varchar country
+        varchar country_code
+        varchar continent
         float latitude
         float longitude
+        int airport_elevation_in_feet
+        varchar airport_type "SMALL / MEDIUM / LARGE"
+        boolean has_scheduled_commercial_service "YES / NO"
+        varchar wikipedia_page
+        varchar website
+        varchar flightradar24_url
+        varchar radarbox_url
+        varchar flightaware_url
+    }
+
+    AIRPORT_IMAGES {
+        long airport_image_id
+        int airport_id
+        varchar airport_image_alt_text
+        varchar airport_image_S3_key
+        int airport_image_order
+
     }
     LOUNGE {
         uuidv7 lounge_id
-        string lounge_name
+        varchar lounge_name
         varchar lounge_description
         time opening_time "without time zone"
         time closing_time "without time zone"
@@ -95,50 +126,87 @@ erDiagram
     LOUNGE_IMAGES {
         long lounge_image_id
         uuidv7 lounge_id
+        varchar lounge_image_alt_text
+        varchar lounge_image_S3_key
         int lounge_image_order
 
     }
     AMENITY {
         int amenity_id
-        string amenity_name
+        varchar amenity_name
         varchar amenity_description
-        string amenity_type "COMPLIMENTARY / FREE"
+        varchar amenity_type "COMPLIMENTARY / FREE"
     }
     AMENITY_IMAGES {
         long amenity_image_id
         int amenity_id
+        varchar amenity_image_alt_text
+        varchar amenity_image_S3_key
         int amenity_image_order
     }
 
     BLOG_POST {
-        uuid blog_id
+        uuidv7 blog_id
         uuidv7 profile_id
-        string blog_title
+        varchar blog_title
         varchar blog_content
         timestamp created_at "with time zone"
         timestamp last_updated_at "with time zone"
+    }
+
+    BLOG_POST_IMAGE {
+        uuidv7 blog_post_image_id
+        uuidv7 blog_id
+        varchar blog_post_image_S3_key
+        varchar alt_text
+        int image_order
+        timestamp created_at "with time zone"
+    }
+
+    BLOG_CATEGORY {
+        uuidv7 blog_category_id
+        varchar category_name
+        varchar category_description
+        varchar category_image_S3_key
+        varchar category_image_alt_text
     }
 
     COMMENT {
         uuidv7 comment_id
         uuidv7 profile_id
         uuidv7 blog_id
-        uuidv7 parent_comment_id "for threaded replies (can be nullable)"
+        uuidv7 parent_comment_id "nullable for threaded replies"
         varchar comment_content
         timestamp created_at "with time zone"
         timestamp last_updated_at "with time zone"
     }
 
+    COMMENT_FLAG {
+        uuidv7 comment_flag_id
+        uuidv7 comment_id
+        uuidv7 profile_id
+        varchar reason
+        timestamp created_at "with time zone"
+    }
+
     COMMENT_MODERATION {
         uuidv7 comment_moderation_id
         uuidv7 comment_id
-        uuidv7 profile_id
+        uuidv7 profile_id "moderator"
         varchar moderation_action
         varchar moderation_reason
         timestamp created_at "with time zone"
     }
 
-
+    AUDIT_LOG {
+        uuidv7 audit_log_id
+        uuidv7 actor_profile_id "who performed the action"
+        varchar entity_type "AIRPORT / LOUNGE / BLOG_POST / COMMENT, etc."
+        varchar action_type "CREATE / UPDATE / DELETE / APPROVE / FLAG, etc."
+        uuid entity_id "primary key of the affected record"
+        json metadata "details, before/after values, optional"
+        timestamp created_at "with time zone"
+    }
 
 ```
 
