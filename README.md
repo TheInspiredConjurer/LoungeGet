@@ -30,6 +30,7 @@ LounGet is built using a modern, scalable architecture:
 ## 📁 Project Structure
 
 The project will follow a standard monorepo-style structure, separating the frontend and backend applications:
+
 ```
 📦 LounGet
 ├─ Front-end
@@ -41,29 +42,103 @@ The project will follow a standard monorepo-style structure, separating the fron
 ## 🛢 Database Schema
 
 The project will follow the following schema:
+
 ```mermaid
 erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    ORDER ||--|{ ORDER_ITEM : contains
-    PRODUCT ||--o{ ORDER_ITEM : includes
-    CUSTOMER {
-        string id
-        string name
+    USER ||--|| PROFILE : has
+    PROFILE }|--|| ROLE : has
+    LOUNGE ||--o{ LOUNGE_IMAGES : has
+    LOUNGE }o--o{ AMENITY : provides
+    AMENITY ||--o{ AMENITY_IMAGES : has
+    AIRPORT ||--o{ LOUNGE : has
+    PROFILE ||--o{ BLOG_POST : makes
+    BLOG_POST ||--|{ COMMENT : has
+
+    USER {
+        uuidv7 user_id
         string email
     }
-    ORDER {
-        string id
-        date orderDate
-        string status
+    PROFILE {
+        uuidv7 profile_id
+        uuidv7 user_id
+        string first_name
+        string middle_name
+        string last_name
+        string profile_picture
+        varchar about
     }
-    PRODUCT {
-        string id
-        string name
-        float price
+    ROLE {
+        smallint role_id
+        string role "USER / ADMIN"
     }
-    ORDER_ITEM {
-        int quantity
-        float price
+    AIRPORT {
+        int airport_id
+        string iata_code
+        string icao_Code
+        string airport_name
+        string city
+        string country
+        float latitude
+        float longitude
     }
+    LOUNGE {
+        uuidv7 lounge_id
+        string lounge_name
+        varchar lounge_description
+        time opening_time "without time zone"
+        time closing_time "without time zone"
+        double price
+        varchar important_imformation
+        varchar lounge_policy
+
+    }
+    LOUNGE_IMAGES {
+        long lounge_image_id
+        uuidv7 lounge_id
+        int lounge_image_order
+
+    }
+    AMENITY {
+        int amenity_id
+        string amenity_name
+        varchar amenity_description
+        string amenity_type "COMPLIMENTARY / FREE"
+    }
+    AMENITY_IMAGES {
+        long amenity_image_id
+        int amenity_id
+        int amenity_image_order
+    }
+
+    BLOG_POST {
+        uuid blog_id
+        uuidv7 profile_id
+        string blog_title
+        varchar blog_content
+        timestamp created_at "with time zone"
+        timestamp last_updated_at "with time zone"
+    }
+
+    COMMENT {
+        uuidv7 comment_id
+        uuidv7 profile_id
+        uuidv7 blog_id
+        uuidv7 parent_comment_id "for threaded replies (can be nullable)"
+        varchar comment_content
+        timestamp created_at "with time zone"
+        timestamp last_updated_at "with time zone"
+    }
+
+    COMMENT_MODERATION {
+        uuidv7 comment_moderation_id
+        uuidv7 comment_id
+        uuidv7 profile_id
+        varchar moderation_action
+        varchar moderation_reason
+        timestamp created_at "with time zone"
+    }
+
+
+
 ```
 
