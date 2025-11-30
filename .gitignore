@@ -21,6 +21,7 @@ logs
 # Local env files
 LoungeGet\ BackEnd/.venv/
 LoungeGet\ BackEnd/.env
+LoungeGet\ BackEnd/typings/
 LoungeGet\ FrontEnd/.nuxt/
 LoungeGet\ FrontEnd/.node_modules/
 .env.*
