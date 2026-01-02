@@ -1,0 +1,185 @@
+<template>
+	<div class="mt-20 container mx-auto px-14 py-16 md:py-24">
+		<div class="space-y-4 mb-12">
+			<h2
+				class="text-3xl md:text-4xl font-bold text-foreground">
+				Featured Lounges
+			</h2>
+			<p class="text-muted-foreground text-lg">
+				Explore the world's most exclusive airport lounges
+			</p>
+		</div>
+		<ClientOnly>
+			<UCarousel
+				v-slot="{ item }"
+				:ui="{ item: 'lg:basis-1/3' }"
+				arrows
+				:items="featuredLounges">
+				<LoungeCard
+					:title="item.title"
+					:airport="item.airport"
+					:airportCode="item.airportCode"
+					:rating="item.rating"
+					:image="item.image"
+					:amenities="item.amenities"
+					:hours="item.hours" />
+			</UCarousel>
+		</ClientOnly>
+
+		<div class="text-center mt-12">
+			<UButton
+				color="info"
+				size="lg"
+				variant="outline"
+				aria-label="View All Lounges"
+				to="#"
+				class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 p-5">
+				View All Lounges
+			</UButton>
+		</div>
+	</div>
+</template>
+
+<script setup lang="ts">
+type FeaturedLoungesList = {
+	title: string;
+	airport: string;
+	airportCode: string;
+	rating: number;
+	image: string;
+	amenities: Array<string>;
+	hours: string;
+};
+const featuredLounges: Array<FeaturedLoungesList> = [
+	{
+		title: "Emirates First Class Lounge",
+		airport: "Dubai International Airport",
+		airportCode: "DXB",
+		rating: 4.8,
+		image: "/placeholder_lounges/lounge-1.jpg",
+		amenities: ["WiFi", "Dining", "Showers", "Spa"],
+		hours: "24/7",
+	},
+	{
+		title: "Cathay Pacific The Pier",
+		airport: "Hong Kong International",
+		airportCode: "HKG",
+		rating: 4.7,
+		image: "/placeholder_lounges/lounge-2.jpg",
+		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
+		hours: "5:30 AM - 1:00 AM",
+	},
+	{
+		title: "Lufthansa First Class Terminal",
+		airport: "Frankfurt Airport",
+		airportCode: "FRA",
+		rating: 4.9,
+		image: "/placeholder_lounges/lounge-3.jpg",
+		amenities: [
+			"WiFi",
+			"Dining",
+			"Spa",
+			"Private Transfer",
+		],
+		hours: "5:00 AM - 10:00 PM",
+	},
+	{
+		title: "Emirates First Class Lounge",
+		airport: "Dubai International Airport",
+		airportCode: "DXB",
+		rating: 4.8,
+		image: "/placeholder_lounges/lounge-1.jpg",
+		amenities: ["WiFi", "Dining", "Showers", "Spa"],
+		hours: "24/7",
+	},
+	{
+		title: "Cathay Pacific The Pier",
+		airport: "Hong Kong International",
+		airportCode: "HKG",
+		rating: 4.7,
+		image: "/placeholder_lounges/lounge-2.jpg",
+		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
+		hours: "5:30 AM - 1:00 AM",
+	},
+	{
+		title: "Lufthansa First Class Terminal",
+		airport: "Frankfurt Airport",
+		airportCode: "FRA",
+		rating: 4.9,
+		image: "/placeholder_lounges/lounge-3.jpg",
+		amenities: [
+			"WiFi",
+			"Dining",
+			"Spa",
+			"Private Transfer",
+		],
+		hours: "5:00 AM - 10:00 PM",
+	},
+	{
+		title: "Emirates First Class Lounge",
+		airport: "Dubai International Airport",
+		airportCode: "DXB",
+		rating: 4.8,
+		image: "/placeholder_lounges/lounge-1.jpg",
+		amenities: ["WiFi", "Dining", "Showers", "Spa"],
+		hours: "24/7",
+	},
+	{
+		title: "Cathay Pacific The Pier",
+		airport: "Hong Kong International",
+		airportCode: "HKG",
+		rating: 4.7,
+		image: "/placeholder_lounges/lounge-2.jpg",
+		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
+		hours: "5:30 AM - 1:00 AM",
+	},
+	{
+		title: "Lufthansa First Class Terminal",
+		airport: "Frankfurt Airport",
+		airportCode: "FRA",
+		rating: 4.9,
+		image: "/placeholder_lounges/lounge-3.jpg",
+		amenities: [
+			"WiFi",
+			"Dining",
+			"Spa",
+			"Private Transfer",
+		],
+		hours: "5:00 AM - 10:00 PM",
+	},
+	{
+		title: "Emirates First Class Lounge",
+		airport: "Dubai International Airport",
+		airportCode: "DXB",
+		rating: 4.8,
+		image: "/placeholder_lounges/lounge-1.jpg",
+		amenities: ["WiFi", "Dining", "Showers", "Spa"],
+		hours: "24/7",
+	},
+	{
+		title: "Cathay Pacific The Pier",
+		airport: "Hong Kong International",
+		airportCode: "HKG",
+		rating: 4.7,
+		image: "/placeholder_lounges/lounge-2.jpg",
+		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
+		hours: "5:30 AM - 1:00 AM",
+	},
+	{
+		title: "Lufthansa First Class Terminal",
+		airport: "Frankfurt Airport",
+		airportCode: "FRA",
+		rating: 4.9,
+		image: "/placeholder_lounges/lounge-3.jpg",
+		amenities: [
+			"WiFi",
+			"Dining",
+			"Spa",
+			"Private Transfer",
+		],
+		hours: "5:00 AM - 10:00 PM",
+	},
+];
+</script>
+
+<style scoped></style>
