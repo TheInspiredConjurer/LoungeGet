@@ -29,7 +29,7 @@
 		<div
 			class="border border-t-0 rounded-b-xl border-gray-500 group-hover:bg-gray-200 dark:group-hover:bg-gray-500 transition-colors p-4 space-y-3">
 			<div class="flex items-center gap-1.5 text-sm">
-				<Icon name="material-symbols:location-on-outline" />
+				<UIcon name="material-symbols:location-on-outline" />
 				<p class="text-muted-foreground">
 					{{ city }}, {{ country }}
 				</p>
@@ -37,7 +37,7 @@
 
 			<div class="flex items-center justify-between pt-2 border-t border-border/50">
 				<div class="flex items-center gap-2">
-					<Icon name="mdi:sofa-outline" />
+					<UIcon name="mdi:sofa-outline" />
 					<span>{{loungeCount}} Lounges</span>
 				</div>
 				<NuxtLink to="#"

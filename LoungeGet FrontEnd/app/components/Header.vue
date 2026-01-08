@@ -11,7 +11,9 @@
 			right: 'hidden xl:flex',
 		}">
 		<template #left>
-			<NuxtLink to = "/">
+			<NuxtLink
+				to="/"
+				class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 hover:bg-info/10 transition-all duration-200 ease-in-out">
 				<NuxtImg
 					src="/logo.svg"
 					alt="LoungeGet logo"
@@ -25,16 +27,16 @@
 			:items="headerLinks"
 			color="info"
 			:ui="{
-				list: 'hidden xl:flex xl:gap-x-2',
+				list: 'hidden xl:flex xl:gap-x-2 ',
 				item: 'group hover:bg-none',
-				link: 'group-hover:bg-info/10 rounded py-full',
+				link: 'group-hover:bg-info/10 rounded py-full focus-visible:bg-info/10 focus-visible:text-info focus-visible:font-bold dark:focus-visible:bg-info/30 dark:focus-visible:text-white',
 				linkLeadingIcon:
-					'group-hover:bg-info group-hover:rounded',
+					'group-hover:bg-info group-hover:rounded group-focus:text-info dark:group-focus:text-white',
 				linkLabel: 'group-hover:text-info',
 			}" />
 
 		<template #right>
-			<UColorModeButton>
+			<UColorModeButton :ui="{base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40'}">
 				<template #fallback>
 					<UButton
 						loading
@@ -46,8 +48,9 @@
 			<div class="flex gap-2">
 				<UButton
 					label="Sign in"
-					color="neutral"
-					variant="subtle"
+					color="info"
+					variant="outline"
+					class="focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
 					to="#" />
 				<UButton
 					label="Sign up"
@@ -94,7 +97,7 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 	{
 		label: "Blog",
 		icon: "ri:blogger-line",
-		to: "#",
+		to: "/blogs",
 		active: route.path.startsWith("/blog"),
 	},
 ]);

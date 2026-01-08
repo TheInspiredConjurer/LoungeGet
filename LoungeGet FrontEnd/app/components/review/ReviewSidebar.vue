@@ -2,7 +2,7 @@
 	<div
 		class="space-y-6 mt-20 lg:mt-0 w-full lg:w-3/10 lg:ml-auto">
 		<!-- Review Summary Widget -->
-		<div class="bg-gray-100">
+		<div class="bg-gray-100 dark:bg-gray-300">
 			<div
 				class="border border-default shadow-lg ring-default p-4">
 				<h3 class="font-semibold text-foreground">
@@ -51,7 +51,7 @@
 		</div>
 
 		<!-- Most Mentioned Amenities -->
-		<div class="bg-gray-100">
+		<div class="bg-gray-100 dark:bg-gray-300">
 			<div
 				class="border border-default shadow-lg ring-default p-4">
 				<h3 class="font-semibold text-foreground">
@@ -106,7 +106,7 @@
 				>
 				<div
 					class="aspect-video rounded-lg bg-muted overflow-hidden">
-					<img
+					<NuxtImg
 						src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400&q=80"
 						alt="Lounge of the week"
 						class="w-full h-full object-cover" />

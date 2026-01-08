@@ -11,7 +11,7 @@
 				<div class="flex items-center gap-4">
 					<div
 						class="p-3 bg-white/20 rounded-xl backdrop-blur-sm">
-						<Icon :name="icon" class="size-8 text-white" />
+						<UIcon :name="icon" class="size-8 text-white" />
 					</div>
 					<div>
 						<h3 class="text-2xl font-bold text-white select-none">
@@ -32,7 +32,7 @@
 					:key="index"
 					class="flex items-center gap-3 text-foreground">
 					<div class="p-2 bg-muted rounded-lg">
-						<Icon
+						<UIcon
 							:name="amenity.icon"
 							class="size-5 text-primary" />
 					</div>

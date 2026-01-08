@@ -12,22 +12,18 @@
 			<AirportTrendingAirports />
 		</section>
 
-
 		<section id="recently_added_airports">
 			<AirportRecentlyAddedAirports />
 		</section>
 
-
 		<!-- Airport Activity Posts -->
-		 <section id="airport_updates">
-			<AirportUpdates/>
-		 </section>
-		
+		<section id="airport_updates">
+			<AirportUpdates />
+		</section>
 	</div>
 </template>
 
 <script setup lang="ts">
-
 </script>
 
 <style scoped></style>

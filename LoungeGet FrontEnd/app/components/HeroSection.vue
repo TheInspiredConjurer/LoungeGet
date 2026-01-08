@@ -1,19 +1,20 @@
 <template>
 	<div
 		class="relative min-h-screen overflow-hidden bg-gradient-hero">
-		<div class="absolute inset-0 opacity-50 dark:opacity-30">
+		<div
+			class="absolute inset-0 opacity-30 dark:opacity-30">
 			<NuxtImg
 				src="/hero-lounges.jpeg"
 				class="size-full object-cover" />
 		</div>
 
-		<div class="absolute py-20 md:py-32 mx-auto min-w-full">
+		<div class="absolute sm:py-20 lg:py-32 mx-auto px-4 sm:px-0 min-w-full">
 			<div
 				class="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
 				<div
-					class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/20 text-gray-100 dark:text-gray-200 text-sm font-medium select-none">
+					class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/30 text-white dark:text-gray-200 text-sm font-extrabold select-none text-wrap">
 					<span
-						class="size-2 rounded-full bg-warning animate-pulse" />
+						class="size-2 rounded-full bg-info-500 animate-pulse" />
 					Discover Premium Airport Lounges Worldwide
 				</div>
 
@@ -38,7 +39,7 @@
 				</div>
 			</div>
 
-			<div class="mt-8">
+			<div class="mt-12 lg:mt-8">
 				<AirportPopularAirportsList />
 			</div>
 		</div>

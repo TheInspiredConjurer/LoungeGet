@@ -1,5 +1,5 @@
 <template>
-	<div class="py-16 md:py-24">
+	<div class="py-16 md:py-24 mb-20">
 		<div class="container mx-auto">
 			<div class="container text-center">
 				<h2

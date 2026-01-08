@@ -61,7 +61,7 @@
 				<div class="flex items-center gap-4">
 					<div
 						class="flex items-center justify-center h-10 w-10 rounded-full bg-amber-500/20">
-						<Icon
+						<UIcon
 							name="material-symbols:kid-star-sharp"
 							class="size-5 text-amber-400" />
 					</div>
@@ -78,7 +78,7 @@
 				<div class="flex items-center gap-4">
 					<div
 						class="flex items-center justify-center h-10 w-10 rounded-full bg-info/20">
-						<Icon
+						<UIcon
 							name="material-symbols:plane-contrails"
 							class="size-5 text-foreground" />
 					</div>

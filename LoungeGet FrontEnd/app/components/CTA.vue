@@ -14,14 +14,14 @@ const links:ButtonProps[] = [
   {
     label: 'Get started',
     color: 'info',
-    to: '#',
-    class: 'text-xl dark:text-white p-4',
+    to: '/login',
+    class: 'text-xl dark:text-white p-6 lg:p-4',
   },
   {
     label: 'Learn more',
     color: 'info',
     variant: 'subtle',
-    to: '#',
+    to: '/about-us',
     trailingIcon: 'i-lucide-arrow-right',
     class: 'text-xl dark:text-white p-4',
   }

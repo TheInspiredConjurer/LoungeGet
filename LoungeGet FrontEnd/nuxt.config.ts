@@ -12,18 +12,69 @@ export default defineNuxtConfig({
 	],
 	app: {
 		head: {
-			title:
-				"LoungeGet - Your one-stop destination to get premium lounges",
 			htmlAttrs: {
 				lang: "en",
+				dir: "ltr",
 			},
+
+			meta: [
+				{ charset: "utf-8" },
+				{
+					name: "viewport",
+					content: "width=device-width, initial-scale=1",
+				},
+				{
+					name: "format-detection",
+					content: "telephone=no",
+				},
+				{ name: "theme-color", content: "#0F172A" },
+
+				{
+					name: "googlebot",
+					content:
+						"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+				},
+				{ name: "robots", content: "index,follow" },
+			],
+
 			link: [
 				{
 					rel: "icon",
 					type: "image/x-icon",
 					href: "/favicon.ico",
 				},
+				{
+					rel: "icon",
+					type: "image/png",
+					sizes: "32x32",
+					href: "/favicon-32x32.png",
+				},
+				
+				// {
+				// 	rel: "apple-touch-icon",
+				// 	sizes: "180x180",
+				// 	href: "/apple-touch-icon.png",
+				// },
+
+				{ rel: "manifest", href: "/site.webmanifest" },
+
+				{
+					rel: "preconnect",
+					href: "https://fonts.googleapis.com",
+				},
+				{
+					rel: "preconnect",
+					href: "https://fonts.gstatic.com",
+					crossorigin: "",
+				},
 			],
+
+			// script: [
+			// 	{
+			// 		src: "https://www.googletagmanager.com/gtag/js?id=G-XXXX",
+			// 		async: true,
+			// 	},
+			// ],
 		},
 	},
 });

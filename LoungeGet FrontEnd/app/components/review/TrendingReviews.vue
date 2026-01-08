@@ -4,7 +4,7 @@
 		<div class="flex items-center justify-between mb-8">
 			<h2
 				class="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
-				<Icon
+				<UIcon
 					name="solar:flame-bold"
 					class="text-orange-500" />
 				Trending Lounge Reviews

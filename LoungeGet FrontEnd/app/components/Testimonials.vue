@@ -2,7 +2,7 @@
 	<div class="mt-20 container mx-auto px-14 py-16 md:py-24">
 		<div class="space-y-4 mb-12">
 			<h2
-				class="text-3xl md:text-4xl font-bold text-foreground">
+				class="text-center lg:text-start text-3xl md:text-4xl font-bold text-foreground">
 				See what our customers have to say
 			</h2>
 		</div>

@@ -33,7 +33,7 @@
 					class="flex items-center gap-1.5 mt-1 text-muted-foreground text-sm">
 					<UIcon
 						name="i-heroicons-map-pin"
-						class="size-4" />
+						class="size-4 hidden sm:block" />
 					<span>{{ airport }} ({{ airportCode }})</span>
 				</div>
 			</div>
@@ -55,7 +55,7 @@
 
 			<div
 				class="flex items-center gap-1.5 text-muted-foreground text-sm pt-2 border-t border-border/50">
-				<UIcon name="i-heroicons-clock" class="w-4 h-4" />
+				<UIcon name="i-heroicons-clock" class="size-4" />
 				<span>{{ hours }}</span>
 			</div>
 		</div>

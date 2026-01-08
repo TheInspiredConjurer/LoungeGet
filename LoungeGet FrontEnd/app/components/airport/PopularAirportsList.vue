@@ -1,21 +1,36 @@
 <template>
 	<ClientOnly>
-	<div
-		class="pt-6 flex flex-wrap items-center justify-center gap-6">
-		<span class="text-sm text-gray-200"
-			>Popular airports:</span
-		>
-		<template v-for="(value, index) in popularAirports">
-			<UButton
-				color="info"
-				variant="solid"
-				size="xl"
-				class="cursor-pointer bg-info/20 text-black dark:text-gray-100 hover:bg-info hover:text-white transition-colors"
-				:href="value.href">
-				{{ value.code }} - {{ value.name }}
-			</UButton>
-		</template>
-	</div>
+		<div
+			class="pt-6 flex flex-col lg:flex-row flex-wrap items-center justify-center gap-6">
+			<span class="text-sm">Popular airports:</span>
+			<div
+				class="flex flex-wrap items-center justify-center gap-6">
+				<template v-for="(value, index) in popularAirports">
+					<template v-if="index == 4">
+						<span>
+							<UButton
+								color="info"
+								variant="solid"
+								size="xl"
+								class="hidden sm:block cursor-pointer bg-info/30 text-black dark:text-gray-100 hover:bg-info hover:text-white transition-colors"
+								:href="value.href">
+								{{ value.code }} - {{ value.name }}
+							</UButton>
+						</span>
+					</template>
+					<template v-else>
+						<UButton
+							color="info"
+							variant="solid"
+							size="xl"
+							class="cursor-pointer bg-info/30 text-black dark:text-gray-100 hover:bg-info hover:text-white transition-colors"
+							:href="value.href">
+							{{ value.code }} - {{ value.name }}
+						</UButton>
+					</template>
+				</template>
+			</div>
+		</div>
 	</ClientOnly>
 </template>
 
@@ -37,7 +52,7 @@ const popularAirports: Array<PopularAirportsList> = [
 	{
 		code: "SIN",
 		name: "Singapore",
-		href: "#"
+		href: "#",
 	},
 	{
 		code: "HKG",

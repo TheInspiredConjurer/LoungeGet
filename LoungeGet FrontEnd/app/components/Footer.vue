@@ -18,7 +18,7 @@
 						class="text-muted text-sm flex items-center gap-1">
 						<NuxtLink
 							to="https://in.linkedin.com/in/rrm1995"
-							class="text-primary"
+							class="text-info hover:text-success"
 							>Ramyak<br class="block sm:hidden" />
 							Rohan<br class="block sm:hidden" />
 							Mohanty</NuxtLink
@@ -62,7 +62,7 @@
 					<p
 						class="text-muted text-sm flex items-center gap-1">
 						Made with
-						<Icon
+						<UIcon
 							name="material-symbols:favorite"
 							class="text-red-600" />
 						by

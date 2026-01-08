@@ -5,7 +5,7 @@
 			<div class="flex items-center justify-center lg:justify-between mb-8">
 				<div class="flex items-start sm:items-center gap-3">
 					<div class="p-2 rounded-lg bg-primary/10">
-						<Icon
+						<UIcon
 							name="lucide:newspaper"
 							class="size-5 text-primary" />
 					</div>

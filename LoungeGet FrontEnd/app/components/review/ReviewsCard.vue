@@ -1,7 +1,7 @@
 <template>
 	<UCard
 		:ui="{
-			root: 'divide-none ring-none border-0! bg-gray-100 ring-accented p-6	',
+			root: 'divide-none ring-none border-0! bg-gray-100 dark:bg-gray-300 ring-accented p-6	',
 			body: 'p-0 sm:p-0 border-b-fuchsia-300',
 		}">
 		<template #header>

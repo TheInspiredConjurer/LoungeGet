@@ -7,23 +7,51 @@
 				icon="material-symbols:search"
 				variant="none"
 				:ui="{
-					root: 'size-full font-medium text-muted-foreground',
-					base: 'text-xl',
-					leading: 'text-xl',
-					trailing: 'text-xl pe-0',
+					root: 'size-full font-medium text-muted-foreground ps-0 lg:ps-9',
+					base: 'text-xl text-black text-center lg:text-start',
+					leading: 'text-xl hidden lg:flex',
+					trailing: 'text-xl pe-0 top-20 right-1/2 translate-x-1/2 lg:top-0 lg:right-0 lg:translate-0',
 				}">
 				<template #trailing>
-					<UButton
-						color="info"
-						variant="ghost"
-						icon="i-lucide-circle-x"
-						aria-label="Clear input"
-						@click="searchValue = ''"
-						class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 py-1"
-						v-if="searchValue?.length" />
-					<UButton class="py-2" color="info" v-else>
-						Search
-					</UButton>
+					<span class="hidden lg:flex">
+						<UButton
+							color="info"
+							variant="ghost"
+							icon="i-lucide-circle-x"
+							aria-label="Clear input"
+							@click="searchValue = ''"
+							class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 py-1"
+							v-if="searchValue?.length" />
+						<UButton
+							:ui="{
+								base: 'py-2 px-20 lg:px-2.5 dark:text-white',
+								label: '',
+							}"
+							color="info"
+							v-else>
+							Search
+						</UButton>
+					</span>
+					<span class="flex lg:hidden">
+						<UButton
+							color="info"
+							variant="ghost"
+							size="xl"
+							icon="i-lucide-circle-x"
+							aria-label="Clear input"
+							@click="searchValue = ''"
+							class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 py-1"
+							v-if="searchValue?.length" />
+						<UButton
+							:ui="{
+								base: 'py-2 px-20 lg:px-2.5',
+								label: 'dark:text-white',
+							}"
+							color="info"
+							v-else>
+							Search
+						</UButton>
+					</span>
 				</template>
 			</UInput>
 		</div>

@@ -6,15 +6,19 @@
 			<USlideover
 				title="Menu"
 				:close="{
-					color: 'primary',
-					variant: 'outline',
+					color: 'info',
+					variant: 'subtle',
 					class: 'absolute top-[10vh] rounded-full',
+				}"
+				:ui="{
+					footer: 'flex justify-center xl:hidden',
+					close: 'text-info',
 				}">
 				<UButton
-					color="neutral"
+					color="info"
 					variant="subtle"
 					icon="solar:hamburger-menu-linear"
-					class="fixed z-20 bottom-[2dvh] right-[5dvh] xl:hidden data-state-[open]:" />
+					class="fixed z-20 bottom-[1dvh] right-[3dvh] xl:hidden" />
 
 				<template #body>
 					<UNavigationMenu
@@ -22,13 +26,44 @@
 						color="info"
 						:ui="{
 							root: 'w-full flex-col h-full justify-end',
-							list: 'min-w-full flex flex-col items-center justify-center xl:hidden xl:gap-x-2',
+							list: 'flex flex-col items-center justify-center xl:hidden xl:gap-x-2',
 							item: 'group hover:bg-none w-full',
 							link: 'group-hover:bg-info/10 rounded py-full w-full',
 							linkLeadingIcon:
 								'group-hover:bg-info group-hover:rounded',
 							linkLabel: 'group-hover:text-info',
 						}" />
+				</template>
+				<template #footer>
+					<div class="flex justify-between w-full gap-2">
+						<div>
+							<UColorModeButton
+								:ui="{
+									base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
+								}">
+								<template #fallback>
+									<UButton
+										loading
+										variant="ghost"
+										color="neutral" />
+								</template>
+							</UColorModeButton>
+						</div>
+						<div class="space-x-2 sm:space-x-4">
+							<UButton
+								label="Sign in"
+								color="info"
+								variant="outline"
+								class="focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
+								to="#" />
+							<UButton
+								label="Sign up"
+								color="info"
+								variant="solid"
+								to="#" />
+
+						</div>
+					</div>
 				</template>
 			</USlideover>
 			<NuxtPage />
@@ -50,25 +85,25 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 	{
 		label: "Browse Lounges",
 		icon: "lucide-lab:sunlounger-parasol-sun",
-		to: "#",
+		to: "/lounges",
 		active: route.path.startsWith("/lounges"),
 	},
 	{
 		label: "Amenities",
 		icon: "ph:bowl-food-bold",
-		to: "#",
+		to: "/amenities",
 		active: route.path.startsWith("/amenities"),
 	},
 	{
 		label: "Reviews",
 		icon: "material-symbols:rate-review-outline",
-		to: "#",
+		to: "/reviews",
 		active: route.path.startsWith("/reviews"),
 	},
 	{
 		label: "Blog",
 		icon: "ri:blogger-line",
-		to: "#",
+		to: "/blogs",
 		active: route.path.startsWith("/blog"),
 	},
 ]);

@@ -23,7 +23,7 @@
 						<div class="flex flex-wrap lg:flex-nowrap gap-4">
 							<div
 								class="hidden lg:block shrink-0 p-3 bg-info/10 rounded-xl h-fit">
-								<Icon
+								<UIcon
 									:name="feature.icon"
 									class="size-6 text-info" />
 							</div>
@@ -46,31 +46,6 @@
 						</div>
 					</div>
 				</div>
-				<!-- {featureSpotlights.map((feature) => (
-              <Card 
-                key={feature.title}
-                className="group border-border/50 hover:border-primary/30 transition-all duration-300"
-              >
-                <CardContent className="p-6">
-                  <div className="flex gap-4">
-                    <div className="shrink-0 p-3 bg-primary/10 rounded-xl h-fit">
-                      <feature.icon className="w-6 h-6 text-primary" />
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-3">
-                        <h3 className="text-xl font-bold text-foreground">{feature.title}</h3>
-                        <span className="px-2 py-0.5 bg-accent/10 text-accent text-xs font-medium rounded-full">
-                          {feature.highlight}
-                        </span>
-                      </div>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))} -->
 			</div>
 		</div>
 	</div>

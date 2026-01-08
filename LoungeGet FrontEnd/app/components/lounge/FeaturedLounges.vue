@@ -2,17 +2,17 @@
 	<div class="mt-20 container mx-auto px-14 py-16 md:py-24">
 		<div class="space-y-4 mb-12">
 			<h2
-				class="text-3xl md:text-4xl font-bold text-foreground">
+				class="text-center lg:text-start text-3xl md:text-4xl font-bold text-foreground">
 				Featured Lounges
 			</h2>
-			<p class="text-muted-foreground text-lg">
+			<p class="text-center lg:text-start text-muted-foreground text-lg">
 				Explore the world's most exclusive airport lounges
 			</p>
 		</div>
-		<ClientOnly>
+		<ClientOnly fallback="loading featured lounges...">
 			<UCarousel
 				v-slot="{ item }"
-				:ui="{ item: 'lg:basis-1/3' }"
+				:ui="{ item: 'xl:basis-1/3', controls: 'absolute left-1/2 -bottom-1 lg:static' }"
 				arrows
 				:items="featuredLounges">
 				<LoungeCard
@@ -58,7 +58,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		rating: 4.8,
 		image: "/placeholder_lounges/lounge-1.jpg",
 		amenities: ["WiFi", "Dining", "Showers", "Spa"],
-		hours: "24/7",
+		hours: "24 hours open",
 	},
 	{
 		title: "Cathay Pacific The Pier",
@@ -90,7 +90,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		rating: 4.8,
 		image: "/placeholder_lounges/lounge-1.jpg",
 		amenities: ["WiFi", "Dining", "Showers", "Spa"],
-		hours: "24/7",
+		hours: "24 hours open",
 	},
 	{
 		title: "Cathay Pacific The Pier",

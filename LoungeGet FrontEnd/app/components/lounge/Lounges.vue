@@ -4,11 +4,11 @@
 			<LoungeHero />
 		</section>
 
-		<ClientOnly>
-			<section id="lounges-searchbar-and-results">
+		<section id="lounges-searchbar-and-results">
+			<ClientOnly fallback="loading lounges...">
 				<LoungeSearchBarAndResultsGrid />
-			</section>
-		</ClientOnly>
+			</ClientOnly>
+		</section>
 	</div>
 </template>
 

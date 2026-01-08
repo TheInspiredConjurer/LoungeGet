@@ -4,7 +4,7 @@
 			class="container py-16 px-4 sm:px-6 lg:px-14 mx-auto">
 			<div class="flex flex-col items-start mb-8">
 				<div class="flex gap-2 items-center w-full justify-center lg:justify-start">
-					<Icon
+					<UIcon
 						name="mdi:trending-up"
 						class="size-10 text-info" />
 					<div>
