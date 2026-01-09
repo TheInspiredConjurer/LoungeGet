@@ -30,7 +30,7 @@
 				variant="outline"
 				aria-label="View All Lounges"
 				to="#"
-				class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 p-5">
+				class="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/10 dark:focus-visible:bg-info/30 p-5">
 				See All Testimonials
 			</UButton>
 		</div>

@@ -3,7 +3,7 @@
 		<div
 			class="container py-16 px-4 sm:px-6 lg:px-14 mx-auto my-12">
 			<div class="flex items-center justify-center lg:justify-between mb-8">
-				<div class="flex items-start sm:items-center gap-3">
+				<div class="flex items-center gap-3">
 					<div class="p-2 rounded-lg bg-primary/10">
 						<UIcon
 							name="lucide:newspaper"
@@ -26,12 +26,12 @@
 					color="info"
 					href="#"
 					size="xl"
-					class="hidden lg:block hover:bg-success-100 hover:text-success-400">
+					class="hidden lg:block focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 transition-all duration-200 ease-in-out">
 					View All News
 				</UButton>
 			</div>
 
-			<div class="space-y-4">
+			<div class="space-y-10 lg:space-y-4">
 				<div
 					v-for="(post, index) in airportUpdates"
 					class="animate-fade-in">
@@ -40,31 +40,22 @@
 						:description="post.excerpt"
 						:image="post.image"
 						:date="post.date"
-						to="#"
+						:to="post.link"
 						target="_blank"
 						orientation="horizontal"
-						variant="outline"
+						variant="soft"
 						:ui="{
-							root: 'hover:bg-info/10',
+							root: 'hover:bg-info/10 focus-visible:bg-info/10',
 							description: 'pr-1',
 						}" />
 				</div>
-
-				<!-- {activityPosts.map((post, index) => (
-              <div 
-                key={post.title} 
-                class="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <ActivityPost {...post} />
-              </div>
-            ))} -->
 			</div>
 
-			<div class="text-center mt-8 md:hidden">
+			<div class="text-center mt-8 lg:hidden">
 				<UButton
 					variant="subtle"
 					color="info"
+					size="xl"
 					href="#"
 					class="hover:bg-success-100 hover:text-success-400">
 					View All News
@@ -83,6 +74,7 @@ type AirportUpdatesList = {
 	date: string;
 	type: string;
 	image: string;
+	link: string;
 };
 const airportUpdates: AirportUpdatesList[] = [
 	{
@@ -95,6 +87,7 @@ const airportUpdates: AirportUpdatesList[] = [
 		date: "Dec 1, 2024",
 		type: "renovation" as const,
 		image: "/placeholder_lounges/lounge-3.jpg",
+		link: "#",
 	},
 	{
 		title:
@@ -106,6 +99,7 @@ const airportUpdates: AirportUpdatesList[] = [
 		date: "Nov 28, 2024",
 		type: "opening" as const,
 		image: "/placeholder_lounges/lounge-2.jpg",
+		link: "#",
 	},
 	{
 		title:
@@ -117,6 +111,7 @@ const airportUpdates: AirportUpdatesList[] = [
 		date: "Nov 25, 2024",
 		type: "closure" as const,
 		image: "/placeholder_lounges/lounge-1.jpg",
+		link: "#",
 	},
 	{
 		title:
@@ -128,6 +123,7 @@ const airportUpdates: AirportUpdatesList[] = [
 		date: "Nov 20, 2024",
 		type: "update" as const,
 		image: "/hero-lounges.jpeg",
+		link: "#",
 	},
 ];
 </script>

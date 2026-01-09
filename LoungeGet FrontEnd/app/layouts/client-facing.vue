@@ -16,7 +16,7 @@
 				}">
 				<UButton
 					color="info"
-					variant="subtle"
+					variant="solid"
 					icon="solar:hamburger-menu-linear"
 					class="fixed z-20 bottom-[1dvh] right-[3dvh] xl:hidden" />
 
@@ -28,10 +28,11 @@
 							root: 'w-full flex-col h-full justify-end',
 							list: 'flex flex-col items-center justify-center xl:hidden xl:gap-x-2',
 							item: 'group hover:bg-none w-full',
-							link: 'group-hover:bg-info/10 rounded py-full w-full',
+							link: 'group-hover:bg-info/10 rounded py-full w-full group/item',
 							linkLeadingIcon:
-								'group-hover:bg-info group-hover:rounded',
-							linkLabel: 'group-hover:text-info',
+								'group-hover:bg-info group-hover:rounded dark:group-data-[active=]/item:text-white transition-all duration-200 ease-in-out',
+							linkLabel:
+								'group-hover:text-info dark:group-data-[active=]/item:text-white transition-all duration-200 ease-in-out',
 						}" />
 				</template>
 				<template #footer>
@@ -61,7 +62,6 @@
 								color="info"
 								variant="solid"
 								to="#" />
-
 						</div>
 					</div>
 				</template>

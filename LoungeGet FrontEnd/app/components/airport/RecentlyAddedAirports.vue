@@ -21,7 +21,8 @@
 				<div class="container mx-auto">
 					<UCarousel
 						v-slot="{ item }"
-						:ui="{ item: 'lg:basis-1/3' }"
+						arrows
+						:ui="{ item: 'lg:basis-1/3', controls: 'absolute left-1/2 -bottom-8 sm:-bottom-6 lg:static' }"
 						:items="recentlyAddedAirports">
 						<AirportAirportsCard
 							:name="item.name"
@@ -30,7 +31,8 @@
 							:code="item.code"
 							:loungeCount="item.loungeCount"
 							:image="item.image"
-							:badge="item.badge" />
+							:badge="item.badge"
+							:link="item.link" />
 					</UCarousel>
 				</div>
 			</div>
@@ -47,6 +49,7 @@ type RecentlyAddedAirportsList = {
 	loungeCount: number;
 	image: string;
 	badge?: string;
+	link: string,
 };
 const recentlyAddedAirports: Array<RecentlyAddedAirportsList> = [
 	 {
@@ -57,6 +60,7 @@ const recentlyAddedAirports: Array<RecentlyAddedAirportsList> = [
       loungeCount: 8,
       image: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fsbahn.berlin%2Ffileadmin%2F_processed_%2F5%2F6%2Fcsm_2019-09-22-BER-Luftbild_D856790_5d861dfe95.jpg&f=1&nofb=1&ipt=8e9a52cecfd62be6da455bdba026ab9042af17c2c50fe4ac06f05e6cfb1dbd4a',
       badge: "New",
+			link: "#",
     },
     {
       name: "Beijing Daxing International",
@@ -66,7 +70,9 @@ const recentlyAddedAirports: Array<RecentlyAddedAirportsList> = [
       loungeCount: 14,
       image: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flp-cms-production.imgix.net%2Fimage_browser%2Fbeijing%2520daxing.jpg%3Fauto%3Dformat%26q%3D75&f=1&nofb=1&ipt=99fc9270afea414e84e0be57abd762eca4c6b0b824c9c0a26c4a0cd6c755c7ee',
       badge: "New",
-    },
+			link: "#",
+	},
+		
 ];
 </script>
 

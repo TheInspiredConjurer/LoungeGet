@@ -5,14 +5,18 @@
 				class="text-center lg:text-start text-3xl md:text-4xl font-bold text-foreground">
 				Featured Lounges
 			</h2>
-			<p class="text-center lg:text-start text-muted-foreground text-lg">
+			<p
+				class="text-center lg:text-start text-muted-foreground text-lg">
 				Explore the world's most exclusive airport lounges
 			</p>
 		</div>
 		<ClientOnly fallback="loading featured lounges...">
 			<UCarousel
 				v-slot="{ item }"
-				:ui="{ item: 'xl:basis-1/3', controls: 'absolute left-1/2 -bottom-1 lg:static' }"
+				:ui="{
+					item: 'xl:basis-1/3',
+					controls: 'absolute left-1/2 -bottom-1 lg:static',
+				}"
 				arrows
 				:items="featuredLounges">
 				<LoungeCard
@@ -22,7 +26,8 @@
 					:rating="item.rating"
 					:image="item.image"
 					:amenities="item.amenities"
-					:hours="item.hours" />
+					:hours="item.hours"
+					:link="item.link" />
 			</UCarousel>
 		</ClientOnly>
 
@@ -33,7 +38,7 @@
 				variant="outline"
 				aria-label="View All Lounges"
 				to="#"
-				class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 p-5">
+				class="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/10 dark:focus-visible:bg-info/30 p-5">
 				View All Lounges
 			</UButton>
 		</div>
@@ -49,6 +54,7 @@ type FeaturedLoungesList = {
 	image: string;
 	amenities: Array<string>;
 	hours: string;
+	link: string;
 };
 const featuredLounges: Array<FeaturedLoungesList> = [
 	{
@@ -59,6 +65,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-1.jpg",
 		amenities: ["WiFi", "Dining", "Showers", "Spa"],
 		hours: "24 hours open",
+		link: "#",
 	},
 	{
 		title: "Cathay Pacific The Pier",
@@ -68,6 +75,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-2.jpg",
 		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
 		hours: "5:30 AM - 1:00 AM",
+		link: "#",
 	},
 	{
 		title: "Lufthansa First Class Terminal",
@@ -82,6 +90,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 			"Private Transfer",
 		],
 		hours: "5:00 AM - 10:00 PM",
+		link: "#",
 	},
 	{
 		title: "Emirates First Class Lounge",
@@ -91,6 +100,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-1.jpg",
 		amenities: ["WiFi", "Dining", "Showers", "Spa"],
 		hours: "24 hours open",
+		link: "#",
 	},
 	{
 		title: "Cathay Pacific The Pier",
@@ -100,6 +110,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-2.jpg",
 		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
 		hours: "5:30 AM - 1:00 AM",
+		link: "#",
 	},
 	{
 		title: "Lufthansa First Class Terminal",
@@ -114,6 +125,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 			"Private Transfer",
 		],
 		hours: "5:00 AM - 10:00 PM",
+		link: "#",
 	},
 	{
 		title: "Emirates First Class Lounge",
@@ -123,6 +135,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-1.jpg",
 		amenities: ["WiFi", "Dining", "Showers", "Spa"],
 		hours: "24/7",
+		link: "#",
 	},
 	{
 		title: "Cathay Pacific The Pier",
@@ -132,6 +145,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-2.jpg",
 		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
 		hours: "5:30 AM - 1:00 AM",
+		link: "#",
 	},
 	{
 		title: "Lufthansa First Class Terminal",
@@ -146,6 +160,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 			"Private Transfer",
 		],
 		hours: "5:00 AM - 10:00 PM",
+		link: "#",
 	},
 	{
 		title: "Emirates First Class Lounge",
@@ -155,6 +170,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-1.jpg",
 		amenities: ["WiFi", "Dining", "Showers", "Spa"],
 		hours: "24/7",
+		link: "#",
 	},
 	{
 		title: "Cathay Pacific The Pier",
@@ -164,6 +180,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 		image: "/placeholder_lounges/lounge-2.jpg",
 		amenities: ["WiFi", "Dining", "Bar", "Noodle Bar"],
 		hours: "5:30 AM - 1:00 AM",
+		link: "#",
 	},
 	{
 		title: "Lufthansa First Class Terminal",
@@ -178,6 +195,7 @@ const featuredLounges: Array<FeaturedLoungesList> = [
 			"Private Transfer",
 		],
 		hours: "5:00 AM - 10:00 PM",
+		link: "#",
 	},
 ];
 </script>

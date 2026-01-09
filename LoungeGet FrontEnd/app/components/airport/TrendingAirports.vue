@@ -20,8 +20,9 @@
 				</div>
 				<div class="container mx-auto">
 					<UCarousel
+					arrows
 						v-slot="{ item }"
-						:ui="{ item: 'lg:basis-1/3' }"
+						:ui="{ item: 'lg:basis-1/3', controls: 'absolute left-1/2 -bottom-8 sm:-bottom-6 lg:static' }"
 						:items="trendingAirports">
 						<AirportAirportsCard
 							:name="item.name"
@@ -79,6 +80,14 @@ const trendingAirports: Array<TrendingAirportsList> = [
 			"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.landrumbrown.com%2Fwp-content%2Fuploads%2Fsites%2F32%2F2020%2F10%2F02.jpg&f=1&nofb=1&ipt=65b0a4ecaaedd856b60f15a1ae4e321b809f9deff2b75cb70ce303a663981abf",
 		badge: "📈 Trending",
 	},
+	{
+      name: "Hong Kong International",
+      city: "Hong Kong",
+      country: "China",
+      code: "HKG",
+      loungeCount: 21,
+      image: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fhk-express-airline-fleet-operated-hong-kong-international-airport-hong-kong-hk-express-airline-fleet-operated-358365264.jpg%3Fw%3D768&f=1&nofb=1&ipt=d5684fbd86f0d70225900ac88e9c836a1b8bc21769464241cf00084220c1ba0c',
+    },
 ];
 </script>
 
