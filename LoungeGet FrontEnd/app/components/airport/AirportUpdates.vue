@@ -26,7 +26,7 @@
 					color="info"
 					href="#"
 					size="xl"
-					class="hidden lg:block focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 transition-all duration-200 ease-in-out">
+					class="hidden lg:block focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out">
 					View All News
 				</UButton>
 			</div>
@@ -34,7 +34,7 @@
 			<div class="space-y-10 lg:space-y-4">
 				<div
 					v-for="(post, index) in airportUpdates"
-					class="animate-fade-in">
+					>
 					<UBlogPost
 						:title="post.title"
 						:description="post.excerpt"
@@ -44,20 +44,18 @@
 						target="_blank"
 						orientation="horizontal"
 						variant="soft"
-						:ui="{
-							root: 'hover:bg-info/10 focus-visible:bg-info/10',
-							description: 'pr-1',
-						}" />
+						 />
 				</div>
 			</div>
 
 			<div class="text-center mt-8 lg:hidden">
 				<UButton
-					variant="subtle"
+					variant="link"
 					color="info"
 					size="xl"
 					href="#"
-					class="hover:bg-success-100 hover:text-success-400">
+					class="block lg:hidden hover:bg-info/10 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out"
+					>
 					View All News
 				</UButton>
 			</div>

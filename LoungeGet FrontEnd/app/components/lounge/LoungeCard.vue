@@ -1,8 +1,12 @@
 <template>
-	<NuxtLink :to="link" class="p-0 group focus-visible:outline-1 focus-visible:outline-info">
+	<NuxtLink
+		:to="link"
+		class="p-0 group focus-visible:outline-1 focus-visible:outline-info">
 		<UCard
-			class="overflow-hidden transition-all duration-300 cursor-pointer"
-			:ui="{ root: 'ring-0 border-none! group-hover:bg-blue-50 dark:group-hover:bg-info/10 group-focus-visible:bg-blue-50 dark:group-focus-visible:bg-info/10' }">
+			class="transition-all duration-300 cursor-pointer"
+			:ui="{
+				root: 'ring-0 border-none! group-hover:bg-blue-50 dark:group-hover:bg-info/10 group-focus-visible:bg-blue-50 dark:group-focus-visible:bg-info/10!',
+			}">
 			<div class="relative h-48 overflow-hidden">
 				<NuxtImg
 					:src="image"

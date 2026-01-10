@@ -27,7 +27,7 @@
 						:ui="{ item: 'lg:basis-1/3' }"
 						arrows
 						:items="trendingArticles">
-						<ULink :to="item.link">
+						<NuxtLink :to="item.link">
 							<UCard
 								:ui="{
 									root: 'divide-none ring-none border-0! bg-gray-100 dark:bg-gray-300 ring-accented group',
@@ -83,7 +83,7 @@
 									</div>
 								</template>
 							</UCard>
-						</ULink>
+						</NuxtLink>
 					</UCarousel>
 				</ClientOnly>
 			</div>

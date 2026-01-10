@@ -31,7 +31,8 @@
 							:code="item.code"
 							:loungeCount="item.loungeCount"
 							:image="item.image"
-							:badge="item.badge" />
+							:badge="item.badge"
+							:link="item.link" />
 					</UCarousel>
 				</div>
 			</div>
@@ -48,6 +49,7 @@ type TrendingAirportsList = {
 	loungeCount: number;
 	image: string;
 	badge?: string;
+	link: string;
 };
 const trendingAirports: Array<TrendingAirportsList> = [
 	{
@@ -59,6 +61,7 @@ const trendingAirports: Array<TrendingAirportsList> = [
 		image:
 			"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fc8.alamy.com%2Fcomp%2FE18AJX%2Fataturk-international-airport-in-istanbul-tukey-E18AJX.jpg&f=1&nofb=1&ipt=9dc0446e1916394854f05eaa4cd85ea3e5bb7425469a8f67d208cd2d54370826",
 		badge: "🔥 Hot",
+		link: "#",
 	},
 	{
 		name: "Hamad International Airport",
@@ -69,6 +72,7 @@ const trendingAirports: Array<TrendingAirportsList> = [
 		image:
 			"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmir-s3-cdn-cf.behance.net%2Fproject_modules%2F2800_opt_1%2Fb8a76518441109.562f0f12817e5.jpg&f=1&nofb=1&ipt=80aa601a246a6213f6f8e1a3894eb05012eb7cb28f86bff2692a0b1dbbf84f4d",
 		badge: "⭐ Rising",
+		link: "#",
 	},
 	{
 		name: "Incheon International Airport",
@@ -79,6 +83,7 @@ const trendingAirports: Array<TrendingAirportsList> = [
 		image:
 			"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.landrumbrown.com%2Fwp-content%2Fuploads%2Fsites%2F32%2F2020%2F10%2F02.jpg&f=1&nofb=1&ipt=65b0a4ecaaedd856b60f15a1ae4e321b809f9deff2b75cb70ce303a663981abf",
 		badge: "📈 Trending",
+		link: "#",
 	},
 	{
       name: "Hong Kong International",
@@ -87,6 +92,7 @@ const trendingAirports: Array<TrendingAirportsList> = [
       code: "HKG",
       loungeCount: 21,
       image: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fhk-express-airline-fleet-operated-hong-kong-international-airport-hong-kong-hk-express-airline-fleet-operated-358365264.jpg%3Fw%3D768&f=1&nofb=1&ipt=d5684fbd86f0d70225900ac88e9c836a1b8bc21769464241cf00084220c1ba0c',
+			link: "#",
     },
 ];
 </script>
