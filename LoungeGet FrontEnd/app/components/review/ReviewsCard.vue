@@ -5,17 +5,24 @@
 			body: 'p-0 sm:p-0 border-b-fuchsia-300',
 		}">
 		<template #header>
-			<div class="flex w-full justify-between items-start">
+			<div
+				class="flex flex-col sm:flex-row w-full justify-between items-center sm:items-start">
 				<div class="flex flex-col gap-1">
 					<h2 class="font-bold dark:text-gray-800">
 						{{ review.lounge }}
 					</h2>
-					<h2 class="text-gray-400 dark:text-gray-600">
-						{{ review.airport }} • Visited
-						{{ review.visitDate }}
-					</h2>
+					<div class="flex flex-col items-center sm:flex-row gap-3">
+						<h2 class="text-gray-500 dark:text-gray-600">
+							{{ review.airport }}
+						</h2>
+						<span class="hidden sm:inline dark:text-gray-800">•</span>
+						<h2 class="dark:text-gray-600/60">
+							Visited
+							{{ review.visitDate }}
+						</h2>
+					</div>
 				</div>
-				<div class="flex items-center gap-1">
+				<div class="flex items-center gap-1 mt-3 sm:mt-0">
 					<UIcon
 						v-for="i in 5"
 						:key="i"
@@ -37,14 +44,14 @@
 		<template #default>
 			<div class="px-5 pt-3">
 				<h3
-					class="font-semibold text-lg text-foreground dark:text-black group-hover:text-info transition-colors">
+					class="text-center sm:text-start font-semibold text-lg text-foreground dark:text-black group-hover:text-info transition-colors">
 					{{ review.title }}
 				</h3>
-				<span class="dark:text-gray-900">{{
+				<p class="text-justify sm:text-left dark:text-gray-900">{{
 					review.content
-				}}</span>
+				}}</p>
 
-				<div class="pt-8 space-x-6">
+				<div class="pt-8 space-x-6 space-y-2 text-center sm:text-left">
 					<UBadge
 						v-for="amenity in review.amenities"
 						:key="amenity"
@@ -58,7 +65,7 @@
 		</template>
 
 		<template #footer>
-			<div class="flex justify-between items-center gap-2">
+			<div class="flex flex-col sm:flex-row justify-center sm:justify-between items-center gap-4 sm:gap-2">
 				<div class="flex items-center gap-3">
 					<UAvatar
 						:src="review.reviewer.avatar"
@@ -69,9 +76,9 @@
 					</h2>
 				</div>
 				<div class="flex gap-8 justify-center items-center">
-					<div class="flex items-center">
-						<UAvatar icon="line-md:thumbs-up" size="lg" />
-						<h3 class="font-semibold">
+					<div class="flex items-center order-2 sm:order-1 gap-2">
+						<UAvatar icon="line-md:thumbs-up" size="lg" :ui="{root: 'dark:bg-gray-400', icon: 'dark:text-white'}"/>
+						<h3 class="font-semibold dark:text-black">
 							{{ review.helpful }}
 						</h3>
 					</div>
@@ -80,6 +87,8 @@
 						target="_blank"
 						color="info"
 						variant="link"
+						class="order-1 sm:order-2 hover:bg-info/20 hover:text-blue-900 focus-visible:text-blue-900 focus-visible:bg-info/20 dark:text-info dark:hover:text-white dark:hover:bg-info/60 dark:focus:text-gray-900 dark:focus:bg-info-200 transition-all duration-200 ease-in-out"
+						:title="`Read Review of ${review.lounge} by user ${review.reviewer.name}`"
 						>Read More</UButton
 					>
 				</div>

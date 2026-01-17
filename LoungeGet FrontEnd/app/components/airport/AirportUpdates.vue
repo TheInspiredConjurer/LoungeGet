@@ -2,7 +2,8 @@
 	<section class="bg-muted/30 py-16">
 		<div
 			class="container py-16 px-4 sm:px-6 lg:px-14 mx-auto my-12">
-			<div class="flex items-center justify-center lg:justify-between mb-8">
+			<div
+				class="flex items-center justify-center lg:justify-between mb-8">
 				<div class="flex items-center gap-3">
 					<div class="p-2 rounded-lg bg-primary/10">
 						<UIcon
@@ -26,26 +27,35 @@
 					color="info"
 					href="#"
 					size="xl"
-					class="hidden lg:block focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out">
+					class="hidden lg:block focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out"
+					aria-label="View all airport news">
 					View All News
 				</UButton>
 			</div>
 
 			<div class="space-y-10 lg:space-y-4">
-				<div
-					v-for="(post, index) in airportUpdates"
-					>
+				<NuxtLink
+					v-for="post in airportUpdates"
+					:key="post.link"
+					:to="post.link"
+					target="_blank"
+					class="group block hover:bg-info/10 focus:outline-none focus-visible:ring-2 focus-visible:bg-info/10 focus-visible:ring-info-500 rounded-lg transition-all duration-200 ease-in-out">
 					<UBlogPost
 						:title="post.title"
 						:description="post.excerpt"
 						:image="post.image"
 						:date="post.date"
-						:to="post.link"
-						target="_blank"
 						orientation="horizontal"
 						variant="soft"
-						 />
-				</div>
+						:ui="{
+							title:
+								'group-hover:text-info group-focus:text-info transition-color duration-200 ease-in-out',
+							description:
+								'pr-1 group-hover:text-black group-focus:text-black dark:group-hover:text-white dark:group-focus:text-white transition-all duration-200 ease-in-out',
+							image:
+								'group-hover:scale-105 group-focus:scale-105 transition-transform duration-200 ease-in-out',
+						}" />
+				</NuxtLink>
 			</div>
 
 			<div class="text-center mt-8 lg:hidden">
@@ -55,7 +65,7 @@
 					size="xl"
 					href="#"
 					class="block lg:hidden hover:bg-info/10 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out"
-					>
+					aria-label="View all airport news">
 					View All News
 				</UButton>
 			</div>

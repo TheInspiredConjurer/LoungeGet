@@ -1,6 +1,6 @@
 <template>
 	<div class="mt-20 container mx-auto px-14 py-16 md:py-24">
-		<div class="flex items-center gap-3 mb-8">
+		<div class="flex justify-center sm:justify-start items-center gap-3 mb-8">
 			<UIcon
 				name="i-heroicons-star-20-solid"
 				class="size-10 text-yellow-400" />
@@ -13,28 +13,29 @@
 				v-for="(pick, index) in editorsPicks"
 				:ui="{
 					container:
-						'sm:p-0 cursor-pointer hover:shadow-xl transition-shadow',
+						'p-0!',
 				}">
-				<NuxtLink :to="pick.link" class="group">
-					<div class="relative h-56 overflow-hidden rounded-xl">
+				<NuxtLink :to="pick.link" class="group ring-none hover:shadow-xl hover:outline-info dark:hover:outline-info hover:outline-2 hover:shadow-info/30 dark:hover:shadow-gray-500  focus-visible:outline-3 focus-visible:outline-info-600 dark:focus-visible:shadow-xl transition-all duration-200 ease-in-out">
+					<div
+						class="relative h-56 overflow-hidden rounded-xl">
 						<NuxtImg
 							:src="pick.image"
 							:alt="pick.title"
-							class="size-full object-cover group-hover:scale-105 transition-transform duration-500" />
+							class="size-full object-cover group-hover:scale-105 group-focus-visible:scale-105 transition-transform duration-300" />
 						<div
 							class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"></div>
 						<div
-							class="absolute bottom-4 left-4 right-4 text-white">
+							class="absolute bottom-4 left-4 right-4 text-white text-center sm:text-left">
 							<UBadge
 								variant="subtle"
 								class="bg-info/20 backdrop-blur-sm text-white border-0 mb-2"
 								>{{ pick.category }}</UBadge
 							>
-							<h3 class="text-lg font-semibold">
+							<h3 class="text-lg font-semibold group-hover:text-info group-focus-visible:text-info transition-all duration-200 ease-in-out">
 								{{ pick.title }}
 							</h3>
 							<p
-								class="text-sm text-white/80 mt-1 flex items-center gap-1">
+								class="text-sm text-white/80 mt-1 flex justify-center sm:justify-start items-center gap-1">
 								<UIcon
 									name="i-heroicons-clock"
 									class="size-3" />

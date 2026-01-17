@@ -2,13 +2,13 @@
 	<div class="flex flex-col gap-4 md:items-end">
 		<UCard
 			:ui="{
-				root: 'bg-card/80 backdrop-blur-sm border border-info-600/30 w-full max-w-sm p-6 space-y-4',
-				header: 'flex items-center gap-4',
+				root: 'bg-card/80 backdrop-blur-sm border border-info-600/30 divide-none md:w-full px-2 py-4 space-y-4',
+				header: 'flex justify-center items-center gap-20',
 				body: '',
 				footer: '',
 			}">
 			<template #header>
-				<div class="flex items-center gap-4">
+				<div class="flex items-center gap-4 sm:gap-16 md:gap-8 lg:gap-20 xl:gap-8">
 					<UAvatarGroup
 						size="xl"
 						:ui="{
@@ -58,7 +58,7 @@
 			</template>
 
 			<template #default>
-				<div class="flex items-center gap-4">
+				<div class="flex justify-center md:justify-start items-center gap-4">
 					<div
 						class="flex items-center justify-center h-10 w-10 rounded-full bg-amber-500/20">
 						<UIcon
@@ -75,7 +75,7 @@
 			</template>
 
 			<template #footer>
-				<div class="flex items-center gap-4">
+				<div class="flex justify-center md:justify-start items-center gap-4">
 					<div
 						class="flex items-center justify-center h-10 w-10 rounded-full bg-info/20">
 						<UIcon
@@ -91,43 +91,7 @@
 				</div>
 			</template>
 		</UCard>
-		<!-- <Card class="bg-card/80 backdrop-blur-sm border-border/50 w-full max-w-sm">
-                <CardContent class="p-6 space-y-4">
-                  <div class="flex items-center gap-4">
-                    <div class="flex -space-x-3">
-                      {[1, 2, 3, 4].map((i) => (
-                        <Avatar key={i} class="h-10 w-10 border-2 border-background">
-                          <AvatarFallback class="bg-primary/20 text-primary text-xs">
-                            {String.fromCharCode(64 + i)}
-                          </AvatarFallback>
-                        </Avatar>
-                      ))}
-                    </div>
-                    <div>
-                      <p class="text-2xl font-bold text-foreground">12,000+</p>
-                      <p class="text-sm text-muted-foreground">Reviews</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-4">
-                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-amber-500/20">
-                      <Star class="h-5 w-5 fill-amber-400 text-amber-400" />
-                    </div>
-                    <div>
-                      <p class="text-2xl font-bold text-foreground">4.6</p>
-                      <p class="text-sm text-muted-foreground">Avg Rating</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-4">
-                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-primary/20">
-                      <Sparkles class="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p class="text-2xl font-bold text-foreground">180+</p>
-                      <p class="text-sm text-muted-foreground">Airports Covered</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card> -->
+		
 	</div>
 </template>
 

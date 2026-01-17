@@ -1,19 +1,20 @@
 <template>
 	<div
 		class="container px-4 sm:px-6 lg:px-14 mx-auto py-16 md:pt-24">
-		<div class="flex items-center justify-between mb-8">
-			<h2
-				class="text-2xl md:text-3xl font-bold text-foreground">
-				Top Rated Lounges This Month
-			</h2>
-		</div>
+		<h2
+			class="text-center lg:text-start text-2xl md:text-3xl font-bold text-foreground mb-8">
+			Top Rated Lounges This Month
+		</h2>
 		<div>
 			<UCarousel
 				v-slot="{ item }"
 				:items="topRatedLounges"
+				arrows
 				:ui="{
 					root: 'max-w-full!',
-					item: 'basis-auto lg:basis-1/3',
+					item: 'lg:basis-1/3',
+					controls:
+						'absolute -bottom-15 left-1/2 lg:bottom-[112%] lg:left-[96%]',
 				}"
 				class="w-full max-w-xs mx-auto">
 				<UCard
@@ -61,7 +62,8 @@
 										class="capitalize text-sm font-semibold text-gray-700">
 										{{ key }}
 									</h5>
-									<h5 class="font-semibold dark:text-gray-600">
+									<h5
+										class="font-semibold dark:text-gray-600">
 										{{ value }}%
 									</h5>
 								</div>
@@ -78,14 +80,14 @@
 							color="info"
 							variant="outline"
 							size="xl"
-              class="w-full justify-center dark:text-blue-600"
+							class="w-full justify-center dark:text-blue-600 dark:hover:text-white dark:hover:bg-info dark:focus:bg-info/70 dark:focus:text-white focus:bg-info/20"
+							:title="`View Top Rated Reviews of ${item.airport}`"
 							>View Reviews</UButton
 						>
 					</template>
 				</UCard>
 			</UCarousel>
 		</div>
-		
 	</div>
 </template>
 

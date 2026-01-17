@@ -24,7 +24,7 @@
               icon="material-symbols:mail"
               href="#"
               size="xl"
-              class="hover:opacity-90 p-4 text-2xl">
+              class="hover:opacity-90 dark:hover:text-white dark:focus-visible:text-white p-4 text-2xl transition-all duration-200 ease-in-out">
               Subscribe Now
             </UButton>
             <UButton
@@ -32,7 +32,7 @@
               color="info"
               href="/lounges#lounges-searchbar-and-results"
               size="xl"
-              class="hover:opacity-90 p-4 text-2xl">
+              class="hover:opacity-90 dark:hover:text-white dark:focus-visible:text-white p-4 text-2xl transition-all duration-200 ease-in-out">
               Explore Lounges
             </UButton>
 

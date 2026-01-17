@@ -29,14 +29,17 @@
 			:ui="{
 				list: 'hidden xl:flex xl:gap-x-2 ',
 				item: 'group hover:bg-none',
-				link: 'group-hover:bg-info/10 rounded py-full focus-visible:bg-info/10 focus-visible:text-info focus-visible:font-bold dark:focus-visible:bg-info/30 dark:focus-visible:text-white',
+				link: 'group-hover:bg-info/10 dark:group-focus:text-white rounded py-full focus-visible:bg-info/10 focus-visible:text-info focus-visible:font-bold dark:focus-visible:bg-info/30 dark:focus-visible:text-white',
 				linkLeadingIcon:
 					'group-hover:bg-info group-hover:rounded group-focus:text-info dark:group-focus:text-white',
-				linkLabel: 'group-hover:text-info',
+				linkLabel: 'group-hover:text-info ',
 			}" />
 
 		<template #right>
-			<UColorModeButton :ui="{base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40'}">
+			<UColorModeButton
+				:ui="{
+					base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
+				}">
 				<template #fallback>
 					<UButton
 						loading
@@ -51,12 +54,14 @@
 					color="info"
 					variant="outline"
 					class="focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
+					aria-label="Sign In to LounGet"
 					to="#" />
 				<UButton
 					label="Sign up"
 					color="info"
 					variant="solid"
-					to="#" />
+					to="#"
+					aria-label="Sign Up to LounGet" />
 			</div>
 		</template>
 	</UHeader>

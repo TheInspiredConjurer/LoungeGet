@@ -13,6 +13,7 @@
 								variant="solid"
 								size="xl"
 								class="hidden sm:block cursor-pointer bg-info/30 text-black dark:text-gray-100 hover:bg-info hover:text-white transition-colors"
+								:aria-label="`Go to airport ${value.name} (code = ${value.code})`"
 								:href="value.href">
 								{{ value.code }} - {{ value.name }}
 							</UButton>
@@ -24,6 +25,7 @@
 							variant="solid"
 							size="xl"
 							class="cursor-pointer bg-info/30 text-black dark:text-gray-100 hover:bg-info hover:text-white transition-colors"
+							:aria-label="`Go to airport ${value.name} (code = ${value.code})`"
 							:href="value.href">
 							{{ value.code }} - {{ value.name }}
 						</UButton>

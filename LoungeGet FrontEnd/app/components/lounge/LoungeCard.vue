@@ -5,7 +5,7 @@
 		<UCard
 			class="transition-all duration-300 cursor-pointer"
 			:ui="{
-				root: 'ring-0 border-none! group-hover:bg-blue-50 dark:group-hover:bg-info/10 group-focus-visible:bg-blue-50 dark:group-focus-visible:bg-info/10!',
+				root: 'ring-0 border-none! group-hover:bg-blue-50 dark:group-hover:bg-info/10 group-focus:bg-blue-50 dark:group-focus:bg-info/10!',
 			}">
 			<div class="relative h-48 overflow-hidden">
 				<NuxtImg
@@ -30,7 +30,7 @@
 			<div class="p-5 space-y-3">
 				<div>
 					<h3
-						class="text-black dark:text-gray-100 font-semibold text-lg group-hover:text-info transition-colors">
+						class="text-black dark:text-gray-100 font-semibold text-lg group-hover:text-info group-focus:text-info dark:group-focus:text-info transition-colors duration-200 ease-in-out">
 						{{ title }}
 					</h3>
 

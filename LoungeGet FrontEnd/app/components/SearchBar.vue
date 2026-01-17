@@ -25,9 +25,9 @@
 						<UButton
 							:ui="{
 								base: 'py-2 px-20 lg:px-2.5 dark:text-white',
-								label: '',
 							}"
 							color="info"
+							aria-label="Search"
 							v-else>
 							Search
 						</UButton>
@@ -48,7 +48,8 @@
 								label: 'dark:text-white',
 							}"
 							color="info"
-							v-else>
+							v-else
+							aria-label="Search">
 							Search
 						</UButton>
 					</span>

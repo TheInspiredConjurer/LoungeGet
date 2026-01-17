@@ -5,20 +5,23 @@
 		<div class="bg-gray-100 dark:bg-gray-300">
 			<div
 				class="border border-default shadow-lg ring-default p-4">
-				<h3 class="font-semibold text-foreground">
+				<h3
+					class="text-center lg:text-start font-semibold dark:text-black">
 					Review Summary
 				</h3>
-				<p class="text-xs text-muted-foreground mt-6">
+				<p
+					class="text-center lg:text-start text-xs dark:text-gray-800 mt-6">
 					Based on last 30 days
 				</p>
-				<div class="space-y-3 mt-8">
+				<div class="space-y-3 my-6 lg:my-8">
 					<UCard
 						:ui="{
 							root: 'border-0! divide-none ring-0',
 							body: 'p-0 sm:p-0 sm:py-6',
 						}">
 						<template #default>
-							<div class="flex flex-col mt-2 mx-6 gap-10">
+							<div
+								class="flex flex-col mt-2 mb-5 sm:mb-3 mx-6 gap-10">
 								<div class="flex flex-col gap-10">
 									<template
 										v-for="(
@@ -28,11 +31,11 @@
 										<div class="flex flex-col">
 											<div class="flex justify-between">
 												<h5
-													class="capitalize text-sm font-semibold text-gray-700">
+													class="capitalize text-sm font-semibold dark:text-gray-200">
 													{{ score.label }}
 												</h5>
 												<h5
-													class="font-semibold dark:text-gray-600">
+													class="font-semibold dark:text-gray-200">
 													{{ score.value }}%
 												</h5>
 											</div>
@@ -54,18 +57,20 @@
 		<div class="bg-gray-100 dark:bg-gray-300">
 			<div
 				class="border border-default shadow-lg ring-default p-4">
-				<h3 class="font-semibold text-foreground">
+				<h3
+					class="text-center lg:text-start font-semibold dark:text-black">
 					Most Mentioned Amenities
 				</h3>
 
-				<div class="space-y-3 mt-8">
+				<div class="space-y-3 my-6 lg:my-8">
 					<UCard
 						:ui="{
 							root: 'border-0! divide-none ring-0',
 							body: 'p-0 sm:p-0 sm:py-6',
 						}">
 						<template #default>
-							<div class="flex flex-col mt-2 mx-6 gap-10">
+							<div
+								class="flex flex-col mt-2 mb-5 sm:mb-3 mx-6 gap-10">
 								<div class="flex flex-col gap-10">
 									<template
 										v-for="(
@@ -75,11 +80,11 @@
 										<div class="flex flex-col">
 											<div class="flex justify-between">
 												<h5
-													class="capitalize text-sm font-semibold text-gray-700">
+													class="capitalize text-sm font-semibold text-gray-700 dark:text-gray-200">
 													{{ amenity.name }}
 												</h5>
 												<h5
-													class="font-semibold dark:text-gray-600">
+													class="font-semibold dark:text-gray-200">
 													{{ amenity.value }}%
 												</h5>
 											</div>
@@ -99,9 +104,9 @@
 		<!-- Lounge of the Week -->
 		<div
 			class="bg-linear-to-br from-info/10 to-info/5 border-info/20">
-			<div class="p-6 space-y-4">
+			<div class="p-6 space-y-4 flex flex-col">
 				<UBadge
-					class="bg-info/20 text-info hover:bg-primary/30 font-bold rounded-full"
+					class="w-fit self-center lg:self-start bg-info/20 text-info hover:bg-primary/30 font-bold rounded-full"
 					>Lounge of the Week</UBadge
 				>
 				<div
@@ -112,11 +117,12 @@
 						class="w-full h-full object-cover" />
 				</div>
 				<div>
-					<h3 class="font-semibold text-foreground">
+					<h3
+						class="text-center lg:text-start font-semibold text-foreground">
 						Turkish Airlines CIP Lounge
 					</h3>
 					<div
-						class="flex items-center gap-1 text-amber-500 mt-1">
+						class="flex justify-center lg:justify-start items-center gap-1 text-amber-500 mt-1">
 						<UIcon
 							name="i-heroicons-star-20-solid"
 							class="size-4 fill-current" />
@@ -124,26 +130,32 @@
 					</div>
 				</div>
 				<div class="space-y-2">
-					<p class="text-sm font-medium text-foreground">
+					<p
+						class="text-center lg:text-start text-sm font-medium text-foreground">
 						Why people love it:
 					</p>
 					<ul
 						class="text-sm text-muted-foreground space-y-1">
-						<li>• World-class dining options</li>
-						<li>• Cinema & golf simulator</li>
-						<li>• Luxurious spa services</li>
+						<li class="text-center lg:text-start">
+							• World-class dining options
+						</li>
+						<li class="text-center lg:text-start">
+							• Cinema & golf simulator
+						</li>
+						<li class="text-center lg:text-start">
+							• Luxurious spa services
+						</li>
 					</ul>
 				</div>
-        <UButton
-							label="View Lounge"
-							color="info"
-							variant="solid"
-							size="xl"
-							to="#"
-							target="_blank"
-							aria-label="View Lounge"
-							class="p-4 justify-center  w-full" />
-			
+				<UButton
+					label="View Lounge"
+					color="info"
+					variant="solid"
+					size="xl"
+					to="#"
+					target="_blank"
+					aria-label="View Lounge"
+					class="p-4 justify-center w-full" />
 			</div>
 		</div>
 	</div>

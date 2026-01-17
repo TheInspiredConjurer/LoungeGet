@@ -15,7 +15,11 @@
 			<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
 				<UCard
 					v-for="(card, index) in conversionHooks"
-					:ui="{ root: 'text-center', header: 'border-b-0', body: 'border-b-0' }">
+					:ui="{
+						root: 'text-center mx-3 xl:mx-0',
+						header: 'border-b-0',
+						body: 'border-b-0',
+					}">
 					<template #header>
 						<h3
 							class="text-xl font-bold text-foreground mb-2">
@@ -24,7 +28,7 @@
 					</template>
 
 					<template #default>
-						<p class="text-muted-foreground text-sm mb-6">
+						<p class="text-muted-foreground text-sm mb-6 text-center">
 							{{ card.description }}
 						</p>
 					</template>
@@ -36,7 +40,7 @@
 							trailing-icon="i-lucide-arrow-right"
 							href="#"
 							size="xl"
-							class="w-full justify-center">
+							class="w-full justify-center hover:bg-info/20 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out">
 							{{ card.buttonText }}
 						</UButton>
 					</template>

@@ -1,6 +1,6 @@
 <template>
 	<div class="mt-20 container mx-auto px-14 py-16 md:py-24">
-		<h2 class="mb-8 font-bold text-2xl">
+		<h2 class="mb-8 font-bold text-2xl text-center lg:text-start">
 			Explore By Topic
 		</h2>
 		<UPageGrid>
@@ -9,16 +9,17 @@
 				:key="index"
 				v-bind="topic"
 				:to="topic.link"
+				variant="outline"
 				:ui="{
 					wrapper: 'items-center',
-					root: 'hover:-translate-y-2 hover:shadow-lg transition-all',
+					root: 'group hover:-translate-y-2 hover:shadow-lg hover:shadow-info-100 has-focus-visible:ring-info has-focus-visible:bg-info/5 dark:has-focus-visible:bg-gray-800 dark:has-focus-visible:shadow-lg dark:has-focus-visible:shadow-info has-focus-visible:shadow-lg has-focus-visible:-translate-y-2 transition-all duration-200',
 					header: 'mb-0',
 					leading: `p-4 rounded-xl ${topic.color}`,
 					leadingIcon: `size-9 ${topic.iconColor}`,
 				}">
 				<template #body>
 					<h3
-						class="font-semibold group-hover:text-primary transition-colors">
+						class="font-semibold group-hover:text-info dark:group-hover:text-info-400 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-300 transition-colors">
 						{{ topic.name }}
 					</h3>
 				</template>
@@ -96,4 +97,6 @@ const topics: Array<TopicsType> = [
 ];
 </script>
 
-<style scoped></style>
+<style scoped>
+
+</style>

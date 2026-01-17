@@ -1,5 +1,4 @@
 <template>
-	<ClientOnly>
 		<div
 			class="container py-16 px-4 sm:px-6 lg:px-14 mx-auto">
 			<div class="flex flex-col items-start mb-8">
@@ -19,6 +18,8 @@
 					</div>
 				</div>
 				<div class="container mx-auto">
+					<ClientOnly
+					fallback="loading trending airports...">
 					<UCarousel
 					arrows
 						v-slot="{ item }"
@@ -34,10 +35,10 @@
 							:badge="item.badge"
 							:link="item.link" />
 					</UCarousel>
+					</ClientOnly>
 				</div>
 			</div>
 		</div>
-	</ClientOnly>
 </template>
 
 <script setup lang="ts">

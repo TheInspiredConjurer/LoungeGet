@@ -1,5 +1,7 @@
 <template>
-	<section id="stacked-review-cards" class="w-full lg:w-13/20">
+	<section
+		id="stacked-review-cards"
+		class="w-full lg:w-13/20">
 		<h1 class="text-2xl font-bold mb-6">All Reviews</h1>
 		<UPageList class="space-y-4">
 			<template
@@ -8,18 +10,18 @@
 				<ReviewReviewsCard :review="review" />
 			</template>
 		</UPageList>
-			<UPagination
-				:page="currentPage"
-				:total="totalPages"
-				:items-per-page="5"
-				color="info"
-				variant="subtle"
-				active-color="info"
-				:ui="{
-					root: 'mt-6',
-					list: 'justify-center'
-				}"/>
-
+		<UPagination
+			:page="currentPage"
+			:total="totalPages"
+			:items-per-page="5"
+			:sibling-count="1"
+			color="info"
+			variant="subtle"
+			active-color="info"
+			:ui="{
+				root: 'mt-6 mx-4',
+				list: 'justify-center',
+			}" />
 	</section>
 </template>
 

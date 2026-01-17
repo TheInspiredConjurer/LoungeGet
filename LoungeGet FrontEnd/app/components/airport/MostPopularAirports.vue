@@ -1,26 +1,26 @@
 <template>
-	<ClientOnly>
-		<div
-			class="container py-16 px-4 sm:px-6 lg:px-14 mx-auto">
-			<div class="flex flex-col items-start mb-8">
-				<div
-					class="flex gap-2 items-center w-full justify-center lg:justify-start">
-					<UIcon
-						name="mdi:airplane"
-						class="size-10 text-info" />
-					<div>
-						<h2
-							class="text-center text-2xl md:text-3xl font-bold text-info dark:text-foreground">
-							Most Popular Airports
-						</h2>
-						<p
-							class="text-info dark:text-muted-foreground text-sm mt-1">
-							Top destinations for premium lounge
-							experiences
-						</p>
-					</div>
+	<div
+		class="container py-16 px-4 sm:px-6 lg:px-14 mx-auto">
+		<div class="flex flex-col items-start mb-8">
+			<div
+				class="flex gap-2 items-center w-full justify-center lg:justify-start">
+				<UIcon
+					name="mdi:airplane"
+					class="size-10 text-info" />
+				<div>
+					<h2
+						class="text-center text-2xl md:text-3xl font-bold text-info dark:text-foreground">
+						Most Popular Airports
+					</h2>
+					<p
+						class="text-info dark:text-muted-foreground text-sm mt-1">
+						Top destinations for premium lounge experiences
+					</p>
 				</div>
-				<div class="container mx-auto">
+			</div>
+			<div class="container mx-auto">
+				<ClientOnly
+					fallback="loading most popular airports...">
 					<UCarousel
 						v-slot="{ item }"
 						:ui="{
@@ -38,24 +38,24 @@
 							:loungeCount="item.loungeCount"
 							:image="item.image"
 							:badge="item.badge"
-							:link = "item.link" />
+							:link="item.link" />
 					</UCarousel>
+				</ClientOnly>
 
-					<div class="text-center mt-18 lg:mt-12">
-						<UButton
-							color="info"
-							size="lg"
-							variant="outline"
-							aria-label="View All Lounges"
-							to="#"
-							class="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/10 dark:focus-visible:bg-info/30 transition-all duration-200 ease-in-out p-5">
-							View All Airports
-						</UButton>
-					</div>
+				<div class="text-center mt-18 lg:mt-12">
+					<UButton
+						color="info"
+						size="lg"
+						variant="outline"
+						aria-label="View All Popular Airports"
+						to="#"
+						class="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/10 dark:focus-visible:bg-info/30 transition-all duration-200 ease-in-out p-5">
+						View All Airports
+					</UButton>
 				</div>
 			</div>
 		</div>
-	</ClientOnly>
+	</div>
 </template>
 
 <script setup lang="ts">

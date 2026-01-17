@@ -10,7 +10,7 @@
 					class="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
 					Hidden Gems of Airport Lounges
 				</h2>
-				<p class="text-muted-foreground max-w-2xl mx-auto">
+				<p class="text-muted-foreground max-w-2xl mx-auto px-4 sm:px-0">
 					Discover premium amenities you might not know
 					exist
 				</p>
@@ -28,7 +28,7 @@
 									class="size-6 text-info" />
 							</div>
 							<div class="space-y-2">
-								<div class="flex items-center gap-3">
+								<div class="flex flex-col lg:flex-row items-center gap-3">
 									<h3
 										class="text-xl font-bold text-foreground">
 										{{ feature.title }}
@@ -39,7 +39,7 @@
 									</span>
 								</div>
 								<p
-									class="text-muted-foreground leading-relaxed">
+									class="text-muted-foreground leading-relaxed text-justify lg:text-left">
 									{{ feature.description }}
 								</p>
 							</div>

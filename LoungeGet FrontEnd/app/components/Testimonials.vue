@@ -28,7 +28,7 @@
 				color="info"
 				size="lg"
 				variant="outline"
-				aria-label="View All Lounges"
+				aria-label="See All Testimonials of LounGet"
 				to="#"
 				class="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-info/10 dark:focus-visible:bg-info/30 p-5">
 				See All Testimonials

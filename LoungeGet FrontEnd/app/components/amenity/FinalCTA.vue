@@ -17,7 +17,7 @@
 					trailing-icon="i-lucide-arrow-right"
 					href="#"
 					size="xl"
-					class="mt-7">
+					class="mt-7 hover:bg-info/20 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:bg-info/20 dark:focus-visible:bg-info/30 dark:focus-visible:text-gray-100 transition-all duration-200 ease-in-out">
 					Explore All Lounges
 				</UButton>
 			</div>

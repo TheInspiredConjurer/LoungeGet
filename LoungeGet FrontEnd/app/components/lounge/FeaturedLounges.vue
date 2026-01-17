@@ -14,7 +14,7 @@
 			<UCarousel
 				v-slot="{ item }"
 				:ui="{
-					item: 'xl:basis-1/3',
+					item: 'xl:basis-1/3 overflow-visible my-1',
 					controls: 'absolute left-1/2 -bottom-1 lg:static',
 				}"
 				arrows

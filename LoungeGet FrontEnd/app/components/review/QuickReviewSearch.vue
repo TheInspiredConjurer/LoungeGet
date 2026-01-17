@@ -12,129 +12,134 @@
 				class="container mx-auto bg-background/95 backdrop-blur-sm pt-4 mt-8">
 				<!-- Need to integrate zod for TS-first schema validation -->
 				<UForm
-					class="my-4 flex flex-wrap gap-4 items-center">
-					<UFormField name="searchText">
+					class="my-4 flex flex-col gap-4 items-center">
+					<UFormField
+						name="searchText"
+						:ui="{ root: 'min-w-full' }">
 						<UInput
 							icon="i-lucide-search"
 							size="xl"
 							variant="subtle"
 							color="info"
 							placeholder="Search airport/lounge"
-							class="min-w-86" />
-					</UFormField>
-
-					<UFormField name="ratingdropdown">
-						<USelect
+							class="min-w-full"
 							:ui="{
-								base: 'min-w-40',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectRating"
-							:items="ratingsDropdown"
-							:icon="icon"
-							size="xl"
-							color="info" />
+								base: 'text-center xl:text-start',
+							}" />
 					</UFormField>
+					<div
+						class="w-full grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-3">
+						<UFormField name="ratingdropdown">
+							<USelect
+								:ui="{
+									base: 'w-full lg:min-w-fit',
+									item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+									itemLabel:
+										'group-data-[state=checked]:text-info! font-medium',
+									trailingIcon:
+										'group-data-[state=open]:rotate-180 transition-transform duration-200',
+									leadingIcon: 'text-info',
+									itemLeadingIcon:
+										'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+								}"
+								v-model="selectRating"
+								:items="ratingsDropdown"
+								:icon="icon"
+								size="xl"
+								color="info" />
+						</UFormField>
 
-					<UFormField name="airports">
-						<USelect
-							:ui="{
-								base: 'min-w-40',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectAirport"
-							:items="airports"
-							size="xl"
-							color="info" />
-					</UFormField>
+						<UFormField name="airports">
+							<USelect
+								:ui="{
+									base: 'w-full lg:min-w-fit',
+									item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+									itemLabel:
+										'group-data-[state=checked]:text-info! font-medium',
+									trailingIcon:
+										'group-data-[state=open]:rotate-180 transition-transform duration-200',
+									leadingIcon: 'text-info',
+									itemLeadingIcon:
+										'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+								}"
+								v-model="selectAirport"
+								:items="airports"
+								size="xl"
+								color="info" />
+						</UFormField>
 
-					<UFormField name="lounges">
-						<USelect
-							:ui="{
-								base: 'min-w-45',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectLounge"
-							:items="lounges"
-							size="xl"
-							color="info" />
-					</UFormField>
+						<UFormField name="lounges">
+							<USelect
+								:ui="{
+									base: 'w-full lg:min-w-fit',
+									item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+									itemLabel:
+										'group-data-[state=checked]:text-info! font-medium',
+									trailingIcon:
+										'group-data-[state=open]:rotate-180 transition-transform duration-200',
+									leadingIcon: 'text-info',
+									itemLeadingIcon:
+										'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+								}"
+								v-model="selectLounge"
+								:items="lounges"
+								size="xl"
+								color="info" />
+						</UFormField>
 
-					<UFormField name="amenities">
-						<USelectMenu
-							:ui="{
-								base: 'min-w-38',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectedAmenities"
-							multiple
-							:items="amenities"
-							placeholder="select amenity"
-							size="xl"
-							color="info" />
-					</UFormField>
+						<UFormField name="amenities">
+							<USelectMenu
+								:ui="{
+									base: 'w-full lg:min-w-38',
+									item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+									itemLabel:
+										'group-data-[state=checked]:text-info! font-medium',
+									trailingIcon:
+										'group-data-[state=open]:rotate-180 transition-transform duration-200',
+									leadingIcon: 'text-info',
+									itemLeadingIcon:
+										'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+								}"
+								v-model="selectedAmenities"
+								multiple
+								:items="amenities"
+								placeholder="select amenity"
+								size="xl"
+								color="info" />
+						</UFormField>
 
-					<UFormField name="sortorder">
-						<USelectMenu
-							:ui="{
-								base: 'min-w-48',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectedSortOrder"
-							:items="sortOrder"
-							placeholder="sortBy"
-							size="xl"
-							color="info" />
-					</UFormField>
+						<UFormField name="sortorder">
+							<USelectMenu
+								:ui="{
+									base: 'w-full lg:min-w-40',
+									item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+									itemLabel:
+										'group-data-[state=checked]:text-info! font-medium',
+									trailingIcon:
+										'group-data-[state=open]:rotate-180 transition-transform duration-200',
+									leadingIcon: 'text-info',
+									itemLeadingIcon:
+										'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+								}"
+								v-model="selectedSortOrder"
+								:items="sortOrder"
+								placeholder="sortBy"
+								size="xl"
+								color="info" />
+						</UFormField>
+					</div>
 					<UButton
 						label="Search"
 						color="info"
 						variant="subtle"
 						size="xl"
 						icon="streamline:magnifying-glass-circle"
-						:ui="{ base: 'justify-center' }" />
+						:ui="{ base: 'justify-center cursor-pointer focus-visible:bg-info/30 hover:bg-info/50', label: 'dark:text-white', }" />
 				</UForm>
 			</section>
 			<section
 				class="container mx-auto bg-background/95 backdrop-blur-sm pt-4 mt-8">
-				<div v-if="reviewResults">
-					Search results here
-				</div>
+				<div v-if="reviewResults">Search results here</div>
 			</section>
 		</div>
 	</div>

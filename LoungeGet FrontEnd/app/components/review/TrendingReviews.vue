@@ -1,7 +1,8 @@
 <template>
 	<div
 		class="container px-4 sm:px-6 lg:px-14 mx-auto py-16 md:pt-24">
-		<div class="flex items-center justify-between mb-8">
+		<div
+			class="flex items-center justify-center lg:justify-between mb-8">
 			<h2
 				class="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
 				<UIcon
@@ -16,9 +17,9 @@
 				:items="trendingReviews"
 				:ui="{
 					root: 'max-w-full!',
-					item: 'basis-auto lg:basis-1/3',
+					item: 'xl:basis-1/3',
 					controls:
-						'absolute -bottom-10 left-1/2 lg:bottom-[112%] lg:left-[96%]',
+						'absolute -bottom-15 left-1/2 lg:bottom-[112%] lg:left-[96%]',
 				}"
 				arrows
 				class="w-full max-w-xs mx-auto">
@@ -93,6 +94,8 @@
 									target="_blank"
 									color="info"
 									variant="link"
+									class="hover:bg-none hover:text-blue-900 focus-visible:text-blue-900 dark:focus:text-gray-900 dark:focus:bg-info-200 transition-all duration-200 ease-in-out"
+									title="Read Full Review"
 									>Read Full Review</UButton
 								>
 							</div>
@@ -101,13 +104,15 @@
 				</UCard>
 			</UCarousel>
 		</div>
-		<div class="mt-10 text-center">
+		<div class="mt-30 lg:mt-15 text-center">
 			<UButton
 				to="#"
 				target="_blank"
 				color="info"
 				variant="outline"
 				size="xl"
+				title="View All Trending Reviews"
+				class="dark:hover:text-gray-200 dark:focus:text-gray-200 dark:focus:bg-info/40 dark:hover:bg-info/40"
 				>View All Trending Reviews</UButton
 			>
 		</div>

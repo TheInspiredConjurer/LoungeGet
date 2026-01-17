@@ -1,6 +1,6 @@
 <template>
 	<div class="mt-20 container mx-auto px-14 py-16 md:py-24">
-		<div class="flex items-center gap-4 mb-8">
+		<div class="flex items-center justify-center gap-0 sm:gap-4 mb-8">
 			<UIcon
 				name="mingcute:user-1-fill"
 				class="text-info size-6" />
@@ -12,11 +12,11 @@
 					v-for="(story, index) in communityStories"
 					:ui="{
 						container:
-							'p-0! hover:bg-info/5 hover:shadow-xl dark:hover:shadow-info-400/20 transition-all duration-200 ease-in-out',
+							'p-0!',
 					}">
-					<NuxtLink :to="story.link" class="group p-6">
-						<div class="space-y-5">
-							<div class="flex items-center gap-4">
+					<NuxtLink :to="story.link" class="group p-6 ring-none hover:shadow-xl hover:bg-info/20 hover:outline-info dark:hover:outline-info hover:outline-2 hover:shadow-info/30 dark:hover:shadow-gray-500 focus-visible:outline-3 focus-visible:outline-info-600 focus-visible:bg-info/20 dark:focus-visible:shadow-xl transition-all duration-200 ease-in-out">
+						<div class="space-y-5 flex flex-col">
+							<div class="flex items-center justify-center md:justify-start gap-4">
 								<UAvatar
 									:alt="story.user"
 									size="md"
@@ -26,7 +26,7 @@
 									}" />
 								<div class="flex flex-col">
 									<h3
-										class="text-lg font-semibold group-hover:text-info transition-all duration-200 ease-in-out">
+										class="text-lg font-semibold group-hover:text-info group-focus-visible:text-info transition-all duration-200 ease-in-out">
 										{{ story.user }}
 									</h3>
 									<p class="text-sm text-muted-foreground">
@@ -34,7 +34,7 @@
 									</p>
 								</div>
 							</div>
-							<p class="text-sm text-wrap text-muted-foreground">
+							<p class="text-sm text-wrap text-muted-foreground text-center sm:text-left">
 								{{ story.excerpt }}
 							</p>
 							<UButton
@@ -44,8 +44,8 @@
 								color="info"
 								:to="story.link"
 								target="_blank"
-								aria-label="Read Full Experience"
-								class="ps-0 hover:none group-hover:text-info transition-all duration-200 ease-in-out" />
+								:aria-label="`Read full experience of ${story.user}`"
+								class="self-center sm:self-start sm:ps-0 hover:none group-hover:text-info transition-all duration-200 ease-in-out" />
 						</div>
 					</NuxtLink>
 				</UPageCard>

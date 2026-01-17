@@ -5,9 +5,7 @@
 		</section>
 
 		<section id="lounges-searchbar-and-results">
-			<ClientOnly fallback="loading lounges...">
 				<LoungeSearchBarAndResultsGrid />
-			</ClientOnly>
 		</section>
 	</div>
 </template>

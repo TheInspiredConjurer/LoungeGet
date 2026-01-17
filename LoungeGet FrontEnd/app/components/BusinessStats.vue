@@ -1,11 +1,13 @@
 <template>
-		<div class="container mx-auto bg-muted/30 dark:bg-default py-10 space-y-4">
-			<h2
-				class="text-center lg:text-start text-3xl md:text-4xl font-bold text-foreground px-4 sm:px-6 lg:px-14 mb-12">
-				Business Stats
-			</h2>
-			<div
-				class="container mx-auto justify-items-center grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-30 xl:gap-2 sm:px-10 md:px-0 text-center">
+	<div
+		class="container mx-auto bg-muted/30 dark:bg-default py-10 space-y-4">
+		<h2
+			class="text-center lg:text-start text-3xl md:text-4xl font-bold text-foreground px-4 sm:px-6 lg:px-14 mb-12">
+			Business Stats
+		</h2>
+		<div
+			class="container mx-auto justify-items-center grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-30 xl:gap-2 sm:px-10 md:px-0 text-center">
+			<ClientOnly fallback="loading business stats...">
 				<div v-for="(value, index) in businessStats">
 					<CircleProgress
 						:value="value.value"
@@ -15,8 +17,9 @@
 						:size="value.size"
 						:plus-icon="value.plusIcon" />
 				</div>
-			</div>
+			</ClientOnly>
 		</div>
+	</div>
 </template>
 
 <script setup lang="ts">
