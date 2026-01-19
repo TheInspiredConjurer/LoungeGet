@@ -14,7 +14,7 @@
 
 			<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
 				<UCard
-					v-for="(card, index) in conversionHooks"
+					v-for="(card, index) in conversionHooks" :key="index"
 					:ui="{
 						root: 'text-center mx-3 xl:mx-0',
 						header: 'border-b-0',

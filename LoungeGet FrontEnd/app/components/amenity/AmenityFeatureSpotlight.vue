@@ -17,7 +17,7 @@
 			</div>
 			<div class="grid md:grid-cols-2 gap-6 ">
 				<div
-					v-for="(feature, index) in featureSpotlights"
+					v-for="(feature, index) in featureSpotlights" :key="index"
 					class="group border-border/50 hover:border-info/30 transition-all duration-300 select-none">
 					<div class="p-6">
 						<div class="flex flex-wrap lg:flex-nowrap gap-4">

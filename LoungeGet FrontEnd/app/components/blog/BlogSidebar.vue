@@ -5,7 +5,8 @@
 		<div>
 			<div
 				class="border border-default shadow-lg ring-default p-6">
-				<div class="flex items-center justify-center lg:justify-start gap-2 ms-6">
+				<div
+					class="flex items-center justify-center lg:justify-start gap-2 ms-6">
 					<UIcon
 						name="ic:outline-remove-red-eye"
 						class="text-info size-6" />
@@ -97,13 +98,6 @@ type MostReadPostsType = {
 	views: string;
 	link: string;
 };
-type ReviewSummaryType = {
-	scores: Array<{
-		label: string;
-		value: number;
-		color: string;
-	}>;
-};
 
 type MostMentionedAmenitiesType = {
 	name: string;
@@ -111,7 +105,7 @@ type MostMentionedAmenitiesType = {
 };
 
 const mostMentionedAmenties: Ref<
-	Array<MostMentionedAmenitiesType>
+	MostMentionedAmenitiesType[]
 > = ref([
 	{ name: "High-Speed WiFi", value: 85 },
 	{ name: "Food Quality", value: 78 },
@@ -119,7 +113,7 @@ const mostMentionedAmenties: Ref<
 	{ name: "Shower Facilities", value: 54 },
 ]);
 
-const mostReadPosts: Array<MostReadPostsType> = [
+const mostReadPosts: MostReadPostsType[] = [
 	{
 		title: "Best Credit Cards for Lounge Access 2024",
 		views: "12.4K",
@@ -147,7 +141,7 @@ const mostReadPosts: Array<MostReadPostsType> = [
 	},
 ];
 
-const tagCloud: Array<string> = [
+const tagCloud: string[] = [
 	"Priority Pass",
 	"Business Class",
 	"Showers",

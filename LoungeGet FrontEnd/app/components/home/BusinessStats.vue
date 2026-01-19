@@ -8,8 +8,8 @@
 		<div
 			class="container mx-auto justify-items-center grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-30 xl:gap-2 sm:px-10 md:px-0 text-center">
 			<ClientOnly fallback="loading business stats...">
-				<div v-for="(value, index) in businessStats">
-					<CircleProgress
+				<div v-for="(value, index) in businessStats" :key="index">
+					<HomeCircleProgress
 						:value="value.value"
 						:max="value.max"
 						:label="value.label"
@@ -31,7 +31,7 @@ type BusinessStatsType = {
 	size: number;
 	plusIcon: boolean;
 };
-const businessStats: Array<BusinessStatsType> = [
+const businessStats: BusinessStatsType[] = [
 	{
 		index: 1,
 		value: 800,

@@ -69,7 +69,7 @@ type MostPopularAirportsList = {
 	badge?: string;
 	link: string;
 };
-const mostPopularAirports: Array<MostPopularAirportsList> =
+const mostPopularAirports: MostPopularAirportsList[] =
 	[
 		{
 			name: "Dubai International Airport",

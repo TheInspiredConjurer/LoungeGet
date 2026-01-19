@@ -5,7 +5,7 @@
 			<span class="text-sm">Popular airports:</span>
 			<div
 				class="flex flex-wrap items-center justify-center gap-6">
-				<template v-for="(value, index) in popularAirports">
+				<template v-for="(value, index) in popularAirports" :key="index">
 					<template v-if="index == 4">
 						<span>
 							<UButton
@@ -43,7 +43,7 @@ type PopularAirportsList = {
 	href: string;
 };
 
-const popularAirports: Array<PopularAirportsList> = [
+const popularAirports: PopularAirportsList[] = [
 	{
 		code: "JFK",
 		name: "New York",

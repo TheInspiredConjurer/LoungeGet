@@ -9,7 +9,7 @@
 		<div>
 			<UPageGrid>
 				<UPageCard
-					v-for="(story, index) in communityStories"
+					v-for="(story, index) in communityStories" :key="index"
 					:ui="{
 						container:
 							'p-0!',
@@ -62,7 +62,7 @@ type CommunityStoriesType = {
 	excerpt: string;
 	link: string;
 };
-const communityStories: Array<CommunityStoriesType> = [
+const communityStories: CommunityStoriesType[] = [
 	{
 		id: 1,
 		user: "Alex M.",

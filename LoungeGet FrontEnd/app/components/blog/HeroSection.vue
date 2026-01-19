@@ -117,7 +117,7 @@
 										:to="featuredStory.link"
 										target="_blank"
 										:aria-label="`Read more about ${featuredStory.title}`"
-										class="group-hover:text-red-400" />
+										class="focus-visible:bg-info focus-visible:text-white group-hover:bg-info/20 dark:group-hover:bg-info dark:group-hover:text-white group-focus-visible:font-bold group-focus-visible:bg-info-200/40" />
 								</div>
 							</div>
 						</template>

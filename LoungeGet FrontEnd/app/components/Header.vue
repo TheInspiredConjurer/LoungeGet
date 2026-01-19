@@ -60,7 +60,7 @@
 					label="Sign up"
 					color="info"
 					variant="solid"
-					to="#"
+					to="/register"
 					aria-label="Sign Up to LounGet" />
 			</div>
 		</template>

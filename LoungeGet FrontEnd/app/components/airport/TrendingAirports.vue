@@ -52,7 +52,7 @@ type TrendingAirportsList = {
 	badge?: string;
 	link: string;
 };
-const trendingAirports: Array<TrendingAirportsList> = [
+const trendingAirports: TrendingAirportsList[] = [
 	{
 		name: "Istanbul Airport",
 		city: "Istanbul",

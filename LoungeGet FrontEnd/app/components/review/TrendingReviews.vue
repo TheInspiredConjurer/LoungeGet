@@ -127,7 +127,7 @@ type TrendingReviewsType = {
 	rating: number;
 	title: string;
 	excerpt: string;
-	amenities: Array<string>;
+	amenities: string[];
 	reviewer: {
 		name: string;
 		avatar: string;

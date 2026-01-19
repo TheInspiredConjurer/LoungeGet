@@ -1,18 +1,18 @@
 <template>
 	<section id="hero-section">
-		<HeroSection />
+		<HomeHeroSection />
 	</section>
 	<section id="featured_lounges">
 		<LoungeFeaturedLounges />
 	</section>
 	<section id="business_stats">
-		<BusinessStats />
+		<HomeBusinessStats />
 	</section>
 	<section id="testimonials">
-		<Testimonials />
+		<HomeTestimonials />
 	</section>
 	<section id="call_to_action">
-		<CTA />
+		<HomeCTA />
 	</section>
 </template>
 

@@ -37,7 +37,7 @@ type TopicsType = {
 	link: string;
 };
 
-const topics: Array<TopicsType> = [
+const topics: TopicsType[] = [
 	{
 		name: "Airport Guides",
 		icon: "i-heroicons-map-pin",

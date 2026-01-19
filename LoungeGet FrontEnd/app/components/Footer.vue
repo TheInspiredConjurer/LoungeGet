@@ -45,7 +45,7 @@
 					icon="i-simple-icons-github"
 					color="neutral"
 					variant="ghost"
-					to="https://github.com/nuxt/nuxt"
+					to="https://github.com/TheInspiredConjurer"
 					target="_blank"
 					aria-label="GitHub" />
 			</template>
@@ -133,7 +133,7 @@ const footerLinks = computed<NavigationMenuItem[]>(() => [
 		label: "Privacy",
 		icon: "ic:baseline-info",
 		to: "#",
-		active: route.path.startsWith("/about-us"),
+		active: route.path.startsWith("/privacy"),
 	},
 	{
 		label: "Terms",
@@ -144,7 +144,7 @@ const footerLinks = computed<NavigationMenuItem[]>(() => [
 	{
 		label: "About Us",
 		icon: "material-symbols:user-attributes-outline",
-		to: "#",
+		to: "/about",
 		active: route.path.startsWith("/about"),
 	},
 	{

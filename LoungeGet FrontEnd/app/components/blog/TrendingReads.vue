@@ -114,7 +114,7 @@ type TrendingArticlesType = {
 	readTime: string;
 	link: string;
 };
-const trendingArticles: Array<TrendingArticlesType> = [
+const trendingArticles: TrendingArticlesType[] = [
 	{
 		id: 1,
 		thumbnail:

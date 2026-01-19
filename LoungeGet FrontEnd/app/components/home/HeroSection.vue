@@ -35,7 +35,7 @@
 				</p>
 
 				<div class="pt-4 animate-slide-up">
-					<SearchBar />
+					<HomeSearchBar />
 				</div>
 			</div>
 

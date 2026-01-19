@@ -114,7 +114,7 @@
 					<NuxtImg
 						src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400&q=80"
 						alt="Lounge of the week"
-						class="w-full h-full object-cover" />
+						class="size-full object-cover" />
 				</div>
 				<div>
 					<h3
@@ -163,11 +163,7 @@
 
 <script setup lang="ts">
 type ReviewSummaryType = {
-	scores: Array<{
-		label: string;
-		value: number;
-		color: string;
-	}>;
+	scores: { label: string; value: number; color: string }[];
 };
 
 type MostMentionedAmenitiesType = {
@@ -188,7 +184,7 @@ const reviewSummary: Ref<ReviewSummaryType> = ref({
 });
 
 const mostMentionedAmenties: Ref<
-	Array<MostMentionedAmenitiesType>
+	MostMentionedAmenitiesType[]
 > = ref([
 	{ name: "High-Speed WiFi", value: 85 },
 	{ name: "Food Quality", value: 78 },

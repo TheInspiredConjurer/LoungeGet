@@ -21,7 +21,7 @@ const links:ButtonProps[] = [
     label: 'Learn more',
     color: 'info',
     variant: 'subtle',
-    to: '/about-us',
+    to: '/about',
     trailingIcon: 'i-lucide-arrow-right',
     class: 'text-xl dark:text-white p-4',
   }

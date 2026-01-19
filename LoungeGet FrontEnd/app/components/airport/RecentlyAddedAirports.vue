@@ -51,7 +51,7 @@ type RecentlyAddedAirportsList = {
 	badge?: string;
 	link: string,
 };
-const recentlyAddedAirports: Array<RecentlyAddedAirportsList> = [
+const recentlyAddedAirports: RecentlyAddedAirportsList[] = [
 	 {
       name: "Berlin Brandenburg Airport",
       city: "Berlin",

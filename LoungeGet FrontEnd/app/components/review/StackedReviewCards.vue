@@ -2,11 +2,11 @@
 	<section
 		id="stacked-review-cards"
 		class="w-full lg:w-13/20">
-		<h1 class="text-2xl font-bold mb-6">All Reviews</h1>
+		<h1 class=" text-center lg:text-left text-2xl font-bold mb-6">All Reviews</h1>
 		<UPageList class="space-y-4">
 			<template
-				v-for="review in allReviews"
-				:key="review.id">
+				v-for="(review, index) in allReviews"
+				:key="index">
 				<ReviewReviewsCard :review="review" />
 			</template>
 		</UPageList>
@@ -42,7 +42,7 @@ type AllReviewsType = {
 	};
 };
 
-const allReviews: Ref<Array<AllReviewsType>> = ref([
+const allReviews: Ref<AllReviewsType[]> = ref([
 	{
 		id: 1,
 		lounge: "Plaza Premium Lounge",

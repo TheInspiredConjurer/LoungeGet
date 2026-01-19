@@ -5,8 +5,8 @@
 		<h1 class="text-2xl font-bold mb-6 text-center lg:text-start">Latest Articles</h1>
 		<UPageList class="space-y-20 sm:space-y-15 lg:space-y-4">
 			<template
-				v-for="article in latestArticles"
-				:key="article.id">
+				v-for="(article, index) in latestArticles"
+				:key="index">
 				<NuxtLink
 					:to="article.link"
 					class="group hover:outline-2 hover:outline-info-600 dark:hover:outline-info-600 focus-visible:outline-3 focus-visible:outline-info-600 transition-all duration-200 ease-in-out">
@@ -42,7 +42,7 @@
 								class="flex items-center justify-between mt-4 pt-4 border-t">
 								<div class="flex items-center gap-3">
 									<div
-										class="w-8 h-8 rounded-full bg-info/10 flex items-center justify-center text-xs font-medium text-info">
+										class="size-8 rounded-full bg-info/10 flex items-center justify-center text-xs font-medium text-info">
 										{{ article.author.avatar }}
 									</div>
 									<div class="text-sm">
@@ -85,7 +85,6 @@
 
 <script setup lang="ts">
 type AllBlogArticlesType = {
-	id: number;
 	thumbnail: string;
 	category: string;
 	title: string;
@@ -99,9 +98,8 @@ type AllBlogArticlesType = {
 	link: string;
 };
 
-const latestArticles: Array<AllBlogArticlesType> = [
+const latestArticles: AllBlogArticlesType[] = [
 	{
-		id: 1,
 		thumbnail:
 			"https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=400",
 		category: "Airport Guides",
@@ -114,7 +112,6 @@ const latestArticles: Array<AllBlogArticlesType> = [
 		link: "#",
 	},
 	{
-		id: 2,
 		thumbnail:
 			"https://images.unsplash.com/photo-1558368417-57d31049c609?w=400",
 		category: "Travel Tips",
@@ -128,7 +125,6 @@ const latestArticles: Array<AllBlogArticlesType> = [
 		link: "#",
 	},
 	{
-		id: 3,
 		thumbnail:
 			"https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=400",
 		category: "Food & Dining",
@@ -141,7 +137,6 @@ const latestArticles: Array<AllBlogArticlesType> = [
 		link: "#",
 	},
 	{
-		id: 4,
 		thumbnail:
 			"https://images.unsplash.com/photo-1517400508447-f8dd518b86db?w=400",
 		category: "Reviews",

@@ -5,12 +5,12 @@
 			<div class="grid md:grid-cols-2 gap-12 items-center">
 				<div class="space-y-6">
 					<h1
-						class="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+						class="text-center md:text-left text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
 						Real Experiences from
 						<span class="text-info">Real Travelers</span>
 					</h1>
 					<p
-						class="text-lg text-muted-foreground max-w-lg text-wrap pe-8 sm:pe-0">
+						class="text-center md:text-left text-lg text-muted-foreground max-w-lg text-wrap pe-8 sm:pe-0">
 						Discover what passengers loved — and what they
 						didn't — about lounges worldwide.
 					</p>

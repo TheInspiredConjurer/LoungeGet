@@ -52,11 +52,11 @@ type FeaturedLoungesList = {
 	airportCode: string;
 	rating: number;
 	image: string;
-	amenities: Array<string>;
+	amenities: string[];
 	hours: string;
 	link: string;
 };
-const featuredLounges: Array<FeaturedLoungesList> = [
+const featuredLounges: FeaturedLoungesList[] = [
 	{
 		title: "Emirates First Class Lounge",
 		airport: "Dubai International Airport",

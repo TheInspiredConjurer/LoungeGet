@@ -10,7 +10,7 @@
 		</div>
 		<UPageGrid>
 			<UPageCard
-				v-for="(pick, index) in editorsPicks"
+				v-for="(pick, index) in editorsPicks" :key="index"
 				:ui="{
 					container:
 						'p-0!',
@@ -59,7 +59,7 @@ type EditorPicksType = {
 	link: string;
 };
 
-const editorsPicks: Array<EditorPicksType> = [
+const editorsPicks: EditorPicksType[] = [
 	{
 		id: 1,
 		image:

@@ -17,7 +17,7 @@
 				<div v-if="item.label === 'Airport Stories'">
 					<UPageGrid>
 						<UPageCard
-							v-for="(story, index) in airportStories"
+							v-for="(story, index) in airportStories" :key="index"
 							:ui="{
 								container:
 									'p-0!',
@@ -60,7 +60,7 @@
 				<div v-else>
 					<UPageGrid>
 						<UPageCard
-							v-for="(story, index) in loungeStories"
+							v-for="(story, index) in loungeStories" :key="index"
 							:ui="{
 								container:
 									'p-0!',
@@ -124,7 +124,7 @@ const storyItems: TabsItem[] = [
 	},
 ];
 
-const airportStories: Array<CommonStoriesType> = [
+const airportStories: CommonStoriesType[] = [
 	{
 		title: "Changi's New Terminal 5: What We Know",
 		airport: "Singapore (SIN)",
@@ -147,7 +147,7 @@ const airportStories: Array<CommonStoriesType> = [
 	},
 ];
 
-const loungeStories: Array<CommonStoriesType> = [
+const loungeStories: CommonStoriesType[] = [
 	{
 		title: "The Pier First Class: Still #1?",
 		lounge: "Cathay Pacific – HKG",
