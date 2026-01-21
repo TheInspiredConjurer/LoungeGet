@@ -1,30 +1,33 @@
 <template>
 	<div
 		class="min-h-screen bg-linear-to-br from-background via-background to-muted/30 flex">
-		<!-- {/* Left Side - Branding & Benefits */} -->
 		<div
-			class="hidden lg:flex lg:w-1/2 bg-linear-to-br from-primary/10 via-primary/5 to-background p-12 flex-col justify-center relative overflow-hidden">
+			class="hidden lg:flex lg:w-1/2 bg-linear-to-br from-info/10 via-info/5 to-background p-12 flex-col justify-center relative overflow-hidden">
 			<!-- {/* Decorative elements */} -->
 			<div class="absolute top-0 left-0 w-full h-full">
 				<div
-					class="absolute top-20 left-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+					class="absolute top-20 left-10 w-64 h-64 bg-info/10 rounded-full blur-3xl"></div>
 				<div
-					class="absolute bottom-20 right-10 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
+					class="absolute bottom-20 right-10 w-80 h-80 bg-info/10 rounded-full blur-3xl"></div>
 			</div>
 
 			<div class="relative z-10 max-w-md mx-auto">
-				<!-- {/* Logo */} -->
-				<Link to="/" class="flex items-center gap-2 mb-12">
-					<div class="bg-primary rounded-lg p-2">
-						<Plane
-							class="h-6 w-6 text-primary-foreground" />
+				<NuxtLink
+					to="/"
+					class="flex items-center gap-2 mb-12 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-info focus-visible:bg-info/10 dark:focus-visible:outline-none dark:focus-visible:ring-1 dark:focus-visible:bg-info/5 transition-all duration-200 ease-in-out">
+					<div class="bg-info/10 rounded-lg p-2">
+						<NuxtImg
+							src="/onlyplane.png"
+							alt="LoungeGet logo"
+							class="size-6 text-info"
+							fit="cover"
+							placeholder />
 					</div>
 					<span class="text-2xl font-bold text-foreground"
 						>LoungeGet</span
 					>
-				</Link>
+				</NuxtLink>
 
-				<!-- {/* Headline */} -->
 				<h1 class="text-4xl font-bold text-foreground mb-4">
 					Join the Smarter Way to Travel
 				</h1>
@@ -35,17 +38,22 @@
 
 				<!-- {/* Benefits List */} -->
 				<div class="space-y-4">
-					<!-- {benefits.map((benefit, index) => (
-					<div
-						key="{index}"
-						class="flex items-center gap-3">
-						<div
-							class="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
-							<Check class="h-4 w-4 text-primary" />
+					<template
+						v-for="(benefit, index) in benefits"
+						:key="index">
+						<div class="flex items-center gap-3">
+							<div
+								class="shrink-0 size-6 rounded-full bg-info/20 flex items-center justify-center">
+								<UIcon
+									name="material-symbols:check"
+									class="size-4 text-info" />
+							</div>
+							<span
+								class="font-bold text-info dark:text-white"
+								>{{ benefit }}</span
+							>
 						</div>
-						<span class="text-foreground">{benefit}</span>
-					</div>
-					))} -->
+					</template>
 				</div>
 
 				<!-- {/* Testimonial */} -->
@@ -56,13 +64,13 @@
 						perfect lounge is now effortless!"
 					</p>
 					<div class="flex items-center gap-3">
-						<div
-							class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-							<span
-								class="text-sm font-semibold text-primary"
-								>JD</span
-							>
-						</div>
+						<UAvatar
+							alt="James D."
+							size="md"
+							class="bg-info/15 dark:bg-gray-300"
+							:ui="{
+								fallback: 'font-bold dark:text-blue-600',
+							}" />
 						<div>
 							<p
 								class="text-sm font-medium text-foreground">
@@ -84,15 +92,16 @@
 				<!-- {/* Mobile Logo */} -->
 				<div
 					class="lg:hidden flex items-center justify-center gap-2 mb-8">
-					<Link to="/" class="flex items-center gap-2">
-						<div class="bg-primary rounded-lg p-2">
-							<Plane
-								class="h-6 w-6 text-primary-foreground" />
+					<NuxtLink to="/" class="flex items-center gap-2">
+						<div class="bg-info/20 rounded-lg p-2">
+							<UIcon
+								name="mdi:airplane"
+								class="size-6 text-blue-500" />
 						</div>
 						<span class="text-2xl font-bold text-foreground"
 							>LoungeGet</span
 						>
-					</Link>
+					</NuxtLink>
 				</div>
 
 				<!-- {/* Form Header */} -->
@@ -108,186 +117,229 @@
 				</div>
 
 				<!-- {/* Registration Form */} -->
-				<!-- <form onSubmit={handleSubmit} class="space-y-5">
-            {/* Full Name */} 
-            <div class="space-y-2">
-              <Label htmlFor="fullName">Full Name</Label>
-              <Input
-                id="fullName"
-                type="text"
-                placeholder="Enter your full name"
-                value={formData.fullName}
-                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                class="h-12"
-                required
-              />
-            </div>
+				<UForm
+					@submit="handleRegistration"
+					:schema="UserRegisterSchema"
+					:state="UserFormData"
+					class="my-4 flex flex-col gap-10 items-center">
+					<UFormField
+						label="Full Name"
+						name="fullName"
+						class="min-w-full">
+						<UInput
+							v-model="UserFormData.fullName"
+							type="text"
+							size="xl"
+							color="info"
+							placeholder="Enter your full name"
+							class="w-full" />
+					</UFormField>
 
-            {/* Email */}
-            <div class="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                class="h-12"
-                required
-              />
-            </div>
+					<UFormField
+						label="Email Address"
+						name="email"
+						class="min-w-full">
+						<UInput
+							v-model="UserFormData.email"
+							type="email"
+							size="xl"
+							color="info"
+							placeholder="Enter your email"
+							class="w-full" />
+					</UFormField>
 
-            {/* Password */}
-            <div class="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <div class="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  class="h-12 pr-12"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {showPassword ? <EyeOff class="h-5 w-5" /> : <Eye class="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
+					<UFormField
+						label="Password"
+						name="password"
+						class="min-w-full">
+						<UInput
+							v-model="UserFormData.password"
+							placeholder="Create a password"
+							:type="showPassword ? 'text' : 'password'"
+							size="xl"
+							color="info"
+							:ui="{ root: 'w-full', trailing: 'pe-1' }">
+							<template #trailing>
+								<UButton
+									color="info"
+									variant="link"
+									size="lg"
+									:icon="
+										showPassword
+											? 'i-lucide-eye-off'
+											: 'i-lucide-eye'
+									"
+									:aria-label="
+										showPassword
+											? 'Hide password'
+											: 'Show password'
+									"
+									:aria-pressed="showPassword"
+									aria-controls="password"
+									@click="showPassword = !showPassword"
+									:ui="{
+										base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
+										leadingIcon:
+											'dark:group-hover:text-white dark:group-focus:text-white transition-all duration-200 ease-in-out',
+									}" />
+							</template>
+						</UInput>
+					</UFormField>
 
-            {/* Confirm Password */}
-            <div class="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
-              <div class="relative">
-                <Input
-                  id="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder="Confirm your password"
-                  value={formData.confirmPassword}
-                  onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                  class="h-12 pr-12"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {showConfirmPassword ? <EyeOff class="h-5 w-5" /> : <Eye class="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
+					<UFormField
+						label="Confirm your Password"
+						name="confirmPassword"
+						class="min-w-full">
+						<UInput
+							v-model="UserFormData.confirmPassword"
+							placeholder="Confirm your password"
+							color="info"
+							:type="
+								showConfirmPassword ? 'text' : 'password'
+							"
+							size="xl"
+							:ui="{ root: 'w-full', trailing: 'pe-1' }">
+							<template #trailing>
+								<UButton
+									color="info"
+									variant="link"
+									size="lg"
+									:icon="
+										showConfirmPassword
+											? 'i-lucide-eye-off'
+											: 'i-lucide-eye'
+									"
+									:aria-label="
+										showConfirmPassword
+											? 'Hide password'
+											: 'Show password'
+									"
+									:aria-pressed="showConfirmPassword"
+									aria-controls="password"
+									@click="
+										showConfirmPassword =
+											!showConfirmPassword
+									"
+									:ui="{
+										base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
+										leadingIcon:
+											'dark:group-hover:text-white dark:group-focus:text-white transition-all duration-200 ease-in-out',
+									}" />
+							</template>
+						</UInput>
+					</UFormField>
 
-            {/* Terms Checkbox */}
-            <div class="flex items-start gap-3">
-              <Checkbox
-                id="terms"
-                checked={formData.agreeToTerms}
-                onCheckedChange={(checked) => 
-                  setFormData({ ...formData, agreeToTerms: checked as boolean })
-                }
-                class="mt-1"
-              />
-              <Label htmlFor="terms" class="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-                I agree to the{" "}
-                <Link to="/terms" class="text-primary hover:underline">
-                  Terms of Service
-                </Link>{" "}
-                &{" "}
-                <Link to="/privacy" class="text-primary hover:underline">
-                  Privacy Policy
-                </Link>
-              </Label>
-            </div>
+					<UFormField
+						name="TermsOfService"
+						class="min-w-full">
+						<div
+							class="flex flex-col sm:flex-row items-center gap-1">
+							<UCheckbox
+								label="I agree to the"
+								v-model="UserFormData.TermsOfService"
+								size="xl"
+								color="info"
+								:ui="{ base: 'rounded-full' }" />
+							<NuxtLink
+								to="/terms-and-conditions"
+								class="text-info hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-info-600 transition-all focus-visible:bg-info-100 dark:focus-visible:bg-info-500/20 dark:focus-visible:text-white duration-100 ease-in-out"
+								>Terms of Service</NuxtLink
+							>
+							<span>&</span>
+							<NuxtLink
+								to="/privacy-policy"
+								class="text-info hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-info-600 transition-all focus-visible:bg-info-100 dark:focus-visible:bg-info-500/20 dark:focus-visible:text-white duration-100 ease-in-out"
+								>Privacy Policy</NuxtLink
+							>
+						</div>
+					</UFormField>
 
-            {/* Submit Button */}
-            <Button 
-              type="submit" 
-              class="w-full h-12 text-base font-semibold"
-              disabled={!formData.agreeToTerms}
-            >
-              Create Account
-            </Button>
-          </form> -->
+					<UButton
+						label="Create Account"
+						color="info"
+						variant="solid"
+						size="xl"
+						type="submit"
+						:ui="{
+							label: 'cursor-pointer dark:text-gray-200',
+						}" />
+				</UForm>
 
 				<!-- {/* Divider */} -->
 				<div class="relative my-8">
 					<div class="absolute inset-0 flex items-center">
-						<div class="w-full border-t border-border" />
+						<div
+							class="w-full border-t border-gray-300"></div>
 					</div>
+
 					<div class="relative flex justify-center text-sm">
 						<span
-							class="bg-background px-4 text-muted-foreground"
-							>Or sign up with</span
-						>
+							class="bg-white dark:bg-muted px-4 text-gray-500 dark:text-info">
+							Or sign up with
+						</span>
 					</div>
 				</div>
 
 				<!-- {/* Social Login Buttons */} -->
 				<div class="space-y-3">
-					<Button
+					<UButton
+						block
+						label="Continue with Google"
+						size="xl"
+						icon="mingcute:google-fill"
+						color="info"
 						variant="outline"
-						class="w-full h-12 text-base font-medium"
-						type="button">
-						<svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
-							<path
-								fill="currentColor"
-								d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-							<path
-								fill="currentColor"
-								d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-							<path
-								fill="currentColor"
-								d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-							<path
-								fill="currentColor"
-								d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-						</svg>
-						Continue with Google
-					</Button>
-
-					<Button
+						to="#"
+						target="_blank"
+						aria-label="Register with Google"
+						:ui="{
+							base: 'focus-visible:bg-info/20 group',
+							leadingIcon: 'size-6 dark:text-gray-300',
+							label:
+								'text-md sm:text-xl dark:text-gray-300 group-hover:font-semibold group-focus:font-semibold transition-all duration-50 ease-in-out',
+						}" />
+					<UButton
+						block
+						label="Continue with Facebook"
+						size="xl"
+						icon="ic:baseline-facebook"
+						color="info"
 						variant="outline"
-						class="w-full h-12 text-base font-medium"
-						type="button">
-						<svg
-							class="w-5 h-5 mr-3"
-							fill="currentColor"
-							viewBox="0 0 24 24">
-							<path
-								d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-						</svg>
-						Continue with Facebook
-					</Button>
-
-					<Button
+						to="#"
+						target="_blank"
+						aria-label="Register with Facebook"
+						:ui="{
+							base: 'focus-visible:bg-info/20 group',
+							leadingIcon: 'size-6 dark:text-gray-300',
+							label:
+								'text-md sm:text-xl dark:text-gray-300 group-hover:font-semibold group-focus:font-semibold transition-all duration-50 ease-in-out',
+						}" />
+					<UButton
+						block
+						label="Continue with Instagram"
+						size="xl"
+						icon="mdi:instagram"
+						color="info"
 						variant="outline"
-						class="w-full h-12 text-base font-medium"
-						type="button">
-						<svg
-							class="w-5 h-5 mr-3"
-							fill="currentColor"
-							viewBox="0 0 24 24">
-							<path
-								d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-						</svg>
-						Continue with Instagram
-					</Button>
+						to="#"
+						target="_blank"
+						aria-label="Register with Instagram"
+						:ui="{
+							base: 'focus-visible:bg-info/20 group',
+							leadingIcon: 'size-6 dark:text-gray-300',
+							label:
+								'text-md sm:text-xl dark:text-gray-300 group-hover:font-semibold group-focus:font-semibold transition-all duration-50 ease-in-out',
+						}" />
 				</div>
 
 				<!-- {/* Login Link */} -->
 				<p class="text-center mt-8 text-muted-foreground">
-					Already have an account?{" "}
-					<Link
+					Already have an account ?
+					<NuxtLink
 						to="/login"
-						class="text-primary font-medium hover:underline">
+						class="ms-3 text-info hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-info-600 transition-all focus-visible:bg-info-100 dark:focus-visible:bg-info-500/20 dark:focus-visible:text-white duration-100 ease-in-out">
 						Log in
-					</Link>
+					</NuxtLink>
 				</p>
 			</div>
 		</div>
@@ -295,20 +347,49 @@
 </template>
 
 <script setup lang="ts">
+import type { FormSubmitEvent } from "@nuxt/ui";
+import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
 const showConfirmPassword: Ref<boolean> = ref(false);
-const formData: Ref<{
-	fullName: string;
-	email: string;
-	password: string;
-	confirmPassword: string;
-	agreeToTerms: boolean;
-}> = ref({
+
+const UserRegisterSchema = z
+	.object({
+		fullName: z
+			.string()
+			.min(2, "Full name must be at least 2 characters"),
+
+		email: z.email("Please enter a valid email address"),
+
+		password: z
+			.string()
+			.min(8, "Password must be at least 8 characters"),
+
+		confirmPassword: z.string(),
+
+		TermsOfService: z
+			.boolean()
+			.refine((val) => val === true, {
+				message: "You must agree to the Terms of Service",
+			}),
+	})
+	.refine(
+		(data) => data.password === data.confirmPassword,
+		{
+			message: "Passwords do not match",
+			path: ["confirmPassword"],
+		},
+	);
+
+type UserRegisterSchema = z.output<
+	typeof UserRegisterSchema
+>;
+
+const UserFormData: Ref<UserRegisterSchema> = ref({
 	fullName: "",
 	email: "",
 	password: "",
 	confirmPassword: "",
-	agreeToTerms: false,
+	TermsOfService: false,
 });
 
 const benefits: string[] = [
@@ -318,11 +399,11 @@ const benefits: string[] = [
 	"Get insider airport tips & updates",
 ];
 
-const handleSubmit = (e: Event) => {
-	e.preventDefault();
-	// Handle form submission
-	console.log("Form submitted:", formData.value);
-};
+async function handleRegistration(
+	event: FormSubmitEvent<UserRegisterSchema>,
+) {
+	console.log(event);
+}
 </script>
 
 <style scoped></style>

@@ -5,9 +5,11 @@
 		</h2>
 		<UTabs
 			:items="storyItems"
+			:orientation="deviceOrientation"
 			class="w-full"
 			color="info"
 			:ui="{
+				root: 'flex-col',
 				list: 'w-full lg:w-3/10 self-start',
 				content: 'mt-20',
 				label: 'text-wrap',
@@ -106,7 +108,12 @@
 </template>
 
 <script setup lang="ts">
-import type { TabsItem } from "@nuxt/ui";
+import type {TabsItem} from "@nuxt/ui";
+const isSmallScreen = useMediaQuery('(max-width: 639px)')
+
+const deviceOrientation = computed(() =>
+  isSmallScreen.value ? 'vertical' : 'horizontal'
+)
 
 type CommonStoriesType = {
 	title: string;

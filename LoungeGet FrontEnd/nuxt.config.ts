@@ -9,13 +9,11 @@ export default defineNuxtConfig({
 		"@nuxt/image",
 		"@nuxt/ui",
 		"@nuxt/icon",
+		"@vueuse/nuxt",
 	],
 	app: {
 		head: {
-			htmlAttrs: {
-				lang: "en",
-				dir: "ltr",
-			},
+			htmlAttrs: { lang: "en", dir: "ltr" },
 
 			meta: [
 				{ charset: "utf-8" },
@@ -49,7 +47,7 @@ export default defineNuxtConfig({
 					sizes: "32x32",
 					href: "/favicon-32x32.png",
 				},
-				
+
 				// {
 				// 	rel: "apple-touch-icon",
 				// 	sizes: "180x180",

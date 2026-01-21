@@ -50,6 +50,7 @@
 					:to="featuredStory.link"
 					class="hover:outline-2 hover:outline-info focus-visible:outline-2 focus-visible:outline-info group transition-all duration-50 ease-in-out">
 					<UCard
+					as="div"
 						:ui="{
 							root: 'divide-none bg-gray-100 dark:bg-gray-300 group-hover:bg-blue-100 group-focus:bg-gray-200 transition-all duration-200 ease-in-out ring-0',
 							header: 'p-0!',

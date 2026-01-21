@@ -55,7 +55,7 @@
 					variant="outline"
 					class="focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
 					aria-label="Sign In to LounGet"
-					to="#" />
+					to="/login" />
 				<UButton
 					label="Sign up"
 					color="info"
