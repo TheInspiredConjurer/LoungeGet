@@ -68,7 +68,6 @@
             class="text-info hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-info-600 transition-all focus-visible:bg-info-100 dark:focus-visible:bg-info-500/20 dark:focus-visible:text-white duration-100 ease-in-out">
             Back To Login
           </NuxtLink>
-
         </div>
 			</div>
 		</div>
@@ -81,7 +80,6 @@ import * as z from "zod";
 
 const ForgotPasswordSchema = z.object({
 	email: z
-		.string()
 		.email("Please enter a valid email address"),
 });
 
