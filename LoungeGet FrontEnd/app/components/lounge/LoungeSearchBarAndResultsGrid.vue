@@ -210,7 +210,7 @@
 				:link="item.link" />
 		</div>
 		<div
-			class="container pt-0 pb-16 sm:px-6 lg:px-14 mb-20 mx-auto gap-6">
+			class="container py-16 sm:px-6 lg:px-14 mb-20 mx-auto gap-6">
 			<div
 				class="w-full flex flex-col lg:flex-row justify-center lg:justify-between items-center gap-3 px-4">
 				<div

@@ -41,7 +41,7 @@
 			<div
 				class="flex items-center justify-between pt-2 border-t border-border/50">
 				<div class="flex items-center gap-2">
-					<UIcon name="mdi:sofa-outline" />
+					<Icon name="mdi:sofa-outline" />
 					<span>{{ loungeCount }} Lounges</span>
 				</div>
 				<NuxtLink

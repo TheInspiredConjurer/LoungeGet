@@ -8,7 +8,8 @@
 				class="size-full object-cover" />
 		</div>
 
-		<div class="absolute sm:py-20 lg:py-32 mx-auto px-4 sm:px-0 min-w-full">
+		<div
+			class="absolute sm:py-20 lg:py-32 mx-auto px-4 sm:px-0 min-w-full">
 			<div
 				class="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
 				<div

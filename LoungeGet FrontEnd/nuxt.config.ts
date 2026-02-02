@@ -75,4 +75,7 @@ export default defineNuxtConfig({
 			// ],
 		},
 	},
+	routeRules: {
+		'/admin': {redirect: '/admin/dashboard/'}
+	}
 });
