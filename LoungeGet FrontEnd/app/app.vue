@@ -1,5 +1,5 @@
 <template>
-	<UApp>
+	<UApp :toaster="Mytoaster">
 		<NuxtLayout>
 			<NuxtPage />
 		</NuxtLayout>
@@ -7,6 +7,9 @@
 </template>
 
 <script setup lang="ts">
+import type { ToasterProps } from "@nuxt/ui";
+const Mytoaster: ToasterProps = { position: "top-center" };
+
 useSeoMeta({
 	titleTemplate: (title) =>
 		title
@@ -17,16 +20,6 @@ useSeoMeta({
 	ogSiteName: "LoungeGet",
 	ogType: "website",
 	twitterCard: "summary_large_image",
-});
-
-useHead({
-	link: [
-		{
-			rel: "icon",
-			type: "image/png",
-			href: "/favicon.ico",
-		},
-		{ rel: "canonical", href: "https://loungeget.com" },
-	],
+	
 });
 </script>

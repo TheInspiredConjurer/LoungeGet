@@ -1,6 +1,6 @@
 <template>
 	<div class="flex flex-wrap gap-4 mt-4">
-		<UCard :ui="{root: 'flex-auto xl:flex-1'}">
+		<UCard :ui="{ root: 'flex-auto xl:flex-1' }">
 			<template #header>
 				<div class="my-4">
 					<h3
@@ -19,7 +19,7 @@
 					:columns="TopPerformingLoungeDataColumns" />
 			</template>
 		</UCard>
-		<UCard :ui="{root: 'flex-auto xl:flex-1'}">
+		<UCard :ui="{ root: 'flex-auto xl:flex-1' }">
 			<template #header>
 				<div class="my-4">
 					<h3

@@ -15,7 +15,7 @@
 				placeholder />
 
 			<span
-				class="whitespace-nowrap text-lg font-semibold transition-opacity duration-200 pt-1"
+				class="whitespace-nowrap text-lg font-semibold transition-all duration-300 ease-in-out pt-1"
 				:class="
 					sidebarCollapsed ? 'opacity-0' : 'opacity-100'
 				">
@@ -26,114 +26,147 @@
 		<!-- Navigation -->
 		<nav
 			class="sticky top-16 flex flex-col flex-1 gap-4 overflow-x-hidden px-2">
-			<template
-				v-for="(link, index) in adminNavigation"
-				:key="index">
-				<AdminSidebarItem
-					:icon="link.icon"
-					:label="link.label"
-					:to="link.to"
-					:collapsed="sidebarCollapsed" />
-			</template>
-
-			<NuxtLink
-				to="/logout"
-				class="mt-auto mb-4 group relative flex items-center gap-3 rounded-md px-3 py-1 text-sm hover:bg-slate-800 font-medium transition-colors">
-				<!-- Icon -->
-				<div
-					class="flex size-6 items-center justify-center transition-all duration-300 ease-in-out"
-					:class="
-						sidebarCollapsed
-							? 'translate-x-3'
-							: 'translate-x-0'
-					">
-					<Icon
-						name="material-symbols:logout-rounded"
-						class="size-5 group-hover:text-white" />
-				</div>
-
-				<!-- Label -->
-				<span
-					class="whitespace-nowrap transition-all duration-200 group-hover:text-white"
-					:class="
-						sidebarCollapsed
-							? 'opacity-0 translate-x-4'
-							: 'opacity-100 translate-x-0'
-					">
-					Sign Out
-				</span>
-			</NuxtLink>
+			<UNavigationMenu
+				:collapsed="sidebarCollapsed"
+				orientation="vertical"
+				highlight
+				popover
+				color="info"
+				:items="adminNavigationItems"
+				:ui="{
+					list: 'space-y-4',
+					link: `text-xl text-gray-200 aria-[current=page]:text-info transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'justify-center' : 'justify-start'}`,
+					childList: 'space-y-4 my-4',
+					separator: 'bg-info dark:bg-gray-600',
+					linkLabel: 'text-wrap',
+				}" />
 		</nav>
 	</aside>
 </template>
 
 <script setup lang="ts">
+import type { NavigationMenuItem } from "@nuxt/ui";
+const route = useRoute();
+
 const { sidebarCollapsed } = defineProps<{
 	sidebarCollapsed: boolean;
 }>();
 
-const adminNavigation = [
-	{
-		label: "Dashboard",
-		icon: "i-lucide-layout-dashboard",
-		to: "/admin/dashboard",
-	},
-	{
-		label: "Airports",
-		icon: "i-lucide-plane",
-		to: "/admin/airports",
-		children: [
-			{ label: "All Airports", to: "/admin/lounges" },
-			{ label: "Add Lounge", to: "/admin/lounges/new" },
-		],
-	},
-	{
-		label: "Lounges",
-		icon: "i-lucide-sofa",
-		children: [
-			{ label: "All Lounges", to: "/admin/lounges" },
-			{ label: "Add Lounge", to: "/admin/lounges/new" },
-		],
-		to: "/admin/lounges",
-	},
-	{
-		label: "Amenities",
-		icon: "i-lucide-concierge-bell",
-		children: [
-			{ label: "All Amenities", to: "/admin/amenities" },
-			{
-				label: "Categories",
-				to: "/admin/amenities/categories",
-			},
-		],
-		to: "/admin/amenities",
-	},
-	{
-		label: "Reviews",
-		icon: "i-lucide-star",
-		to: "/admin/reviews",
-	},
-	{
-		label: "Blog",
-		icon: "i-lucide-pen-line",
-		to: "/admin/blog",
-	},
-	{
-		label: "Users",
-		icon: "i-lucide-users",
-		to: "/admin/users",
-	},
-	{
-		label: "Analytics",
-		icon: "i-lucide-bar-chart",
-		to: "/admin/analytics",
-	},
-	{
-		label: "Settings",
-		icon: "i-lucide-settings",
-		to: "/admin/settings",
-	},
-];
+const adminNavigationItems = ref<NavigationMenuItem[][]>([
+	[
+		{
+			label: "Dashboard",
+			icon: "i-lucide-layout-dashboard",
+			to: "/admin/dashboard/",
+		},
+		{
+			label: "Airports",
+			icon: "i-lucide-plane",
+
+			children: [
+				{
+					label: "All Airports",
+					icon: "streamline:earth-airplane-solid",
+					to: "/admin/airports/",
+				},
+				{
+					label: "Add Airport",
+					icon: "mdi:airplane-plus",
+					to: "/admin/airports/add-or-edit/",
+				},
+			],
+		},
+		{
+			label: "Lounges",
+			icon: "i-lucide-sofa",
+			children: [
+				{
+					label: "All Lounges",
+					icon: "lucide-lab:sunlounger-parasol-sun-palmtree",
+					to: "/admin/lounges/",
+				},
+				{
+					label: "Add Lounge",
+					icon: "i-lucide-circle-plus",
+					to: "/admin/lounges/add-or-edit/",
+				},
+			],
+		},
+		{
+			label: "Amenities",
+			icon: "material-symbols:concierge-outline",
+			children: [
+				{
+					label: "All Amenities",
+					icon: "lucide-lab:bell-concierge-dot",
+					to: "/admin/amenities/",
+				},
+				{
+					label: "Add Amenity",
+					icon: "material-symbols-light:notification-add-rounded",
+					to: "/admin/lounges/add-or-edit/",
+				},
+			],
+		},
+		{
+			label: "Reviews",
+			icon: "i-lucide-star",
+			children: [
+				{
+					label: "All Reviews",
+					icon: "mdi:star-shooting",
+					to: "/admin/reviews/",
+				},
+				{
+					label: "Review Moderation Queue",
+					icon: "material-symbols:award-star-outline",
+					to: "/admin/reviews/moderation-queue/",
+				},
+			],
+		},
+		{
+			label: "Blogs",
+			icon: "i-lucide-pen-line",
+			children: [
+				{
+					label: "All Blogs",
+					icon: "mdi:star-shooting",
+					to: "/admin/blogs/",
+				},
+				{
+					label: "Add New Blog",
+					icon: "mdi:star-shooting",
+					to: "/admin/blogs/add-or-edit/",
+				},
+				{
+					label: "Review Moderation Queue",
+					icon: "material-symbols:award-star-outline",
+					to: "/admin/reviews/moderation-queue/",
+				},
+			],
+		},
+	],
+	[
+		{
+			label: "Settings",
+			icon: "i-lucide-settings",
+			to: "/admin/settings/",
+
+			children: [
+				{ label: "All Reviews", to: "/admin/reviews/all" },
+				{
+					label: "Flagged Reviews",
+					to: "/admin/reviews/flagged",
+				},
+			],
+		},
+		{
+			label: "Sign Out",
+			icon: "material-symbols:logout-rounded",
+			to: "/logout/",
+		},
+	],
+]);
 </script>
 
 <style scoped></style>

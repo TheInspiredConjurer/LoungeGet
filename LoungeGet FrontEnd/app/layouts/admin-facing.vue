@@ -15,10 +15,10 @@
 			<!-- MAIN COLUMN -->
 			<div class="flex flex-1 flex-col overflow-hidden">
 				<UBreadcrumb
-					:items="items"
+					:items="adminBreadCrumbItem"
 					:ui="{
-						root: 'p-4',
-						link: 'text-md aria-[current=page]:text-info dark:aria-[current=page]:text-blue-400',
+						root: 'p-4 hidden lg:block',
+						link: 'text-md',
 					}" />
 				<main
 					class="flex-1 overflow-y-auto bg-slate-200 dark:bg-slate-800 p-6">
@@ -41,11 +41,12 @@
 						color="info"
 						variant="solid"
 						icon="solar:hamburger-menu-linear"
-						class="fixed z-20 bottom-[1dvh] right-[3dvh] xl:hidden" />
+						class="lg:hidden fixed z-20 bottom-0 right-0 xl:hidden" />
 
 					<template #body>
 						<UNavigationMenu
 							:items="adminNavigation"
+							orientation="vertical"
 							color="info"
 							:ui="{
 								root: 'w-full flex-col h-full justify-end',
@@ -98,83 +99,148 @@
 </template>
 
 <script setup lang="ts">
-const sidebarCollapsed = ref(false);
+import type { NavigationMenuItem } from "@nuxt/ui";
 import type { BreadcrumbItem } from "@nuxt/ui";
+const sidebarCollapsed = ref(false);
+const route=useRoute();
 
-const adminNavigation = [
-	{
-		label: "Dashboard",
-		icon: "i-lucide-layout-dashboard",
-		to: "/admin/dashboard",
-	},
-	{
-		label: "Airports",
-		icon: "i-lucide-plane",
-		to: "/admin/airports",
-		children: [
-			{ label: "All Lounges", to: "/admin/lounges" },
-			{ label: "Add Lounge", to: "/admin/lounges/new" },
-		],
-	},
-	{
-		label: "Lounges",
-		icon: "i-lucide-sofa",
-		children: [
-			{ label: "All Lounges", to: "/admin/lounges" },
-			{ label: "Add Lounge", to: "/admin/lounges/new" },
-		],
-		to: "/admin/lounges",
-	},
-	{
-		label: "Amenities",
-		icon: "i-lucide-concierge-bell",
-		children: [
-			{ label: "All Amenities", to: "/admin/amenities" },
-			{
-				label: "Categories",
-				to: "/admin/amenities/categories",
-			},
-		],
-		to: "/admin/amenities",
-	},
-	{
-		label: "Reviews",
-		icon: "i-lucide-star",
-		to: "/admin/reviews",
-	},
-	{
-		label: "Blog",
-		icon: "i-lucide-pen-line",
-		to: "/admin/blog",
-	},
-	{
-		label: "Users",
-		icon: "i-lucide-users",
-		to: "/admin/users",
-	},
-	{
-		label: "Analytics",
-		icon: "i-lucide-bar-chart",
-		to: "/admin/analytics",
-	},
-	{
-		label: "Settings",
-		icon: "i-lucide-settings",
-		to: "/admin/settings",
-	},
-];
+useSeoMeta({
+	titleTemplate: (title) =>`${title} - LounGet Admin`
+})
 
-const items = ref<BreadcrumbItem[]>([
-	{ label: "Admin", icon: "eos-icons:admin", to: "#" },
-	{
-		label: "DashBoard",
-		icon: "material-symbols:dashboard",
-		to: "/admin/dashboard/",
-		class: "mb-1",
-	},
+const adminNavigation = ref<NavigationMenuItem[][]>([
+	[
+		{
+			label: "Dashboard",
+			icon: "i-lucide-layout-dashboard",
+			to: "/admin/dashboard/",
+		},
+		{
+			label: "Airports",
+			icon: "i-lucide-plane",
+
+			children: [
+				{
+					label: "All Airports",
+					icon: "streamline:earth-airplane-solid",
+					to: "/admin/airports/",
+				},
+				{
+					label: "Add Airport",
+					icon: "mdi:airplane-plus",
+					to: "/admin/airports/add-or-edit/",
+				},
+			],
+		},
+		{
+			label: "Lounges",
+			icon: "i-lucide-sofa",
+			children: [
+				{
+					label: "All Lounges",
+					icon: "lucide-lab:sunlounger-parasol-sun-palmtree",
+					to: "/admin/lounges/",
+				},
+				{
+					label: "Add Lounge",
+					icon: "i-lucide-circle-plus",
+					to: "/admin/lounges/add/",
+				},
+			],
+		},
+		{
+			label: "Amenities",
+			icon: "material-symbols:concierge-outline",
+			children: [
+				{
+					label: "All Amenities",
+					icon: "lucide-lab:bell-concierge-dot",
+					to: "/admin/amenities/",
+				},
+				{
+					label: "Add Amenity",
+					icon: "material-symbols-light:notification-add-rounded",
+					to: "/admin/lounges/add/",
+				},
+			],
+		},
+		{
+			label: "Reviews",
+			icon: "i-lucide-star",
+			children: [
+				{
+					label: "All Reviews",
+					icon: "mdi:star-shooting",
+					to: "/admin/reviews/",
+				},
+				{
+					label: "Review Moderation Queue",
+					icon: "material-symbols:award-star-outline",
+					to: "/admin/reviews/moderation-queue/",
+				},
+			],
+		},
+		{
+			label: "Blogs",
+			icon: "i-lucide-pen-line",
+			children: [
+				{
+					label: "All Blogs",
+					icon: "mdi:star-shooting",
+					to: "/admin/blogs/",
+				},
+				{
+					label: "Add New Blog",
+					icon: "mdi:star-shooting",
+					to: "/admin/blogs/add/",
+				},
+				{
+					label: "Review Moderation Queue",
+					icon: "material-symbols:award-star-outline",
+					to: "/admin/reviews/moderation-queue/",
+				},
+			],
+		},
+	],
+	[
+		{
+			label: "Settings",
+			icon: "i-lucide-settings",
+			to: "/admin/settings/",
+
+			children: [
+				{ label: "All Reviews", to: "/admin/reviews/all" },
+				{
+					label: "Flagged Reviews",
+					to: "/admin/reviews/flagged",
+				},
+			],
+		},
+		{
+			label: "Sign Out",
+			icon: "material-symbols:logout-rounded",
+			to: "/logout/",
+		},
+	],
 ]);
+
+const adminBreadCrumbItem = computed<BreadcrumbItem[]>(() =>
+	(
+		(route.meta.breadcrumb ?? []) as Array<BreadcrumbItem>
+	).map((item: any, i: number, arr: string | any[]) => ({
+		...item,
+		active: i === arr.length - 1,
+	})),
+);
 
 const toggleSidebar = () => {
 	sidebarCollapsed.value = !sidebarCollapsed.value;
 };
+
+watch(
+	() => useRoute().path,
+	(path) => {
+		console.log(path);
+	},
+);
 </script>

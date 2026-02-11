@@ -1,4 +1,5 @@
 <template>
+	
 	<NuxtLink
 		:to="to"
 		class="group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors"
@@ -7,7 +8,6 @@
 				? 'bg-slate-800 text-white'
 				: 'text-slate-300 hover:bg-slate-800 hover:text-white'
 		">
-		<!-- Icon -->
 		<div
 			class="flex size-6 items-center justify-center transition-all duration-300 ease-in-out"
 			:class="
@@ -16,7 +16,6 @@
 			<Icon :name="icon" class="size-5" />
 		</div>
 
-		<!-- Label -->
 		<span
 			class="whitespace-nowrap transition-all duration-200"
 			:class="
@@ -36,11 +35,31 @@ const props = defineProps<{
 	label: string;
 	collapsed: boolean;
 	active?: boolean;
+	children?: Array<{ label: string; to: string }> | null;
 }>();
 
 const route = useRoute();
 
-const isActive = computed(() =>
-	route.path.startsWith(props.to ?? ""),
+const button = resolveComponent("UButton");
+const link = resolveComponent("NuxtLink");
+
+const isActive = computed(() => {
+	if (props.to && route.path === props.to) return true;
+
+	return (
+		props.children?.some((child) =>
+			route.path.startsWith(child.to),
+		) ?? false
+	);
+});
+
+const hasChildren = computed(
+	() => props.children && props.children.length > 0,
 );
+
+const open = ref(isActive.value);
+
+watch(isActive, (val) => {
+	if (val) open.value = true;
+});
 </script>
