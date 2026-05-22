@@ -1,0 +1,40 @@
+export interface BreadcrumbItem {
+	label: string;
+	to?: string;
+	active?: boolean;
+}
+
+export const useBreadcrumbs = () => {
+	const route = useRoute();
+
+	const breadcrumbs = computed<BreadcrumbItem[]>(() => {
+		const pathSegments = route.path
+			.split("/")
+			.filter((s): s is string => Boolean(s));
+
+		const items: BreadcrumbItem[] = [];
+		let currentPath = "";
+
+		for (let i = 0; i < pathSegments.length; i++) {
+			const segment = pathSegments[i];
+
+			currentPath += `/${segment}`;
+
+			items.push({
+				label: formatLabel(segment),
+				to: currentPath,
+				active: i === pathSegments.length - 1,
+			});
+		}
+
+		return items;
+	});
+
+	return { breadcrumbs };
+};
+
+function formatLabel(segment: any) {
+	return segment.replace(/\b\w/g, (c: string) =>
+		c.toUpperCase(),
+	);
+}

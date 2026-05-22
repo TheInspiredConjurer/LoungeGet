@@ -35,7 +35,7 @@ const props = defineProps<{
 	label: string;
 	collapsed: boolean;
 	active?: boolean;
-	children?: Array<{ label: string; to: string }> | null;
+	children?: { label: string; to: string }[] | null;
 }>();
 
 const route = useRoute();

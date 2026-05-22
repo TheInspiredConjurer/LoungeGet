@@ -1,5 +1,5 @@
 <template>
-	<section id="lounge_add_or_edit">
+	<section id="amenity_add_or_edit">
 		<UCard :ui="{ root: 'min-h-full' }">
 			<template #header>
 				<div
@@ -18,8 +18,8 @@
 						]">
 						{{
 							route.meta.edit
-								? "Lounge Name here"
-								: "Add Lounge"
+								? "Amenity Name here"
+								: "Add Amenity"
 						}}
 					</h1>
 
@@ -32,20 +32,20 @@
 						:ui="{
 							base: 'justify-center lg:justify-start cursor-pointer ',
 						}"
-						@click="deleteLounge(2)"
+						@click="deleteAmenity(2)"
 						v-if="route.meta.edit" />
 				</div>
 			</template>
 
 			<template #default>
 				<UForm
-					:schema="NewLoungeAddSchema"
-					:state="NewLoungeFormData"
-					@submit="handleAddNewLounge"
+					:schema="NewAmenityAddSchema"
+					:state="NewAmenityFormData"
+					@submit="handleAddNewAmenity"
 					ref="formRef"
 					class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
 					<UFormField
-						label="Lounge Name"
+						label="Amenity Name"
 						name="name"
 						:ui="{
 							root: 'col-span-12 lg:col-span-1',
@@ -53,65 +53,58 @@
 								'justify-center lg:justify-start',
 						}">
 						<UInput
-							v-model="NewLoungeFormData.name"
-							placeholder="Enter lounge name"
+							v-model="NewAmenityFormData.name"
+							placeholder="Enter amenity name"
 							color="info"
 							size="xl"
 							class="w-full" />
 					</UFormField>
 
 					<UFormField
-						label="Airport"
-						name="airport"
+						label="Slug"
+						name="slug"
 						:ui="{
 							root: 'col-span-12 lg:col-span-1',
 							labelWrapper:
 								'justify-center lg:justify-start',
 						}">
-						<USelectMenu
-							size="xl"
+						<UInput
+							v-model="NewAmenityFormData.slug"
+							placeholder="slug will appear here"
+							disabled
 							color="info"
-							:items="airports"
-							v-model="NewLoungeFormData.airport"
-							:loading="airportFetchStatus === 'pending'"
-							label-key="name"
-							:search-input="{ icon: 'i-lucide-search' }"
-							placeholder="Select airport"
-							class="w-full"
-							@update:open="onOpen" />
+							size="xl"
+							class="w-full" />
 					</UFormField>
 
 					<UFormField
-						label="Terminal"
-						name="terminal"
+						label="Icon"
+						description="Any icon code from https://icones.js.org/"
+						name="icon"
 						:ui="{
 							root: 'col-span-12 lg:col-span-1',
 							labelWrapper:
 								'justify-center lg:justify-start',
 						}">
-						<USelectMenu
-							size="xl"
+						<UInput
+							v-model="NewAmenityFormData.icon"
+							placeholder="icon code"
 							color="info"
-							:items="terminals"
-							:loading="terminalFetchStatus === 'pending'"
-							label-key="name"
-							:search-input="{ icon: 'i-lucide-search' }"
-							placeholder="Select terminal"
-							class="w-full"
-							@update:open="onOpen" />
+							size="xl"
+							class="w-full" />
 					</UFormField>
 
 					<UFormField
-						label="Status"
+						label="Premium?"
 						name="status"
 						:ui="{
-							root: 'col-span-12 lg:col-span-1',
+							root: 'col-span-12 lg:col-span-1 mt-5',
 							labelWrapper:
 								'justify-center lg:justify-start',
 						}">
 						<USelect
-							:items="LoungeStatusCriteria"
-							v-model="defaultLoungeStatusCriteria"
+							:items="AmenityStatusCriteria"
+							v-model="defaultAmenityStatusCriteria"
 							value-key="value"
 							color="info"
 							size="xl"
@@ -120,63 +113,29 @@
 					</UFormField>
 
 					<UFormField
-						label="Amenities"
-						name="amenities"
+						label="Category"
+						name="category"
 						:ui="{
-							root: 'col-span-12 lg:col-span-1 pt-0 lg:pt-6',
+							root: 'col-span-12 lg:col-span-1',
 							labelWrapper:
 								'justify-center lg:justify-start',
 						}">
 						<USelectMenu
-							:items="amenities"
-							v-model="NewLoungeFormData.amenities"
-							multiple
-							label-key="name"
-							color="info"
 							size="xl"
+							color="info"
+							:items="amenityCategories"
+							:loading="
+								amenityCategoryFetchStatus === 'pending'
+							"
+							label-key="name"
+							:search-input="{ icon: 'i-lucide-search' }"
+							placeholder="Select amenity category"
 							class="w-full"
-							placeholder="Select amenities" />
+							@update:open="onOpen" />
 					</UFormField>
 
-					<UFormField label="Operating Hours" name="hours">
-						<div
-							class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-							<UFormField
-								label="Open Time"
-								name="hours.open"
-								:ui="{
-									root: 'col-span-12 lg:col-span-1',
-									labelWrapper:
-										'justify-center lg:justify-start',
-								}">
-								<UInput
-									v-model="NewLoungeFormData.hours.open"
-									type="time"
-									size="xl"
-									color="info"
-									class="w-full" />
-							</UFormField>
-
-							<UFormField
-								label="Close Time"
-								name="hours.close"
-								:ui="{
-									root: 'col-span-12 lg:col-span-1',
-									labelWrapper:
-										'justify-center lg:justify-start',
-								}">
-								<UInput
-									v-model="NewLoungeFormData.hours.close"
-									type="time"
-									size="xl"
-									color="info"
-									class="w-full" />
-							</UFormField>
-						</div>
-					</UFormField>
-
-					<UFormField
-						label="Lounge Images"
+					<!-- <UFormField
+						label="Amenity Images"
 						name="image"
 						:ui="{
 							root: 'col-span-12 lg:col-span-2',
@@ -188,13 +147,14 @@
 							color="info"
 							highlight
 							size="xl"
+							class="object-contain"
 							label="Add Images Here"
 							description="JPG or PNG files only; max 10MB"
 							:dropzone="true"
 							:interactive="true"
-							v-model="NewLoungeFormData.image"
+							v-model="NewAmenityFormData.images"
 							accept="image/*" />
-					</UFormField>
+					</UFormField> -->
 
 					<div class="col-span-12 lg:col-span-2">
 						<div
@@ -228,38 +188,19 @@
 <script setup lang="ts">
 import type { FormSubmitEvent, SelectItem } from "@nuxt/ui";
 import { LazyAdminConfirmationModal } from "#components";
-type LoungeHours = { open: string; close: string };
 import * as z from "zod";
-import {
-	DUMMY_AIRPORT_DATA,
-	DUMMY_AMENITY_DATA,
-	DUMMY_LOUNGE_DATA,
-} from "~~/data/dummy-data";
-
-type Airport = { id: number; name: string };
-type Terminal = { id: number; name: string };
-type Amenity = { id: number; name: string };
 
 definePageMeta({
 	layout: "admin-facing",
-	breadcrumb: [
-		{ label: "Admin" },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-		{ label: "Lounge" },
-		{
-			label: "Add Or Edit Lounge",
-			to: "/admin/lounges/add-or-edit/",
-		},
-	],
 });
-useSeoMeta({ title: "Add New Lounge" });
+useSeoMeta({ title: "Add New Amenity" });
 
 const route = useRoute();
 if (route.meta.edit) {
 	const id = computed(() => useRoute().params.id);
 
 	const {
-		data: lounge,
+		data: amenity,
 		status,
 		refresh,
 	} = await useLazyFetch<
@@ -267,11 +208,10 @@ if (route.meta.edit) {
 	>("/api/countries.json", { immediate: false });
 
 	useSeoMeta({
-		title: () => `Editing (Insert Lounge name here)`,
+		title: () => `Editing (Insert Amenity name here)`,
 	});
 }
 
-const timezones = Intl.supportedValuesOf("timeZone");
 const toast = useToast();
 const formRef = ref();
 
@@ -284,76 +224,32 @@ const ACCEPTED_IMAGE_TYPES = [
 	"image/png",
 ];
 
-const formatBytes = (bytes: number, decimals = 2) => {
-	if (bytes === 0) return "0 Bytes";
-	const k = 1024;
-	const dm = decimals < 0 ? 0 : decimals;
-	const sizes = [
-		"Bytes",
-		"KB",
-		"MB",
-		"GB",
-		"TB",
-		"PB",
-		"EB",
-		"ZB",
-		"YB",
-	];
-	const i = Math.floor(Math.log(bytes) / Math.log(k));
-	return (
-		Number.parseFloat(
-			(bytes / Math.pow(k, i)).toFixed(dm),
-		) +
-		" " +
-		sizes[i]
-	);
-};
 
-const NewLoungeAddSchema = z.object({
+
+const NewAmenityAddSchema = z.object({
 	name: z
 		.string()
 		.trim()
-		.min(2, "Lounge Name must be at least 2 characters"),
+		.min(2, "Amenity Name must be at least 2 characters"),
 
-	airport: z
-		.object({ id: z.number(), name: z.string().min(2) })
-		.optional()
-		.refine((v) => v !== null, {
-			message: "Please select an airport",
+	slug: z
+		.string()
+		.min(1)
+		.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+			message: "Invalid slug format",
 		}),
 
-	terminal: z
-		.object({ id: z.number(), name: z.string().min(2) })
-		.optional()
-		.refine((v) => v !== null, {
-			message: "Please select a terminal",
-		}),
-	amenities: z
-		.array(
-			z.object({ id: z.number(), name: z.string().min(1) }),
-		)
-		.default([]),
-	status: z.enum(["ACTIVE", "DRAFT", "INACTIVE"]),
-	hours: z
-		.object({
-			open: z
-				.string()
-				.regex(
-					/^([01]\d|2[0-3]):([0-5]\d)$/,
-					"Invalid open time",
-				),
-			close: z
-				.string()
-				.regex(
-					/^([01]\d|2[0-3]):([0-5]\d)$/,
-					"Invalid close time",
-				),
-		})
-		.refine((h) => h.open < h.close, {
-			message: "Close time must be after open time",
+	icon: z
+		.string()
+		.min(1)
+		.regex(/^i-[a-z0-9-:]+$/, {
+			message: "Invalid icon format",
 		}),
 
-	image: z
+	isPremium: z.boolean(),
+	category: z.enum(["category1", "category2", "category3"]),
+
+	images: z
 		.array(
 			z
 				.instanceof(File, {
@@ -399,43 +295,41 @@ const NewLoungeAddSchema = z.object({
 		.optional(),
 });
 
-type NewLoungeFormInput = z.input<
-	typeof NewLoungeAddSchema
+type NewAmenityFormInput = z.input<
+	typeof NewAmenityAddSchema
 >;
-type NewLoungeFormOutput = z.output<
-	typeof NewLoungeAddSchema
+type NewAmenityFormOutput = z.output<
+	typeof NewAmenityAddSchema
 >;
 
-const createEmptyLoungeForm = (): NewLoungeFormInput => ({
-	name: "",
-	airport: undefined as Airport | undefined,
-	terminal: undefined as Terminal | undefined,
-	status: "INACTIVE",
-	amenities: [] as Amenity[],
-	image: null as File[] | null,
-	hours: { open: "", close: "" },
-});
-
-const LoungeStatusCriteria = ref([
-	{ label: "Active", value: "ACTIVE" },
-	{ label: "Draft", value: "DRAFT" },
-	{ label: "Inactive", value: "INACTIVE" },
+const AmenityStatusCriteria = ref([
+	{ label: "Yes", value: true },
+	{ label: "No", value: false },
 ] satisfies SelectItem[]);
 
-const defaultLoungeStatusCriteria = ref<
-	"ACTIVE" | "DRAFT" | "INACTIVE"
->("INACTIVE");
-
-const NewLoungeFormData: Ref<NewLoungeFormInput> = ref(
-	createEmptyLoungeForm(),
+const defaultAmenityStatusCriteria = ref<true | false>(
+	false,
 );
 
-async function handleAddNewLounge(
-	event: FormSubmitEvent<NewLoungeFormOutput>,
+const createEmptyAmenityForm = (): NewAmenityFormInput => ({
+	name: "",
+	slug: "",
+	icon: "",
+	category: "category1",
+	isPremium: false,
+	// images: null as File[] | null,
+});
+
+const NewAmenityFormData: Ref<NewAmenityFormInput> = ref(
+	createEmptyAmenityForm(),
+);
+
+async function handleAddNewAmenity(
+	event: FormSubmitEvent<NewAmenityFormOutput>,
 ) {
 	console.log(event.data);
 	toast.add({
-		title: "Lounge Added Successfully",
+		title: "Amenity Added Successfully",
 		description: `This event is scheduled for Hi`,
 		icon: "i-lucide-calendar-days",
 		color: "success",
@@ -444,7 +338,7 @@ async function handleAddNewLounge(
 
 const clearAllInputs = () => {
 	formRef.value?.clear();
-	NewLoungeFormData.value = createEmptyLoungeForm();
+	NewAmenityFormData.value = createEmptyAmenityForm();
 	toast.add({
 		title: "All Fields cleared successfully",
 		icon: "material-symbols:check-circle",
@@ -452,51 +346,21 @@ const clearAllInputs = () => {
 	});
 };
 
-const deleteLounge = async (ObjectID: any = 1) => {
+const deleteAmenity = async (ObjectID: any = 1) => {
 	const overlay = useOverlay()
 		.create(LazyAdminConfirmationModal)
-		.open({ id: ObjectID, model: "Lounge" });
+		.open({ id: ObjectID, model: "Amenity" });
 
 	const result = await overlay.result;
 	if (result) {
-		navigateTo("/admin/lounges/");
+		navigateTo("/admin/amenities/");
 		toast.add({
-			title: "Lounge Deleted successfully",
+			title: "Amenity Deleted successfully",
 			icon: "material-symbols:check-circle",
 			color: "success",
 		});
 	}
 };
-
-const {
-	data: airports,
-	status: airportFetchStatus,
-	refresh: airportFunctionRefresh,
-} = await useLazyFetch<{ id: number; name: string }[]>(
-	"/api/countries.json",
-	{ immediate: false },
-);
-
-const {
-	data: countries,
-	status: countriesFetchStatus,
-	refresh: countryFunctionRefresh,
-} = await useLazyFetch<
-	{ id: number; name: string; code: string }[]
->("/api/airports.json", { immediate: false });
-
-const {
-	data: terminals,
-	status: terminalFetchStatus,
-	refresh: terminalFunctionRefresh,
-} = await useLazyFetch<
-	{
-		id: number;
-		name: string;
-		code: string;
-		emoji: string;
-	}[]
->("/api/countries.json", { immediate: false });
 
 const {
 	data: amenities,
@@ -507,19 +371,46 @@ const {
 	{ immediate: false },
 );
 
+const {
+	data: amenityCategories,
+	status: amenityCategoryFetchStatus,
+	refresh: amenityCategoryFunctionRefresh,
+} = await useLazyFetch<
+	{
+		id: number;
+		name: string;
+		code: string;
+		emoji: string;
+	}[]
+>("/api/countries.json", { immediate: false });
+
+watch(
+	() => NewAmenityFormData.value.name,
+	(newName) => {
+		if (!newName) {
+			NewAmenityFormData.value.slug = "";
+			return;
+		}
+
+		NewAmenityFormData.value.slug =
+			NewAmenityFormData.value.name
+				.toLowerCase()
+				.trim()
+				.replace(/\s+/g, "-")
+				.replace(/[^\w-]+/g, "")
+				.replace(/--+/g, "-");
+	},
+);
+
 function onOpen() {
-	if (!countries.value?.length) {
-		countryFunctionRefresh();
+	if (!amenities.value?.length) {
+		amenityFunctionRefresh();
 	}
 
-	if (!airports.value?.length) {
-		airportFunctionRefresh();
-	}
-	if (!terminals.value?.length) {
-		terminalFunctionRefresh();
+	if (!amenityCategories.value?.length) {
+		amenityCategoryFunctionRefresh();
 	}
 }
-
 const emit = defineEmits<{ close: [boolean] }>();
 </script>
 

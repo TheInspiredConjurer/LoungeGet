@@ -142,21 +142,8 @@
 							placeholder="Select country"
 							class="w-full"
 							@update:open="onOpen"
-							:ui="{
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-							}">
-							<template #leading="{ modelValue, ui }">
-								<span
-									v-if="modelValue"
-									class="size-5 text-center">
-									{{ modelValue?.emoji }}
-								</span>
-								<UIcon
-									v-else
-									name="i-lucide-earth"
-									:class="ui.leadingIcon()" />
-							</template>
+							>
+							
 							<template #item-leading="{ item }">
 								<span class="size-5 text-center">
 									{{ item.emoji }}
@@ -304,15 +291,6 @@ if (route.meta.edit) {
 
 definePageMeta({
 	layout: "admin-facing",
-	breadcrumb: [
-		{ label: "Admin" },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-		{ label: "Airport" },
-		{
-			label: "Add Or Edit Airport",
-			to: "/admin/airports/add-or-edit/",
-		},
-	],
 });
 
 useSeoMeta({ title: "Add New Airport" });
@@ -329,31 +307,6 @@ const ACCEPTED_IMAGE_TYPES = [
 	"image/jpg",
 	"image/png",
 ];
-
-const formatBytes = (bytes: number, decimals = 2) => {
-	if (bytes === 0) return "0 Bytes";
-	const k = 1024;
-	const dm = decimals < 0 ? 0 : decimals;
-	const sizes = [
-		"Bytes",
-		"KB",
-		"MB",
-		"GB",
-		"TB",
-		"PB",
-		"EB",
-		"ZB",
-		"YB",
-	];
-	const i = Math.floor(Math.log(bytes) / Math.log(k));
-	return (
-		Number.parseFloat(
-			(bytes / Math.pow(k, i)).toFixed(dm),
-		) +
-		" " +
-		sizes[i]
-	);
-};
 
 const NewAirportAddSchema = z.object({
 	AirportName: z

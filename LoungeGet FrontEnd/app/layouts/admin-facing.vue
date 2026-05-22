@@ -15,7 +15,7 @@
 			<!-- MAIN COLUMN -->
 			<div class="flex flex-1 flex-col overflow-hidden">
 				<UBreadcrumb
-					:items="adminBreadCrumbItem"
+					:items="breadcrumbs"
 					:ui="{
 						root: 'p-4 hidden lg:block',
 						link: 'text-md',
@@ -160,7 +160,7 @@ const adminNavigation = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Amenity",
 					icon: "material-symbols-light:notification-add-rounded",
-					to: "/admin/lounges/add/",
+					to: "/admin/amenities/add-or-edit/",
 				},
 			],
 		},
@@ -201,6 +201,24 @@ const adminNavigation = ref<NavigationMenuItem[][]>([
 				},
 			],
 		},
+		{
+			label: "Users",
+			icon: "streamline-ultimate:multiple-users-1-bold",
+			children: [
+				{
+					label: "All Users",
+					icon: "i-lucide-users",
+					to: "/admin/users/",
+				},
+				{
+					label: "Invite Users",
+					icon: "material-symbols:contact-mail",
+					to: "/admin/users/invite",
+				},
+				
+			],
+		},
+		
 	],
 	[
 		{
@@ -219,28 +237,14 @@ const adminNavigation = ref<NavigationMenuItem[][]>([
 		{
 			label: "Sign Out",
 			icon: "material-symbols:logout-rounded",
-			to: "/logout/",
+			to: "/admin/logout/",
 		},
 	],
 ]);
 
-const adminBreadCrumbItem = computed<BreadcrumbItem[]>(() =>
-	(
-		(route.meta.breadcrumb ?? []) as Array<BreadcrumbItem>
-	).map((item: any, i: number, arr: string | any[]) => ({
-		...item,
-		active: i === arr.length - 1,
-	})),
-);
+const {breadcrumbs}:any=useBreadcrumbs();
 
 const toggleSidebar = () => {
 	sidebarCollapsed.value = !sidebarCollapsed.value;
 };
-
-watch(
-	() => useRoute().path,
-	(path) => {
-		console.log(path);
-	},
-);
 </script>

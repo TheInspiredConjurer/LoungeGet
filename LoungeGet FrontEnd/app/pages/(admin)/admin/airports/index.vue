@@ -40,7 +40,7 @@
 							getPaginationRowModel:
 								getPaginationRowModel(),
 						}"
-						class="flex-1 h-full [&_tbody_tr:hover]:bg-info-500/10 dark:[&_tbody_tr:hover]:bg-info/25 [&_tbody_tr]:transition-colors [&_tbody_tr]:duration-200 ease-in-out" />
+						class="flex-1 [&_tbody_tr:hover]:bg-info-500/10 dark:[&_tbody_tr:hover]:bg-info/25 [&_tbody_tr]:transition-colors [&_tbody_tr]:duration-200 ease-in-out" />
 				</template>
 
 				<template #footer>
@@ -105,12 +105,6 @@ useSeoMeta({ title: "Airports List" });
 definePageMeta({
 	title: "airports_list",
 	layout: "admin-facing",
-	breadcrumb: [
-		{ label: "Admin" },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-		{ label: "Airport" },
-		{ label: "All Airports", to: "/admin/airports/" },
-	],
 });
 
 type Airport = {
@@ -268,22 +262,6 @@ const AirportDataColumns: TableColumn<Airport>[] = [
 				"span",
 				{ class: "flex items-center justify-center gap-4" },
 				[
-					h(resolveComponent("UButton"), {
-						type: "button",
-						icon: "i-lucide-eye",
-						variant: "subtle",
-						color: "info",
-						ui: {
-							base: "cursor-pointer group focus-visible:bg-info-200 dark:focus-visible:bg-info/60",
-							leadingIcon: "dark:group-focus:text-white",
-						},
-						onClick: () => {
-							console.log(
-								"Viewing row number --> ",
-								row.getValue("id"),
-							);
-						},
-					}),
 					h(resolveComponent("UButton"), {
 						type: "button",
 						icon: "i-lucide-pencil",

@@ -129,13 +129,28 @@
 						}">
 						<USelectMenu
 							:items="amenities"
+							:loading="amenityFetchStatus === 'pending'"
 							v-model="NewLoungeFormData.amenities"
 							multiple
+							:search-input="false"
 							label-key="name"
 							color="info"
 							size="xl"
 							class="w-full"
 							placeholder="Select amenities" />
+
+						<div class="mt-2 flex flex-wrap gap-2">
+							<UButton
+								v-for="amenity in NewLoungeFormData.amenities"
+								:key="amenity.id"
+								class="font-bold rounded-full dark:text-white"
+								size="md"
+								color="info"
+								trailing-icon="material-symbols:close"
+								@click="removeAmenity(amenity.id)">
+								{{ amenity.name }}
+							</UButton>
+						</div>
 					</UFormField>
 
 					<UFormField label="Operating Hours" name="hours">
@@ -188,6 +203,7 @@
 							color="info"
 							highlight
 							size="xl"
+							class="object-contain"
 							label="Add Images Here"
 							description="JPG or PNG files only; max 10MB"
 							:dropzone="true"
@@ -226,7 +242,13 @@
 </template>
 
 <script setup lang="ts">
-import type { FormSubmitEvent, SelectItem } from "@nuxt/ui";
+import type {
+	FormSubmitEvent,
+	GetItemKeys,
+	GetItemValue,
+	GetModelValue,
+	SelectItem,
+} from "@nuxt/ui";
 import { LazyAdminConfirmationModal } from "#components";
 type LoungeHours = { open: string; close: string };
 import * as z from "zod";
@@ -242,15 +264,6 @@ type Amenity = { id: number; name: string };
 
 definePageMeta({
 	layout: "admin-facing",
-	breadcrumb: [
-		{ label: "Admin" },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-		{ label: "Lounge" },
-		{
-			label: "Add Or Edit Lounge",
-			to: "/admin/lounges/add-or-edit/",
-		},
-	],
 });
 useSeoMeta({ title: "Add New Lounge" });
 
@@ -413,7 +426,7 @@ const createEmptyLoungeForm = (): NewLoungeFormInput => ({
 	status: "INACTIVE",
 	amenities: [] as Amenity[],
 	images: null as File[] | null,
-	hours: { open: "", close: "" },
+	hours: { open: "", close: "" } as LoungeHours,
 });
 
 const LoungeStatusCriteria = ref([
@@ -507,6 +520,20 @@ const {
 	{ immediate: false },
 );
 
+watch(
+	() => NewLoungeFormData.value.amenities,
+	(amenity) => {
+		amenity?.forEach((i) => console.log(i));
+	},
+);
+
+const removeAmenity = (id: number) => {
+	NewLoungeFormData.value.amenities =
+		NewLoungeFormData.value.amenities?.filter(
+			(a) => a.id !== id,
+		);
+};
+
 function onOpen() {
 	if (!countries.value?.length) {
 		countryFunctionRefresh();
@@ -517,6 +544,10 @@ function onOpen() {
 	}
 	if (!terminals.value?.length) {
 		terminalFunctionRefresh();
+	}
+
+	if (!amenities.value?.length) {
+		amenityFunctionRefresh();
 	}
 }
 

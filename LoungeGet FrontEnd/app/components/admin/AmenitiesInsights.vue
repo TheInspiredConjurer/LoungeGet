@@ -3,7 +3,7 @@
 		<section
 			id="amenities-insights-chart"
 			class="w-full xl:w-1/2">
-			<UCard class="h-[420px]">
+			<UCard class="h-105">
 				<div class="mb-6">
 					<h3
 						class="text-lg font-semibold text-slate-900 dark:text-white">
@@ -16,7 +16,7 @@
 				</div>
 
 				<!-- Chart -->
-				<div class="h-[300px]">
+				<div class="h-75">
 					<Chart
 						type="bar"
 						:data="chartData"
@@ -27,7 +27,7 @@
 		<section
 			id="missing-amenities-alerts"
 			class="w-full xl:w-1/2">
-			<UCard class="h-[420px] overflow-y-scroll">
+			<UCard class="h-105 overflow-y-scroll">
 				<!-- Header -->
 				<div class="mb-6">
 					<h3
@@ -175,7 +175,8 @@
 											class="font-extrabold text-amber-500">
 											10
 										</span>
-										lounges lack adequate seating capacity during peak hours
+										lounges lack adequate seating capacity
+										during peak hours
 									</h2>
 
 									<UButton
@@ -196,7 +197,8 @@
 											class="font-extrabold text-amber-500">
 											6
 										</span>
-									lounges do not offer quiet or relaxation zones
+										lounges do not offer quiet or relaxation
+										zones
 									</h2>
 
 									<UButton
@@ -217,7 +219,8 @@
 											class="font-extrabold text-amber-500">
 											5
 										</span>
-										lounges lack climate-controlled interiors
+										lounges lack climate-controlled
+										interiors
 									</h2>
 
 									<UButton
@@ -258,7 +261,8 @@
 											class="font-extrabold text-blue-500">
 											11
 										</span>
-										lounges do not provide high-speed Wi-Fi zones
+										lounges do not provide high-speed Wi-Fi
+										zones
 									</h2>
 
 									<UButton
@@ -280,7 +284,8 @@
 											class="font-extrabold text-blue-500">
 											9
 										</span>
-										lounges lack private work or meeting areas
+										lounges lack private work or meeting
+										areas
 									</h2>
 
 									<UButton
@@ -297,7 +302,8 @@
 											class="font-extrabold text-blue-500">
 											7
 										</span>
-										lounges do not offer printing or business services
+										lounges do not offer printing or
+										business services
 									</h2>
 
 									<UButton
@@ -333,7 +339,8 @@
 											class="font-extrabold text-purple-500">
 											14
 										</span>
-										lounges have outdated amenities information
+										lounges have outdated amenities
+										information
 									</h2>
 
 									<UButton

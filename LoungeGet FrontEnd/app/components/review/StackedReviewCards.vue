@@ -34,7 +34,7 @@ type AllReviewsType = {
 	rating: number;
 	title: string;
 	content: string;
-	amenities: Array<string>;
+	amenities: string[];
 	helpful: number;
 	reviewer: {
 		name: string;

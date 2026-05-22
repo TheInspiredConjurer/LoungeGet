@@ -104,7 +104,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Amenity",
 					icon: "material-symbols-light:notification-add-rounded",
-					to: "/admin/lounges/add-or-edit/",
+					to: "/admin/amenities/add-or-edit/",
 				},
 			],
 		},
@@ -139,10 +139,27 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 					to: "/admin/blogs/add-or-edit/",
 				},
 				{
-					label: "Review Moderation Queue",
+					label: "Blog Moderation Queue",
 					icon: "material-symbols:award-star-outline",
-					to: "/admin/reviews/moderation-queue/",
+					to: "/admin/blogs/moderation-queue/",
 				},
+			],
+		},
+		{
+			label: "Users",
+			icon: "streamline-ultimate:multiple-users-1-bold",
+			children: [
+				{
+					label: "All Users",
+					icon: "i-lucide-users",
+					to: "/admin/users/",
+				},
+				{
+					label: "Invite Users",
+					icon: "material-symbols:contact-mail",
+					to: "/admin/users/invite",
+				},
+				
 			],
 		},
 	],
@@ -163,7 +180,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 		{
 			label: "Sign Out",
 			icon: "material-symbols:logout-rounded",
-			to: "/logout/",
+			to: "/admin/logout/",
 		},
 	],
 ]);

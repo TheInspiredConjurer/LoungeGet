@@ -26,16 +26,16 @@
 						<UInput
 							color="info"
 							v-model="globalFilter"
-							placeholder="Search by ICAO, IATA, Name, City, Subd, Country or TimeZone..."
+							placeholder="Search by Name, Slug or Category..."
 							class="w-full"
 							size="xl" />
 					</div>
 					<UTable
 						ref="amenityTable"
-						:data="loungeData"
-						:columns="LoungeDataColumns"
+						:data="amenityData"
+						:columns="AmenityDataColumns"
 						v-model:global-filter="globalFilter"
-						v-model:pagination="AirportPagination"
+						v-model:pagination="AmenityPagination"
 						:pagination-options="{
 							getPaginationRowModel:
 								getPaginationRowModel(),
@@ -105,39 +105,28 @@ import {
 useSeoMeta({ title: "Amenities List" });
 
 definePageMeta({
-	title: "lounges_list",
+	title: "amenities_list",
 	layout: "admin-facing",
-	breadcrumb: [
-		{ label: "Admin" },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-		{ label: "Amenities" },
-		{ label: "All Amenities", to: "/admin/amenities/" },
-	],
 });
 
 type Amenity = {
 	id: number;
 	name: string;
-	airport: { id: number; name: string };
-	terminal: { id: number; name: string };
-	status: "Active" | "Draft" | "Inactive";
-	rating: number;
-	reviews: number;
-	amenities: { id: number; name: string }[];
-	hours: { open: string; close: string };
-	createdAt?: string;
-	updatedAt?: string;
+	slug: string;
+	icon: string;
+	category: string;
+	description: string;
+	isPremium: boolean;
+	isActive: boolean;
+	createdAt: string;
+	updatedAt: string;
 };
 
-const loungeData: Ref<Lounge[]> = ref<Lounge[]>(
-	DUMMY_LOUNGE_DATA as Lounge[],
+const amenityData: Ref<Amenity[]> = ref<Amenity[]>(
+	DUMMY_AMENITY_DATA as Amenity[],
 );
 
-const statusSortMode = ref<"ACTIVE" | "INACTIVE" | "DRAFT">(
-	"ACTIVE",
-);
-
-const LoungeDataColumns: ColumnDef<Lounge>[] = [
+const AmenityDataColumns: ColumnDef<Amenity>[] = [
 	{
 		accessorKey: "id",
 		header: ({ column }) => {
@@ -165,7 +154,25 @@ const LoungeDataColumns: ColumnDef<Lounge>[] = [
 	},
 	{
 		accessorKey: "name",
-		header: "Name",
+		header: ({ column }) => {
+			const isSorted = column.getIsSorted();
+
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Name",
+				icon: isSorted
+					? isSorted === "asc"
+						? "i-lucide-arrow-up-narrow-wide"
+						: "i-lucide-arrow-down-wide-narrow"
+					: "i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () =>
+					column.toggleSorting(
+						column.getIsSorted() === "asc",
+					),
+			});
+		},
 		meta: {
 			class: {
 				th: "pe-30",
@@ -174,15 +181,14 @@ const LoungeDataColumns: ColumnDef<Lounge>[] = [
 		},
 	},
 	{
-		accessorFn: (row) => row.airport.name,
-		id: "airportName",
+		accessorKey: "slug",
 		header: ({ column }) => {
 			const isSorted = column.getIsSorted();
 
 			return h(resolveComponent("UButton"), {
 				color: "neutral",
 				variant: "ghost",
-				label: "Airport",
+				label: "Slug",
 				icon: isSorted
 					? isSorted === "asc"
 						? "i-lucide-arrow-up-narrow-wide"
@@ -195,161 +201,100 @@ const LoungeDataColumns: ColumnDef<Lounge>[] = [
 					),
 			});
 		},
-		enableSorting: true,
-		meta: { class: { th: "pe-30", td: "text-xl pe-30" } },
-	},
-	{
-		accessorFn: (row) => row.terminal.name,
-		id: "terminalName",
-		header: ({ column }) => {
-			const isSorted = column.getIsSorted();
-
-			return h(resolveComponent("UButton"), {
-				color: "neutral",
-				variant: "ghost",
-				label: "Terminal",
-				icon: isSorted
-					? isSorted === "asc"
-						? "i-lucide-arrow-up-narrow-wide"
-						: "i-lucide-arrow-down-wide-narrow"
-					: "i-lucide-arrow-up-down",
-				class: "-mx-2.5",
-				onClick: () =>
-					column.toggleSorting(
-						column.getIsSorted() === "asc",
-					),
-			});
-		},
-		enableSorting: true,
-		meta: { class: { th: "pe-30", td: "text-xl pe-30" } },
-	},
-	{
-		accessorKey: "rating",
-		header: "Rating",
 		meta: {
-			class: { th: "pe-30", td: "text-xl font-medium" },
+			class: {
+				th: "pe-30",
+				td: "font-medium text-xl pe-30",
+			},
 		},
 	},
 	{
-		accessorKey: "reviews",
-		header: "Reviews",
-		meta: { class: { th: "pe-30", td: "text-xl" } },
-	},
-	{
-		accessorKey: "amenities",
-		header: "Amenities",
+		accessorKey: "icon",
+		header: "Icon",
 		cell: ({ row }) => {
-			const values = row.getValue("amenities") as {
-				id: number;
-				name: string;
-			}[];
-
-			return h(
-				"div",
-				{ class: "flex flex-wrap gap-2" },
-				values.map((i) =>
-					h(
-						resolveComponent("UBadge"),
-						{
-							key: i.id,
-							class: "capitalize",
-							variant: "subtle",
-							color: "info",
-							size: "xl",
-						},
-						() => i.name,
-					),
-				),
-			);
+			return h(resolveComponent("UIcon"), {
+				name: row.getValue("icon"),
+				size: "xl",
+			});
 		},
-
-		meta: { class: { th: "pe-30", td: "text-xl" } },
+		meta: {
+			class: {
+				th: "pe-30",
+				td: "font-medium text-xl pe-30",
+			},
+		},
 	},
 	{
-		id: "hours",
-		accessorFn: (row) =>
-			`${row.hours.open} – ${row.hours.close}`,
-		header: "Hours",
-
-		meta: { class: { th: "pe-30", td: "text-xl" } },
-	},
-	{
-		accessorKey: "status",
+		accessorKey: "category",
 		header: ({ column }) => {
-			const icon =
-				statusSortMode.value === "ACTIVE"
-					? "i-lucide-check-circle"
-					: statusSortMode.value === "INACTIVE"
-						? "i-lucide-x-circle"
-						: "i-lucide-edit";
+			const isSorted = column.getIsSorted();
 
-			return h(
-				resolveComponent("UTooltip"),
-				{
-					text: "Sort priority: Active → Inactive → Draft",
-					placement: "top",
-					size: "lg",
-					arrow: true,
-					class: "text:text-lg",
-				},
-				{
-					default: () =>
-						h(resolveComponent("UButton"), {
-							color: "neutral",
-							variant: "ghost",
-							label: "Status",
-							icon,
-							class: "-mx-2.5 capitalize",
-							onClick: () => {
-								statusSortMode.value =
-									statusSortMode.value === "ACTIVE"
-										? "INACTIVE"
-										: statusSortMode.value === "INACTIVE"
-											? "DRAFT"
-											: "ACTIVE";
-
-								column.toggleSorting(false);
-							},
-						}),
-				},
-			);
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Category",
+				icon: isSorted
+					? isSorted === "asc"
+						? "i-lucide-arrow-up-narrow-wide"
+						: "i-lucide-arrow-down-wide-narrow"
+					: "i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () =>
+					column.toggleSorting(
+						column.getIsSorted() === "asc",
+					),
+			});
 		},
-		cell: ({ cell }) => {
-			const status = cell.getValue() as Lounge["status"];
-
-			const colorMap: Record<
-				Lounge["status"],
-				"success" | "error" | "neutral"
-			> = {
-				Active: "success",
-				Inactive: "error",
-				Draft: "neutral",
-			};
-
-			return h(
-				resolveComponent("UBadge"),
-				{
-					class: "capitalize",
-					variant: "subtle",
-					color: colorMap[status],
-					size: "xl",
-				},
-				() => status,
-			);
+		meta: {
+			class: {
+				th: "pe-30",
+				td: "font-medium text-xl pe-30",
+			},
 		},
+	},
+	{
+		accessorKey: "description",
+		header: "Description",
+		meta: {
+			class: {
+				th: "pe-30",
+				td: "font-medium text-justify truncate text-xl pe-30 max-w-100",
+			},
+		},
+	},
+	{
+		accessorKey: "isPremium",
+		header: ({ column }) => {
+			const isSorted = column.getIsSorted();
 
-		sortingFn: (rowA, rowB) => {
-			const orderMap =
-				statusSortMode.value === "ACTIVE"
-					? { Active: 1, Draft: 2, Inactive: 3 }
-					: statusSortMode.value === "INACTIVE"
-						? { Inactive: 1, Draft: 2, Active: 3 }
-						: { Draft: 1, Active: 2, Inactive: 3 };
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Premium?",
+				icon: isSorted
+					? isSorted === "asc"
+						? "i-lucide-arrow-up-narrow-wide"
+						: "i-lucide-arrow-down-wide-narrow"
+					: "i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () =>
+					column.toggleSorting(
+						column.getIsSorted() === "asc",
+					),
+			});
+		},
+		cell: ({ row }) => {
+			const color = {
+				true: "success" as const,
+				false: "error" as const,
+			}[row.getValue("isPremium") as string];
 
-			return (
-				(orderMap[rowA.original.status] ?? 99) -
-				(orderMap[rowB.original.status] ?? 99)
-			);
+			return h(resolveComponent("UBadge"), {
+				class: "capitalize",
+				variant: "subtle",
+				color,
+				label: row.getValue("isPremium") ? "Yes" : "No",
+			});
 		},
 		enableSorting: true,
 		meta: { class: { th: "pe-30", td: "text-xl pe-30" } },
@@ -405,7 +350,7 @@ const LoungeDataColumns: ColumnDef<Lounge>[] = [
 
 const globalFilter = ref("");
 const PageSize = ref(5);
-const AirportPagination = ref({
+const AmenityPagination = ref({
 	pageIndex: 0,
 	pageSize: PageSize.value,
 });
@@ -413,8 +358,8 @@ const AirportPagination = ref({
 const PageSizeOptions = ref([5, 10, 20, 50, 100]);
 
 watch(PageSize, (newSize) => {
-	AirportPagination.value.pageSize = newSize;
-	AirportPagination.value.pageIndex = 0; // reset to first page (recommended)
+	AmenityPagination.value.pageSize = newSize;
+	AmenityPagination.value.pageIndex = 0; // reset to first page (recommended)
 });
 
 const amenityTable = useTemplateRef("amenityTable");

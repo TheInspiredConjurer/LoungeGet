@@ -65,9 +65,15 @@ erDiagram
     PROFILE ||--|{ COMMENT_MODERATION : moderates
     PROFILE ||--|{ AUDIT_LOG : performs
 
+    USER ||--o{ PASSWORD_RESET_TOKEN : requests
+
     USER {
         uuidv7 user_id
         varchar email
+        varchar password_hash
+        boolean is_email_verified
+        timestamp last_login_at
+        timestamp created_at
     }
     PROFILE {
         uuidv7 profile_id
@@ -82,6 +88,18 @@ erDiagram
         smallint role_id
         varchar role "USER / ADMIN"
     }
+
+    PASSWORD_RESET_TOKEN {
+        uuidv7 password_reset_token_id
+        uuidv7 user_id
+        varchar token_hash
+        timestamp expires_at "with time zone"
+        timestamp used_at "nullable"
+        timestamp created_at "with time zone"
+        varchar request_ip_address
+        varchar request_user_agent
+}
+
     AIRPORT {
         int airport_id
         varchar(3) iata_code

@@ -9,10 +9,6 @@ useSeoMeta({
 definePageMeta({
 	layout: "admin-facing",
 	title: "Admin Dashboard",
-	breadcrumb: [
-		{ label: "Admin", },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-	],
 });
 </script>
 

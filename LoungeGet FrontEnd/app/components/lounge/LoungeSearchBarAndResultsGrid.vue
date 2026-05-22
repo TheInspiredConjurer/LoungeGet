@@ -257,7 +257,7 @@ type LoungeResultsGridList = {
 	airportCode: string;
 	rating: number;
 	image: string;
-	amenities: Array<string>;
+	amenities: string[];
 	hours: string;
 	link: string;
 };
@@ -348,7 +348,7 @@ const openingHoursCriteria = ref([
 	},
 ] satisfies SelectItem[]);
 
-const loungeResultsGrid: Array<LoungeResultsGridList> = [
+const loungeResultsGrid: LoungeResultsGridList[] = [
 	{
 		title: "Cathay Pacific The Pier",
 		airport: "Hong Kong International",

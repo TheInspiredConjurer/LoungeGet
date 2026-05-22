@@ -26,7 +26,7 @@
 						<UInput
 							color="info"
 							v-model="globalFilter"
-							placeholder="Search by ICAO, IATA, Name, City, Subd, Country or TimeZone..."
+							placeholder="Search by Name, Airport, Terminal, Amenities or Status..."
 							class="w-full"
 							size="xl" />
 					</div>
@@ -107,12 +107,6 @@ useSeoMeta({ title: "Lounges List" });
 definePageMeta({
 	title: "lounges_list",
 	layout: "admin-facing",
-	breadcrumb: [
-		{ label: "Admin" },
-		{ label: "Dashboard", to: "/admin/dashboard/" },
-		{ label: "Lounges" },
-		{ label: "All Lounges", to: "/admin/lounges/" },
-	],
 });
 
 type Lounge = {

@@ -4,7 +4,7 @@
 			id="main-growth-chart"
 			class="w-full xl:w-6/10">
 			<div>
-				<UCard class="h-[420px]">
+				<UCard class="h-105">
 					<!-- Header -->
 					<div
 						class="mb-6 flex items-center justify-between gap-60">
@@ -46,7 +46,7 @@
 
 					
 					<!-- Chart -->
-					<div class="h-[300px]">
+					<div class="h-75">
 						<Chart
 							type="line"
 							:data="growthStatsData"
@@ -58,7 +58,7 @@
 		<section
 			id="reviews-breakdown-chart"
 			class="w-full xl:w-4/10">
-			<UCard class="h-[420px]">
+			<UCard class="h-105">
 				<!-- Header -->
 				<div class="mb-6">
 					<h3
@@ -72,7 +72,7 @@
 				</div>
 
 				<!-- Chart -->
-				<div class="h-[300px]">
+				<div class="h-75">
 					<Chart
 						type="bar"
 						:data="reviewsChartData"
