@@ -75,8 +75,12 @@
 </template>
 
 <script setup lang="ts">
-import type { FormSubmitEvent } from "@nuxt/ui";
+import type {FormSubmitEvent} from "@nuxt/ui";
+import { LazyAdminConfirmationModal } from "#components";
 import * as z from "zod";
+const toast = useToast();
+
+const modal = useOverlay().create(LazyAdminConfirmationModal)
 
 const ForgotPasswordSchema = z.object({
 	email: z
@@ -93,6 +97,7 @@ async function handleForgotPassword(
 	event: FormSubmitEvent<any>,
 ) {
 	console.log(event.target);
+	
 }
 </script>
 

@@ -6,8 +6,8 @@ const emit = defineEmits<{ close: [boolean] }>();
 
 <template>
 	<UModal
+		:dismissible="false"
 		:close="{ onClick: () => emit('close', false) }"
-		:title="`This modal was opened programmatically ${id} times`"
 		:ui="{
 			content: 'bg-red-50',
 			header: 'justify-center',
@@ -21,7 +21,7 @@ const emit = defineEmits<{ close: [boolean] }>();
 		</template>
 		<template #body>
 			<p class="font-medium">
-				Are you sure you want to delete this
+				Are you sure you want to delete
 				{{ model.toLowerCase() }}?
 			</p>
 		</template>

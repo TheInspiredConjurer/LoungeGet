@@ -1,11 +1,11 @@
 <template>
 	<NuxtLink
 		:to="link"
-		class="p-0 group hover:outline-info focus-visible:outline-1 focus-visible:outline-info outline-gray-400 outline-1 transition-all duration-300 ease-in-out">
+		class="p-0 group hover:outline-info focus-visible:outline-1 focus-visible:outline-info transition-all duration-300 ease-in-out ">
 		<UCard
 			class="transition-all duration-300 ease-in-out cursor-pointer"
 			:ui="{
-				root: 'ring-0 border-none! group-hover:bg-blue-50 dark:group-hover:bg-info/10 group-focus:bg-blue-50 dark:group-focus:bg-info/10! rounded-xl transition-all duration-300 ease-in-out',
+				root: 'ring-0 border-none! bg-gray-200 dark:bg-indigo-800 group-hover:bg-blue-50 dark:group-hover:bg-info/10 group-focus:bg-blue-50 dark:group-focus:bg-info/10! rounded-xl transition-all duration-300 ease-in-out',
 			}">
 			<div class="relative h-48 overflow-hidden">
 				<NuxtImg

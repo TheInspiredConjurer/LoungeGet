@@ -193,7 +193,9 @@ import * as z from "zod";
 definePageMeta({
 	layout: "admin-facing",
 });
-useSeoMeta({ title: "Add New Amenity" });
+useSeoMeta({title: "Add New Amenity"});
+
+
 
 const route = useRoute();
 if (route.meta.edit) {

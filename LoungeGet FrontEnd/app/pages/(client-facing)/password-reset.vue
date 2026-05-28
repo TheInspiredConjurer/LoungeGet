@@ -1,5 +1,5 @@
 <template>
-  <AuthenticationResetpassword/>
+  <AuthenticationResetPassword/>
 </template>
 
 <script setup lang="ts">

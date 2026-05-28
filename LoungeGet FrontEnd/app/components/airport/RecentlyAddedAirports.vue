@@ -68,7 +68,7 @@ const recentlyAddedAirports: RecentlyAddedAirportsList[] = [
       country: "China",
       code: "PKX",
       loungeCount: 14,
-      image: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flp-cms-production.imgix.net%2Fimage_browser%2Fbeijing%2520daxing.jpg%3Fauto%3Dformat%26q%3D75&f=1&nofb=1&ipt=99fc9270afea414e84e0be57abd762eca4c6b0b824c9c0a26c4a0cd6c755c7ee',
+      image: 'https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.tripsavvy.com%2Fthmb%2FBn3ZPN54fk59VgD-AQW3Qauhh9Q%3D%2F5000x2782%2Ffilters%3Ano_upscale()%3Amax_bytes(150000)%3Astrip_icc()%2Fbeijing-daxing-international-airport-6306dd9cac6f4ca28a7c61f53baa7dd8.jpg&f=1&nofb=1&ipt=5f420803cded1049da5871ac9d7034118ab987ff1db6b7234d3948f40be4d3c8',
       badge: "New",
 			link: "#",
 	},

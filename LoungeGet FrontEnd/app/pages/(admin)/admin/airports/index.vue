@@ -99,13 +99,70 @@ import { DUMMY_AIRPORT_DATA } from "~~/data/dummy-data";
 import type { Ref } from "vue";
 import type { TableColumn } from "@nuxt/ui";
 import { h, resolveComponent } from "vue";
-import { getPaginationRowModel } from "@tanstack/vue-table";
-useSeoMeta({ title: "Airports List" });
+import { getPaginationRowModel, useVueTable } from "@tanstack/vue-table";
+import { LazyAdminConfirmationModal } from "#components";
+useSeoMeta({title: "Airports List"});
 
 definePageMeta({
 	title: "airports_list",
 	layout: "admin-facing",
 });
+
+const modal=useOverlay().create(LazyAdminConfirmationModal);
+const count=ref(0);
+async function open(someID: number, entity: any) {
+  const instance = modal.open({
+		id: someID,
+		model: entity
+  })
+
+	const aboutToDelete=await instance.result;
+	console.log(aboutToDelete);
+
+	if (aboutToDelete) {
+		// logic for deleting
+
+		useToast().add({
+			title: `Success!`,
+			description: `${entity} Deleted Successfully!`,
+      color: 'success',
+      id: 'modal-success'
+    })
+	}
+	else {
+
+		useToast().add({
+			title: `Dismissed`,
+      color: 'info',
+      id: 'modal-dismissed'
+    })
+
+	}
+  // const shouldIncrement = await instance.result
+
+  // if (shouldIncrement) {
+  //   count.value++
+
+  //   useToast().add({
+  //     title: `Success: ${shouldIncrement}`,
+  //     color: 'success',
+  //     id: 'modal-success'
+  //   })
+
+  //   // Update the count
+  //   modal.patch({
+  //     id: 1,
+	// 		model: "Airport"
+  //   })
+  //   return
+  // }
+
+  // useToast().add({
+  //   title: `Dismissed: ${shouldIncrement}`,
+  //   color: 'error',
+  //   id: 'modal-dismiss'
+  // })
+};
 
 type Airport = {
 	id: number;
@@ -125,6 +182,8 @@ type Airport = {
 const airportData: Ref<Airport[]> = ref<Airport[]>(
 	DUMMY_AIRPORT_DATA,
 );
+
+const AirportTable = useTemplateRef("AirportTable");
 
 const AirportDataColumns: TableColumn<Airport>[] = [
 	{
@@ -288,10 +347,7 @@ const AirportDataColumns: TableColumn<Airport>[] = [
 							leadingIcon: "dark:group-focus:text-white",
 						},
 						onClick: () => {
-							console.log(
-								"Editing row number --> ",
-								row.getValue("id"),
-							);
+							open(row.getValue("id"), row.getValue("name"));
 						},
 					}),
 				],
@@ -316,8 +372,6 @@ watch(PageSize, (newSize) => {
 	AirportPagination.value.pageSize = newSize;
 	AirportPagination.value.pageIndex = 0; // reset to first page (recommended)
 });
-
-const AirportTable = useTemplateRef("AirportTable");
 </script>
 
 <style lang="scss" scoped></style>
