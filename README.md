@@ -72,8 +72,9 @@ erDiagram
         varchar email
         varchar password_hash
         boolean is_email_verified
-        timestamp last_login_at
-        timestamp created_at
+        timestamp last_login "with time zone (provided by django)"
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
     PROFILE {
         uuidv7 profile_id
@@ -83,6 +84,8 @@ erDiagram
         varchar last_name
         varchar profile_picture
         varchar about
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
     ROLE {
         smallint role_id
@@ -96,9 +99,10 @@ erDiagram
         timestamp expires_at "with time zone"
         timestamp used_at "nullable"
         timestamp created_at "with time zone"
+        timestamp revoked_at "with time zone"
         varchar request_ip_address
         varchar request_user_agent
-}
+    }
 
     AIRPORT {
         int airport_id
@@ -120,6 +124,8 @@ erDiagram
         varchar flightradar24_url
         varchar radarbox_url
         varchar flightaware_url
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
 
     AIRPORT_IMAGES {
@@ -128,7 +134,7 @@ erDiagram
         varchar airport_image_alt_text
         varchar airport_image_S3_key
         int airport_image_order
-
+        timestamp created_at "with time zone"
     }
     LOUNGE {
         uuidv7 lounge_id
@@ -139,6 +145,8 @@ erDiagram
         double price
         varchar important_imformation
         varchar lounge_policy
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
 
     }
     LOUNGE_IMAGES {
@@ -147,6 +155,7 @@ erDiagram
         varchar lounge_image_alt_text
         varchar lounge_image_S3_key
         int lounge_image_order
+        timestamp created_at "with time zone"
 
     }
     AMENITY {
@@ -154,6 +163,8 @@ erDiagram
         varchar amenity_name
         varchar amenity_description
         varchar amenity_type "COMPLIMENTARY / FREE"
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
     AMENITY_IMAGES {
         long amenity_image_id
@@ -161,6 +172,8 @@ erDiagram
         varchar amenity_image_alt_text
         varchar amenity_image_S3_key
         int amenity_image_order
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
 
     BLOG_POST {
@@ -187,6 +200,8 @@ erDiagram
         varchar category_description
         varchar category_image_S3_key
         varchar category_image_alt_text
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
 
     COMMENT {

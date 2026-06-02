@@ -19,9 +19,9 @@ logs
 .idea
 
 # Local env files
-LoungeGet\ BackEnd/.venv/
-LoungeGet\ BackEnd/.env
-LoungeGet\ BackEnd/typings/
+loungeget-env/
+LoungeGet_BackEnd/LoungeGet_BackEnd/.env
+typings/
 LoungeGet\ FrontEnd/.nuxt/
 LoungeGet\ FrontEnd/.node_modules/
 .env.*
