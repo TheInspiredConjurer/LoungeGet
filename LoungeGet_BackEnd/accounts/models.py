@@ -1,0 +1,117 @@
+from __future__ import annotations
+from typing import Any
+from django.db import models
+from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
+import uuid
+
+
+# Create your models here.
+
+class UserManager(BaseUserManager["User"]):
+    def create_user(self, email:str, password:str|None=None, **extra_fields:Any) -> User:
+        if not email:
+            raise ValueError("Email is required")
+
+        email = self.normalize_email(email)
+
+        user = self.model(email=email, **extra_fields)
+        user.set_password(password)
+
+        user.save(using=self._db)
+
+        return user
+
+    def create_superuser(self, email:str, password:str|None=None, **extra_fields:Any) -> User:
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+
+        if extra_fields.get("is_staff") is not True:
+          raise ValueError("Superuser must have is_staff=True.")
+
+        if extra_fields.get("is_superuser") is not True:
+          raise ValueError("Superuser must have is_superuser=True.")
+
+        return self.create_user(email, password, **extra_fields)
+
+class User(AbstractBaseUser, PermissionsMixin):
+  user_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="User ID")
+  email = models.EmailField(unique=True, verbose_name="Email ID")
+  is_email_verified = models.BooleanField(default=False, verbose_name="Verified Email?")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+  updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
+  is_active = models.BooleanField(default=True, verbose_name="Active?")
+  is_staff = models.BooleanField(default=False, verbose_name="Staff?")
+
+  objects = UserManager()
+
+  class Meta:
+    db_table = "users"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"User with Email: {self.email}"
+  
+
+  USERNAME_FIELD = "email"
+  REQUIRED_FIELDS = []
+
+
+
+class Profile(models.Model):
+  user_profile_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Profile ID")
+  user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile", verbose_name="User ID")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+  updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
+  first_name = models.CharField(max_length=255, verbose_name="First Name")
+  middle_name = models.CharField(max_length=255, verbose_name="First Name", null=True, blank=True)
+  last_name = models.CharField(max_length=255, verbose_name="First Name")
+  user_profile_picture = models.ImageField(upload_to='profile_pictures/', verbose_name="Profile Picture")
+  about = models.TextField(verbose_name="About", null=True, blank=True)
+
+
+  class Meta:
+    db_table = "profiles"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"Profile of user: {self.first_name} {self.last_name}"
+  
+
+class Role(models.Model):
+  ROLE_CHOICES:list[tuple[str, str]] = [("ADMIN", "ADMIN"),("USER", "USER")]
+
+  role_id = models.SmallIntegerField(primary_key=True, default=1, editable=False, verbose_name="Role ID")
+  role = models.CharField(max_length=20, choices=ROLE_CHOICES, editable=False, verbose_name="Role ID")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+  updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
+
+  class Meta:
+    db_table = "role"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"Role: {self.role}"
+  
+
+
+class PasswordResetToken(models.Model):
+  password_reset_token_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Password Reset Token ID")
+  user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="password_reset_tokens", verbose_name="User")
+  token_hash = models.CharField(max_length=255, unique=True, db_index=True)
+  created_at = models.DateTimeField(auto_now_add=True)
+  used_at = models.DateTimeField(null=True, blank=True)
+  expires_at = models.DateTimeField(db_index=True)
+  revoked_at = models.DateTimeField(null=True, blank=True)
+  request_ip_address = models.GenericIPAddressField(max_length=255, null=True, blank=True)
+  user_agent = models.TextField(null=True, blank=True)
+
+  class Meta:
+    db_table = "passwordresettokens"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"Reset Token - {self.token_hash[11]} for user {self.user.email}"
