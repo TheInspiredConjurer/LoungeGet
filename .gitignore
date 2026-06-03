@@ -24,6 +24,7 @@ LoungeGet\ BackEnd/.env
 LoungeGet\ BackEnd/typings/
 LoungeGet\ FrontEnd/.nuxt/
 LoungeGet\ FrontEnd/.node_modules/
+typings/
 .env.*
 !.env.example
 

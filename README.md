@@ -80,6 +80,7 @@ erDiagram
         boolean is_active
         boolean is_staff
     }
+
     USER_PROFILE {
         uuidv7 user_profile_id
         uuidv7 user_id
@@ -89,6 +90,7 @@ erDiagram
         varchar user_profile_picture
         varchar about
     }
+
     ROLE {
         smallint role_id
         varchar role "USER / ADMIN"
@@ -104,7 +106,7 @@ erDiagram
         timestamp revoked_at "with time zone"
         varchar request_ip_address
         varchar request_user_agent
-}
+    }
 
     AIRPORT {
         long airport_id
@@ -126,6 +128,8 @@ erDiagram
         varchar flightradar24_url
         varchar radarbox_url
         varchar flightaware_url
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
     }
 
     AIRPORT_IMAGES {
@@ -168,8 +172,11 @@ erDiagram
         double price
         varchar important_imformation
         varchar lounge_policy
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
 
     }
+
     LOUNGE_IMAGES {
         int lounge_image_id
         uuidv7 lounge_id
@@ -178,12 +185,14 @@ erDiagram
         int lounge_image_order
 
     }
+
     AMENITY {
         long amenity_id
         varchar amenity_name
         varchar amenity_description
         varchar amenity_type "COMPLIMENTARY / FREE"
     }
+    
     AMENITY_IMAGES {
         int amenity_image_id
         int amenity_id
