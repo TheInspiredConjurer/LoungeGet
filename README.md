@@ -56,11 +56,8 @@ erDiagram
     LOUNGE }o--o{ AMENITY : provides
     AIRPORT ||--o{ AIRPORT_IMAGES : has
     LOUNGE ||--o{ LOUNGE_IMAGES : has
-    LOUNGE }o--o{ AMENITY : provides
     AMENITY ||--o{ AMENITY_IMAGES : has
-    AIRPORT ||--o{ LOUNGE : has
-    AIRPORT ||--o{ AIRPORT_IMAGES : has
-    PROFILE ||--o{ BLOG_POST : makes
+    USER_PROFILE ||--o{ BLOG_POST : makes
     BLOG_POST ||--|{ COMMENT : has
     BLOG_POST }o--o{ BLOG_CATEGORY : belongs_to
     BLOG_POST ||--o{ BLOG_POST_IMAGE : has
@@ -68,29 +65,31 @@ erDiagram
     COMMENT ||--|{ COMMENT_FLAG : flagged_by
     COMMENT ||--|| COMMENT_MODERATION : moderated_by
 
-    PROFILE ||--|{ COMMENT : writes
-    PROFILE ||--|{ COMMENT_FLAG : flags
-    PROFILE ||--|{ COMMENT_MODERATION : moderates
-    PROFILE ||--|{ AUDIT_LOG : performs
+    USER_PROFILE ||--|{ COMMENT : writes
+    USER_PROFILE ||--|{ COMMENT_FLAG : flags
+    USER_PROFILE ||--|{ COMMENT_MODERATION : moderates
+    USER_PROFILE ||--|{ AUDIT_LOG : performs
 
     USER ||--o{ PASSWORD_RESET_TOKEN : requests
 
     USER {
         uuidv7 user_id
         varchar email
-        varchar password_hash
+        varchar password "(provided by django)"
         boolean is_email_verified
         timestamp last_login "with time zone (provided by django)"
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
+        boolean is_active
+        boolean is_staff
     }
-    PROFILE {
-        uuidv7 profile_id
+    USER_PROFILE {
+        uuidv7 user_profile_id
         uuidv7 user_id
         varchar first_name
         varchar middle_name
         varchar last_name
-        varchar profile_picture
+        varchar user_profile_picture
         varchar about
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
@@ -117,7 +116,7 @@ erDiagram
     }
 
     AIRPORT {
-        int airport_id
+        long airport_id
         varchar(3) iata_code
         varchar(4) icao_Code
         varchar airport_name
@@ -125,7 +124,7 @@ erDiagram
         varchar city
         varchar country
         varchar country_code
-        varchar continent
+        varchar subdivision
         float latitude
         float longitude
         int airport_elevation_in_feet
@@ -141,17 +140,40 @@ erDiagram
     }
 
     AIRPORT_IMAGES {
-        long airport_image_id
+        int airport_image_id
         int airport_id
         varchar airport_image_alt_text
         varchar airport_image_S3_key
         int airport_image_order
         timestamp created_at "with time zone"
     }
+
+    TERMINAL {
+        uuidv7 terminal_id
+        long airport_id
+        varchar terminal_name
+        varchar terminal_code
+        varchar terminal_type "DOMESTIC / INTERNATIONAL / MIXED"
+        varchar terminal_description
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
+    }
+
+    TERMINAL_IMAGES {
+        int terminal_image_id
+        int terminal_id
+        varchar terminal_image_alt_text
+        varchar terminal_image_S3_key
+        int terminal_image_order
+        timestamp created_at "with time zone"
+    }
+
     LOUNGE {
         uuidv7 lounge_id
+        uuidv7 terminal_id
         varchar lounge_name
         varchar lounge_description
+        varchar gate_area
         time opening_time "without time zone"
         time closing_time "without time zone"
         double price
@@ -162,7 +184,7 @@ erDiagram
 
     }
     LOUNGE_IMAGES {
-        long lounge_image_id
+        int lounge_image_id
         uuidv7 lounge_id
         varchar lounge_image_alt_text
         varchar lounge_image_S3_key
@@ -190,7 +212,7 @@ erDiagram
         timestamp created_at "with time zone"
     }
     AMENITY {
-        int amenity_id
+        long amenity_id
         varchar amenity_name
         varchar amenity_description
         varchar amenity_type "COMPLIMENTARY / FREE"
@@ -198,7 +220,7 @@ erDiagram
         timestamp updated_at "with time zone"
     }
     AMENITY_IMAGES {
-        long amenity_image_id
+        int amenity_image_id
         int amenity_id
         varchar amenity_image_alt_text
         varchar amenity_image_S3_key
@@ -209,7 +231,7 @@ erDiagram
 
     BLOG_POST {
         uuidv7 blog_id
-        uuidv7 profile_id
+        uuidv7 user_profile_id
         varchar blog_title
         varchar blog_content
         timestamp created_at "with time zone"
@@ -226,7 +248,7 @@ erDiagram
     }
 
     BLOG_CATEGORY {
-        uuidv7 blog_category_id
+        int blog_category_id
         varchar category_name
         varchar category_description
         varchar category_image_S3_key
@@ -237,7 +259,7 @@ erDiagram
 
     COMMENT {
         uuidv7 comment_id
-        uuidv7 profile_id
+        uuidv7 user_profile_id
         uuidv7 blog_id
         uuidv7 parent_comment_id "nullable for threaded replies"
         varchar comment_content
@@ -248,7 +270,7 @@ erDiagram
     COMMENT_FLAG {
         uuidv7 comment_flag_id
         uuidv7 comment_id
-        uuidv7 profile_id
+        uuidv7 user_profile_id
         varchar reason
         timestamp created_at "with time zone"
     }
@@ -256,7 +278,7 @@ erDiagram
     COMMENT_MODERATION {
         uuidv7 comment_moderation_id
         uuidv7 comment_id
-        uuidv7 profile_id "moderator"
+        uuidv7 user_profile_id "moderator"
         varchar moderation_action
         varchar moderation_reason
         timestamp created_at "with time zone"
