@@ -83,6 +83,7 @@ erDiagram
         boolean is_active
         boolean is_staff
     }
+
     USER_PROFILE {
         uuidv7 user_profile_id
         uuidv7 user_id
@@ -94,6 +95,7 @@ erDiagram
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
     }
+
     ROLE {
         smallint role_id
         varchar role "USER / ADMIN"
@@ -181,6 +183,7 @@ erDiagram
         timestamp updated_at "with time zone"
 
     }
+
     LOUNGE_IMAGES {
         int lounge_image_id
         uuidv7 lounge_id
@@ -218,6 +221,7 @@ erDiagram
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
     }
+    
     AMENITY_IMAGES {
         int amenity_image_id
         int amenity_id
