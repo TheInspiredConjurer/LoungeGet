@@ -114,7 +114,7 @@ erDiagram
         timestamp revoked_at "with time zone"
         varchar request_ip_address
         varchar request_user_agent
-    }
+}
 
     AIRPORT {
         int airport_id
