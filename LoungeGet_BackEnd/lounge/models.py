@@ -1,5 +1,6 @@
 from django.db import models
 import uuid
+from amenity.models import Amenity
 # Create your models here.
 
 class Lounge(models.Model):
@@ -13,6 +14,7 @@ class Lounge(models.Model):
   price = models.FloatField(max_length=100, null=True, blank=True, verbose_name="Price")
   important_information = models.TextField(null=True, blank=True, verbose_name="Lounge Important Information")
   lounge_policy = models.TextField(null=True, blank=True, verbose_name="Lounge Policy")
+  amenity = models.ManyToManyField(Amenity, related_name="lounges")  # type: ignore
 
   class Meta:
     db_table = "lounge"

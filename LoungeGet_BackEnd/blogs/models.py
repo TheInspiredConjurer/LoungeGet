@@ -8,11 +8,12 @@ from accounts.models import Profile
 
 class BlogPost(models.Model):
   blog_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Blog ID")
-  author = models.OneToOneField(Profile, on_delete=models.SET_NULL, related_name="author", verbose_name="Profile", null=True)
+  author = models.ForeignKey(Profile, on_delete=models.SET_NULL, related_name="blog_posts", verbose_name="Profile", null=True)
   blog_title = models.CharField(max_length=255, verbose_name="Blog Title")
   blog_content = models.TextField(verbose_name="Blog Content", null=True, blank=True)
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
   updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
+  category = models.ManyToManyField(BlogCategory, related_name="blog_posts", verbose_name="Blog Category") # type: ignore
 
 
   class Meta:

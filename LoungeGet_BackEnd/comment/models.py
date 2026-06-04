@@ -24,3 +24,44 @@ class Comment(models.Model):
   def __str__(self) -> str:
     return f"Comment {str(self.comment_id)[:11]} by {self.author.first_name} {self.author.last_name}"
   
+
+class CommentFlag(models.Model):
+  comment_flag_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7, verbose_name="Comment Flag ID")
+  comment_id = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comments", verbose_name="Comment")
+  profile_id = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="comments", verbose_name="Profile")
+  reason = models.TextField(verbose_name="Flagging Reason")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+
+
+  class Meta:
+    db_table = "comment_flag"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"Comment Flag: {str(self.comment_flag_id)[:11]} on {self.comment_id} at {self.comment_id.created_at}"
+  
+
+
+class CommentModeration(models.Model):
+  COMMENT_MODERATION_TYPE_CHOICES = [
+    ("APPROVED", "Approved"),
+    ("REMOVED", "Removed"),
+    ("UNDER REVIEW", "Under Review"),
+    ("REINSTATED", "Reinstated"),
+  ]
+  comment_moderation_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7, verbose_name="Comment Moderation ID")
+  comment_id = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comments", verbose_name="Comment")
+  profile_id = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="moderator", verbose_name="Moderator")
+  moderation_action = models.CharField(max_length=10, choices=COMMENT_MODERATION_TYPE_CHOICES, verbose_name="Moderation Action")
+  moderation_reason = models.TextField(verbose_name="Flagging Reason")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+
+
+  class Meta:
+    db_table = "comment_moderation"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"{self.profile_id.first_name} {self.profile_id.last_name} {self.moderation_action} comment \"{self.comment_id.comment_content[10] + '...'}\" on ${self.created_at}"
