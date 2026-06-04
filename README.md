@@ -55,7 +55,6 @@ erDiagram
     LOUNGE ||--o{ LOUNGE_IMAGES : has
     TERMINAL ||--o{ TERMINAL_IMAGES : has
     AMENITY ||--o{ AMENITY_IMAGES : has
-    AIRPORT ||--o{ AIRPORT_IMAGES : has
     PROFILE ||--o{ BLOG_POST : makes
     BLOG_POST ||--|{ COMMENT : has
     BLOG_POST }o--o{ BLOG_CATEGORY : belongs_to
@@ -147,6 +146,26 @@ erDiagram
         timestamp created_at "with time zone"
     }
 
+    TERMINAL {
+        uuidv7 terminal_id
+        int airport_id
+        varchar terminal_name
+        varchar terminal_code
+        varchar terminal_type "DOMESTIC / INTERNATIONAL / MIXED"
+        varchar terminal_description
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
+    }
+
+    TERMINAL_IMAGES {
+        long terminal_image_id
+        uuidv7 terminal_id
+        varchar terminal_image_alt_text
+        varchar terminal_image_S3_key
+        int terminal_image_order
+        timestamp created_at "with time zone"
+    }
+
     LOUNGE {
         uuidv7 lounge_id
         uuidv7 terminal_id
@@ -171,25 +190,6 @@ erDiagram
         timestamp created_at "with time zone"
     }
 
-    TERMINAL {
-        uuidv7 terminal_id
-        int airport_id
-        varchar terminal_name
-        varchar terminal_code
-        varchar terminal_type "DOMESTIC / INTERNATIONAL / MIXED"
-        varchar terminal_description
-        timestamp created_at "with time zone"
-        timestamp updated_at "with time zone"
-    }
-
-    TERMINAL_IMAGES {
-        long terminal_image_id
-        uuidv7 terminal_id
-        varchar terminal_image_alt_text
-        varchar terminal_image_S3_key
-        int terminal_image_order
-        timestamp created_at "with time zone"
-    }
     AMENITY {
         int amenity_id
         varchar amenity_name
@@ -198,6 +198,7 @@ erDiagram
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
     }
+
     AMENITY_IMAGES {
         long amenity_image_id
         int amenity_id
