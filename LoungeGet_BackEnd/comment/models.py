@@ -8,7 +8,7 @@ import uuid
 
 class Comment(models.Model):
   comment_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7, verbose_name="Comment ID")
-  author = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="comments", verbose_name="Author")
+  author = models.ForeignKey(Profile, on_delete=models.SET_NULL, null=True, related_name="comments", verbose_name="Author")
   blog = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name="comments", verbose_name="Blog Post")
   parent_comment = models.ForeignKey("self", on_delete=models.CASCADE, null=True, blank=True, related_name="replies", verbose_name="Parent Comment")
   comment_content = models.TextField(verbose_name="Comment Content")
@@ -22,13 +22,13 @@ class Comment(models.Model):
 
   
   def __str__(self) -> str:
-    return f"Comment {str(self.comment_id)[:11]} by {self.author.first_name} {self.author.last_name}"
+    return f"Comment {str(self.comment_id)[:11]} by {self.author.first_name} {self.author.last_name}" # type: ignore
   
 
 class CommentFlag(models.Model):
   comment_flag_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7, verbose_name="Comment Flag ID")
-  comment_id = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comments", verbose_name="Comment")
-  profile_id = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="comments", verbose_name="Profile")
+  comment_id = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="flags", verbose_name="Comment")
+  profile_id = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="flag", verbose_name="Profile")
   reason = models.TextField(verbose_name="Flagging Reason")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
 
@@ -51,9 +51,9 @@ class CommentModeration(models.Model):
     ("REINSTATED", "Reinstated"),
   ]
   comment_moderation_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7, verbose_name="Comment Moderation ID")
-  comment_id = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comments", verbose_name="Comment")
-  profile_id = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="moderator", verbose_name="Moderator")
-  moderation_action = models.CharField(max_length=10, choices=COMMENT_MODERATION_TYPE_CHOICES, verbose_name="Moderation Action")
+  comment_id = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="commentmoderation", verbose_name="Comment")
+  profile_id = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="commentmoderation", verbose_name="Moderator")
+  moderation_action = models.CharField(max_length=20, choices=COMMENT_MODERATION_TYPE_CHOICES, verbose_name="Moderation Action")
   moderation_reason = models.TextField(verbose_name="Flagging Reason")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
 

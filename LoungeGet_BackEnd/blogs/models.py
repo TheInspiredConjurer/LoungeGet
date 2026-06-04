@@ -6,6 +6,27 @@ from accounts.models import Profile
 # Create your models here.
 
 
+
+
+class BlogCategory(models.Model):
+  blog_category_id = models.SmallAutoField(primary_key=True, editable=False, verbose_name="Blog Category ID")
+  category_name = models.CharField(max_length=255, verbose_name="Category Name")
+  category_description = models.TextField(verbose_name="Category Description", null=True, blank=True)
+  category_image_alt_text = models.CharField(max_length=255, null=True, blank=True, verbose_name="Blog Category Image Alternative Text")
+  category_image_s3_key = models.CharField(max_length=512, null=True, blank=True, verbose_name="Blog Category Image Amazon S3 Key")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+  updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
+
+
+  class Meta:
+    db_table = "blog_category"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"Blog Category: {self.category_name}"
+  
+
 class BlogPost(models.Model):
   blog_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Blog ID")
   author = models.ForeignKey(Profile, on_delete=models.SET_NULL, related_name="blog_posts", verbose_name="Profile", null=True)
@@ -43,24 +64,3 @@ class BlogPostImage(models.Model):
   def __str__(self) -> str:
     return f"{self.blog.blog_title} - Image {self.blogpost_image_order}"
 
-
-
-
-class BlogCategory(models.Model):
-  blog_category_id = models.SmallAutoField(primary_key=True, editable=False, verbose_name="Blog Category ID")
-  category_name = models.CharField(max_length=255, verbose_name="Category Name")
-  category_description = models.TextField(verbose_name="Category Description", null=True, blank=True)
-  category_image_alt_text = models.CharField(max_length=255, null=True, blank=True, verbose_name="Blog Category Image Alternative Text")
-  category_image_s3_key = models.CharField(max_length=512, null=True, blank=True, verbose_name="Blog Category Image Amazon S3 Key")
-  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
-  updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
-
-
-  class Meta:
-    db_table = "blog_category"
-    ordering = ['-created_at']
-
-  
-  def __str__(self) -> str:
-    return f"Blog Category: {self.category_name}"
-  
