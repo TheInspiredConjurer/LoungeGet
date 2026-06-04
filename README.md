@@ -47,11 +47,11 @@ The project will follow the following schema:
 erDiagram
     USER ||--|| PROFILE : has
     PROFILE }|--|| ROLE : has
-    LOUNGE ||--o{ LOUNGE_IMAGES : has
-    LOUNGE }o--o{ AMENITY : provides
-    AMENITY ||--o{ AMENITY_IMAGES : has
     AIRPORT ||--o{ LOUNGE : has
+    LOUNGE }o--o{ AMENITY : provides
     AIRPORT ||--o{ AIRPORT_IMAGES : has
+    LOUNGE ||--o{ LOUNGE_IMAGES : has
+    AMENITY ||--o{ AMENITY_IMAGES : has
     PROFILE ||--o{ BLOG_POST : makes
     BLOG_POST ||--|{ COMMENT : has
     BLOG_POST }o--o{ BLOG_CATEGORY : belongs_to
@@ -138,8 +138,10 @@ erDiagram
     }
     LOUNGE {
         uuidv7 lounge_id
+        uuidv7 terminal_id
         varchar lounge_name
         varchar lounge_description
+        varchar gate_area
         time opening_time "without time zone"
         time closing_time "without time zone"
         double price
@@ -158,6 +160,26 @@ erDiagram
         timestamp created_at "with time zone"
 
     }
+    TERMINAL {
+        uuidv7 terminal_id
+        long airport_id
+        varchar terminal_name
+        varchar terminal_code
+        varchar terminal_type "DOMESTIC / INTERNATIONAL / MIXED"
+        varchar terminal_description
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
+    }
+
+    TERMINAL_IMAGES {
+        long terminal_image_id
+        uuidv7 terminal_id
+        varchar terminal_image_alt_text
+        varchar terminal_image_S3_key
+        int terminal_image_order
+        timestamp created_at "with time zone"
+    }
+
     AMENITY {
         int amenity_id
         varchar amenity_name
