@@ -47,10 +47,12 @@ The project will follow the following schema:
 erDiagram
     USER ||--|| PROFILE : has
     PROFILE }|--|| ROLE : has
-    AIRPORT ||--o{ LOUNGE : has
+    AIRPORT ||--o{ TERMINAL : has
+    TERMINAL ||--o{ LOUNGE : has
     LOUNGE }o--o{ AMENITY : provides
     AIRPORT ||--o{ AIRPORT_IMAGES : has
     LOUNGE ||--o{ LOUNGE_IMAGES : has
+    TERMINAL ||--o{ TERMINAL_IMAGES : has
     AMENITY ||--o{ AMENITY_IMAGES : has
     PROFILE ||--o{ BLOG_POST : makes
     BLOG_POST ||--|{ COMMENT : has
@@ -76,6 +78,7 @@ erDiagram
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
     }
+
     PROFILE {
         uuidv7 profile_id
         uuidv7 user_id
@@ -87,6 +90,7 @@ erDiagram
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
     }
+
     ROLE {
         smallint role_id
         varchar role "USER / ADMIN"
@@ -136,6 +140,7 @@ erDiagram
         int airport_image_order
         timestamp created_at "with time zone"
     }
+
     LOUNGE {
         uuidv7 lounge_id
         uuidv7 terminal_id
@@ -149,8 +154,8 @@ erDiagram
         varchar lounge_policy
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
-
     }
+
     LOUNGE_IMAGES {
         long lounge_image_id
         uuidv7 lounge_id
@@ -158,11 +163,11 @@ erDiagram
         varchar lounge_image_S3_key
         int lounge_image_order
         timestamp created_at "with time zone"
-
     }
+
     TERMINAL {
         uuidv7 terminal_id
-        long airport_id
+        int airport_id
         varchar terminal_name
         varchar terminal_code
         varchar terminal_type "DOMESTIC / INTERNATIONAL / MIXED"
