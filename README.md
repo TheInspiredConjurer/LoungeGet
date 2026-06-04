@@ -52,14 +52,9 @@ erDiagram
     TERMINAL ||--o{ LOUNGE : has
     LOUNGE }o--o{ AMENITY : provides
     AIRPORT ||--o{ AIRPORT_IMAGES : has
-    AIRPORT ||--o{ TERMINAL : has
-    TERMINAL ||--o{ LOUNGE : has
-    LOUNGE }o--o{ AMENITY : provides
-    AIRPORT ||--o{ AIRPORT_IMAGES : has
     LOUNGE ||--o{ LOUNGE_IMAGES : has
     TERMINAL ||--o{ TERMINAL_IMAGES : has
     AMENITY ||--o{ AMENITY_IMAGES : has
-    AIRPORT ||--o{ LOUNGE : has
     AIRPORT ||--o{ AIRPORT_IMAGES : has
     PROFILE ||--o{ BLOG_POST : makes
     BLOG_POST ||--|{ COMMENT : has
@@ -154,8 +149,10 @@ erDiagram
 
     LOUNGE {
         uuidv7 lounge_id
+        uuidv7 terminal_id
         varchar lounge_name
         varchar lounge_description
+        varchar gate_area
         time opening_time "without time zone"
         time closing_time "without time zone"
         double price
