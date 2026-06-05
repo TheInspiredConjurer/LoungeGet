@@ -19,5 +19,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("api-auth/", include("rest_framework.urls"))
+    path("drf-api-auth/", include("rest_framework.urls")),
+    path(r'knox-api/auth/', include('knox.urls')),
+    path("accounts/", include('accounts.urls')),
 ]
