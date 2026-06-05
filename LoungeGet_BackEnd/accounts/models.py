@@ -1,5 +1,3 @@
-from __future__ import annotations
-from typing import Any
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 import uuid
@@ -7,35 +5,45 @@ import uuid
 
 # Create your models here.
 
-class UserManager(BaseUserManager["User"]):
-    def create_user(self, email:str, password:str|None=None, **extra_fields:Any) -> User:
-        if not email:
-            raise ValueError("Email is required")
+class UserManager(BaseUserManager):
+	def create_user(self, email, password=None, **extra_fields):
+		if not email:
+			raise ValueError("Email is required")
 
-        email = self.normalize_email(email)
+		email = self.normalize_email(email)
 
-        user = self.model(email=email, **extra_fields)
-        user.set_password(password)
+		user = self.model(email=email, **extra_fields)
+		user.set_password(password)
+		
+		if extra_fields['admin_code'] is not None:
+			user.admin_code = extra_fields['admin_code']
 
-        user.save(using=self._db)
+		user.save(using=self._db)
 
-        return user
+		return user
 
-    def create_superuser(self, email:str, password:str|None=None, **extra_fields:Any) -> User:
-        extra_fields.setdefault("is_staff", True)
-        extra_fields.setdefault("is_superuser", True)
+	def create_superuser(self, email, password=None, **extra_fields):
+		extra_fields.setdefault("is_staff", True)
+		extra_fields.setdefault("is_superuser", True)
+		extra_fields.setdefault("is_email_verified", True)
 
-        if extra_fields.get("is_staff") is not True:
-          raise ValueError("Superuser must have is_staff=True.")
+		if extra_fields.get("is_staff") is not True:
+			raise ValueError("Superuser must have is_staff=True.")
 
-        if extra_fields.get("is_superuser") is not True:
-          raise ValueError("Superuser must have is_superuser=True.")
+		if extra_fields.get("is_superuser") is not True:
+			raise ValueError("Superuser must have is_superuser=True.")
+		
+		if extra_fields.get("admin_code") is not None:
+			extra_fields["admin_code"] = extra_fields.get("admin_code")
+		else:
+			extra_fields.setdefault("admin_code", None)
 
-        return self.create_user(email, password, **extra_fields)
+		return self.create_user(email, password, **extra_fields)
 
 class User(AbstractBaseUser, PermissionsMixin):
   user_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="User ID")
   email = models.EmailField(unique=True, verbose_name="Email ID")
+  admin_code = models.CharField(max_length=10, null=True, blank=True, verbose_name="Admin Code")
   is_email_verified = models.BooleanField(default=False, verbose_name="Verified Email?")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
   updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
