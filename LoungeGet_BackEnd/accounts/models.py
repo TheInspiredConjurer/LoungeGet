@@ -45,7 +45,6 @@ class UserManager(BaseUserManager):
 class User(AbstractBaseUser, PermissionsMixin):
   user_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="User ID")
   email = models.EmailField(unique=True, verbose_name="Email ID")
-  admin_code = models.CharField(max_length=10, null=True, blank=True, verbose_name="Admin Code")
   is_email_verified = models.BooleanField(default=False, verbose_name="Verified Email?")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
   updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
