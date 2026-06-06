@@ -1,8 +1,8 @@
 from django.contrib import admin
-from .models import User, Profile, Role, PasswordResetToken # type: ignore
+from .models import User, Profile, Role, PasswordResetToken
 # Register your models here.
 
-class AccountsAdmin(admin.ModelAdmin): # type: ignore
+class AccountsAdmin(admin.ModelAdmin):
   pass
 
 

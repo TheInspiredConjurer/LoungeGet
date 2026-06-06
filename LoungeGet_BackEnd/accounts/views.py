@@ -15,9 +15,6 @@ User = get_user_model()
 @permission_classes([AllowAny])
 def RegisterUser(request):
   
-  email = request.data.get("email")
-  password = request.data.get("password")
-  
   if request.data.get("admin_code") is not None:
     adminCode = request.data.get("admin_code")
     serializer = RegisterSerializer(data = request.data, context={"admin_code": adminCode})

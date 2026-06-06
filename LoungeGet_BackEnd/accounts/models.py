@@ -15,8 +15,10 @@ class UserManager(BaseUserManager):
 		user = self.model(email=email, **extra_fields)
 		user.set_password(password)
 		
-		if extra_fields['admin_code'] is not None:
+		if extra_fields.get('admin_code') is not None:
 			user.admin_code = extra_fields['admin_code']
+		else:
+			user.admin_code = None
 
 		user.save(using=self._db)
 
@@ -36,7 +38,7 @@ class UserManager(BaseUserManager):
 		if extra_fields.get("admin_code") is not None:
 			extra_fields["admin_code"] = extra_fields.get("admin_code")
 		else:
-			extra_fields.setdefault("admin_code", None)
+			extra_fields.setdefault["admin_code"] = None
 
 		return self.create_user(email, password, **extra_fields)
 
