@@ -192,23 +192,6 @@
 								</UFormField>
 
 								<UFormField
-									label="Admin Code"
-									name="adminCode"
-									:ui="{
-										root: 'min-w-full',
-										labelWrapper:
-											'justify-center sm:justify-start',
-									}">
-									<UInput
-										type="text"
-										v-model="adminState.adminCode"
-										size="xl"
-										color="info"
-										placeholder="Enter admin code"
-										class="w-full" />
-								</UFormField>
-
-								<UFormField
 									label="Admin Password"
 									name="adminPassword"
 									:ui="{
@@ -292,7 +275,6 @@ type UserLoginSchema=z.output<typeof UserLoginSchema>;
 
 const AdminLoginSchema = z.object({
 	adminEmail: z.email("Please enter a valid email address"),
-	adminCode: z.string().trim().regex(/^[a-z]+$/).min(10, "Admin Code must be atleast 10 characters"),
 	adminPassword: z.string().trim().regex(/^[a-z]+$/).min(8, "Admin Passowrd must be atleast 8 characters").max(32, "Admin Passowrd must be atmost 32 characters"),
 });
 
@@ -329,7 +311,6 @@ const userState: Ref<UserLoginSchema> = ref({
 
 const adminState: Ref<AdminLoginSchema> = ref({
 	adminEmail: "",
-	adminCode: "",
 	adminPassword: "",
 });
 
@@ -338,12 +319,10 @@ const showPassword = ref(false);
 const UserLoginFormSubmit = (e: FormSubmitEvent<any>) => {
 	console.log(e.data.email);
 	console.log(e.data.password);
-	console.log(e.data.adminCode);
 };
 
 const AdminLoginFormSubmit = (e: FormSubmitEvent<any>) => {
 	console.log(e.data.adminEmail);
-	console.log(e.data.adminCode);
 	console.log(e.data.adminPassword);
 };
 </script>
