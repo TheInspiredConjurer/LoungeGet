@@ -159,6 +159,11 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 					icon: "material-symbols:contact-mail",
 					to: "/admin/users/invite",
 				},
+				{
+					label: "User Improvement",
+					icon: "material-symbols:person-raised-hand-outline",
+					to: "/admin/users/user-improvement",
+				},
 				
 			],
 		},
