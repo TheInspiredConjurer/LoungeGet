@@ -25,12 +25,12 @@
 
 							<div class="pt-24 text-center">
 								<h1
-									class="text-5xl font-bold text-foreground dark:text-gray-700">
+									class="text-5xl font-bold cursor-default text-foreground dark:text-gray-700">
 									Sarah Johnson
 								</h1>
 
 								<h2
-									class="mt-3 inline-flex rounded-full bg-blue-800 px-4 py-1 text-sm font-medium text-rose-100">
+									class="mt-3 inline-flex rounded-full bg-blue-700 px-4 py-1 text-xl font-bold uppercase select-none cursor-default text-rose-100">
 									User
 								</h2>
 
@@ -62,16 +62,22 @@
 						</div>
 					</div>
 					<div
-						class="mt-8 overflow-hidden rounded-4xl bg-linear-to-br from-slate-950 via-slate-900 to-slate-800 p-8 text-white shadow-2xl">
-						<div class="flex items-start justify-between">
-							<div>
+						:class="
+							premiumAccess.status
+								? 'bg-linear-to-br from-slate-950 via-slate-900 to-slate-800'
+								: 'bg-linear-to-br from-red-950 via-red-900 to-red-800'
+						"
+						class="mt-8 overflow-hidden rounded-4xl p-8 text-white shadow-2xl">
+						<div class="flex items-center justify-center">
+							<div v-if="premiumAccess.status">
 								<h2
 									class="text-4xl font-bold text-amber-400">
 									Platinum Access
 								</h2>
 
-								<div class="mt-8 flex gap-12">
-									<div>
+								<div
+									class="mt-8 flex flex-col md:flex-row justify-between gap-12">
+									<div class="text-center">
 										<div class="text-sm text-slate-400">
 											Member ID
 										</div>
@@ -81,7 +87,7 @@
 										</div>
 									</div>
 
-									<div>
+									<div class="text-center">
 										<div class="text-sm text-slate-400">
 											Valid Until
 										</div>
@@ -92,15 +98,25 @@
 									</div>
 								</div>
 							</div>
+							<div v-else>
+								<h2
+									class="text-4xl font-bold text-amber-400">
+									You do not have Premium Access yet!
+								</h2>
 
-							<div
-								class="h-24 w-24 rounded-full border border-amber-500/30 bg-amber-500/10" />
+								<UButton
+									label="Buy Premium"
+									size="lg"
+									to="/premium-access"
+									color="info"
+									class="mt-8 flex flex-col md:flex-row justify-center text-2xl" />
+							</div>
 						</div>
 					</div>
 
 					<div class="mt-8 grid gap-6 lg:grid-cols-2">
 						<div class="rounded-3xl bg-white p-6 shadow-lg">
-							<h3 class="mb-4 text-2xl font-semibold">
+							<h3 class="mb-4 text-2xl font-semibold dark:text-gray-700">
 								About
 							</h3>
 
@@ -109,90 +125,84 @@
 								vegetarian meals.
 							</p>
 						</div>
-						<div class="rounded-3xl bg-white p-6 shadow-lg">
-							<h3 class="mb-4 text-2xl font-semibold">
-								Preferences
-							</h3>
+						<div class="space-y-6">
+							<div
+								class="rounded-3xl bg-white p-6 shadow-lg">
+								<h3 class="mb-4 text-2xl font-semibold dark:text-gray-700">
+									Active Cards
+								</h3>
 
-							<div class="flex flex-wrap gap-3">
-								<span
-									v-for="item in preferences"
-									:key="item"
-									class="rounded-full bg-slate-900 px-4 py-2 text-sm text-amber-400">
-									{{ item }}
-								</span>
+								<div class="space-y-4">
+									<NuxtLink
+										v-for="card in cardDetails"
+										:key="card.id"
+										:to="card.link"
+										class="group hover:outline-info hover:bg-info/10 focus-visible:bg-info/40 focus-visible:outline-2 focus-visible:outline-info transition-all duration-100 ease-in-out flex items-center gap-3">
+										<div class="font-bold text-blue-700">
+											{{ card.name }}
+										</div>
+										<div>Expires on {{ card.expiry }}</div>
+									</NuxtLink>
+								</div>
 							</div>
 						</div>
 					</div>
 
 					<div class="mt-6 grid gap-6 lg:grid-cols-2">
 						<div class="rounded-3xl bg-white p-6 shadow-lg">
-							<h3 class="mb-6 text-2xl font-semibold">
-								Recent Visits
+							<h3 class="mb-6 text-2xl font-semibold dark:text-gray-700">
+								Recent Blogs
 							</h3>
 
-							<div
-								v-for="visit in visits"
-								:key="visit.name"
-								class="mb-6 flex gap-4">
-								<div
-									class="mt-2 h-3 w-3 rounded-full bg-amber-500" />
-
+							<NuxtLink
+								v-for="blog in blogs"
+								:key="blog.title"
+								:to="blog.link"
+								class="group rounded-xl focus-visible:outline-2 focus-visible:outline-info focus-visible:outline-offset-2 mb-6 flex gap-4">
+								<UIcon
+									name="mdi:blogger"
+									class="mt-2 size-6 rounded-full bg-blue-500" />
 								<div>
-									<div class="font-medium">
-										{{ visit.name }}
+									<div class="font-medium dark:text-gray-500">
+										{{ blog.title }}
 									</div>
 
 									<div class="text-sm text-slate-500">
-										{{ visit.date }}
+										{{ blog.date }}
 									</div>
 								</div>
-							</div>
+							</NuxtLink>
 						</div>
 						<div class="space-y-6">
 							<div
 								class="rounded-3xl bg-white p-6 shadow-lg">
-								<h3 class="mb-4 text-2xl font-semibold">
-									Payment Methods
+								<h3 class="mb-6 text-2xl font-semibold dark:text-gray-700">
+									Recent Activity
 								</h3>
 
-								<div class="space-y-4">
-									<div class="flex items-center gap-3">
-										<div class="font-bold text-blue-700">
-											VISA
+								<NuxtLink
+									v-for="activity in recentActivities"
+									:key="activity.id"
+									:to="activity.link"
+									class="rounded-xl group hover:outline-info focus-visible:outline-2 focus-visible:outline-info focus-visible:outline-offset-2 mb-6 flex items-center gap-4">
+									<UIcon
+										name="material-symbols:barcode-reader-rounded"
+										class="mt-2 size-6 rounded-full bg-blue-500" />
+									<div
+										class="flex flex-col lg:flex-row justify-center lg:justify-start lg:items-center gap-2 group-hover:text-info">
+										<div class="font-medium text-2xl dark:text-gray-700">
+											{{ activity.user }}
 										</div>
-										<div>Visa ending in 1234</div>
+										<div class="font-normal text-xl dark:text-gray-400">
+											{{ activity.action }}
+										</div>
+
+										<div
+											class="text-lg text-slate-500 group-hover:text-info dark:text-slate-500">
+											{{ activity.component }}
+										</div>
 									</div>
-
-									<div class="flex items-center gap-3">
-										<div class="font-bold">MC</div>
-										<div>Mastercard ending in 8921</div>
-									</div>
-								</div>
-							</div>
-							<div
-								class="rounded-3xl bg-white p-6 shadow-lg">
-								<h3 class="mb-4 text-2xl font-semibold">
-									Settings
-								</h3>
-
-								<div class="space-y-4">
-									<button class="block w-full text-left">
-										Notifications
-									</button>
-
-									<button class="block w-full text-left">
-										Privacy
-									</button>
-
-									<button class="block w-full text-left">
-										Membership Benefits
-									</button>
-
-									<button class="block w-full text-left">
-										Help & Support
-									</button>
-								</div>
+								</NuxtLink>
 							</div>
 						</div>
 					</div>
@@ -203,23 +213,101 @@
 </template>
 
 <script setup lang="ts">
-const stats = [
-	{ value: 24, label: "Visits" },
-	{ value: "12.4K", label: "Points" },
-	{ value: 8, label: "Rewards" },
+const stats: { value: number; label: string }[] = [
+	{ value: 5, label: "Blogs" },
+	{ value: 8, label: "Reviews" },
+	{ value: 16, label: "Edits" },
 ];
 
-const preferences = [
-	"Vegetarian Meals",
-	"Quiet Zone",
-	"Window Seating",
+const blogs: {
+	id: number;
+	title: string;
+	date: string;
+	link: string;
+}[] = [
+	{
+		id: 1,
+		title: "Why airport luxury matters?",
+		date: "May 12, 2026",
+		link: "#",
+	},
+	{
+		id: 2,
+		title: "Safe Flying Etiquetted",
+		date: "Apr 28, 2025",
+		link: "#",
+	},
+	{
+		id: 3,
+		title: "Musings of a frequent traveller",
+		date: "Jan 17, 2026",
+		link: "#",
+	},
 ];
 
-const visits = [
-	{ name: "Delhi Lounge (T3)", date: "May 12" },
-	{ name: "Dubai Lounge", date: "Apr 28" },
-	{ name: "Singapore Lounge", date: "Apr 10" },
+const recentActivities: {
+	id: number;
+	user: string;
+	action: string;
+	component: string;
+	link: string;
+}[] = [
+	{
+		id: 1,
+		user: "John Doe",
+		action: "Created",
+		component: "Review",
+		link: "#",
+	},
+	{
+		id: 2,
+		user: "Sally Shams",
+		action: "Updated",
+		component: "Lounge",
+		link: "#",
+	},
+	{
+		id: 3,
+		user: "Mark Robber",
+		action: "Deleted",
+		component: "Terminal",
+		link: "#",
+	},
 ];
+
+const cardDetails: {
+	id: number;
+	name: string;
+	expiry: string;
+	link: string;
+}[] = [
+	{
+		id: 1,
+		name: "Happy Lounge Card",
+		expiry: "20 Jun 2026",
+		link: "#",
+	},
+	{
+		id: 2,
+		name: "Irrestible Lounge Card",
+		expiry: "27 February 2026",
+		link: "#",
+	},
+];
+
+const premiumAccess: {
+	id: number;
+	status: boolean;
+	name: string;
+	member_id: string;
+	expiry: string;
+} = {
+	id: 1,
+	status: true,
+	name: "Platinum Access",
+	member_id: "PL-28471",
+	expiry: "25 December 2026",
+};
 </script>
 
 <style scoped></style>
