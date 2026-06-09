@@ -66,28 +66,6 @@ class User(AbstractBaseUser, PermissionsMixin):
   REQUIRED_FIELDS = []
 
 
-
-class Profile(models.Model):
-  user_profile_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Profile ID")
-  user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile", verbose_name="User ID")
-  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
-  updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
-  first_name = models.CharField(max_length=255, verbose_name="First Name")
-  middle_name = models.CharField(max_length=255, verbose_name="First Name", null=True, blank=True)
-  last_name = models.CharField(max_length=255, verbose_name="First Name")
-  user_profile_picture = models.ImageField(upload_to='profile_pictures/', verbose_name="Profile Picture")
-  about = models.TextField(verbose_name="About", null=True, blank=True)
-
-
-  class Meta:
-    db_table = "profiles"
-    ordering = ['-created_at']
-
-  
-  def __str__(self) -> str:
-    return f"Profile of user: {self.first_name} {self.last_name}"
-  
-
 class Role(models.Model):
   ROLE_CHOICES:list[tuple[str, str]] = [("ADMIN", "ADMIN"),("USER", "USER")]
 
@@ -103,6 +81,28 @@ class Role(models.Model):
   
   def __str__(self) -> str:
     return f"Role: {self.role}"
+  
+
+class Profile(models.Model):
+  user_profile_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Profile ID")
+  user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile", verbose_name="User ID")
+  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+  updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
+  first_name = models.CharField(max_length=255, verbose_name="First Name")
+  middle_name = models.CharField(max_length=255, verbose_name="First Name", null=True, blank=True)
+  last_name = models.CharField(max_length=255, verbose_name="First Name")
+  user_profile_picture = models.ImageField(upload_to='profile_pictures/', verbose_name="Profile Picture")
+  about = models.TextField(verbose_name="About", null=True, blank=True)
+  role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="users")
+
+
+  class Meta:
+    db_table = "profiles"
+    ordering = ['-created_at']
+
+  
+  def __str__(self) -> str:
+    return f"Profile of user: {self.first_name} {self.last_name}"
   
 
 

@@ -10,6 +10,7 @@ export default defineNuxtConfig({
 		"@nuxt/ui",
 		"@nuxt/icon",
 		"@vueuse/nuxt",
+		"@pinia/nuxt",
 	],
 	app: {
 		head: {
