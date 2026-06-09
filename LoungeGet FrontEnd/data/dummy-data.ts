@@ -4986,3 +4986,19 @@ export const DUMMY_USER_DATA =  [
     "reportCount": 3
   }
 ]
+
+export const DUMMY_ROLE_DATA=[
+	{
+		id: 1,
+		role: "ADMIN",
+		user_count: 4,
+		createdAt: "2026-01-01",
+		updatedAt: "2026-01-01",
+	},
+	{
+		id: 2,
+		role: "USER",
+		user_count: 25,
+		createdAt: "2026-01-02",
+		updatedAt: "2026-01-02",
+	}];

@@ -167,6 +167,28 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				
 			],
 		},
+		{
+			label: "Roles",
+			icon: "streamline-ultimate:multiple-users-1-bold",
+			children: [
+				{
+					label: "All Roles",
+					icon: "i-lucide-users",
+					to: "/admin/roles/",
+				},
+				{
+					label: "Add Role",
+					icon: "i-lucide-circle-plus",
+					to: "/admin/roles/add-or-edit/",
+				},
+				{
+					label: "Role Info",
+					icon: "material-symbols:ac-unit",
+					to: "/admin/roles/role-info/",
+				},
+				
+			],
+		},
 	],
 	[
 		{
