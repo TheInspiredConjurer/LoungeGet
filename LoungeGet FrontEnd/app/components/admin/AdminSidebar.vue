@@ -169,11 +169,11 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 		},
 		{
 			label: "Roles",
-			icon: "streamline-ultimate:multiple-users-1-bold",
+			icon: "material-symbols:switch-account-outline",
 			children: [
 				{
 					label: "All Roles",
-					icon: "i-lucide-users",
+					icon: "uil:user-arrows",
 					to: "/admin/roles/",
 				},
 				{

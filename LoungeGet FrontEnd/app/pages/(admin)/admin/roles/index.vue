@@ -204,6 +204,56 @@ const RoleDataColumns: ColumnDef<Role>[] = [
 		},
 	},
 	{
+		accessorKey: "createdAt",
+		header: ({ column }) => {
+			const isSorted = column.getIsSorted();
+
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Created",
+				icon: isSorted
+					? isSorted === "asc"
+						? "i-lucide-arrow-up-narrow-wide"
+						: "i-lucide-arrow-down-wide-narrow"
+					: "i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () =>
+					column.toggleSorting(
+						column.getIsSorted() === "asc",
+					),
+			});
+		},
+		meta: {
+			class: { th: "pe-10", td: "font-bold text-xl pe-10" },
+		},
+	},
+	{
+		accessorKey: "updatedAt",
+		header: ({ column }) => {
+			const isSorted = column.getIsSorted();
+
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Last Updated",
+				icon: isSorted
+					? isSorted === "asc"
+						? "i-lucide-arrow-up-narrow-wide"
+						: "i-lucide-arrow-down-wide-narrow"
+					: "i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () =>
+					column.toggleSorting(
+						column.getIsSorted() === "asc",
+					),
+			});
+		},
+		meta: {
+			class: { th: "pe-10", td: "font-bold text-xl pe-10" },
+		},
+	},
+	{
 		id: "actions",
 		header: "Actions",
 		cell: ({ row }) => {

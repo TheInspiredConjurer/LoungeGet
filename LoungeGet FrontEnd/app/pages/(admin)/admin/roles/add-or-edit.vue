@@ -46,7 +46,7 @@
 					class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
 					<UFormField
 						label="Role Name"
-						name="name"
+						name="role"
 						:ui="{
 							root: 'col-span-12',
 							labelWrapper:
@@ -94,12 +94,8 @@ import type { FormSubmitEvent } from "@nuxt/ui";
 import { LazyAdminConfirmationModal } from "#components";
 import * as z from "zod";
 
-definePageMeta({
-	layout: "admin-facing",
-});
-useSeoMeta({title: "Add New Role"});
-
-
+definePageMeta({ layout: "admin-facing" });
+useSeoMeta({ title: "Add New Role" });
 
 const route = useRoute();
 if (route.meta.edit) {
@@ -126,15 +122,10 @@ const NewRoleAddSchema = z.object({
 		.string()
 		.trim()
 		.min(2, "Role Name must be at least 2 characters"),
-	
 });
 
-type NewRoleFormInput = z.input<
-	typeof NewRoleAddSchema
->;
-type NewRoleFormOutput = z.output<
-	typeof NewRoleAddSchema
->;
+type NewRoleFormInput = z.input<typeof NewRoleAddSchema>;
+type NewRoleFormOutput = z.output<typeof NewRoleAddSchema>;
 
 const createEmptyRoleForm = (): NewRoleFormInput => ({
 	role: "",
