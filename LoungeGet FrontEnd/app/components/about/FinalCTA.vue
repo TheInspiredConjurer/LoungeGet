@@ -1,11 +1,11 @@
 <template>
 	<div class="py-20 md:py-28">
 		<div class="container mx-auto px-6 sm:px-0">
-			<!-- <Card
+			<Card
 				className="max-w-4xl mx-auto border-0 shadow-xl bg-gradient-to-br from-primary/10 via-card to-accent/10">
 				<CardContent className="p-10 md:p-16 text-center">
 					<Plane
-						className="w-12 h-12 text-primary mx-auto mb-6" />
+						className="size-12 text-primary mx-auto mb-6" />
 					<h2
 						className="text-3xl md:text-4xl font-bold mb-4">
 						Ready to Travel Smarter?
@@ -29,7 +29,7 @@
 						</Link>
 					</div>
 				</CardContent>
-			</Card> -->
+			</Card>
 		</div>
 	</div>
 </template>
