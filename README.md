@@ -114,7 +114,7 @@ erDiagram
 }
 
     AIRPORT {
-        int airport_id
+        uuidv7 airport_id
         varchar(3) iata_code
         varchar(4) icao_Code
         varchar airport_name
