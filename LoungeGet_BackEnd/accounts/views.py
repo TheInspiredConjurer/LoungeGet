@@ -6,7 +6,15 @@ from rest_framework.permissions import AllowAny
 from django.contrib.auth import get_user_model
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import RegisterSerializer
+from .serializers import (
+    RegisterSerializer,
+    LoungeGetTokenObtainPairSerializer,
+    UserInfoSerializer,
+)
+from .models import Profile, Role
+from django.conf import settings
+import datetime
+from django.shortcuts import get_object_or_404
 
 User = get_user_model()
 
@@ -14,34 +22,66 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
-  
-  if request.data.get("admin_code") is not None:
-    adminCode = request.data.get("admin_code")
-    serializer = RegisterSerializer(data = request.data, context={"admin_code": adminCode})
+    serializer = RegisterSerializer(data=request.data)
     if serializer.is_valid():
-      try:
-        validate_password(serializer.validated_data["password"])
-      except ValidationError as e:
-        return Response({"password": e.messages},status=status.HTTP_400_BAD_REQUEST)
-        
-      u = User.objects.create_superuser(email=serializer.validated_data['email'], password=serializer.validated_data['password'], admin_code=serializer.validated_data['admin_code'])
-
-      return Response(data={"message": "Admin User Successfully Registered"}, status=status.HTTP_201_CREATED)
+        try:
+            validate_password(serializer.validated_data["password"])
+        except ValidationError as e:
+            return Response(
+                {"password": e.messages}, status=status.HTTP_400_BAD_REQUEST
+            )
+        u = User.objects.create_user(
+            email=serializer.validated_data["email"],
+            password=serializer.validated_data["password"],
+        )
+        p = Profile.objects.create(
+            user=u,
+            first_name="John",
+            last_name="Doe",
+            user_profile_picture=None,
+            about=None,
+            role=Role.objects.filter(role_id=2).first(),
+        )
+        return Response(
+            data={"message": "User Successfully Registered"},
+            status=status.HTTP_201_CREATED,
+        )
     else:
-      return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-  else:
-    serializer = RegisterSerializer(data = request.data)
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def AuthenticateUser(request):
+    serializer = LoungeGetTokenObtainPairSerializer(data=request.data)
     if serializer.is_valid():
-      try:
-        validate_password(serializer.validated_data["password"])
-      except ValidationError as e:
-        return Response({"password": e.messages},status=status.HTTP_400_BAD_REQUEST)
-      u = User.objects.create_user(email = serializer.validated_data['email'], password=serializer.validated_data['password'])
-      return Response(data={"message": "User Successfully Registered"}, status=status.HTTP_201_CREATED)
+        response = Response()
+        profile_data = get_object_or_404(Profile, user__email=request.data["email"])
+        serialized_profile = UserInfoSerializer(profile_data)
+        response.data = {"message": "Login Successful", "data": serialized_profile.data}
+        response.status_code = status.HTTP_200_OK
+        response.set_cookie(
+            "access_token",
+            serializer.validated_data["access"],
+            secure=not settings.DEBUG,
+            httponly=True,
+            samesite="Lax" if settings.DEBUG else "None",
+            expires=settings.SIMPLE_JWT["ACCESS_TOKEN_LIFETIME"],
+        )
+        response.set_cookie(
+            "refresh_token",
+            serializer.validated_data["refresh"],
+            secure=not settings.DEBUG,
+            httponly=True,
+            samesite="Lax" if settings.DEBUG else "None",
+            expires=settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"],
+        )
+        return response
     else:
-      return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-  
-    
 
+@api_view(["GET"])
+def GetProfileData(request):
+    print("Profile data API")
+    pass

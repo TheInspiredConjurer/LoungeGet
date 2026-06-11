@@ -260,6 +260,8 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
+const {$apiFetch}=useNuxtApp();
+
 
 const UserLoginSchema = z.object({
 	email: z.email("Please enter a valid email address"),
@@ -269,13 +271,16 @@ const UserLoginSchema = z.object({
 		.min(8, "Password must be at least 8 characters"),
 });
 
-type UserLoginSchema=z.output<typeof UserLoginSchema>;
-
-
+type UserLoginSchema = z.output<typeof UserLoginSchema>;
 
 const AdminLoginSchema = z.object({
 	adminEmail: z.email("Please enter a valid email address"),
-	adminPassword: z.string().trim().regex(/^[a-z]+$/).min(8, "Admin Passowrd must be atleast 8 characters").max(32, "Admin Passowrd must be atmost 32 characters"),
+	adminPassword: z
+		.string()
+		.trim()
+		.regex(/^[a-z]+$/)
+		.min(8, "Admin Passowrd must be atleast 8 characters")
+		.max(32, "Admin Passowrd must be atmost 32 characters"),
 });
 
 type AdminLoginSchema = z.output<typeof AdminLoginSchema>;
@@ -316,9 +321,31 @@ const adminState: Ref<AdminLoginSchema> = ref({
 
 const showPassword = ref(false);
 
-const UserLoginFormSubmit = (e: FormSubmitEvent<any>) => {
-	console.log(e.data.email);
-	console.log(e.data.password);
+const UserLoginFormSubmit = async (e: FormSubmitEvent<any>) => {
+  try {
+		const responseData: {message: string; data: any} | null = await $apiFetch("accounts/login-user/", {
+      method: "POST",
+			body: userState.value,
+			
+    });
+    useToast().add({
+      title: "Login Successful! Redirecting in 5 seconds...",
+      icon: "material-symbols:check-circle",
+      color: "success",
+    });
+		setTimeout(() => {
+      navigateTo(`/profile/${responseData?.data.user_profile_id}`); 
+    }, 5000);
+
+  } catch (error: any) {
+    console.error("Login failed:", error);
+    
+    useToast().add({
+      title: `Login Failed!`,
+      description: `${error.data?.message || error.data || 'Unknown error'}`,
+      color: "error",
+    });
+  }
 };
 
 const AdminLoginFormSubmit = (e: FormSubmitEvent<any>) => {

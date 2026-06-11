@@ -347,10 +347,14 @@
 </template>
 
 <script setup lang="ts">
+const { $api } = useNuxtApp();
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
 const showConfirmPassword: Ref<boolean> = ref(false);
+
+console.log($api);
+console.log(useRuntimeConfig().public.apiBase);
 
 const UserRegisterSchema = z
 	.object({
@@ -402,7 +406,33 @@ const benefits: string[] = [
 async function handleRegistration(
 	event: FormSubmitEvent<UserRegisterSchema>,
 ) {
-	console.log(event);
+	console.log(UserFormData);
+	const { data, error }: any = await $api(
+		"accounts/register/",
+		{
+			method: "POST",
+			body: JSON.stringify(UserFormData.value),
+		},
+	);
+	if (error) {
+		useToast().add({
+			title: `Registration Failed!`,
+			description: `${error.data}`,
+			color: "error",
+			id: "registration-error",
+		});
+	} else {
+		console.log(data);
+		useToast().add({
+			title:
+				"Registration Successful! Redirecting in 5 seconds...",
+			icon: "material-symbols:check-circle",
+			color: "success",
+		});
+		setTimeout(() => {
+			navigateTo("/login");
+		}, 5000);
+	}
 }
 </script>
 

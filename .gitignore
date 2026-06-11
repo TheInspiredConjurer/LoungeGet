@@ -33,6 +33,7 @@ LoungeGet_BackEnd/LoungeGet_BackEnd/__pycache__/
 typings/
 LoungeGet\ FrontEnd/.nuxt/
 LoungeGet\ FrontEnd/.node_modules/
+LoungeGet\ FrontEnd/.env
 typings/
 .env.*
 !.env.example
