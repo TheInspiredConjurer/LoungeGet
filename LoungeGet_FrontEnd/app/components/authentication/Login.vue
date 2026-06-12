@@ -261,7 +261,7 @@
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
 import { useLoungeGetAppStore } from "@/store/LoungetStore";
-const {$apiFetch}=useNuxtApp();
+const {$apiFetch}:any=useNuxtApp();
 const store=useLoungeGetAppStore();
 
 
@@ -336,14 +336,16 @@ const UserLoginFormSubmit = async (e: FormSubmitEvent<any>) => {
 			color: "success",
 			duration: 5000,
 		});
+		console.log(responseData);
 
-		store.isAuthenticated=true;
-		store.user.user_id=responseData?.data.user.user_id;
-		store.user.email=responseData?.data.user.email;
-		store.user.is_email_verified=responseData?.data.user.is_email_verified;
-		store.user.profile.profile_id=responseData?.data.user_profile_id;
-		store.user.profile.name=`${responseData?.data.first_name} ${responseData?.data.middle_name} ${responseData?.data.last_name}`;
 		setTimeout(() => {
+			store.isAuthenticated=true;
+			store.user.profile.name=`${responseData?.data.first_name} ${responseData?.data.middle_name ? responseData?.data.middle_name : undefined} ${responseData?.data.last_name}`;
+			store.user.profile.profile_picture=responseData?.data.user_profile_picture;
+			store.user.user_id=responseData?.data.user.user_id;
+			store.user.email=responseData?.data.user.email;
+			store.user.is_email_verified=responseData?.data.user.is_email_verified;
+			store.user.profile.profile_id=responseData?.data.user_profile_id;
       navigateTo(`/profile/${responseData?.data.user_profile_id}`); 	
     }, 5000);
 
@@ -353,7 +355,8 @@ const UserLoginFormSubmit = async (e: FormSubmitEvent<any>) => {
     useToast().add({
       title: `Login Failed!`,
       description: `${error.data?.message || error.data || 'Unknown error'}`,
-      color: "error",
+			color: "error",
+			duration: 5000,
     });
   }
 };

@@ -1,19 +1,18 @@
 <template>
-  <UserProfileHome/>
+	<UserProfileHome />
 </template>
 
 <script setup lang="ts">
-definePageMeta({layout: "client-facing"});
+definePageMeta({ layout: "client-facing" });
+import {useLoungeGetAppStore} from "@/store/LoungetStore";
+const store=useLoungeGetAppStore();
 
-onMounted(() => {
-	console.log("Profile Component Mounted");
+useSeoMeta({
+	title: () => `Profile - ${store.user.profile.name}`,
+	description: () => `Profile page of ${store.user.profile.name}`,
 });
-// useSeoMeta({
-// 	title: () => `Profile - ${profileName.value}`,
-// 	description: () => `Profile page of ${profileName.value}`,
-// });
+
+console.log(store.user);
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

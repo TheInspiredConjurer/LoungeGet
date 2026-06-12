@@ -1,6 +1,6 @@
 interface State {
-	isAuthenticated: Ref<boolean>;
-	user: Ref<{
+	isAuthenticated: boolean;
+	user: {
 		user_id: undefined | string;
 		email: undefined | string;
 		is_email_verified: undefined | boolean;
@@ -9,23 +9,23 @@ interface State {
 			profile_picture: undefined | string;
 			name: undefined | string;
 		};
-	}>;
+	};
 }
 
-export const useLoungeGetAppStore = defineStore(
-	"LoungeGetApp",
-	(): State => {
-		const isAuthenticated = ref(false);
-		const user = ref({
-			user_id: undefined,
-			email: undefined,
-			is_email_verified: undefined,
-			profile: {
-				profile_id: undefined,
-        profile_picture: undefined,
-        name: undefined,
+export const useLoungeGetAppStore = defineStore("LoungeGetApp", {
+	state: (): State => {
+		return {
+			isAuthenticated: false,
+			user: {
+				user_id: undefined,
+				email: undefined,
+				is_email_verified: undefined,
+				profile: {
+					profile_id: undefined,
+					profile_picture: undefined,
+					name: undefined,
+				},
 			},
-		});
-		return { isAuthenticated, user };
+		};
 	},
-);
+});

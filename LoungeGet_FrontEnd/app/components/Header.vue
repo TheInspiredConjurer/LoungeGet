@@ -36,14 +36,7 @@
 			}" />
 
 		<template v-if="store.isAuthenticated" #right>
-			<LazyUDropdownMenu :items="items">
-				<LazyUAvatar
-					:src="
-						store.user.profile.profile_picture ||
-						'default-user-profile.png'
-					" />
-			</LazyUDropdownMenu>
-			<!-- <UColorModeButtonUncaught (in promise) TypeError: can't access property "nodeName", currentRef.value.$el is null
+			<UColorModeButton
 				:ui="{
 					base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
 				}">
@@ -53,23 +46,14 @@
 						variant="ghost"
 						color="neutral" />
 				</template>
-			</UColorModeButton> -->
-
-			<!-- <div class="flex gap-2">
-				<UButton
-					label="Sign in"
-					color="info"
-					variant="outline"
-					class="focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
-					aria-label="Sign In to LounGet"
-					to="/login" />
-				<UButton
-					label="Sign up"
-					color="info"
-					variant="solid"
-					to="/register"
-					aria-label="Sign Up to LounGet" />
-			</div> -->
+			</UColorModeButton>
+			<UDropdownMenu :items="items">
+				<UAvatar
+					:src="
+						store.user.profile.profile_picture ||
+						(useColorMode().value === 'light' ? '/default-user-profile.png' : '/default-user-profile-dark.png')
+					" />
+			</UDropdownMenu>
 		</template>
 
 		<template v-else #right>
@@ -105,38 +89,21 @@
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from "@nuxt/ui";
+import type { NavigationMenuItem, DropdownMenuItem } from "@nuxt/ui";
 import { useLoungeGetAppStore } from "~/store/LoungetStore";
-const store = useLoungeGetAppStore();
 
-const toggle = ref<boolean>(false);
+const store=useLoungeGetAppStore();
 
-const route = useRoute();
+const toggle=ref<boolean>(false);
+	
+const route=useRoute();
 
-import type { DropdownMenuItem } from "@nuxt/ui";
-
-const items = ref<DropdownMenuItem[][]>([
+const items = computed<DropdownMenuItem[][]>(() => [
 	[
-		{
-			label: `${store.user.profile.name}`,
-			avatar: {
-				src: store.user.profile.profile_picture || 'default-user-profile.png',
-				loading: "lazy",
-			},
-			type: "label",
-		},
-	],
-	[
-		{ label: "Profile", icon: "i-lucide-user" },
-		{ label: "Billing", icon: "i-lucide-credit-card" },
+		{ label: "My Profile", icon: "material-symbols:person-2-outline", href: `/profile/${store.user.profile.profile_id}` },
 		{
 			label: "Settings",
 			icon: "i-lucide-cog",
-			kbds: [","],
-		},
-		{
-			label: "Keyboard shortcuts",
-			icon: "i-lucide-monitor",
 		},
 	],
 	[
@@ -240,29 +207,28 @@ const items = ref<DropdownMenuItem[][]>([
 		},
 	],
 	[
-		{
-			label: "GitHub",
-			icon: "i-simple-icons-github",
-			to: "https://github.com/nuxt/ui",
-			target: "_blank",
-		},
-		{
-			label: "Support",
-			icon: "i-lucide-life-buoy",
-			to: "/docs/components/dropdown-menu",
-		},
-		{
-			label: "API",
-			icon: "i-lucide-cloud",
-			disabled: true,
-		},
+		// {
+		// 	label: "GitHub",
+		// 	icon: "i-simple-icons-github",
+		// 	to: "https://github.com/nuxt/ui",
+		// 	target: "_blank",
+		// },
+		// {
+		// 	label: "Support",
+		// 	icon: "i-lucide-life-buoy",
+		// 	to: "/docs/components/dropdown-menu",
+		// },
+		// {
+		// 	label: "API",
+		// 	icon: "i-lucide-cloud",
+		// 	disabled: true,
+		// },
 	],
 	[
 		{
 			label: "Logout",
 			icon: "i-lucide-log-out",
 			color: "error",
-			kbds: ["shift", "meta", "q"],
 		},
 	],
 ]);
