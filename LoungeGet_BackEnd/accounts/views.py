@@ -7,9 +7,9 @@ from django.contrib.auth import get_user_model
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import (
-    RegisterSerializer,
+    UserSerializer,
     LoungeGetTokenObtainPairSerializer,
-    UserInfoSerializer,
+    ProfileSerializer,
 )
 from .models import Profile, Role
 from django.conf import settings
@@ -22,7 +22,7 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
-    serializer = RegisterSerializer(data=request.data)
+    serializer = UserSerializer(data=request.data)
     if serializer.is_valid():
         try:
             validate_password(serializer.validated_data["password"])
@@ -57,7 +57,7 @@ def AuthenticateUser(request):
     if serializer.is_valid():
         response = Response()
         profile_data = get_object_or_404(Profile, user__email=request.data["email"])
-        serialized_profile = UserInfoSerializer(profile_data)
+        serialized_profile = ProfileSerializer(profile_data)
         response.data = {"message": "Login Successful", "data": serialized_profile.data}
         response.status_code = status.HTTP_200_OK
         response.set_cookie(

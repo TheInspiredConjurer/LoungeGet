@@ -260,7 +260,9 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
+import { useLoungeGetAppStore } from "@/store/LoungetStore";
 const {$apiFetch}=useNuxtApp();
+const store=useLoungeGetAppStore();
 
 
 const UserLoginSchema = z.object({
@@ -331,10 +333,18 @@ const UserLoginFormSubmit = async (e: FormSubmitEvent<any>) => {
     useToast().add({
       title: "Login Successful! Redirecting in 5 seconds...",
       icon: "material-symbols:check-circle",
-      color: "success",
-    });
+			color: "success",
+			duration: 5000,
+		});
+
+		store.isAuthenticated=true;
+		store.user.user_id=responseData?.data.user.user_id;
+		store.user.email=responseData?.data.user.email;
+		store.user.is_email_verified=responseData?.data.user.is_email_verified;
+		store.user.profile.profile_id=responseData?.data.user_profile_id;
+		store.user.profile.name=`${responseData?.data.first_name} ${responseData?.data.middle_name} ${responseData?.data.last_name}`;
 		setTimeout(() => {
-      navigateTo(`/profile/${responseData?.data.user_profile_id}`); 
+      navigateTo(`/profile/${responseData?.data.user_profile_id}`); 	
     }, 5000);
 
   } catch (error: any) {
