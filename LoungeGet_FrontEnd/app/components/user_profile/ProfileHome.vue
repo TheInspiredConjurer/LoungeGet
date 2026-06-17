@@ -7,23 +7,16 @@
 				<div class="mx-auto max-w-[97%] p-8">
 					<div
 						class="relative overflow-hidden rounded-4xl bg-white dark:bg-gray-100/78 shadow-xl">
-						<div
-							class="h-72 bg-cover bg-center"
-							style="
-								background-image: url(&quot;https://images.unsplash.com/photo-1436491865332-7a61a109cc05&quot;);
-							">
-							<div class="h-full bg-blue-950/40" />
-						</div>
 
 						<div class="relative px-8 pb-8">
 							<div
-								class="absolute left-1/2 -top-20 h-40 w-40 -translate-x-1/2 overflow-hidden rounded-full border-4 border-white shadow-xl">
-								<img
+								class="absolute left-1/2 top-20 size-40 -translate-x-1/2 overflow-hidden rounded-full border-4 border-white shadow-xl">
+								<NuxtImg
 									src="https://images.unsplash.com/photo-1494790108377-be9c29b29330"
-									class="h-full w-full object-cover" />
+									class="size-full object-cover" />
 							</div>
 
-							<div class="pt-24 text-center">
+							<div class="pt-80 text-center">
 								<h1
 									class="text-5xl font-bold cursor-default text-foreground dark:text-gray-700">
 									Sarah Johnson

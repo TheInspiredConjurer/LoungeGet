@@ -12,7 +12,10 @@ useSeoMeta({
 	description: () => `Profile page of ${store.user.profile.name}`,
 });
 
-console.log(store.user);
+
+onMounted(() => {
+	console.log(store.$state.isAuthenticated);
+})
 </script>
 
 <style scoped></style>
