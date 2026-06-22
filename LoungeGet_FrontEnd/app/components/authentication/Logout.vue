@@ -2,7 +2,7 @@
 	<div
 		class="min-h-screen bg-linear-to-br from-background via-background to-muted/30 flex items-center justify-center p-6">
 		<h1 class="text-2xl font-bold text-foreground">
-			Logging Out...
+			Logging you out. Please wait...
 		</h1>
 	</div>
 </template>

@@ -10,6 +10,12 @@ useSeoMeta({
     "Log Out",
 });
 
+onMounted(() => {
+  console.log("inside log out page");
+
+
+  
+})
 </script>
 
 <style scoped>

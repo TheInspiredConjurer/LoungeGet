@@ -85,3 +85,19 @@ def AuthenticateUser(request):
 def GetProfileData(request):
     print("Profile data API")
     pass
+
+
+@api_view(["POST"])
+def AuthenticateAdmin(request):
+    print("Profile data API")
+    pass
+
+
+@api_view(["POST"])
+def LogOut(request):
+    response = Response()
+    response.data = {"message": "logged Out Successfully"}
+    response.status_code = status.HTTP_303_SEE_OTHER
+    response.delete_cookie("access_token")
+    response.delete_cookie("refresh_token")
+    return response

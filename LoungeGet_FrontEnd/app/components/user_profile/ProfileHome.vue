@@ -7,19 +7,18 @@
 				<div class="mx-auto max-w-[97%] p-8">
 					<div
 						class="relative overflow-hidden rounded-4xl bg-white dark:bg-gray-100/78 shadow-xl">
-
 						<div class="relative px-8 pb-8">
 							<div
 								class="absolute left-1/2 top-20 size-40 -translate-x-1/2 overflow-hidden rounded-full border-4 border-white shadow-xl">
 								<NuxtImg
-									src="https://images.unsplash.com/photo-1494790108377-be9c29b29330"
+									:src="profilePicture"
 									class="size-full object-cover" />
 							</div>
 
 							<div class="pt-80 text-center">
 								<h1
 									class="text-5xl font-bold cursor-default text-foreground dark:text-gray-700">
-									Sarah Johnson
+									{{ store.user.profile.name }}
 								</h1>
 
 								<h2
@@ -34,7 +33,7 @@
 										variant="outline"
 										class="rounded-full text-xl p-4 focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
 										aria-label="Sign In to LounGet"
-										to="/login" />
+										:to="`${store.user.profile.profile_id}/edit`" />
 								</div>
 							</div>
 						</div>
@@ -109,7 +108,8 @@
 
 					<div class="mt-8 grid gap-6 lg:grid-cols-2">
 						<div class="rounded-3xl bg-white p-6 shadow-lg">
-							<h3 class="mb-4 text-2xl font-semibold dark:text-gray-700">
+							<h3
+								class="mb-4 text-2xl font-semibold dark:text-gray-700">
 								About
 							</h3>
 
@@ -121,7 +121,8 @@
 						<div class="space-y-6">
 							<div
 								class="rounded-3xl bg-white p-6 shadow-lg">
-								<h3 class="mb-4 text-2xl font-semibold dark:text-gray-700">
+								<h3
+									class="mb-4 text-2xl font-semibold dark:text-gray-700">
 									Active Cards
 								</h3>
 
@@ -143,7 +144,8 @@
 
 					<div class="mt-6 grid gap-6 lg:grid-cols-2">
 						<div class="rounded-3xl bg-white p-6 shadow-lg">
-							<h3 class="mb-6 text-2xl font-semibold dark:text-gray-700">
+							<h3
+								class="mb-6 text-2xl font-semibold dark:text-gray-700">
 								Recent Blogs
 							</h3>
 
@@ -156,7 +158,8 @@
 									name="mdi:blogger"
 									class="mt-2 size-6 rounded-full bg-blue-500" />
 								<div>
-									<div class="font-medium dark:text-gray-500">
+									<div
+										class="font-medium dark:text-gray-500">
 										{{ blog.title }}
 									</div>
 
@@ -169,7 +172,8 @@
 						<div class="space-y-6">
 							<div
 								class="rounded-3xl bg-white p-6 shadow-lg">
-								<h3 class="mb-6 text-2xl font-semibold dark:text-gray-700">
+								<h3
+									class="mb-6 text-2xl font-semibold dark:text-gray-700">
 									Recent Activity
 								</h3>
 
@@ -183,10 +187,12 @@
 										class="mt-2 size-6 rounded-full bg-blue-500" />
 									<div
 										class="flex flex-col lg:flex-row justify-center lg:justify-start lg:items-center gap-2 group-hover:text-info">
-										<div class="font-medium text-2xl dark:text-gray-700">
+										<div
+											class="font-medium text-2xl dark:text-gray-700">
 											{{ activity.user }}
 										</div>
-										<div class="font-normal text-xl dark:text-gray-400">
+										<div
+											class="font-normal text-xl dark:text-gray-400">
 											{{ activity.action }}
 										</div>
 
@@ -206,6 +212,21 @@
 </template>
 
 <script setup lang="ts">
+const store=useLoungeGetAppStore();
+type User={
+			isAuthenticated: Boolean,
+			user: {
+				user_id: string,
+				email: string,
+				is_email_verified: boolean,
+				profile: {
+					profile_id: string,
+					profile_picture: string,
+					name: string,
+				},
+			},
+		};
+
 const stats: { value: number; label: string }[] = [
 	{ value: 5, label: "Blogs" },
 	{ value: 8, label: "Reviews" },
@@ -301,6 +322,23 @@ const premiumAccess: {
 	member_id: "PL-28471",
 	expiry: "25 December 2026",
 };
+
+
+const profilePicture = computed(() => {
+	const picture = store.user.profile.profile_picture;
+
+	if (
+		picture &&
+		picture !== "null" &&
+		picture !== "undefined"
+	) {
+		return picture;
+	}
+
+	return useColorMode().value === "dark"
+		? "/default-user-profile-dark.png"
+		: "/default-user-profile.png";
+});
 </script>
 
 <style scoped></style>

@@ -124,6 +124,7 @@
 									size="xl"
 									color="info"
 									type="submit"
+									:disabled="LoginButtonDisabled"
 									:ui="{
 										base: 'cursor-pointer dark:text-gray-200 mt-4',
 									}"
@@ -260,10 +261,26 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
-import { useLoungeGetAppStore } from "@/store/LoungetStore";
-const {$apiFetch}:any=useNuxtApp();
-const store=useLoungeGetAppStore();
+const toast = useToast();
+const { request, pending, error } = useClientSideFetch();
+const store = useLoungeGetAppStore();
+const LoginButtonDisabled: Ref<boolean> = ref(false);
 
+interface LoginResponse {
+	message: string;
+	data: {
+		first_name: string;
+		middle_name: string | null;
+		last_name: string;
+		user_profile_picture: string | null;
+		user_profile_id: string;
+		user: {
+			user_id: string;
+			email: string;
+			is_email_verified: boolean;
+		};
+	};
+}
 
 const UserLoginSchema = z.object({
 	email: z.email("Please enter a valid email address"),
@@ -323,40 +340,43 @@ const adminState: Ref<AdminLoginSchema> = ref({
 
 const showPassword = ref(false);
 
-const UserLoginFormSubmit = async (e: FormSubmitEvent<any>) => {
-  try {
-		const responseData: {message: string; data: any} | null = await $apiFetch("accounts/login-user/", {
-      method: "POST",
-			body: userState.value,
-			
-    });
-    useToast().add({
-      title: "Login Successful! Redirecting in 5 seconds...",
-      icon: "material-symbols:check-circle",
+const UserLoginFormSubmit = async (
+	e: FormSubmitEvent<any>,
+) => {
+	try {
+		LoginButtonDisabled.value = true;
+		const responseData = await request<LoginResponse>(
+			"/accounts/login-user/",
+			{ method: "POST", body: userState.value },
+		);
+		store.persistToStorageandHydrateStore(
+			responseData.data,
+		);
+		toast.add({
+			title:
+				"Login Successful! Redirecting you in 5 seconds...",
+			icon: "material-symbols:check-circle",
 			color: "success",
 			duration: 5000,
 		});
 
 		setTimeout(() => {
-			store.isAuthenticated=true;
-			store.user.profile.name=`${responseData?.data.first_name} ${responseData?.data.middle_name ? responseData?.data.middle_name : ''} ${responseData?.data.last_name}`;
-			store.user.profile.profile_picture=responseData?.data.user_profile_picture;
-			store.user.user_id=responseData?.data.user.user_id;
-			store.user.email=responseData?.data.user.email;
-			store.user.is_email_verified=responseData?.data.user.is_email_verified;
-			store.user.profile.profile_id=responseData?.data.user_profile_id;
-      navigateTo(`/profile/${responseData?.data.user_profile_id}`); 	
-    }, 5000);
-
-  } catch (error: any) {
-    
-    useToast().add({
-      title: `Login Failed!`,
-      description: `${error.data?.message || error.data || 'Unknown error'}`,
-			color: "error",
-			duration: 5000,
-    });
-  }
+			navigateTo(
+				`/profile/${responseData?.data.user_profile_id}`,
+			);
+		}, 5000);
+	} catch (e) {
+		console.log(e);
+		if (error) {
+			LoginButtonDisabled.value = false;
+			toast.add({
+				title: `Login Failed!`,
+				description: `${error.value.data.message[0] || "Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		}
+	}
 };
 
 const AdminLoginFormSubmit = (e: FormSubmitEvent<any>) => {

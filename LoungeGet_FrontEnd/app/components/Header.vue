@@ -47,12 +47,18 @@
 						color="neutral" />
 				</template>
 			</UColorModeButton>
-			<UDropdownMenu :items="items">
-				<UAvatar
-					:src="
-						store.user.profile.profile_picture ||
-						(useColorMode().value === 'light' ? '/default-user-profile.png' : '/default-user-profile-dark.png')
-					" />
+			<UDropdownMenu
+				:items="items"
+				:content="{ align: 'end', side: 'bottom' }">
+				<UButton
+					:avatar="{ src: `${avatarUrl}` }"
+					:loading="!store.isAuthenticated"
+					size="md"
+					color="info"
+					variant="ghost"
+					:ui="{
+						base: 'hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
+					}" />
 			</UDropdownMenu>
 		</template>
 
@@ -89,146 +95,91 @@
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem, DropdownMenuItem } from "@nuxt/ui";
-import { useLoungeGetAppStore } from "~/store/LoungetStore";
+import type {
+	NavigationMenuItem,
+	DropdownMenuItem,
+} from "@nuxt/ui";
+import { ConfirmationModal } from "#components";
+const { request, pending, error } = useClientSideFetch();
+const store = useLoungeGetAppStore();
 
-const store=useLoungeGetAppStore();
+const toggle = ref<boolean>(false);
 
-const toggle=ref<boolean>(false);
-	
-const route=useRoute();
+const route = useRoute();
+const modal = useOverlay().create(ConfirmationModal);
 
 const items = computed<DropdownMenuItem[][]>(() => [
 	[
-		{ label: "My Profile", icon: "material-symbols:person-2-outline", href: `/profile/${store.user.profile.profile_id}` },
+		{
+			label: "My Profile",
+			icon: "material-symbols:person-2-outline",
+			to: `/profile/${store.user.profile.profile_id}`,
+		},
+	],
+	[
+		{
+			label: "My Reviews",
+			icon: "material-symbols-light:landscape-2-edit-rounded",
+			to: `/profile/${store.user.profile.profile_id}/reviews`,
+		},
+		{
+			label: "My Blogs",
+			icon: "ri:blogger-fill",
+			to: `/profile/${store.user.profile.profile_id}/blogs`,
+		},
+		{
+			label: "My Cards",
+			icon: "material-symbols:cards-stack",
+			to: `/profile/${store.user.profile.profile_id}/cards`,
+		},
+	],
+
+	[
 		{
 			label: "Settings",
 			icon: "i-lucide-cog",
+			to: "/profile/${store.user.profile.profile_id}/settings",
 		},
-	],
-	[
-		{
-			label: "Team",
-			icon: "i-lucide-users",
-			filter: { placeholder: "Search members..." },
-			children: [
-				[
-					{
-						label: "benjamincanac",
-						avatar: {
-							src: "https://github.com/benjamincanac.png",
-							loading: "lazy",
-						},
-					},
-					{
-						label: "HugoRCD",
-						avatar: {
-							src: "https://github.com/HugoRCD.png",
-							loading: "lazy",
-						},
-					},
-					{
-						label: "romhml",
-						avatar: {
-							src: "https://github.com/romhml.png",
-							loading: "lazy",
-						},
-					},
-					{
-						label: "sandros94",
-						avatar: {
-							src: "https://github.com/sandros94.png",
-							loading: "lazy",
-						},
-					},
-					{
-						label: "hywax",
-						avatar: {
-							src: "https://github.com/hywax.png",
-							loading: "lazy",
-						},
-					},
-					{
-						label: "J-Michalek",
-						avatar: {
-							src: "https://github.com/J-Michalek.png",
-							loading: "lazy",
-						},
-					},
-					{
-						label: "genu",
-						avatar: {
-							src: "https://github.com/genu.png",
-							loading: "lazy",
-						},
-					},
-				],
-			],
-		},
-		{
-			label: "Invite users",
-			icon: "i-lucide-user-plus",
-			children: [
-				[
-					{ label: "Email", icon: "i-lucide-mail" },
-					{
-						label: "Message",
-						icon: "i-lucide-message-square",
-					},
-				],
-				[
-					{
-						label: "More",
-						icon: "i-lucide-circle-plus",
-						children: [
-							{
-								label: "Import from Slack",
-								icon: "i-simple-icons-slack",
-								to: "https://slack.com",
-								target: "_blank",
-							},
-							{
-								label: "Import from Trello",
-								icon: "i-simple-icons-trello",
-							},
-							{
-								label: "Import from Asana",
-								icon: "i-simple-icons-asana",
-							},
-						],
-					},
-				],
-			],
-		},
-		{
-			label: "New team",
-			icon: "i-lucide-plus",
-			kbds: ["meta", "n"],
-		},
-	],
-	[
-		// {
-		// 	label: "GitHub",
-		// 	icon: "i-simple-icons-github",
-		// 	to: "https://github.com/nuxt/ui",
-		// 	target: "_blank",
-		// },
-		// {
-		// 	label: "Support",
-		// 	icon: "i-lucide-life-buoy",
-		// 	to: "/docs/components/dropdown-menu",
-		// },
-		// {
-		// 	label: "API",
-		// 	icon: "i-lucide-cloud",
-		// 	disabled: true,
-		// },
-	],
-	[
 		{
 			label: "Logout",
-			icon: "i-lucide-log-out",
+			icon: "material-symbols:logout-rounded",
 			color: "error",
+			onSelect: async (e) => {
+				const overlay = useOverlay()
+					.create(ConfirmationModal)
+					.open();
+
+				const result = await overlay.result;
+				if (result) {
+					try {
+						const responseData = await request<null>(
+							"/accounts/logout/",
+							{ method: "POST" },
+						);
+						localStorage.clear();
+						store.$reset();
+						useToast().add({
+							title:
+								"Successfully Logged Out! Redirecting...",
+							icon: "material-symbols:check-circle",
+							color: "success",
+							duration: 5000,
+						});
+
+						setTimeout(() => {
+							navigateTo(`/`);
+						}, 5000);
+					} catch (e) {
+						console.log(error);
+						useToast().add({
+							title: `Logout Failed!`,
+							color: "error",
+							duration: 5000,
+						});
+					}
+				} else {
+				}
+			},
 		},
 	],
 ]);
@@ -265,6 +216,40 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 		active: route.path.startsWith("/blog"),
 	},
 ]);
+
+onMounted(() => {
+	if (!store.$state.isAuthenticated) {
+		store.isAuthenticated =
+			localStorage.getItem("isAuthenticated") === "true";
+		store.user.profile.profile_id =
+			localStorage.getItem("profile_id");
+		store.user.profile.name =
+			localStorage.getItem("profile_name");
+		store.user.profile.profile_picture =
+			localStorage.getItem("profile_picture");
+		store.user.is_email_verified = Boolean(
+			localStorage.getItem("is_email_verified"),
+		);
+	} else {
+		console.log("store not authenticated");
+	}
+});
+
+const avatarUrl = computed(() => {
+	const picture = store.user.profile.profile_picture;
+
+	if (
+		picture &&
+		picture !== "null" &&
+		picture !== "undefined"
+	) {
+		return picture;
+	}
+
+	return useColorMode().value === "dark"
+		? "/default-user-profile-dark.png"
+		: "/default-user-profile.png";
+});
 </script>
 
 <style scoped></style>
