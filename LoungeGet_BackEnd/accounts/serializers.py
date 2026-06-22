@@ -12,7 +12,7 @@ User = get_user_model()
 class UserSerializer(ModelSerializer):
     class Meta:
         model = User
-        exclude = ["password"]
+        fields="__all__"
 
 
 class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):

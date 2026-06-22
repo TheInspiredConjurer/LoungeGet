@@ -35,10 +35,10 @@ class UserManager(BaseUserManager):
 		if extra_fields.get("is_superuser") is not True:
 			raise ValueError("Superuser must have is_superuser=True.")
 		
-		if extra_fields.get("admin_code") is not None:
-			extra_fields["admin_code"] = extra_fields.get("admin_code")
-		else:
-			extra_fields.setdefault["admin_code"] = None
+		# if extra_fields.get("admin_code") is not None:
+		# 	extra_fields["admin_code"] = extra_fields.get("admin_code")
+		# else:
+		# 	extra_fields.setdefault["admin_code"] = None
 
 		return self.create_user(email, password, **extra_fields)
 
@@ -69,8 +69,8 @@ class User(AbstractBaseUser, PermissionsMixin):
 class Role(models.Model):
   ROLE_CHOICES:list[tuple[str, str]] = [("ADMIN", "ADMIN"),("USER", "USER")]
 
-  role_id = models.SmallIntegerField(primary_key=True, default=1, editable=False, verbose_name="Role ID")
-  role = models.CharField(max_length=20, choices=ROLE_CHOICES, editable=False, verbose_name="Role ID")
+  role_id = models.SmallIntegerField(primary_key=True, default=1, verbose_name="Role ID")
+  role = models.CharField(max_length=20, choices=ROLE_CHOICES, verbose_name="Role")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
   updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
 

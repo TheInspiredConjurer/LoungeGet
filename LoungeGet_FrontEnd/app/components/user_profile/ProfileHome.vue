@@ -22,8 +22,9 @@
 								</h1>
 
 								<h2
-									class="mt-3 inline-flex rounded-full bg-blue-700 px-4 py-1 text-xl font-bold uppercase select-none cursor-default text-rose-100">
-									User
+									class="mt-3 inline-flex rounded-full px-4 py-1 text-xl font-bold uppercase select-none cursor-default "
+									:class="[store.user.role.role === 'USER' ? 'bg-blue-700 text-rose-100' : 'bg-red-700 text-rose-50']">
+									{{ store.user.role.role }} 
 								</h2>
 
 								<div class="mt-6">
@@ -114,8 +115,7 @@
 							</h3>
 
 							<p class="text-slate-600">
-								Frequent traveler. Prefers quiet seating and
-								vegetarian meals.
+								{{store.user.profile.about}}
 							</p>
 						</div>
 						<div class="space-y-6">

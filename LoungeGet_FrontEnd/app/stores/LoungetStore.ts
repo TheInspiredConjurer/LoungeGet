@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import type { CookieRef } from "#app";
 
 interface State {
 	isAuthenticated: boolean;
@@ -14,6 +15,19 @@ interface State {
 			about?: null | string;
 		};
 	};
+}
+
+interface ProfileCookie {
+	isAuthenticated: boolean;
+	user_id: null | string;
+	email?: null | string;
+	is_email_verified?: null | boolean;
+	role_id: number | null;
+	role_name: null | string;
+	profile_id?: null | string;
+	profile_picture?: null | string;
+	profile_name?: null | string;
+	profile_about?: null | string;
 }
 
 export const useLoungeGetAppStore = defineStore(
@@ -40,73 +54,88 @@ export const useLoungeGetAppStore = defineStore(
 		actions: {
 			async persistToStorageandHydrateStore(state: any) {
 				this.isAuthenticated = true;
+
 				this.user.user_id = state.user.user_id;
 				this.user.email = state.user.email;
 				this.user.is_email_verified =
 					state.user.is_email_verified;
-				this.user.profile.profile_id =
-					this.user.role.role_id = state.role.role_id;
+
+				this.user.role.role_id = state.role.role_id;
 				this.user.role.role = state.role.role;
+
 				this.user.profile.profile_id =
 					state.user_profile_id;
 				this.user.profile.profile_picture =
-					state.user_profile_picture;
-				this.user.profile.name = `${state.first_name} ${state.middle_name ?? ""} ${state.last_name}`;
+					state.user_profile_picture || null;
+				this.user.profile.name =
+					`${state.first_name} ${state.middle_name ? state.middle_name + " " : ""}${state.last_name}`.trim();
 				this.user.profile.about = state.about;
-				localStorage.setItem(
-					"isAuthenticated",
-					true.toString(),
-				);
-				localStorage.setItem(
-					"user_id",
-					`${state.user.user_id}`,
-				);
-				localStorage.setItem(
-					"email",
-					`${state.user.email}`,
-				);
-				localStorage.setItem(
-					"is_email_verified",
-					state.user.is_email_verified!.toString(),
-				);
-				localStorage.setItem(
-					"role_id",
-					`${state.role.role_id}`,
-				);
-				localStorage.setItem("role", `${state.role.role}`);
-				localStorage.setItem(
-					"profile_id",
-					`${state.user_profile_id}`,
-				);
-				localStorage.setItem(
-					"profile_name",
-					`${this.user.profile.name}`,
-				);
-				if (state.user_profile_picture) {
-					localStorage.setItem(
-						"profile_picture",
-						state.user_profile_picture,
-					);
-				} else {
-					localStorage.removeItem("profile_picture");
-				}
+
+				const profileCookie: CookieRef<ProfileCookie> =
+					useCookie("user_profile", {
+						maxAge: 60 * 60 * 24 * 7, // 1 week
+						sameSite: "strict",
+						secure: true,
+					});
+
+				profileCookie.value = {
+					isAuthenticated: true,
+					user_id: this.user.user_id,
+					email: this.user.email,
+					is_email_verified: this.user.is_email_verified,
+					role_id: this.user.role.role_id,
+					role_name: this.user.role.role,
+					profile_id: this.user.profile.profile_id,
+					profile_name: this.user.profile.name,
+					profile_picture:
+						this.user.profile.profile_picture,
+				};
 			},
 
 			async restoreFromStorageandHydrateStore() {
+				const profileCookie =
+					useCookie<any>("user_profile");
+
+				if (!profileCookie.value) {
+					this.isAuthenticated = false;
+					return;
+				}
+
+				const data = profileCookie.value;
 				this.isAuthenticated =
-					localStorage.getItem("isAuthenticated") ===
-					"true";
-				this.user.user_id = localStorage.getItem("user_id");
-				this.user.email = localStorage.getItem("email");
-				this.user.profile.profile_id =
-					localStorage.getItem("profile_id");
-				this.user.profile.name =
-					localStorage.getItem("profile_name");
-				this.user.profile.profile_picture =
-					localStorage.getItem("profile_picture");
+					data.isAuthenticated ?? false;
+				this.user.user_id = data.user_id ?? null;
+				this.user.email = data.email ?? "";
 				this.user.is_email_verified =
-					localStorage.getItem("is_email_verified") ===
-					"true";
+					data.is_email_verified ?? false;
+
+				this.user.role.role_id = data.role_id ?? null;
+				this.user.role.role = data.role_name ?? "";
+
+				this.user.profile.profile_id =
+					data.profile_id ?? null;
+				this.user.profile.name = data.profile_name ?? "";
+				this.user.profile.profile_picture =
+					data.profile_picture ?? null;
+			},
+
+			async logout() {
+				this.isAuthenticated = false;
+				this.user = {
+					user_id: null,
+					email: "",
+					is_email_verified: false,
+					role: { role_id: null, role: "" },
+					profile: {
+						profile_id: null,
+						name: "",
+						profile_picture: null,
+						about: "",
+					},
+				};
+
+				const profileCookie = useCookie("user_profile");
+				profileCookie.value = null; // Deletes the cookie
 			},
 		},
 	},

@@ -47,19 +47,21 @@
 						color="neutral" />
 				</template>
 			</UColorModeButton>
-			<UDropdownMenu
-				:items="items"
-				:content="{ align: 'end', side: 'bottom' }">
-				<UButton
-					:avatar="{ src: `${avatarUrl}` }"
-					:loading="!store.isAuthenticated"
-					size="md"
-					color="info"
-					variant="ghost"
-					:ui="{
-						base: 'hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
-					}" />
-			</UDropdownMenu>
+			<ClientOnly fallback="loading...">
+				<UDropdownMenu
+					:items="items"
+					:content="{ align: 'end', side: 'bottom' }">
+					<UButton
+						:avatar="{ src: `${avatarUrl}` }"
+						:loading="!store.isAuthenticated"
+						size="md"
+						color="info"
+						variant="ghost"
+						:ui="{
+							base: 'hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
+						}" />
+				</UDropdownMenu>
+			</ClientOnly>
 		</template>
 
 		<template v-else #right>
@@ -219,17 +221,7 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 
 onMounted(() => {
 	if (!store.$state.isAuthenticated) {
-		store.isAuthenticated =
-			localStorage.getItem("isAuthenticated") === "true";
-		store.user.profile.profile_id =
-			localStorage.getItem("profile_id");
-		store.user.profile.name =
-			localStorage.getItem("profile_name");
-		store.user.profile.profile_picture =
-			localStorage.getItem("profile_picture");
-		store.user.is_email_verified = Boolean(
-			localStorage.getItem("is_email_verified"),
-		);
+		store.restoreFromStorageandHydrateStore();
 	} else {
 		console.log("store not authenticated");
 	}

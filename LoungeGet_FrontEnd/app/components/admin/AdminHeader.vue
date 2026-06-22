@@ -116,7 +116,7 @@
 					color="info"
 					variant="ghost" />
 			</UChip>
-
+			<ClientOnly fallback="loading...">
 			<UDropdownMenu
 				size="xl"
 				:items="items"
@@ -131,6 +131,7 @@
 					variant="ghost"
 					:ui="{ base: 'cursor-pointer' }" />
 			</UDropdownMenu>
+			</ClientOnly>
 		</div>
 
 		<span

@@ -1,10 +1,11 @@
 # Create your views here.
 from rest_framework.decorators import api_view, permission_classes
-from django.contrib.auth import aauthenticate
+from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from rest_framework.permissions import AllowAny
 from django.contrib.auth import get_user_model
 from rest_framework.response import Response
+from rest_framework.serializers import ValidationError
 from rest_framework import status
 from .serializers import (
     UserSerializer,
@@ -24,6 +25,7 @@ User = get_user_model()
 def RegisterUser(request):
     serializer = UserSerializer(data=request.data)
     if serializer.is_valid():
+        print("validated serializer data: ", serializer.validated_data)
         try:
             validate_password(serializer.validated_data["password"])
         except ValidationError as e:

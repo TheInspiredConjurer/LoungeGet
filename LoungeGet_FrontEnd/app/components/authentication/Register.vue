@@ -347,14 +347,28 @@
 </template>
 
 <script setup lang="ts">
-const { $api } = useNuxtApp();
+const { request, pending, error } = useClientSideFetch();
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
 const showConfirmPassword: Ref<boolean> = ref(false);
+const toast = useToast();
 
-console.log($api);
-console.log(useRuntimeConfig().public.apiBase);
+interface RegistrationResponse {
+	message: string;
+	data: {
+		first_name: string;
+		middle_name: string | null;
+		last_name: string;
+		user_profile_picture: string | null;
+		user_profile_id: string;
+		user: {
+			user_id: string;
+			email: string;
+			is_email_verified: boolean;
+		};
+	};
+}
 
 const UserRegisterSchema = z
 	.object({
@@ -379,7 +393,7 @@ const UserRegisterSchema = z
 	.refine(
 		(data) => data.password === data.confirmPassword,
 		{
-			message: "Passwords do not match",
+			message: "Passwords do not match",	
 			path: ["confirmPassword"],
 		},
 	);
@@ -406,32 +420,36 @@ const benefits: string[] = [
 async function handleRegistration(
 	event: FormSubmitEvent<UserRegisterSchema>,
 ) {
-	console.log(UserFormData);
-	const { data, error }: any = await $api(
-		"accounts/register/",
-		{
-			method: "POST",
-			body: JSON.stringify(UserFormData.value),
-		},
-	);
-	if (error) {
-		useToast().add({
-			title: `Registration Failed!`,
-			description: `${error.data}`,
-			color: "error",
-			id: "registration-error",
-		});
-	} else {
-		console.log(data);
-		useToast().add({
+	try {
+		console.log(UserFormData);
+		const responseData =
+			await request<RegistrationResponse>(
+				"/accounts/register/",
+				{ method: "POST", body: UserFormData.value },
+			);
+
+		console.log(responseData);
+
+		toast.add({
 			title:
 				"Registration Successful! Redirecting in 5 seconds...",
 			icon: "material-symbols:check-circle",
 			color: "success",
 		});
+
 		setTimeout(() => {
 			navigateTo("/login");
 		}, 5000);
+	} catch (e) {
+		console.log(e);
+		if (error) {
+			toast.add({
+				title: `Registration Failed!`,
+				description: `${error.value.data.message[0] || "Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		}
 	}
 }
 </script>
