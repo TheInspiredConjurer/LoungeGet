@@ -115,7 +115,7 @@
 							</h3>
 
 							<p class="text-slate-600">
-								{{store.user.profile.about}}
+								{{store.user.profile.about || "Wow, so Empty..."}}
 							</p>
 						</div>
 						<div class="space-y-6">

@@ -259,28 +259,14 @@
 </template>
 
 <script setup lang="ts">
-import type { FormSubmitEvent } from "@nuxt/ui";
+import type {FormSubmitEvent} from "@nuxt/ui";
+import type { LoginResponse } from "@/types/main";
 import * as z from "zod";
 const toast = useToast();
 const { request, pending, error } = useClientSideFetch();
 const store = useLoungeGetAppStore();
 const LoginButtonDisabled: Ref<boolean> = ref(false);
 
-interface LoginResponse {
-	message: string;
-	data: {
-		first_name: string;
-		middle_name: string | null;
-		last_name: string;
-		user_profile_picture: string | null;
-		user_profile_id: string;
-		user: {
-			user_id: string;
-			email: string;
-			is_email_verified: boolean;
-		};
-	};
-}
 
 const UserLoginSchema = z.object({
 	email: z.email("Please enter a valid email address"),

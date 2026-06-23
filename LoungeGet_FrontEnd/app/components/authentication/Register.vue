@@ -353,22 +353,7 @@ import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
 const showConfirmPassword: Ref<boolean> = ref(false);
 const toast = useToast();
-
-interface RegistrationResponse {
-	message: string;
-	data: {
-		first_name: string;
-		middle_name: string | null;
-		last_name: string;
-		user_profile_picture: string | null;
-		user_profile_id: string;
-		user: {
-			user_id: string;
-			email: string;
-			is_email_verified: boolean;
-		};
-	};
-}
+import type { RegistrationResponse } from "@/types/main";
 
 const UserRegisterSchema = z
 	.object({
@@ -421,15 +406,11 @@ async function handleRegistration(
 	event: FormSubmitEvent<UserRegisterSchema>,
 ) {
 	try {
-		console.log(UserFormData);
 		const responseData =
 			await request<RegistrationResponse>(
 				"/accounts/register/",
 				{ method: "POST", body: UserFormData.value },
 			);
-
-		console.log(responseData);
-
 		toast.add({
 			title:
 				"Registration Successful! Redirecting in 5 seconds...",
@@ -442,10 +423,11 @@ async function handleRegistration(
 		}, 5000);
 	} catch (e) {
 		console.log(e);
+		console.log(error);
 		if (error) {
 			toast.add({
 				title: `Registration Failed!`,
-				description: `${error.value.data.message[0] || "Unknown error"}`,
+				description: `${error?.value.data.email[0] || "Unknown error"}`,
 				color: "error",
 				duration: 5000,
 			});
