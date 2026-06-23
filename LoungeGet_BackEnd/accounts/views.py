@@ -98,8 +98,9 @@ def AuthenticateAdmin(request):
 @api_view(["POST"])
 def LogOut(request):
     response = Response()
-    response.data = {"message": "logged Out Successfully"}
-    response.status_code = status.HTTP_303_SEE_OTHER
     response.delete_cookie("access_token")
     response.delete_cookie("refresh_token")
+    response.delete_cookie("user_profile")
+    response.data = {"message": "logged Out Successfully"}
+    response.status_code = status.HTTP_303_SEE_OTHER
     return response
