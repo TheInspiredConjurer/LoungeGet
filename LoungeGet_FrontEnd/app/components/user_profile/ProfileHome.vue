@@ -22,9 +22,13 @@
 								</h1>
 
 								<h2
-									class="mt-3 inline-flex rounded-full px-4 py-1 text-xl font-bold uppercase select-none cursor-default "
-									:class="[store.user.role.role === 'USER' ? 'bg-blue-700 text-rose-100' : 'bg-red-700 text-rose-50']">
-									{{ store.user.role.role }} 
+									class="mt-3 inline-flex rounded-full px-4 py-1 text-xl font-bold uppercase select-none cursor-default"
+									:class="[
+										store.user.role.role === 'USER'
+											? 'bg-blue-700 text-rose-100'
+											: 'bg-red-700 text-rose-50',
+									]">
+									{{ store.user.role.role }}
 								</h2>
 
 								<div class="mt-6">
@@ -115,7 +119,10 @@
 							</h3>
 
 							<p class="text-slate-600">
-								{{store.user.profile.about || "Wow, so Empty..."}}
+								{{
+									store.user.profile.about ||
+									"Wow, so Empty..."
+								}}
 							</p>
 						</div>
 						<div class="space-y-6">
@@ -212,20 +219,20 @@
 </template>
 
 <script setup lang="ts">
-const store=useLoungeGetAppStore();
-type User={
-			isAuthenticated: Boolean,
-			user: {
-				user_id: string,
-				email: string,
-				is_email_verified: boolean,
-				profile: {
-					profile_id: string,
-					profile_picture: string,
-					name: string,
-				},
-			},
+const store = useLoungeGetAppStore();
+type User = {
+	isAuthenticated: Boolean;
+	user: {
+		user_id: string;
+		email: string;
+		is_email_verified: boolean;
+		profile: {
+			profile_id: string;
+			profile_picture: string;
+			name: string;
 		};
+	};
+};
 
 const stats: { value: number; label: string }[] = [
 	{ value: 5, label: "Blogs" },
@@ -322,7 +329,6 @@ const premiumAccess: {
 	member_id: "PL-28471",
 	expiry: "25 December 2026",
 };
-
 
 const profilePicture = computed(() => {
 	const picture = store.user.profile.profile_picture;

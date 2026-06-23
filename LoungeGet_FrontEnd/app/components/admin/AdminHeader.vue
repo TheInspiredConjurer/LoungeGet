@@ -54,7 +54,7 @@
 				leave-from-class="opacity-100 max-w-72"
 				leave-to-class="opacity-0 max-w-0">
 				<div v-if="isSearchOpen" class="overflow-hidden">
-					<input
+					<UInput
 						ref="searchInput"
 						v-model="searchQuery"
 						type="text"

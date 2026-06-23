@@ -48,7 +48,7 @@
 				</template>
 			</UColorModeButton>
 			<ClientOnly fallback="loading...">
-				<UDropdownMenu
+				<LazyUDropdownMenu
 					:items="items"
 					:content="{ align: 'end', side: 'bottom' }">
 					<UButton
@@ -60,7 +60,7 @@
 						:ui="{
 							base: 'hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
 						}" />
-				</UDropdownMenu>
+				</LazyUDropdownMenu>
 			</ClientOnly>
 		</template>
 

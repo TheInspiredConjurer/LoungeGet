@@ -18,51 +18,93 @@
 						class="space-y-6">
 						<div
 							class="relative flex flex-col justify-center items-center gap-x-6 pb-6 border-b border-gray-200 dark:border-gray-800">
-							<input
-								type="file"
-								accept="*.jpg, *.png, *.gif, image/*"
-								id="custom-file-input"
-								class="opacity-0 absolute size-24 -top-2 -z-1"
-								ref="profilePictureInput"
-								@change="previewProfilePicture" />
-
-							<NuxtImg
-								:src="profilePicture"
-								alt="Avatar preview"
-								class="size-24 flex-none rounded-full object-cover bg-gray-100" />
 							<div
 								class="text-center mt-2"
-								:class="[
+								:class="
 									store.user.profile.profile_picture
 										? 'flex justify-center items-center gap-2'
-										: '',
-								]">
+										: ''
+								">
 								<div class="flex flex-col items-center">
-									<label
-										for="custom-file-input"
-										class="rounded-md bg-white dark:bg-gray-800 px-3 py-2 text-sm font-semibold shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-										Change picture
-									</label>
-									<p
-										class="mt-2 text-xs leading-5 text-gray-400">
-										JPG, GIF or PNG. Max 2MB.
-									</p>
+									<UFileUpload
+										v-model="selectedFile"
+										accept="image/*"
+										v-slot="{ open, removeFile }">
+										<div
+											class="flex flex-col items-center gap-3">
+											<UAvatar
+												:src="previewUrl"
+												icon="i-lucide-image"
+												:ui="{
+													image: 'size-40',
+													root: 'size-40',
+													icon: 'size-10',
+												}" />
+
+											<div
+												class="flex flex-col items-center gap-2">
+												<UButton
+													:label="
+														previewUrl
+															? 'Change image'
+															: 'Upload image'
+													"
+													variant="outline"
+													color="info"
+													@click="open()" />
+
+												<UButton
+													v-if="selectedFile"
+													label="Cancel"
+													color="neutral"
+													variant="soft"
+													@click="removeFile()" />
+
+												<UButton
+													v-if="
+														store.user.profile
+															.profile_picture
+													"
+													label="Remove"
+													color="error"
+													variant="ghost"
+													@click="removeProfilePicture" />
+											</div>
+
+											<p class="text-xs text-muted">
+												JPG, GIF or PNG. Max 2MB.
+											</p>
+										</div>
+									</UFileUpload>
 								</div>
-								<div
+
+								<!-- <div
 									v-if="store.user.profile.profile_picture"
 									class="flex flex-col items-center">
 									<UButton
 										label="Remove Picture"
 										color="error"
-										@click="RemoveProfilePicture" />
+										@click="removeProfilePicture" />
+
 									<p
 										class="mt-2 text-xs leading-5 text-gray-400">
 										Remove Profile Picture
 									</p>
-								</div>
+								</div> -->
 							</div>
 						</div>
 
+						<div
+							class="border-b border-gray-200 dark:border-gray-800 pb-10">
+							<label class="block text-sm font-medium mb-2"
+								>Email address</label
+							>
+							<UInput
+								v-model="profileData.email"
+								type="email"
+								disabled
+								class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+						</div>
 						<div
 							class="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-6">
 							<div class="sm:col-span-3">
@@ -94,17 +136,6 @@
 								<input
 									v-model="profileData.lastName"
 									type="text"
-									class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-							</div>
-
-							<div class="sm:col-span-4">
-								<label
-									class="block text-sm font-medium mb-2"
-									>Email address</label
-								>
-								<input
-									v-model="profileData.email"
-									type="email"
 									class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
 							</div>
 
@@ -142,10 +173,9 @@
 </template>
 
 <script setup lang="ts">
-import ContentAndBlogPerformance from '../admin/ContentAndBlogPerformance.vue';
-
 const store = useLoungeGetAppStore();
-
+const selectedFile = ref<File | null>(null);
+const previewUrl = ref<string | undefined>();
 const profileData = ref({
 	firstName: "Jane",
 	middleName: "",
@@ -179,24 +209,30 @@ const profilePicture = computed(() => {
 
 const fileInput = useTemplateRef("profilePictureInput");
 
-const previewProfilePicture = (e: Event) => {
-	const file = fileInput.value!.files?.[0];
-	if (file !== null) {
-		store.user.profile.profile_picture =
-			URL.createObjectURL(file as Blob);
-	} else {
-		return;
-	}
-};
+watch(
+	selectedFile,
+	(file) => {
+		if (previewUrl.value?.startsWith("blob:")) {
+			URL.revokeObjectURL(previewUrl.value);
+		}
 
-const RemoveProfilePicture = (e: Event) => {
-	const imageUrl = store.user.profile.profile_picture;
-	if (imageUrl) {
-		URL.revokeObjectURL(imageUrl);
-		store.user.profile.profile_picture = null;
-	} else {
-		return;
+		if (file) {
+			previewUrl.value = URL.createObjectURL(file);
+		} else {
+			previewUrl.value =
+				store.user.profile.profile_picture ?? undefined;
+		}
+	},
+	{ immediate: true },
+);
+
+const removeProfilePicture = () => {
+	if (previewUrl.value?.startsWith("blob:")) {
+		URL.revokeObjectURL(previewUrl.value);
 	}
+
+	selectedFile.value = null;
+	store.user.profile.profile_picture = null;
 };
 </script>
 
