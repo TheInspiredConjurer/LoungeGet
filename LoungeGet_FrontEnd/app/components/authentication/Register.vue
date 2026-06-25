@@ -331,7 +331,7 @@
 								'text-md sm:text-xl dark:text-gray-300 group-hover:font-semibold group-focus:font-semibold transition-all duration-50 ease-in-out',
 						}" />
 				</div>
-first
+				first
 				<!-- {/* Login Link */} -->
 				<p class="text-center mt-8 text-muted-foreground">
 					Already have an account ?
@@ -353,7 +353,7 @@ import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
 const showConfirmPassword: Ref<boolean> = ref(false);
 const toast = useToast();
-import type { RegistrationResponse } from "@/types/main";
+import type { RegistrationResponse } from "~/types/types";
 
 const UserRegisterSchema = z
 	.object({
@@ -378,7 +378,7 @@ const UserRegisterSchema = z
 	.refine(
 		(data) => data.password === data.confirmPassword,
 		{
-			message: "Passwords do not match",	
+			message: "Passwords do not match",
 			path: ["confirmPassword"],
 		},
 	);

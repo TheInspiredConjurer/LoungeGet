@@ -5,14 +5,16 @@ interface State {
 	isAuthenticated: boolean;
 	user: {
 		user_id: null | string;
-		email?: null | string;
-		is_email_verified?: null | boolean;
+		email: null | string;
+		is_email_verified: null | boolean;
 		role: { role_id: null | number; role: null | string };
 		profile: {
-			profile_id?: null | string;
-			profile_picture?: null | string;
-			name?: null | string;
-			about?: null | string;
+			profile_id: null | string;
+			profile_picture: null | string;
+			first_name: null | string;
+			middle_name: null | string;
+			last_name: null | string;
+			about: null | string;
 		};
 	};
 }
@@ -20,12 +22,15 @@ interface State {
 interface ProfileCookie {
 	isAuthenticated: boolean;
 	user_id: null | string;
-	email?: null | string;
+	email: null | string;
 	is_email_verified?: null | boolean;
 	role_id: number | null;
 	role_name: null | string;
 	profile_id?: null | string;
 	profile_picture?: null | string;
+	first_name?: null | string;
+	middle_name?: null | string;
+	last_name?: null | string;
 	profile_name?: null | string;
 	profile_about?: null | string;
 }
@@ -44,7 +49,9 @@ export const useLoungeGetAppStore = defineStore(
 					profile: {
 						profile_id: null,
 						profile_picture: null,
-						name: null,
+						first_name: null,
+						middle_name: null,
+						last_name: null,
 						about: null,
 					},
 				},
@@ -67,8 +74,13 @@ export const useLoungeGetAppStore = defineStore(
 					state.user_profile_id;
 				this.user.profile.profile_picture =
 					state.user_profile_picture || null;
-				this.user.profile.name =
-					`${state.first_name} ${state.middle_name ? state.middle_name + " " : ""}${state.last_name}`.trim();
+				this.user.profile.first_name =
+					state.first_name.trim();
+				this.user.profile.middle_name = (
+					state.middle_name ? state.middle_name + " " : ""
+				).trim();
+				this.user.profile.last_name =
+					state.last_name.trim();
 				this.user.profile.about = state.about;
 
 				const profileCookie: CookieRef<ProfileCookie> =
@@ -86,7 +98,13 @@ export const useLoungeGetAppStore = defineStore(
 					role_id: this.user.role.role_id,
 					role_name: this.user.role.role,
 					profile_id: this.user.profile.profile_id,
-					profile_name: this.user.profile.name,
+					first_name: this.user.profile.first_name,
+					middle_name: this.user.profile.middle_name,
+					last_name: this.user.profile.last_name,
+					profile_name:
+						this.user.profile.first_name +
+						this.user.profile.middle_name +
+						this.user.profile.last_name,
 					profile_picture:
 						this.user.profile.profile_picture,
 				};
@@ -114,7 +132,8 @@ export const useLoungeGetAppStore = defineStore(
 
 				this.user.profile.profile_id =
 					data.profile_id ?? null;
-				this.user.profile.name = data.profile_name ?? "";
+				this.user.profile.first_name =
+					data.profile_name ?? "";
 				this.user.profile.profile_picture =
 					data.profile_picture ?? null;
 			},
@@ -128,7 +147,9 @@ export const useLoungeGetAppStore = defineStore(
 					role: { role_id: null, role: "" },
 					profile: {
 						profile_id: null,
-						name: "",
+						first_name: "",
+						middle_name: "",
+						last_name: "",
 						profile_picture: null,
 						about: "",
 					},

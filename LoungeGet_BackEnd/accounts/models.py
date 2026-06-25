@@ -96,10 +96,10 @@ class Profile(models.Model):
         max_length=255, verbose_name="First Name", null=True, blank=True
     )
     middle_name = models.CharField(
-        max_length=255, verbose_name="First Name", null=True, blank=True
+        max_length=255, verbose_name="Middle Name", null=True, blank=True
     )
     last_name = models.CharField(
-        max_length=255, verbose_name="First Name", null=True, blank=True
+        max_length=255, verbose_name="Last Name", null=True, blank=True
     )
     user_profile_picture = models.ImageField(
         upload_to="profile_pictures/",

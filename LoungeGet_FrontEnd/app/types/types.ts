@@ -53,3 +53,23 @@ export type CookieUser = {
 	profile_picture: string;
 	name: string;
 };
+
+export type ProfileEdit = {
+	user: {
+		user_id: null | string;
+		email: null | string;
+		is_email_verified: null | boolean;
+		role: {
+			role_id: null | number;
+			role: null | string;
+		};
+		profile: {
+			profile_id: null | string;
+			profile_picture: null | string;
+			first_name: null | string;
+			middle_name: null | string;
+			last_name: null | string;
+			about: null | string;
+		};
+	};
+};
