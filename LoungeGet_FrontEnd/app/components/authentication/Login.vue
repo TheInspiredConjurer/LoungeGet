@@ -334,9 +334,10 @@ const UserLoginFormSubmit = async (
 			"/accounts/login-user/",
 			{ method: "POST", body: userState.value },
 		);
-		store.persistToStorageandHydrateStore(
-			responseData.data,
-		);
+		store.persistToStorageandHydrateStore({
+			...responseData.data,
+			access: responseData.access,
+		});
 		toast.add({
 			title:
 				"Login Successful! Redirecting you in 5 seconds...",
@@ -350,13 +351,13 @@ const UserLoginFormSubmit = async (
 				`/profile/${responseData?.data.user_profile_id}`,
 			);
 		}, 5000);
-	} catch (e) {
+	} catch (e: any) {
 		console.log(e);
 		if (error) {
 			LoginButtonDisabled.value = false;
 			toast.add({
 				title: `Login Failed!`,
-				description: `${error.value.data.message[0] || "Unknown error"}`,
+				description: `${error.value?.data.message[0] || "Unknown error"}`,
 				color: "error",
 				duration: 5000,
 			});

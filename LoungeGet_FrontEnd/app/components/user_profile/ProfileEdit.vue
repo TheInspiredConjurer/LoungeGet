@@ -6,7 +6,10 @@
 				<div>
 					<h2
 						class="text-center text-4xl font-semibold mb-6">
-						Edit Public Profile
+						Edit Public Profile -
+						{{ profileState.first_name }}
+						{{ profileState.middle_name ?? "" }}
+						{{ profileState.last_name ?? "" }}
 					</h2>
 					<UBadge
 						:label="store.user.role.role!"
@@ -17,13 +20,16 @@
 						@submit="handleProfileEdit"
 						:schema="ProfileEditSchema"
 						:state="profileState"
+						ref="profileEditForm"
 						class="space-y-6">
 						<div
 							class="relative flex flex-col justify-center items-center gap-x-6 pb-6 border-b border-gray-200 dark:border-gray-800">
 							<div class="flex flex-col mt-2 items-center">
 								<UFormField name="profilePicture">
 									<UFileUpload
-										v-model="selectedFile"
+										v-model="
+											profileState.actual_profile_picture
+										"
 										accept="image/*"
 										v-slot="{ open, removeFile }">
 										<div
@@ -117,11 +123,11 @@
 									label="Last Name"
 									name="last_name"
 									class="block text-sm font-medium mb-2">
-								<input
-									v-model="profileState.last_name"
-									type="text"
-									class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-									</UFormField>
+									<input
+										v-model="profileState.last_name"
+										type="text"
+										class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+								</UFormField>
 							</div>
 
 							<div class="sm:col-span-6">
@@ -139,16 +145,19 @@
 
 						<div
 							class="flex items-center justify-end gap-x-4 pt-6 border-t border-gray-200 dark:border-gray-800">
-							<button
+							<UButton
+								color="neutral"
+								variant="subtle"
 								type="button"
-								class="text-sm font-semibold leading-6 text-gray-600 dark:text-gray-400 hover:text-gray-900">
+								@click="profileEditFormRef?.clear()"
+								class="text-sm font-semibold leading-6 text-gray-600 dark:text-gray-400 hover:text-gray-900 cursor-pointer">
 								Cancel
-							</button>
-							<button
+							</UButton>
+							<UButton
 								type="submit"
-								class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+								class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer">
 								Save Changes
-							</button>
+							</UButton>
 						</div>
 					</UForm>
 				</div>
@@ -158,34 +167,23 @@
 </template>
 
 <script setup lang="ts">
-import type { ProfileEdit } from "~/types/types";
 import * as z from "zod";
-
+const { $apiFetch } = useNuxtApp();
+import type { FormSubmitEvent } from "@nuxt/ui";
+import ProfileEditModalClient from "./ProfileEditModal.client.vue";
+const toast = useToast();
 const ProfileEditSchema = z.object({
-	first_name: z
-		.string()
-		.trim()
-		.min(3, "First Name must be at least 3 characters")
-		.max(100),
-
+	first_name: z.string().trim().min(2).max(255),
 	middle_name: z
 		.string()
 		.trim()
-		.max(100)
+		.max(255)
 		.optional()
 		.or(z.literal("")),
-
-	last_name: z
-		.string()
-		.trim()
-		.min(1, "Last Name is required")
-		.max(100),
-
-	about: z.string().max(1000).optional().or(z.literal("")),
-
-	profile_picture: z.string().nullable().optional(),
+	last_name: z.string().trim().min(2).max(255),
+	about: z.string().optional().or(z.literal("")),
+	actual_profile_picture: z.file().nullable().optional(),
 });
-
 type ProfileEditSchema = z.output<typeof ProfileEditSchema>;
 
 const store = useLoungeGetAppStore();
@@ -197,29 +195,24 @@ const profileState = ref<ProfileEditSchema>({
 	middle_name: "",
 	last_name: "",
 	about: "",
-	profile_picture: null,
+	actual_profile_picture: undefined,
 });
 
-const handleProfileEdit = () => {
-	console.log("Saving profile data:", profileState.value);
-};
+const modal = useOverlay().create(ProfileEditModalClient);
+
 const profilePicture = computed(() => {
-	// Highest priority: newly selected file
-	if (previewUrl.value) {
-		return previewUrl.value;
+	if (profileState.value.actual_profile_picture) {
+		return URL.createObjectURL(
+			profileState.value.actual_profile_picture,
+		);
 	}
 
-	// Second priority: saved profile picture
-	const storedPicture = store.user.profile.profile_picture;
-
-	if (storedPicture) {
-		return storedPicture;
-	}
-
-	// Fallback
-	return useColorMode().value === "dark"
-		? "/default-user-profile-dark.png"
-		: "/default-user-profile.png";
+	return (
+		store.user.profile.profile_picture ??
+		(useColorMode().value === "dark"
+			? "/default-user-profile-dark.png"
+			: "/default-user-profile.png")
+	);
 });
 
 watch(
@@ -229,11 +222,11 @@ watch(
 			URL.revokeObjectURL(previewUrl.value);
 		}
 
-		if (file) {
-			previewUrl.value = URL.createObjectURL(file);
-		} else {
-			previewUrl.value = undefined;
-		}
+		previewUrl.value = file
+			? URL.createObjectURL(file)
+			: undefined;
+
+		profileState.value.actual_profile_picture = file;
 	},
 	{ immediate: true },
 );
@@ -247,19 +240,81 @@ const removeProfilePicture = () => {
 	previewUrl.value = undefined;
 
 	store.user.profile.profile_picture = null;
-	profileState.value.profile_picture = null;
+	profileState.value.actual_profile_picture = null;
 };
 
-onMounted(() => {
+onMounted(async () => {
 	profileState.value = {
 		first_name: store.user.profile.first_name ?? "",
 		middle_name: store.user.profile.middle_name ?? "",
 		last_name: store.user.profile.last_name ?? "",
 		about: store.user.profile.about ?? "",
-		profile_picture:
-			store.user.profile.profile_picture ?? null,
+		actual_profile_picture: null,
 	};
 });
+
+const profileEditFormRef = useTemplateRef(
+	"profileEditForm",
+);
+
+const handleProfileEdit = async (
+	event: FormSubmitEvent<ProfileEditSchema>,
+) => {
+	const formData = new FormData();
+
+	formData.append(
+		"first_name",
+		profileState.value.first_name,
+	);
+
+	if (profileState.value.middle_name?.trim()) {
+		formData.append(
+			"middle_name",
+			profileState.value.middle_name,
+		);
+	}
+	formData.append(
+		"last_name",
+		profileState.value.last_name,
+	);
+	formData.append("role", "USER");
+
+	if (profileState.value.about?.trim()) {
+		formData.append("about", profileState.value.about);
+	}
+
+	if (profileState.value.actual_profile_picture) {
+		formData.append(
+			"actual_profile_picture",
+			profileState.value.actual_profile_picture,
+		);
+	}
+	modal.open();
+	try {
+		const data = await $apiFetch(
+			`/accounts/profile/${store.user.profile.profile_id}/edit/`,
+			{ method: "PATCH", body: formData },
+		);
+
+		console.log(data);
+		modal.close();
+		store.persistToStorageandHydrateStore(data);
+		toast.add({
+			title: `Success!`,
+			description: `Profile updated successfully`,
+			color: "success",
+			duration: 5000,
+		});
+	} catch (error: any) {
+		modal.close();
+		toast.add({
+			title: `Update Failed!`,
+			description: `${error?.data?.message || "Unknown error"}`,
+			color: "error",
+			duration: 5000,
+		});
+	}
+};
 </script>
 
 <style scoped></style>

@@ -13,6 +13,7 @@ class UserSerializer(ModelSerializer):
     class Meta:
         model = User
         fields="__all__"
+        read_only_fields = ["id", "created_at", "updated_at"]
 
 
 class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -44,7 +45,15 @@ class RoleSerializer(ModelSerializer):
 class ProfileSerializer(ModelSerializer):
     role = RoleSerializer()
     user = UserSerializer()
+    write_only_fields = ["password", "role_id","code"]
 
     class Meta:
         model = Profile
         fields = "__all__"
+
+    # def update(self, instance, validated_data):
+    #     print("self: ", self.__dict__)
+    #     print("Inside update method of Profile Serializer")
+    #     print("instance: ", instance)
+    #     print("validated_data: ", validated_data)
+    #     return instance

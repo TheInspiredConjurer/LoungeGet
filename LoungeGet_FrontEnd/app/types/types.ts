@@ -1,5 +1,6 @@
 export interface LoginResponse {
 	message: string;
+	access: string;
 	data: {
 		first_name: string;
 		middle_name: string | null;

@@ -154,32 +154,34 @@ const items = computed<DropdownMenuItem[][]>(() => [
 				const result = await overlay.result;
 				if (result) {
 					try {
-						const responseData = await request<null>(
-							"/accounts/logout/",
-							{ method: "POST" },
-						);
+						await $fetch("/accounts/logout/", {
+							baseURL: useRuntimeConfig().public.apiBase,
+							method: "POST",
+							credentials: "include",
+						});
+
 						localStorage.clear();
 						store.$reset();
+
 						useToast().add({
 							title:
 								"Successfully Logged Out! Redirecting...",
 							icon: "material-symbols:check-circle",
 							color: "success",
-							duration: 5000,
+							duration: 1000,
 						});
 
 						setTimeout(() => {
-							navigateTo(`/`);
-						}, 5000);
+							navigateTo(`/`, {replace: true});
+						}, 1100);
 					} catch (e) {
-						console.log(error);
+						console.log(e);
 						useToast().add({
 							title: `Logout Failed!`,
 							color: "error",
 							duration: 5000,
 						});
 					}
-				} else {
 				}
 			},
 		},
@@ -223,6 +225,7 @@ onMounted(() => {
 	if (!store.$state.isAuthenticated) {
 		store.restoreFromStorageandHydrateStore();
 	} else {
+		store.$reset();
 		console.log("store not authenticated");
 	}
 });

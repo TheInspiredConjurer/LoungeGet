@@ -18,7 +18,7 @@
 							<div class="pt-80 text-center">
 								<h1
 									class="text-5xl font-bold cursor-default text-foreground dark:text-gray-700">
-									{{ store.user.profile.name }}
+									{{ getFullName }}
 								</h1>
 
 								<h2
@@ -344,6 +344,14 @@ const profilePicture = computed(() => {
 	return useColorMode().value === "dark"
 		? "/default-user-profile-dark.png"
 		: "/default-user-profile.png";
+});
+
+const getFullName: ComputedRef<string> = computed(() => {
+	return `${store.user.profile.first_name} ${store.user.profile.middle_name ?? ""} ${store.user.profile.last_name ?? ""}`;
+});
+
+onMounted(async () => {
+	await store.restoreFromStorageandHydrateStore();
 });
 </script>
 

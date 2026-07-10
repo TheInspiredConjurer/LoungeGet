@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import type { CookieRef } from "#app";
 
 interface State {
+	access: null|string;
 	isAuthenticated: boolean;
 	user: {
 		user_id: null | string;
@@ -40,6 +41,7 @@ export const useLoungeGetAppStore = defineStore(
 	{
 		state: (): State => {
 			return {
+				access: null,
 				isAuthenticated: false,
 				user: {
 					user_id: null,
@@ -60,7 +62,8 @@ export const useLoungeGetAppStore = defineStore(
 
 		actions: {
 			async persistToStorageandHydrateStore(state: any) {
-				this.isAuthenticated = true;
+				this.isAuthenticated=true;
+				this.access = state.access
 
 				this.user.user_id = state.user.user_id;
 				this.user.email = state.user.email;
@@ -119,9 +122,9 @@ export const useLoungeGetAppStore = defineStore(
 					return;
 				}
 
-				const data = profileCookie.value;
+				const data=profileCookie.value;
 				this.isAuthenticated =
-					data.isAuthenticated ?? false;
+					data.isAuthenticated??false;
 				this.user.user_id = data.user_id ?? null;
 				this.user.email = data.email ?? "";
 				this.user.is_email_verified =
@@ -133,13 +136,18 @@ export const useLoungeGetAppStore = defineStore(
 				this.user.profile.profile_id =
 					data.profile_id ?? null;
 				this.user.profile.first_name =
-					data.profile_name ?? "";
+					data.first_name;
+				this.user.profile.middle_name =
+					data.middle_name;
+				this.user.profile.last_name =
+					data.last_name;
 				this.user.profile.profile_picture =
 					data.profile_picture ?? null;
 			},
 
 			async logout() {
-				this.isAuthenticated = false;
+				this.isAuthenticated=false;
+				this.access=null;
 				this.user = {
 					user_id: null,
 					email: "",
