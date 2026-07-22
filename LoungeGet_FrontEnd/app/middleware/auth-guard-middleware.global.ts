@@ -1,9 +1,14 @@
-import type { CookieUser } from "~/types/types";
-
 export default defineNuxtRouteMiddleware((to, from) => {
-	const cookie: Ref<CookieUser | null> =
-		useCookie("user_profile");
-	if (to.path === "/login" && cookie.value?.user_id) {
+
+	const store=useLoungeGetAppStore();
+
+	const hasProfile=!!store.user?.profile?.profile_id;
+	
+	if (to.path === "/login" && hasProfile) {
 		return navigateTo("/", { replace: true });
+	}
+
+	if (to.path.startsWith("/profile") && !hasProfile) {
+		return navigateTo("/login", { replace: true });
 	}
 });

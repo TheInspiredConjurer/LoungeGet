@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+const store=useLoungeGetAppStore();
 </script>
 
 <style scoped></style>

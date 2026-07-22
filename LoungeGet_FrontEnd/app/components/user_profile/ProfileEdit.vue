@@ -27,11 +27,9 @@
 							<div class="flex flex-col mt-2 items-center">
 								<UFormField name="profilePicture">
 									<UFileUpload
-										v-model="
-											profileState.actual_profile_picture
-										"
+										v-model="profileState.profile_picture"
 										accept="image/*"
-										v-slot="{ open, removeFile }">
+										v-slot="{ open }">
 										<div
 											class="flex flex-col items-center gap-3">
 											<UAvatar
@@ -61,17 +59,7 @@
 													color="error"
 													variant="soft"
 													class="cursor-pointer"
-													@click="removeFile()" />
-
-												<UButton
-													v-if="
-														store.user.profile
-															.profile_picture
-													"
-													label="Remove"
-													color="error"
-													variant="ghost"
-													@click="removeProfilePicture" />
+													@click="removeProfilePicture()" />
 											</div>
 											<p class="text-xs text-muted">
 												JPG, GIF or PNG. Max 2MB.
@@ -168,89 +156,104 @@
 
 <script setup lang="ts">
 import * as z from "zod";
-const { $apiFetch } = useNuxtApp();
+const { request, pending } = useClientSideFetch();
 import type { FormSubmitEvent } from "@nuxt/ui";
 import ProfileEditModalClient from "./ProfileEditModal.client.vue";
 const toast = useToast();
 const ProfileEditSchema = z.object({
 	first_name: z.string().trim().min(2).max(255),
-	middle_name: z
-		.string()
-		.trim()
-		.max(255)
-		.optional()
-		.or(z.literal("")),
+	middle_name: z.string().trim().max(255).optional(),
 	last_name: z.string().trim().min(2).max(255),
-	about: z.string().optional().or(z.literal("")),
-	actual_profile_picture: z.file().nullable().optional(),
+	about: z.string().optional(),
+	profile_picture: z.file().nullable().optional(),
 });
 type ProfileEditSchema = z.output<typeof ProfileEditSchema>;
 
 const store = useLoungeGetAppStore();
-const selectedFile = ref<File | null>(null);
-const previewUrl = ref<string | undefined>();
+const previewUrl = ref<string | null>();
+const isDeleted = ref<boolean>(false);
 
 const profileState = ref<ProfileEditSchema>({
 	first_name: "",
 	middle_name: "",
 	last_name: "",
 	about: "",
-	actual_profile_picture: undefined,
+	profile_picture: null as File | null,
 });
 
 const modal = useOverlay().create(ProfileEditModalClient);
 
 const profilePicture = computed(() => {
-	if (profileState.value.actual_profile_picture) {
-		return URL.createObjectURL(
-			profileState.value.actual_profile_picture,
-		);
+	if (previewUrl.value) return previewUrl.value;
+	if (isDeleted.value)
+		return useColorMode().value === "dark"
+			? "/default-user-profile-dark.png"
+			: "/default-user-profile.png";
+
+	const dbPicture = store.user?.profile?.profile_picture;
+
+	if (dbPicture) {
+		// If the DB string already starts with http:// or https://, just return it directly!
+		if (
+			dbPicture.startsWith("http://") ||
+			dbPicture.startsWith("https://")
+		) {
+			return dbPicture;
+		}
+		// Otherwise, prepend your media base safely
+		return `${useRuntimeConfig().public.mediaBase}${dbPicture}`;
 	}
 
-	return (
-		store.user.profile.profile_picture ??
-		(useColorMode().value === "dark"
-			? "/default-user-profile-dark.png"
-			: "/default-user-profile.png")
-	);
+	return useColorMode().value === "dark"
+		? "/default-user-profile-dark.png"
+		: "/default-user-profile.png";
 });
 
-watch(
-	selectedFile,
-	(file) => {
-		if (previewUrl.value?.startsWith("blob:")) {
-			URL.revokeObjectURL(previewUrl.value);
-		}
-
-		previewUrl.value = file
-			? URL.createObjectURL(file)
-			: undefined;
-
-		profileState.value.actual_profile_picture = file;
-	},
-	{ immediate: true },
-);
-
-const removeProfilePicture = () => {
-	if (previewUrl.value?.startsWith("blob:")) {
-		URL.revokeObjectURL(previewUrl.value);
-	}
-
-	selectedFile.value = null;
-	previewUrl.value = undefined;
-
-	store.user.profile.profile_picture = null;
-	profileState.value.actual_profile_picture = null;
-};
-
-onMounted(async () => {
+const populateForm = () => {
 	profileState.value = {
 		first_name: store.user.profile.first_name ?? "",
 		middle_name: store.user.profile.middle_name ?? "",
 		last_name: store.user.profile.last_name ?? "",
 		about: store.user.profile.about ?? "",
-		actual_profile_picture: null,
 	};
+};
+
+watch(
+	() => profileState.value.profile_picture,
+	(file) => {
+		// Clean up previous blob URL
+		if (previewUrl.value?.startsWith("blob:")) {
+			URL.revokeObjectURL(previewUrl.value);
+		}
+
+		if (file) {
+			previewUrl.value = URL.createObjectURL(file);
+		} else {
+			previewUrl.value = null;
+		}
+	},
+);
+
+const removeProfilePicture = () => {
+	// Clear new uploads
+	profileState.value.profile_picture = null;
+	if (previewUrl.value) {
+		URL.revokeObjectURL(previewUrl.value);
+		previewUrl.value = null;
+	}
+	// Mark existing DB image for deletion
+	isDeleted.value = true;
+};
+
+onMounted(async () => {
+	pending.value = true;
+	populateForm();
+});
+
+onBeforeUnmount(() => {
+	if (previewUrl.value?.startsWith("blob:")) {
+		URL.revokeObjectURL(previewUrl.value);
+	}
 });
 
 const profileEditFormRef = useTemplateRef(
@@ -283,22 +286,39 @@ const handleProfileEdit = async (
 		formData.append("about", profileState.value.about);
 	}
 
-	if (profileState.value.actual_profile_picture) {
+	if (profileState.value.profile_picture) {
+		// Scenario 3: User uploaded a new file
 		formData.append(
-			"actual_profile_picture",
-			profileState.value.actual_profile_picture,
+			"user_profile_picture",
+			profileState.value.profile_picture,
 		);
+	} else if (isDeleted.value) {
+		// Scenario 4: User explicitly deleted their picture (Send an empty value or special flag your backend expects)
+		formData.append("user_profile_picture", "");
 	}
 	modal.open();
 	try {
-		const data = await $apiFetch(
+		const data: any = await request(
 			`/accounts/profile/${store.user.profile.profile_id}/edit/`,
 			{ method: "PATCH", body: formData },
 		);
 
-		console.log(data);
+		store.$patch((state) => {
+			state.user.profile.profile_picture =
+				data.data.user_profile_picture;
+			state.user.profile.first_name =
+				data.data.user_first_name;
+		});
+
+		isDeleted.value = false;
+		if (previewUrl.value) {
+			URL.revokeObjectURL(previewUrl.value);
+			previewUrl.value = null;
+		}
+
+		profileState.value.profile_picture = null;
+
 		modal.close();
-		store.persistToStorageandHydrateStore(data);
 		toast.add({
 			title: `Success!`,
 			description: `Profile updated successfully`,

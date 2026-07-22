@@ -11,6 +11,7 @@ from .serializers import (
     UserSerializer,
     LoungeGetTokenObtainPairSerializer,
     ProfileSerializer,
+    ProfileUpdateSerializer,
 )
 from .models import Profile, Role
 from django.conf import settings
@@ -26,90 +27,90 @@ User = get_user_model()
 @permission_classes([AllowAny])
 def RegisterUser(request):
     serializer = UserSerializer(data=request.data)
-    if serializer.is_valid():
-        try:
-            validate_password(serializer.validated_data["password"])
-        except ValidationError as e:
-            return Response(
-                {"password": e.messages}, status=status.HTTP_400_BAD_REQUEST
-            )
-        u = User.objects.create_user(
-            email=serializer.validated_data["email"],
-            password=serializer.validated_data["password"],
-        )
-        p = Profile.objects.create(
-            user=u,
-            first_name="John",
-            last_name="Doe",
-            user_profile_picture=None,
-            about=None,
-            role=Role.objects.filter(role_id=2).first(),
-        )
-        return Response(
-            data={"message": "User Registered Successfully!"},
-            status=status.HTTP_201_CREATED,
-        )
-    else:
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    serializer.is_valid(raise_exception=True)
+    try:
+        validate_password(serializer.validated_data["password"])
+    except ValidationError as e:
+        return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
+    u = User.objects.create_user(
+        email=serializer.validated_data["email"],
+        password=serializer.validated_data["password"],
+    )
+    p = Profile.objects.create(
+        user=u,
+        first_name="John",
+        last_name="Doe",
+        user_profile_picture=None,
+        about=None,
+        role=Role.objects.filter(role_id=2).first(),
+    )
+    return Response(
+        data={"message": "User Registered Successfully!"},
+        status=status.HTTP_201_CREATED,
+    )
 
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def AuthenticateUser(request):
     serializer = LoungeGetTokenObtainPairSerializer(data=request.data)
-    if serializer.is_valid():
-        profile_data = get_object_or_404(Profile, user__email=request.data["email"])
-        profileserializer = ProfileSerializer(profile_data)
-        response = Response()
-        response.data = {
-            "message": "Login Successful",
-            "data": profileserializer.data,
-            "access": serializer.validated_data["access"],
-        }
+    serializer.is_valid(raise_exception=True)
+    profile_data = get_object_or_404(Profile, user__email=request.data["email"])
+    profile = ProfileSerializer(profile_data)
+    response = Response()
+    response.data = {
+        "message": "Login Successful",
+        "user": profile.data,
+        "access": serializer.validated_data["access"],
+    }
 
-        response.set_cookie(
-            "refresh_token",
-            serializer.validated_data["refresh"],
-            secure=not settings.DEBUG,
-            httponly=True,
-            samesite="Lax" if settings.DEBUG else "None",
-            max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
-        )
-        response.status_code = status.HTTP_200_OK
-        return response
-    else:
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    response.set_cookie(
+        "refresh_token",
+        serializer.validated_data["refresh"],
+        secure=not settings.DEBUG,
+        httponly=True,
+        samesite="Lax" if settings.DEBUG else "None",
+        max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
+    )
+    response.status_code = status.HTTP_200_OK
+    return response
 
 
 @api_view(["PATCH"])
 def EditProfileData(request, uuid):
     editProfileUser = get_object_or_404(Profile, user_profile_id=uuid)
-    serializer = ProfileSerializer(
-        instance=editProfileUser, data=request.data, partial=True
+    update_serializer = ProfileUpdateSerializer(
+        instance=editProfileUser,
+        data=request.data,
+        partial=True,
+        context={"request": request},
     )
-    if serializer.is_valid():
-        serializer.save()
-        return Response(
-            data={
-                "message": "Profile Updated Successfully!",
-                "data": serializer.data,
-            },
-            status=status.HTTP_200_OK,
-        )
-    else:
-        return Response(
-            data={
-                "message": f"Error!: {serializer.errors}",
-                "data": serializer.errors,
-            },
-            status=status.HTTP_400_BAD_REQUEST,
-        )
+    update_serializer.is_valid(raise_exception=True)
+    update_serializer.save()
+    updated_profile = ProfileSerializer(
+        editProfileUser,
+        context={"request": request},
+    )
+    return Response(
+        data={
+            "message": "Profile Updated Successfully!",
+            "data": updated_profile.data,
+        },
+        status=status.HTTP_200_OK,
+    )
 
 
 @api_view(["GET"])
 def GetProfileData(request):
-    print("Profile data API")
-    pass
+    user_profile = Profile.objects.filter(user=request.user).first()
+    profiledataserializer = ProfileSerializer(user_profile)
+    return Response(
+        data={
+            "message": "Profile Updated Successfully!",
+            "data": profiledataserializer.data,
+        },
+        status=status.HTTP_200_OK,
+    )
 
 
 @api_view(["POST"])
@@ -142,8 +143,9 @@ def TokenRefresh(request):
 
         validated_data = serializer.validated_data
         new_access_token = validated_data["access"]
-
-        response = Response({"access": new_access_token}, status=status.HTTP_200_OK)
+        user_profile = Profile.objects.get(user__email=RefreshToken(refresh_token)["email"])
+        profiledataserializer = ProfileSerializer(user_profile)
+        response = Response({"access": new_access_token, "data": profiledataserializer.data}, status=status.HTTP_200_OK)
 
     if "refresh" in validated_data:
         response.set_cookie(
@@ -157,9 +159,9 @@ def TokenRefresh(request):
 
     return response
 
+
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
-
 
 
 @api_view(["POST"])

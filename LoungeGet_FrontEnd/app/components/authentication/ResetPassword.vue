@@ -62,29 +62,30 @@
 						}"
 						block />
 				</UForm>
-        <div class="w-full text-center mt-5">
-          <NuxtLink
-            to="/login"
-            class="text-info hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-info-600 transition-all focus-visible:bg-info-100 dark:focus-visible:bg-info-500/20 dark:focus-visible:text-white duration-100 ease-in-out">
-            Back To Login
-          </NuxtLink>
-        </div>
+				<div class="w-full text-center mt-5">
+					<NuxtLink
+						to="/login"
+						class="text-info hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-info-600 transition-all focus-visible:bg-info-100 dark:focus-visible:bg-info-500/20 dark:focus-visible:text-white duration-100 ease-in-out">
+						Back To Login
+					</NuxtLink>
+				</div>
 			</div>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
-import type {FormSubmitEvent} from "@nuxt/ui";
+import type { FormSubmitEvent } from "@nuxt/ui";
 import { LazyAdminConfirmationModal } from "#components";
 import * as z from "zod";
 const toast = useToast();
 
-const modal = useOverlay().create(LazyAdminConfirmationModal)
+const modal = useOverlay().create(
+	LazyAdminConfirmationModal,
+);
 
 const ForgotPasswordSchema = z.object({
-	email: z
-		.email("Please enter a valid email address"),
+	email: z.email("Please enter a valid email address"),
 });
 
 type ForgotPasswordSchema = z.output<
@@ -97,7 +98,6 @@ async function handleForgotPassword(
 	event: FormSubmitEvent<any>,
 ) {
 	console.log(event.target);
-	
 }
 </script>
 

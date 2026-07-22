@@ -338,7 +338,7 @@ const profilePicture = computed(() => {
 		picture !== "null" &&
 		picture !== "undefined"
 	) {
-		return picture;
+		return `${useRuntimeConfig().public.mediaBase}${picture}`;
 	}
 
 	return useColorMode().value === "dark"
@@ -348,10 +348,6 @@ const profilePicture = computed(() => {
 
 const getFullName: ComputedRef<string> = computed(() => {
 	return `${store.user.profile.first_name} ${store.user.profile.middle_name ?? ""} ${store.user.profile.last_name ?? ""}`;
-});
-
-onMounted(async () => {
-	await store.restoreFromStorageandHydrateStore();
 });
 </script>
 

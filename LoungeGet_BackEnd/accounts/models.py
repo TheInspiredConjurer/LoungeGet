@@ -67,20 +67,24 @@ class User(AbstractBaseUser, PermissionsMixin):
 
 
 class Role(models.Model):
-  ROLE_CHOICES:list[tuple[str, str]] = [("ADMIN", "ADMIN"),("USER", "USER")]
+    ROLE_CHOICES:list[tuple[str, str]] = [("ADMIN", "ADMIN"),("USER", "USER")]
 
-  role_id = models.SmallIntegerField(primary_key=True, default=1, verbose_name="Role ID")
-  role = models.CharField(max_length=20, choices=ROLE_CHOICES, verbose_name="Role")
-  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
-  updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
+    role_id = models.SmallIntegerField(primary_key=True, default=1, verbose_name="Role ID")
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, verbose_name="Role")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
 
-  class Meta:
-    db_table = "role"
-    ordering = ['-created_at']
+    class Meta:
+        db_table = "role"
+        ordering = ['-created_at']
 
-  
-  def __str__(self) -> str:
-    return f"{self.role}"
+    def __str__(self) -> str:
+        return f"{self.role}"
+
+
+def profile_picture_path(instance, filename):
+    # file will be uploaded to MEDIA_ROOT / user_<id>/profile_picture/<filename>
+    return f"{instance.user.user_id}/profile_picture/{filename}"
 
 
 class Profile(models.Model):
@@ -102,7 +106,7 @@ class Profile(models.Model):
         max_length=255, verbose_name="Last Name", null=True, blank=True
     )
     user_profile_picture = models.ImageField(
-        upload_to="profile_pictures/",
+        upload_to=profile_picture_path,
         verbose_name="Profile Picture",
         null=True,
         blank=True,

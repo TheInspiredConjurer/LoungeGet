@@ -15,7 +15,6 @@ export default defineNuxtConfig({
 	app: {
 		head: {
 			htmlAttrs: { lang: "en", dir: "ltr" },
-
 			meta: [
 				{ charset: "utf-8" },
 				{
@@ -87,12 +86,14 @@ export default defineNuxtConfig({
 				"@tanstack/vue-table",
 				"chart.js",
 				"vue-chartjs",
+				"zod",
 			],
 		},
 	},
 
 	routeRules: {
 		"/admin": { redirect: "/admin/dashboard/" },
+		"/profile/**": { ssr: false },
 	},
-	runtimeConfig: { apiBase: "/api", public: {apiBase: "/api"} },
+	runtimeConfig: { public: { apiBase: "", mediaBase: "" } },
 });

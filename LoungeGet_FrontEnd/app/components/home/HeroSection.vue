@@ -35,8 +35,13 @@
 					make your travel experience unforgettable.
 				</p>
 
-				<div class="pt-4 animate-slide-up">
-					<HomeSearchBar />
+				<div class="pt-4">
+					<ClientOnly>
+						<HomeSearchBar />
+						<template #fallback>
+							<SkeletonsHomeSearchBarSkeleton />
+						</template>
+					</ClientOnly>
 				</div>
 			</div>
 
@@ -47,6 +52,7 @@
 	</div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+</script>
 
 <style scoped></style>

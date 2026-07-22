@@ -109,7 +109,9 @@
 												:aria-pressed="showPassword"
 												aria-controls="password"
 												@click="
-													showPassword = !showPassword
+													() => {
+														showPassword = !showPassword;
+													}
 												"
 												:ui="{
 													base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
@@ -230,7 +232,9 @@
 												:aria-pressed="showPassword"
 												aria-controls="password"
 												@click="
-													showPassword = !showPassword
+													() => {
+														showPassword = !showPassword;
+													}
 												"
 												:ui="{
 													base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
@@ -260,7 +264,7 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import type { LoginResponse } from "~/types/types";
+import type { LoginResponse } from "~/types/auth";
 import * as z from "zod";
 const toast = useToast();
 const { request, pending, error } = useClientSideFetch();
@@ -330,14 +334,14 @@ const UserLoginFormSubmit = async (
 ) => {
 	try {
 		LoginButtonDisabled.value = true;
+
 		const responseData = await request<LoginResponse>(
 			"/accounts/login-user/",
 			{ method: "POST", body: userState.value },
 		);
-		store.persistToStorageandHydrateStore({
-			...responseData.data,
-			access: responseData.access,
-		});
+
+		store.hydrateStoreFromResponse(responseData);
+
 		toast.add({
 			title:
 				"Login Successful! Redirecting you in 5 seconds...",
@@ -348,7 +352,7 @@ const UserLoginFormSubmit = async (
 
 		setTimeout(() => {
 			navigateTo(
-				`/profile/${responseData?.data.user_profile_id}`,
+				`/profile/${responseData.user.user_profile_id}`,
 			);
 		}, 5000);
 	} catch (e: any) {

@@ -1,4 +1,8 @@
-from rest_framework.serializers import ModelSerializer, ValidationError
+from rest_framework.serializers import (
+    ModelSerializer,
+    ValidationError,
+    SerializerMethodField,
+)
 from django.contrib.auth import get_user_model, authenticate
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
@@ -12,8 +16,11 @@ User = get_user_model()
 class UserSerializer(ModelSerializer):
     class Meta:
         model = User
-        fields="__all__"
-        read_only_fields = ["id", "created_at", "updated_at"]
+        fields = [
+            "user_id",
+            "email",
+            "is_email_verified",
+        ]
 
 
 class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -39,21 +46,38 @@ class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
 class RoleSerializer(ModelSerializer):
     class Meta:
         model = Role
-        fields = "__all__"
+        fields = [
+            "role_id",
+            "role",
+        ]
 
 
 class ProfileSerializer(ModelSerializer):
-    role = RoleSerializer()
-    user = UserSerializer()
-    write_only_fields = ["password", "role_id","code"]
+    role = RoleSerializer(read_only=True)
+    user = UserSerializer(read_only=True)
 
     class Meta:
         model = Profile
-        fields = "__all__"
+        fields = [
+            "user_profile_id",
+            "user_profile_picture",
+            "first_name",
+            "middle_name",
+            "last_name",
+            "about",
+            "role",
+            "user",
+        ]
 
-    # def update(self, instance, validated_data):
-    #     print("self: ", self.__dict__)
-    #     print("Inside update method of Profile Serializer")
-    #     print("instance: ", instance)
-    #     print("validated_data: ", validated_data)
-    #     return instance
+
+class ProfileUpdateSerializer(ModelSerializer):
+
+    class Meta:
+        model = Profile
+        fields = [
+            "first_name",
+            "middle_name",
+            "last_name",
+            "about",
+            "user_profile_picture",
+        ]

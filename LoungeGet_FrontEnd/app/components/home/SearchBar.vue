@@ -10,7 +10,8 @@
 					root: 'size-full font-medium text-muted-foreground ps-0 lg:ps-9',
 					base: 'text-xl text-black text-center lg:text-start',
 					leading: 'text-xl hidden lg:flex',
-					trailing: 'text-xl pe-0 top-20 right-1/2 translate-x-1/2 lg:top-0 lg:right-0 lg:translate-0',
+					trailing:
+						'text-xl pe-0 top-20 right-1/2 translate-x-1/2 lg:top-0 lg:right-0 lg:translate-0',
 				}">
 				<template #trailing>
 					<span class="hidden lg:flex">
@@ -19,7 +20,11 @@
 							variant="ghost"
 							icon="i-lucide-circle-x"
 							aria-label="Clear input"
-							@click="searchValue = ''"
+							@click="
+								() => {
+									searchValue = '';
+								}
+							"
 							class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 py-1"
 							v-if="searchValue?.length" />
 						<UButton
@@ -39,7 +44,11 @@
 							size="xl"
 							icon="i-lucide-circle-x"
 							aria-label="Clear input"
-							@click="searchValue = ''"
+							@click="
+								() => {
+									searchValue = '';
+								}
+							"
 							class="outline-none focus-visible:ring-0 focus-visible:ring-offset-0 py-1"
 							v-if="searchValue?.length" />
 						<UButton
