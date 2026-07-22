@@ -8,8 +8,8 @@ class Airport(models.Model):
     ("medium_airport", "Medium Airport"),
     ("large_airport", "Large Airport"),
   ]
-    airport_id = models.UUIDField(
-        primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Airport ID"
+    airport_id = models.BigAutoField(
+        primary_key=True, editable=False, verbose_name="Airport ID"
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
@@ -25,11 +25,11 @@ class Airport(models.Model):
     country = models.CharField(
         max_length=100, verbose_name="Country", null=True, blank=True
     )
-    country_code = models.CharField(max_length=8, verbose_name="Country Code")
+    country_code = models.CharField(max_length=8, verbose_name="Country Code", null=True, blank=True)
     subdivision = models.CharField(
         max_length=8, verbose_name="Subdivision", null=True, blank=True
     )
-    continent = models.CharField(max_length=15, verbose_name="Continent")
+    continent = models.CharField(max_length=15, verbose_name="Continent", null=True, blank=True)
     latitude = models.FloatField(verbose_name="Latitude")
     longitude = models.FloatField(verbose_name="Longitude")
     elevation_in_feet = models.FloatField(

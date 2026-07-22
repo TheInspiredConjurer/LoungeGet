@@ -3,28 +3,30 @@ import uuid
 # Create your models here.
 
 class Amenity(models.Model):
-  AMENITY_TYPE_CHOICES = [
+    AMENITY_TYPE_CHOICES = [
     ("COMPLIMENTARY", "Complimentary"),
     ("FREE", "Free"),
   ]
-  amenity_id = models.UUIDField(primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Amenity ID")
-  created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
-  updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
-  amenity_name = models.CharField(max_length=255, verbose_name="Amenity Name")
-  amenity_description = models.TextField(null=True, blank=True, verbose_name="Amenity Description")
-  amenity_type = models.CharField(max_length=20, choices=AMENITY_TYPE_CHOICES, verbose_name="Amenity Type")
+    amenity_id = models.BigAutoField(
+        primary_key=True, editable=False, verbose_name="Amenity ID"
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
+    amenity_name = models.CharField(max_length=255, verbose_name="Amenity Name")
+    amenity_description = models.TextField(
+        null=True, blank=True, verbose_name="Amenity Description"
+    )
+    amenity_type = models.CharField(
+        max_length=20, choices=AMENITY_TYPE_CHOICES, verbose_name="Amenity Type"
+    )
 
-  class Meta:
-    db_table = "amenity"
-    ordering = ['-created_at']
+    class Meta:
+        db_table = "amenity"
+        ordering = ['-created_at']
 
-  
-  def __str__(self) -> str:
-    return f"{self.amenity_name}"
-  
+    def __str__(self) -> str:
+        return f"{self.amenity_name}"
 
-
-  
 
 class AmenityImage(models.Model):
   amenity_image_id = models.BigAutoField(primary_key=True, editable=False, verbose_name="Amenity Image ID")

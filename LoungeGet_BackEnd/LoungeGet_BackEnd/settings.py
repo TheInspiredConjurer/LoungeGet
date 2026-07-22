@@ -58,6 +58,8 @@ INSTALLED_APPS = [
     "blogs",
     "comment",
     "audit_log",
+    "reviews",
+    "stats",
     "rest_framework_simplejwt.token_blacklist",
 ]
 
