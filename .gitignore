@@ -31,10 +31,9 @@ LoungeGet_BackEnd/lounge/__pycache__/
 LoungeGet_BackEnd/terminal/__pycache__/
 LoungeGet_BackEnd/LoungeGet_BackEnd/__pycache__/
 typings/
-LoungeGet\ FrontEnd/.nuxt/
-LoungeGet\ FrontEnd/.node_modules/
-LoungeGet\ FrontEnd/.env
+LoungeGet_FrontEnd/.nuxt/
+LoungeGet_FrontEnd/.node_modules/
+LoungeGet_FrontEnd/.env
 typings/
 .env.*
 !.env.example
-
