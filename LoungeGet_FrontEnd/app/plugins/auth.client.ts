@@ -1,6 +1,5 @@
 export default defineNuxtPlugin(async (nuxtApp) => {
 	const { request, pending, error } = useClientSideFetch();
-	console.log("Plugin Running...");
 	const store = useLoungeGetAppStore();
 
 	try {
