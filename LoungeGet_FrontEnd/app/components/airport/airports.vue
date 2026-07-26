@@ -16,6 +16,10 @@
 			<AirportRecentlyAddedAirports />
 		</section>
 
+		<section id="search_airport">
+			<AirportSearch />
+		</section>
+
 		<!-- Airport Activity Posts -->
 		<section id="airport_updates">
 			<AirportUpdates />

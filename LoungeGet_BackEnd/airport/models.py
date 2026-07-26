@@ -4,9 +4,9 @@ import uuid
 
 class Airport(models.Model):
     AIRPORT_TYPE_CHOICES = [
-    ("small_airport", "Small Airport"),
-    ("medium_airport", "Medium Airport"),
-    ("large_airport", "Large Airport"),
+    ("small_airport", "Small"),
+    ("medium_airport", "Medium"),
+    ("large_airport", "Large"),
   ]
     airport_id = models.BigAutoField(
         primary_key=True, editable=False, verbose_name="Airport ID"
