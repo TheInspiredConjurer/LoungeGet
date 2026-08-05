@@ -201,7 +201,7 @@ const authenticationStatus: ComputedRef<Boolean> = computed(
 
 onMounted(() => {});
 
-const headerLinks = computed<NavigationMenuItem[]>(() => [
+const headerLinks=computed<NavigationMenuItem[]>(() => [
 	{
 		label: "Airports",
 		icon: "material-symbols:plane-contrails",
@@ -209,7 +209,7 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 		active: route.path.startsWith("/airports"),
 	},
 	{
-		label: "Browse Lounges",
+		label: "Lounges",
 		icon: "lucide-lab:sunlounger-parasol-sun",
 		to: "/lounges",
 		active: route.path.startsWith("/lounges"),

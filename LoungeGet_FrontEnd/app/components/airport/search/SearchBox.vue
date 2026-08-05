@@ -210,7 +210,7 @@ const selectAirportType = ref(airportype.value[0]?.value);
 
 const timeZone = ref([
 	{ label: "Select Time Zone", value: null },
-	{ label: "UTC-08", value: 1 },
+	{ label: "UTC - 0", value: 1 },
 	{ label: "UTC + 1", value: 2 },
 	{ label: "UTC + 2", value: 3 },
 ]);

@@ -19,6 +19,7 @@ import datetime
 from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+from django.core.cache import cache
 
 User = get_user_model()
 
@@ -102,6 +103,7 @@ def EditProfileData(request, uuid):
 
 @api_view(["GET"])
 def GetProfileData(request):
+    print("cache: ", cache)
     user_profile = Profile.objects.filter(user=request.user).first()
     profiledataserializer = ProfileSerializer(user_profile)
     return Response(

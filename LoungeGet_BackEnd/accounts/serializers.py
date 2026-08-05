@@ -19,6 +19,7 @@ class UserSerializer(ModelSerializer):
         fields = [
             "user_id",
             "email",
+            "password",
             "is_email_verified",
         ]
 

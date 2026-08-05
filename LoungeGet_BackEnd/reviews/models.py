@@ -5,11 +5,14 @@ from airport.models import Airport
 from lounge.models import Lounge
 from amenity.models import Amenity
 from terminal.models import Terminal
-
+import uuid
 # Create your models here.
 
 
 class Review(models.Model):
+    review_id = models.UUIDField(
+        primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Review ID"
+    )
     profile = models.ForeignKey(
         Profile, on_delete=models.CASCADE, related_name="reviews"
     )
