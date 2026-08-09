@@ -1,6 +1,9 @@
+import datetime
 # Create your views here.
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.views import APIView
 from django.contrib.auth import authenticate
+from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.password_validation import validate_password
 from rest_framework.permissions import AllowAny
 from django.contrib.auth import get_user_model
@@ -16,15 +19,22 @@ from .serializers import (
 )
 from .models import PasswordResetToken, Profile, Role
 from django.conf import settings
-import datetime
+from django.utils.decorators import method_decorator
 from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.core.cache import cache
+<<<<<<< Updated upstream
 from django.core.mail import send_mail
 from django.utils import timezone
 import hashlib
 import secrets
+=======
+from django.views.decorators.cache import cache_page
+from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework.throttling import ScopedRateThrottle
+>>>>>>> Stashed changes
 
 User = get_user_model()
 
@@ -163,15 +173,15 @@ def EditProfileData(request, uuid):
         status=status.HTTP_200_OK,
     )
 
-
+@cache_page(settings.CACHE_TTL)  # Cache the response for the duration specified in settings
 @api_view(["GET"])
 def GetProfileData(request):
-    print("cache: ", cache)
+    print("View executed!")
     user_profile = Profile.objects.filter(user=request.user).first()
     profiledataserializer = ProfileSerializer(user_profile)
     return Response(
         data={
-            "message": "Profile Updated Successfully!",
+            "message": "Profile data fetched successfully",
             "data": profiledataserializer.data,
         },
         status=status.HTTP_200_OK,
@@ -208,9 +218,14 @@ def TokenRefresh(request):
 
         validated_data = serializer.validated_data
         new_access_token = validated_data["access"]
-        user_profile = Profile.objects.get(user__email=RefreshToken(refresh_token)["email"])
+        user_profile = Profile.objects.get(
+            user__email=RefreshToken(refresh_token)["email"]
+        )
         profiledataserializer = ProfileSerializer(user_profile)
-        response = Response({"access": new_access_token, "data": profiledataserializer.data}, status=status.HTTP_200_OK)
+        response = Response(
+            {"access": new_access_token, "data": profiledataserializer.data},
+            status=status.HTTP_200_OK,
+        )
 
     if "refresh" in validated_data:
         response.set_cookie(
@@ -223,11 +238,6 @@ def TokenRefresh(request):
         )
 
     return response
-
-
-from rest_framework_simplejwt.tokens import RefreshToken
-from rest_framework_simplejwt.exceptions import TokenError
-
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
@@ -245,3 +255,28 @@ def LogOut(request):
     response.delete_cookie("refresh_token")
     response.delete_cookie("user_profile")
     return response
+
+
+class PasswordResetView(APIView):
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "forgotpassword"
+
+    @method_decorator(csrf_exempt)
+    def post(self, request, *args, **kwargs):
+        email = request.data.get("email")
+
+        if not email:
+            return Response(
+                {"email": ["This field is required."]},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        user = User.objects.filter(email=email).first()
+        if user:
+            print(user)
+
+        return Response(
+            data={"message": "Password reset functionality is not implemented yet."},
+            status=status.HTTP_501_NOT_IMPLEMENTED,
+        )
