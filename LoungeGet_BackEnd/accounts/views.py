@@ -12,14 +12,19 @@ from .serializers import (
     LoungeGetTokenObtainPairSerializer,
     ProfileSerializer,
     ProfileUpdateSerializer,
+    PasswordResetRequestSerializer,
 )
-from .models import Profile, Role
+from .models import PasswordResetToken, Profile, Role
 from django.conf import settings
 import datetime
 from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.core.cache import cache
+from django.core.mail import send_mail
+from django.utils import timezone
+import hashlib
+import secrets
 
 User = get_user_model()
 
@@ -48,6 +53,64 @@ def RegisterUser(request):
     return Response(
         data={"message": "User Registered Successfully!"},
         status=status.HTTP_201_CREATED,
+    )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def RequestPasswordReset(request):
+    serializer = PasswordResetRequestSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+
+    user = User.objects.filter(
+        email__iexact=serializer.validated_data["email"],
+        is_active=True,
+    ).first()
+
+    if user:
+        raw_token = secrets.token_urlsafe(32)
+        now = timezone.now()
+        expires_at = now + settings.PASSWORD_RESET_TOKEN_LIFETIME
+
+        PasswordResetToken.objects.filter(
+            user=user,
+            used_at__isnull=True,
+            revoked_at__isnull=True,
+        ).update(revoked_at=now)
+
+        PasswordResetToken.objects.create(
+            user=user,
+            token_hash=hashlib.sha256(raw_token.encode("utf-8")).hexdigest(),
+            expires_at=expires_at,
+            request_ip_address=request.META.get("REMOTE_ADDR"),
+            user_agent=request.META.get("HTTP_USER_AGENT"),
+        )
+
+        reset_url = (
+            f"{settings.FRONTEND_URL.rstrip('/')}/password-reset"
+            f"?token={raw_token}"
+        )
+        send_mail(
+            subject="Reset your LoungeGet password",
+            message=(
+                "We received a request to reset your LoungeGet password.\n\n"
+                f"Reset your password using this link:\n{reset_url}\n\n"
+                "This link expires in one hour. If you did not request this, "
+                "you can safely ignore this email."
+            ),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[user.email],
+            fail_silently=False,
+        )
+
+    return Response(
+        {
+            "message": (
+                "If an account exists for that email, a password reset link "
+                "has been sent."
+            )
+        },
+        status=status.HTTP_200_OK,
     )
 
 

@@ -62,6 +62,12 @@
 						}"
 						block />
 				</UForm>
+				<p
+					v-if="requestSubmitted"
+					class="mt-5 text-center text-sm text-success">
+					If an account exists for that email, a reset link has
+					been sent.
+				</p>
 				<div class="w-full text-center mt-5">
 					<NuxtLink
 						to="/login"
@@ -93,11 +99,27 @@ type ForgotPasswordSchema = z.output<
 >;
 const ForgotPasswordFormData: Ref<ForgotPasswordSchema> =
 	ref({ email: "" });
+const requestSubmitted = ref(false);
+const { request, error } = useClientSideFetch();
 
 async function handleForgotPassword(
 	event: FormSubmitEvent<any>,
 ) {
-	console.log(event.target);
+	try {
+		await request("/accounts/password-reset/request/", {
+			method: "POST",
+			body: { email: event.data.email },
+		});
+		requestSubmitted.value = true;
+	} catch {
+		toast.add({
+			title: "Unable to send reset link",
+			description:
+				error.value?.data?.detail ||
+				"Please try again in a moment.",
+			color: "error",
+		});
+	}
 }
 </script>
 

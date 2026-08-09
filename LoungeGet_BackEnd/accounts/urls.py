@@ -3,6 +3,11 @@ from . import views
 
 urlpatterns = [
     path("register/", views.RegisterUser, name="register"),
+    path(
+        "password-reset/request/",
+        views.RequestPasswordReset,
+        name="password-reset-request",
+    ),
     path("login-user/", views.AuthenticateUser, name="login-user"),
     path("profile/me/", views.GetProfileData, name="get-profile-data"),
     path("profile/<str:uuid>/", views.GetProfileData, name="user-profile-info"),

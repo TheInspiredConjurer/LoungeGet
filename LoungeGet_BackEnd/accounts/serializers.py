@@ -24,6 +24,12 @@ class UserSerializer(ModelSerializer):
         ]
 
 
+class PasswordResetRequestSerializer(ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["email"]
+
+
 class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
     @classmethod
     def get_token(cls, user):
