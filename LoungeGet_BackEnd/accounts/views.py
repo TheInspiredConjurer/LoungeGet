@@ -24,17 +24,14 @@ from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.core.cache import cache
-<<<<<<< Updated upstream
 from django.core.mail import send_mail
 from django.utils import timezone
 import hashlib
 import secrets
-=======
 from django.views.decorators.cache import cache_page
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework.throttling import ScopedRateThrottle
->>>>>>> Stashed changes
 
 User = get_user_model()
 
