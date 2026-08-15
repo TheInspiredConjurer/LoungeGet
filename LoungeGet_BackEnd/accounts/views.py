@@ -1,4 +1,5 @@
 import datetime
+
 # Create your views here.
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.views import APIView
@@ -24,17 +25,14 @@ from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.core.cache import cache
-<<<<<<< Updated upstream
 from django.core.mail import send_mail
 from django.utils import timezone
 import hashlib
 import secrets
-=======
 from django.views.decorators.cache import cache_page
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework.throttling import ScopedRateThrottle
->>>>>>> Stashed changes
 
 User = get_user_model()
 
@@ -97,8 +95,7 @@ def RequestPasswordReset(request):
         )
 
         reset_url = (
-            f"{settings.FRONTEND_URL.rstrip('/')}/password-reset"
-            f"?token={raw_token}"
+            f"{settings.FRONTEND_URL.rstrip('/')}/password-reset" f"?token={raw_token}"
         )
         send_mail(
             subject="Reset your LoungeGet password",
@@ -173,7 +170,10 @@ def EditProfileData(request, uuid):
         status=status.HTTP_200_OK,
     )
 
-@cache_page(settings.CACHE_TTL)  # Cache the response for the duration specified in settings
+
+@cache_page(
+    settings.CACHE_TTL
+)  # Cache the response for the duration specified in settings
 @api_view(["GET"])
 def GetProfileData(request):
     print("View executed!")
@@ -239,6 +239,7 @@ def TokenRefresh(request):
 
     return response
 
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def LogOut(request):
@@ -257,26 +258,55 @@ def LogOut(request):
     return response
 
 
-class PasswordResetView(APIView):
-    permission_classes = [AllowAny]
-    throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "forgotpassword"
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def RequestPasswordReset(request):
+    serializer = PasswordResetRequestSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
 
-    @method_decorator(csrf_exempt)
-    def post(self, request, *args, **kwargs):
-        email = request.data.get("email")
+    user = User.objects.filter(
+        email__iexact=serializer.validated_data["email"],
+        is_active=True,
+    ).first()
 
-        if not email:
-            return Response(
-                {"email": ["This field is required."]},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+    if user:
+        raw_token = secrets.token_urlsafe(32)
+        now = timezone.now()
+        expires_at = now + settings.PASSWORD_RESET_TOKEN_LIFETIME
 
-        user = User.objects.filter(email=email).first()
-        if user:
-            print(user)
+        PasswordResetToken.objects.filter(
+            user=user,
+            used_at__isnull=True,
+            revoked_at__isnull=True,
+        ).update(revoked_at=now)
 
-        return Response(
-            data={"message": "Password reset functionality is not implemented yet."},
-            status=status.HTTP_501_NOT_IMPLEMENTED,
+        PasswordResetToken.objects.create(
+            user=user,
+            token_hash=hashlib.sha256(raw_t ("utf-8")).hexdigest(),
+            expires_at=expires_at,
+            request_ip_address=request.META.get("REMOTE_ADDR"),
+            user_agent=request.META.get("HTTP_USER_AGENT"),
         )
+
+        reset_url = (
+            f"{settings.FRONTEND_URL.rstrip('/')}/password-reset" f"?token={raw_token}"
+        )
+        send_mail(
+            subject="Reset your LoungeGet password",
+            message=(
+                "We received a request to reset your LoungeGet password.\n\n"
+                f"Reset your password using this link:\n{reset_url}\n\n"
+                "This link expires in one hour. If you did not request this, "
+                "you can safely ignore this email."
+            ),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[user.email],
+            fail_silently=False,
+        )
+
+    return Response(
+        data={
+            "message": "If an account exists for that email, a password reset link has been sent."
+        },
+        status=status.HTTP_200_OK,
+    )

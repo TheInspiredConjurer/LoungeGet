@@ -240,7 +240,7 @@ const sortOrder = ref<SelectMenuItem[]>([
 	},
 ]);
 
-const selectedSortOrder = ref<SelectMenuItem[]>([]);
+const selectedSortOrder=ref<SelectMenuItem[]>([]);
 </script>
 
 <style scoped></style>

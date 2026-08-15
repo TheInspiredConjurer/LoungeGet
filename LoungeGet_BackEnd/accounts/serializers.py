@@ -3,6 +3,7 @@ from rest_framework.serializers import (
     ValidationError,
     SerializerMethodField,
 )
+from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
@@ -25,6 +26,7 @@ class UserSerializer(ModelSerializer):
 
 
 class PasswordResetRequestSerializer(ModelSerializer):
+    email = serializers.EmailField()
     class Meta:
         model = User
         fields = ["email"]

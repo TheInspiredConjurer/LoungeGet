@@ -14,6 +14,8 @@ urlpatterns = [
     path("profile/<str:uuid>/edit/", views.EditProfileData, name="edit-user-profile"),
     path("login-admin/", views.AuthenticateAdmin, name="login-admin"),
     path("logout/", views.LogOut, name="logout"),
-    path("password-reset/", views.PasswordResetView.as_view(), name="password-reset"),
+    path(
+        "password-reset/", views.RequestPasswordReset, name="password-reset"
+    ),
     path("token-refresh/", views.TokenRefresh, name="token-refresh"),
 ]

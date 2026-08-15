@@ -176,7 +176,7 @@
 									"
 									:aria-pressed="showPassword"
 									aria-controls="password"
-									@click="showPassword = !showPassword"
+									@click="() => {showPassword=!showPassword}",
 									:ui="{
 										base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
 										leadingIcon:
@@ -216,9 +216,10 @@
 									"
 									:aria-pressed="showConfirmPassword"
 									aria-controls="password"
-									@click="
-										showConfirmPassword =
+									@click="() => {
+										showConfirmPassword=
 											!showConfirmPassword
+									}
 									"
 									:ui="{
 										base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
@@ -353,7 +354,7 @@ import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
 const showConfirmPassword: Ref<boolean> = ref(false);
 const toast = useToast();
-import type { RegistrationResponse } from "~/types/types";
+import type { RegistrationResponse } from "~/types/auth.ts";
 
 const UserRegisterSchema = z
 	.object({
@@ -427,7 +428,7 @@ async function handleRegistration(
 		if (error) {
 			toast.add({
 				title: `Registration Failed!`,
-				description: `${error?.value.data.email[0] || "Unknown error"}`,
+				description: `${error?.value?.data.email[0] || "Unknown error"}`,
 				color: "error",
 				duration: 5000,
 			});

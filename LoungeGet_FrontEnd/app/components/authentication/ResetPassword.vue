@@ -62,12 +62,12 @@
 						}"
 						block />
 				</UForm>
-				<p
+				<!-- <p
 					v-if="requestSubmitted"
 					class="mt-5 text-center text-sm text-success">
 					If an account exists for that email, a reset link has
 					been sent.
-				</p>
+				</p> -->
 				<div class="w-full text-center mt-5">
 					<NuxtLink
 						to="/login"
@@ -82,13 +82,10 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import { LazyAdminConfirmationModal } from "#components";
+import { PendingModal } from "#components";
 import * as z from "zod";
 const toast = useToast();
-
-const modal = useOverlay().create(
-	LazyAdminConfirmationModal,
-);
+const modal = useOverlay().create(PendingModal);
 
 const ForgotPasswordSchema = z.object({
 	email: z.email("Please enter a valid email address"),
@@ -99,19 +96,27 @@ type ForgotPasswordSchema = z.output<
 >;
 const ForgotPasswordFormData: Ref<ForgotPasswordSchema> =
 	ref({ email: "" });
-const requestSubmitted = ref(false);
 const { request, error } = useClientSideFetch();
 
 async function handleForgotPassword(
 	event: FormSubmitEvent<any>,
 ) {
 	try {
-		await request("/accounts/password-reset/request/", {
-			method: "POST",
-			body: { email: event.data.email },
+		modal.open();
+		const response: any = await request(
+			"/accounts/password-reset/request/",
+			{ method: "POST", body: { email: event.data.email } },
+		);
+
+		toast.add({
+			title: "Reset Link Sent to email!",
+			description: `${response.message}`,
+			color: "success",
 		});
-		requestSubmitted.value = true;
+		console.log(response);
+		modal.close();
 	} catch {
+		modal.close();
 		toast.add({
 			title: "Unable to send reset link",
 			description:
@@ -119,6 +124,8 @@ async function handleForgotPassword(
 				"Please try again in a moment.",
 			color: "error",
 		});
+	} finally {
+		ForgotPasswordFormData.value.email = "";
 	}
 }
 </script>
