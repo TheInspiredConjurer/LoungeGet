@@ -25,8 +25,17 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("drf-api-auth/", include("rest_framework.urls")),
     path("api/accounts/", include("accounts.urls")),
-    path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
-    path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("api/airlines/", include("airlines.urls")),
+    path("api/airport/", include("airport.urls")),
+    path("api/amenity/", include("amenity.urls")),
+    path("api/audit_log/", include("audit_log.urls")),
+    path("api/blogs/", include("blogs.urls")),
+    path("api/comment/", include("comment.urls")),
+    path("api/lounge/", include("lounge.urls")),
+    path("api/reference/", include("reference.urls")),
+    path("api/reviews/", include("reviews.urls")),
+    path("api/stats/", include("stats.urls")),
+    path("api/terminal/", include("terminal.urls")),
 ]
 
 
