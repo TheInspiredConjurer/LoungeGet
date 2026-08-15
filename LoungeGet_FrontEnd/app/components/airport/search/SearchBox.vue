@@ -172,7 +172,7 @@ const {
 	status,
 	execute,
 } = await useAPI<{ name: string; code: string }[]>(
-	"/api/countries",
+	"/countries",
 	{ key: "api-countries", immediate: false },
 );
 
