@@ -19,26 +19,11 @@
 				</UFormField>
 				<div
 					class="w-full grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-3">
-					<UFormField name="continentDropdown">
-						<!-- <USelect
-							:ui="{
-								base: 'w-full lg:min-w-fit',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectContinent"
-							:items="continentDropdown"
-							size="xl"
-							color="info" /> -->
-						<UInputMenu
+					<UFormField name="countryDropdown">
+						<USelectMenu
 							:items="countries"
-							:loading="status === 'pending'"
+							v-model="selectedCountry"
+							:loading="countryFetchStatus === 'pending'"
 							label-key="name"
 							:search-input="{ icon: 'i-lucide-search' }"
 							placeholder="Select country"
@@ -55,13 +40,14 @@
 							}"
 							color="info"
 							size="xl"
-							@update:open="onOpen">
-							<template #leading="{ ui }">
+							@update:open="onOpen"
+							@update:modelValue="selectSubdivision">
+							<template #leading="{ modelValue, ui }">
 								<UIcon
 									name="i-lucide-earth"
 									:class="ui.leadingIcon()" />
 							</template>
-						</UInputMenu>
+						</USelectMenu>
 					</UFormField>
 
 					<UFormField name="airportype">
@@ -164,39 +150,41 @@
 
 <script setup lang="ts">
 import type { SelectItem, SelectMenuItem } from "@nuxt/ui";
+const selectedCountry: Ref<
+	{ geoname_id: number; name: string } | undefined
+> = ref(undefined);
 
 const airportResults: number = 0;
 
 const {
 	data: countries,
-	status,
+	status:countryFetchStatus,
 	execute,
-} = await useAPI<{ name: string; code: string }[]>(
-	"/countries",
-	{ key: "api-countries", immediate: false },
+} = await useAPI<{ geoname_id: number; name: string }[]>(
+	"/reference/countries/",
+	{ key: "all-countries", immediate: false },
 );
 
 function onOpen() {
-	console.log("Hi");
 	if (!countries.value?.length) {
 		execute();
 	}
+
 }
 
-const continentDropdown = ref([
-	{ label: "Select Continent", value: null },
-	{ label: "Asia", value: "AS" },
-	{ label: "Europe", value: "EU" },
-	{ label: "North America", value: "NA" },
-	{ label: "South America", value: "SA" },
-	{ label: "Africa", value: "AF" },
-	{ label: "Oceania", value: "OC" },
-	{ label: "Antarctica", value: "AC" },
-] satisfies SelectItem[]);
+async function selectSubdivision(selectedCountry: { geoname_id: number; name: string }) {
+	console.log(selectedCountry.geoname_id);
+	console.log("Fetching subdivisions");
+	const {
+		data: subdivisions,
+		status:subdivisionFetchStatus,
+		execute,
+	}=await useAPI<{geoname_id: number; name: string}[]>(
+		"/reference/subdivisions/",
+		{key: "all-subdivisions", immediate: true},);
+	console.log(subdivisions.value);
+}
 
-const selectContinent = ref(
-	continentDropdown.value[0]?.value,
-);
 
 // fetch airport data then show it in dropdown
 const airportype = ref([
@@ -240,7 +228,7 @@ const sortOrder = ref<SelectMenuItem[]>([
 	},
 ]);
 
-const selectedSortOrder=ref<SelectMenuItem[]>([]);
+const selectedSortOrder = ref<SelectMenuItem[]>([]);
 </script>
 
 <style scoped></style>
