@@ -28,6 +28,13 @@ LoungeGet_BackEnd/audit_log/__pycache__/
 LoungeGet_BackEnd/blogs/__pycache__/
 LoungeGet_BackEnd/comment/__pycache__/
 LoungeGet_BackEnd/lounge/__pycache__/
+LoungeGet_BackEnd/comment/__pycache__/
+LoungeGet_BackEnd/loungegetpagination/__pycache__/
+LoungeGet_BackEnd/reference/__pycache__/
+LoungeGet_BackEnd/reference/management/__pycache__/
+LoungeGet_BackEnd/reference/management/commands/__pycache__/
+LoungeGet_BackEnd/reviews/__pycache__/
+LoungeGet_BackEnd/stats/__pycache__/
 LoungeGet_BackEnd/terminal/__pycache__/
 LoungeGet_BackEnd/LoungeGet_BackEnd/__pycache__/
 typings/
