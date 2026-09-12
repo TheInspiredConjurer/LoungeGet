@@ -1,0 +1,79 @@
+ourairports_code,country_iso2,ourairports_name,candidate_1,geonames_code,geoname_id,candidate_1_score,name_similarity
+AF-BAM,AF,Bamiyan Province,Bamyan,05,1147239,0.923,0.5454545454545454
+AF-GHO,AF,Ghōr Province,Ghowr,09,1141103,0.889,0.4444444444444444
+AF-KHO,AF,Khost Province,Khowst,37,1444362,0.909,0.5
+AO-LNO,AO,Lunda Norte Province,Luanda Norte,17,145702,0.957,0.6875
+AS-MA,AS,Manuʻa District,Manu'a,020,5881436,0.909,0.5
+AZ-AGS,AZ,Agdash District,Ağdaş,04,587376,0.909,0.5
+AZ-GOY,AZ,Goychay District,Göyçay,22,586482,0.923,0.5454545454545454
+AZ-SKR,AZ,Samkir District,Şǝmkir,51,585059,0.909,0.5
+BG-09,BG,Kardzali Province,Kardzhali,44,864553,0.941,0.6153846153846154
+BT-32,BT,Trongsa District,Tongsa,21,1337294,0.923,0.5454545454545454
+BW-FR,BW,Francistown (city),City of Francistown,13,11778168,0.88,0.6285714285714286
+CH-SG,CH,St. Gallen,Saint Gallen,SG,2658821,0.857,0.8571428571428571
+CL-BI,CL,Bío-Bío Region,Biobio,06,3898380,0.923,0.6
+CL-MA,CL,Magallanes Region,Region of Magallanes,10,4036650,0.87,0.5405405405405406
+CY-04,CY,Larnaca District,Larnaka,03,146398,0.857,0.5217391304347826
+DJ-AS,DJ,Ali Sabiah Region,Ali Sabieh,01,225282,0.9,0.6666666666666666
+DJ-TA,DJ,Tadjoura Region,Tadjourah,05,220781,0.941,0.6666666666666666
+DO-08,DO,El Seybo Province,El Seíbo,28,3506189,0.875,0.56
+EE-59,EE,Lääne-Viru County,Lääne-Virumaa,08,590854,0.87,0.6666666666666666
+EG-BNS,EG,Beni Suef Governorate,Beni Suweif,18,359171,0.9,0.5625
+ES-NC,ES,Navarra,Navarre,32,3115609,0.857,0.8571428571428571
+ET-OR,ET,Oromia Region,Oromiya,51,444185,0.923,0.6
+GA-4,GA,Ngounié Province,Ngouni,04,2397466,0.923,0.5454545454545454
+GT-AV,GT,Alta Verapez Department,Alta Verapaz,01,3599773,0.917,0.6285714285714286
+GT-BV,GT,Baja Verapez Department,Baja Verapaz,02,3599602,0.917,0.6285714285714286
+HR-14,HR,Osijek-Baranja County,County of Osijek-Baranja,10,3337522,0.903,0.6222222222222222
+HT-GA,HT,Grande'Anse Department,Grand'Anse,14,3724613,0.952,0.625
+IQ-SW,IQ,As-Sulaymaniyyah Governorate,Sulaymaniyah,05,98465,0.857,0.6
+IS-5,IS,Northwestern Region,Northwest,41,3337403,0.857,0.6428571428571429
+IS-6,IS,Northeastern Region,Northeast,40,3337404,0.857,0.6428571428571429
+IT-65,IT,Abruzzi,Abruzzo,01,3183560,0.857,0.8571428571428571
+KH-11,KH,Mondulkiri province,Mondolkiri,10,1830306,0.9,0.6206896551724138
+KW-MU,KW,Mubarak Al-Kabeer Governorate,Mubārak al Kabīr,09,7733358,0.909,0.6666666666666666
+LA-LM,LA,Louang Namtha Province,Loungnamtha,16,1655561,0.917,0.6666666666666666
+LA-XA,LA,Xaignabouli Province,Xiagnabouli,13,1652210,0.909,0.6451612903225806
+LY-BA,LY,Benghazi District,Banghazi,69,88318,0.875,0.56
+LY-MI,LY,Misurata District,Misratah,72,2214845,0.875,0.56
+LY-SH,LY,Wadi Al Shatii District,Wadi ash Shati',78,2219413,0.857,0.6486486486486487
+MA-02,MA,L'Oriental Region,Oriental,02,11281875,0.889,0.64
+MG-D,MG,Antsiranana,Atsinanana,31,7670857,0.857,0.8571428571428571
+MN-035,MN,Orkhon Province,Orhon,25,2055113,0.909,0.5
+MN-043,MN,Khovd Province,Hovd,12,1515696,0.889,0.4444444444444444
+MN-051,MN,Sükhbaatar Province,Sühbaatar,17,2029155,0.947,0.6428571428571429
+MN-055,MN,Övörkhangai Province,Övörhangay,15,2029546,0.857,0.6
+MN-064,MN,Govisümber Province,Govĭ-Sumber,24,2055112,0.952,0.6666666666666666
+MV-07,MV,Haa Alif Atoll,Gaafu Alif Atoll,34,1282329,0.867,0.8666666666666667
+MV-24,MV,Shaviyani Atoll,Shaviyani Atholhu,45,1281892,0.875,0.875
+OM-ZA,OM,Al Dhahirah Governorate,Ad Dhahirah,09,411739,0.909,0.5882352941176471
+PG-NSB,PG,Autonomous Region of Bougainville,Bougainville,07,2089470,0.889,0.5333333333333333
+PT-13,PT,Oporto District,Porto,17,2735941,0.909,0.5
+RU-BA,RU,Republic of Bashkortostan,Bashkortostan Republic,08,578853,0.897,0.5531914893617021
+RU-TA,RU,Republic of Tatarstan,Tatarstan Republic,73,484048,0.857,0.46153846153846156
+SA-08,SA,The Northern Border Region,Northern Borders Region,15,109579,0.857,0.8979591836734694
+SA-11,SA,Al Batah Region,Al Bahah Region,02,109954,0.875,0.9333333333333333
+SD-09,SD,North Kurdufan State,North Kordofan,56,408667,0.857,0.7058823529411765
+SE-Q,SE,Västra Götalands län,Västra Götaland,28,3337386,0.857,0.8571428571428571
+SI-001,SI,Ajdovščina Municipality,Municipality of Ajdovščina,01,3204853,0.87,0.4897959183673469
+SI-008,SI,Brezovica Municipality,Municipality of Brezovica,09,3239071,0.857,0.5106382978723404
+SI-012,SI,Cerklje na Gorenjskem Municipality,Municipality of Cerklje na Gorenjskem,12,3239110,0.933,0.5915492957746479
+SI-025,SI,Dravograd Municipality,Municipality of Dravograd,25,3201252,0.857,0.5106382978723404
+SI-028,SI,Gorišnica Municipality,Municipality of Gorišnica,28,3239245,0.857,0.5106382978723404
+SI-039,SI,Ivančna Gorica Municipality,Municipality of Ivančna Gorica,39,3239191,0.903,0.49122807017543857
+SI-078,SI,Moravske Toplice Municipality,Municipality of Moravske Toplice,78,3239279,0.914,0.5245901639344263
+SI-092,SI,Podčetrtek Municipality,Municipality of Podčetrtek,92,3239241,0.87,0.4897959183673469
+SI-106,SI,Rogaška Slatina Municipality,Municipality of Rogaška Slatina,A7,3239234,0.909,0.5084745762711864
+SI-114,SI,Slovenske Konjice Municipality,Municipality of Slovenske Konjice,C4,3190529,0.919,0.5396825396825397
+SI-142,SI,Zagorje ob Savi Municipality,Municipality of Zagorje ob Savi,E7,3186905,0.909,0.5084745762711864
+SI-153,SI,Cerkvenjak Municipality,Municipality of Cerkvenjak,F9,3344929,0.87,0.4897959183673469
+SI-160,SI,Hoče-Slivnica Municipality,Municipality of Hoče–Slivnica,H1,3344920,0.897,0.4444444444444444
+SI-209,SI,Rečica ob Savinji Municipality,Municipality of Rečica ob Savinji,O9,8133586,0.919,0.5396825396825397
+TH-20,TH,Chonburi Province,Chon Buri,46,1611108,0.941,0.6153846153846154
+TL-MF,TL,Manafahi,Manufahi,MF,1636309,0.875,0.875
+TL-OE,TL,Oecussi,Oecusse,OE,1651539,0.857,0.8571428571428571
+TO-03,TO,Niua Islands,Niuas,NI,7668055,0.889,0.5882352941176471
+UA-23,UA,Zaporizhia Oblast,Zaporizhzhia,26,687699,0.909,0.6896551724137931
+UA-51,UA,Odessa Oblast,Odesa,17,698738,0.909,0.5555555555555556
+WS-FA,WS,Fa'aaaleleaga District,Fa'asaleleaga,04,4035383,0.923,0.6857142857142857
+YE-TA,YE,Taiz Governorate,Ta‘izz,25,70222,0.889,0.38095238095238093

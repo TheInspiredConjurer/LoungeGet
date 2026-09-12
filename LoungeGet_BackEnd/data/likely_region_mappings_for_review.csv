@@ -1,0 +1,128 @@
+ourairports_region,country_iso2,geonames_code,geoname_id,ourairports_name,candidate_1,candidate_1_score
+AF-BAM,AF,05,1147239,Bamiyan Province,Bamyan,0.923
+AF-GHO,AF,09,1141103,Ghōr Province,Ghowr,0.889
+AF-KHO,AF,37,1444362,Khost Province,Khowst,0.909
+AO-LNO,AO,17,145702,Lunda Norte Province,Luanda Norte,0.957
+AS-MA,AS,020,5881436,Manuʻa District,Manu'a,0.909
+AZ-AGS,AZ,04,587376,Agdash District,Ağdaş,0.909
+AZ-GOY,AZ,22,586482,Goychay District,Göyçay,0.923
+AZ-SKR,AZ,51,585059,Samkir District,Şǝmkir,0.909
+BG-09,BG,44,864553,Kardzali Province,Kardzhali,0.941
+BT-24,BT,22,1337295,Wangdue Phodrang District,Wangdi Phodrang,0.903
+BT-32,BT,21,1337294,Trongsa District,Tongsa,0.923
+BW-FR,BW,13,11778168,Francistown (city),City of Francistown,0.88
+CH-SG,CH,SG,2658821,St. Gallen,Saint Gallen,0.857
+CL-AP,CL,16,6693562,Arica and Parinacota Region,Arica y Parinacota Region,0.895
+CL-BI,CL,06,3898380,Bío-Bío Region,Biobio,0.923
+CL-MA,CL,10,4036650,Magallanes Region,Region of Magallanes,0.87
+CY-04,CY,03,146398,Larnaca District,Larnaka,0.857
+CZ-ST,CZ,88,3339576,Central Bohemian Region,Central Bohemia,0.968
+DJ-AS,DJ,01,225282,Ali Sabiah Region,Ali Sabieh,0.9
+DJ-TA,DJ,05,220781,Tadjoura Region,Tadjourah,0.941
+DK-84,DK,17,6418538,Capital Region,Capital Region,1.0
+DO-08,DO,28,3506189,El Seybo Province,El Seíbo,0.875
+DZ-52,DZ,BB,12226383,Bordj Baji Mokhtar Province,Bordj Badji Mokhtar,0.973
+EE-59,EE,08,590854,Lääne-Viru County,Lääne-Virumaa,0.87
+EG-BNS,EG,18,359171,Beni Suef Governorate,Beni Suweif,0.9
+ES-AN,ES,51,2593109,Andalucía,Andalusia,0.889
+ES-CM,ES,54,2593111,Castilla–La Mancha,Castille-La Mancha,0.914
+ES-NC,ES,32,3115609,Navarra,Navarre,0.857
+ET-BE,ET,47,444181,Benishangul-Gumuz Region,Bīnshangul Gumuz,0.909
+ET-OR,ET,51,444185,Oromia Region,Oromiya,0.923
+GA-4,GA,04,2397466,Ngounié Province,Ngouni,0.923
+GE-SZ,GE,71,865543,Samegrelo-Zemo Svaneti,Samegrelo and Zemo Svaneti,0.917
+GR-A,GR,ESYE11,6697803,Eastern Macedonia and Thrace,East Macedonia and Thrace,0.943
+GR-C,GR,ESYE13,6697811,Western Macedonia,West Macedonia,0.903
+GR-G,GR,ESYE23,6697810,Western Greece,West Greece,0.88
+GT-AV,GT,01,3599773,Alta Verapez Department,Alta Verapaz,0.917
+GT-BV,GT,02,3599602,Baja Verapez Department,Baja Verapaz,0.917
+HR-14,HR,10,3337522,Osijek-Baranja County,County of Osijek-Baranja,0.903
+HT-GA,HT,14,3724613,Grande'Anse Department,Grand'Anse,0.952
+IQ-SW,IQ,05,98465,As-Sulaymaniyyah Governorate,Sulaymaniyah,0.857
+IS-1,IS,39,3426182,Capital Region,Capital Region,1.0
+IS-5,IS,41,3337403,Northwestern Region,Northwest,0.857
+IS-6,IS,40,3337404,Northeastern Region,Northeast,0.857
+IT-65,IT,01,3183560,Abruzzi,Abruzzo,0.857
+IT-77,IT,02,3182306,Basilicata,Basilicate,0.9
+JM-11,JM,11,3488708,Saint Elizabeth Parish,St. Elizabeth,0.889
+KE-28,KE,14,7667646,Elgeyo-Marakwet County,Elegeyo-Marakwet,0.968
+KH-11,KH,10,1830306,Mondulkiri province,Mondolkiri,0.9
+KW-MU,KW,09,7733358,Mubarak Al-Kabeer Governorate,Mubārak al Kabīr,0.909
+LA-KH,LA,15,1656538,Khammouan Province,Khammouane Province,0.947
+LA-LM,LA,16,1655561,Louang Namtha Province,Loungnamtha,0.917
+LA-XA,LA,13,1652210,Xaignabouli Province,Xiagnabouli,0.909
+LR-GB,LR,11,2276630,Grand Basaa County,Grand Bassa County,0.909
+LR-RI,LR,18,2588492,Rivercess County,River Cess County,0.947
+LY-BA,LY,69,88318,Benghazi District,Banghazi,0.875
+LY-JG,LY,80,7602689,Al Jabal al Gharbi District,Jabal al Gharbi,0.909
+LY-MI,LY,72,2214845,Misurata District,Misratah,0.875
+LY-SH,LY,78,2219413,Wadi Al Shatii District,Wadi ash Shati',0.857
+LY-WD,LY,84,7602693,Wadi Al Hayaa District,Wadi al Hayat,0.923
+MA-02,MA,02,11281875,L'Oriental Region,Oriental,0.889
+MA-07,MA,07,11281880,Marrakech-Safi Region,Marrakesh-Safi,0.929
+MG-D,MG,31,7670857,Antsiranana,Atsinanana,0.857
+MN-035,MN,25,2055113,Orkhon Province,Orhon,0.909
+MN-043,MN,12,1515696,Khovd Province,Hovd,0.889
+MN-051,MN,17,2029155,Sükhbaatar Province,Sühbaatar,0.947
+MN-055,MN,15,2029546,Övörkhangai Province,Övörhangay,0.857
+MN-064,MN,24,2055112,Govisümber Province,Govĭ-Sumber,0.952
+MR-01,MR,01,2379025,Hodh ech Chargui Region,Hodh Ech Chargi,0.968
+MT-13,MT,11,8299710,Għajnsielem,Ghajnsielem,0.952
+MV-07,MV,34,1282329,Haa Alif Atoll,Gaafu Alif Atoll,0.867
+MV-20,MV,44,1281918,Baa Atoll,Raa Atoll,0.889
+MV-23,MV,37,1282293,Haa Dhaalu Atoll,Haa Dhaalu Atholhu,0.882
+MV-24,MV,45,1281892,Shaviyani Atoll,Shaviyani Atholhu,0.875
+MV-27,MV,34,1282329,Gaafu Alifu Atoll,Gaafu Alif Atoll,0.97
+MV-29,MV,42,1281945,Gnaviyani Atoll,Gnyaviyani Atoll,0.968
+OM-ZA,OM,09,411739,Al Dhahirah Governorate,Ad Dhahirah,0.909
+PG-NSB,PG,07,2089470,Autonomous Region of Bougainville,Bougainville,0.889
+PT-13,PT,17,2735941,Oporto District,Porto,0.909
+RU-ARK,RU,06,581043,Arkhangelsk Oblast,Arkhangelskaya,0.88
+RU-BA,RU,08,578853,Republic of Bashkortostan,Bashkortostan Republic,0.897
+RU-KB,RU,22,554667,Kabardino-Balkar Republic,Kabardino-Balkariya Republic,0.914
+RU-ME,RU,45,529352,Mari El Republic,Mariy-El Republic,0.933
+RU-SE,RU,68,519969,Republic of North Ossetia-Alania,North Ossetia–Alania,0.93
+RU-SPE,RU,66,536203,Saint Petersburg (city),St.-Petersburg,0.897
+RU-STA,RU,70,487839,Stavropol Krai,Stavropol Kray,0.929
+RU-TA,RU,73,484048,Republic of Tatarstan,Tatarstan Republic,0.857
+SA-05,SA,08,108933,Al Qasim Region,Al-Qassim Region,0.941
+SA-08,SA,15,109579,The Northern Border Region,Northern Borders Region,0.857
+SA-11,SA,02,109954,Al Batah Region,Al Bahah Region,0.875
+SD-02,SD,55,408666,North Darfur State,Northern Darfur,0.889
+SD-09,SD,56,408667,North Kurdufan State,North Kordofan,0.857
+SD-11,SD,49,408660,South Darfur State,Southern Darfur,0.889
+SD-12,SD,47,408658,West Darfur State,Western Darfur,0.88
+SD-DE,SD,60,8394435,East Darfur State,Eastern Darfur,0.88
+SE-Q,SE,28,3337386,Västra Götalands län,Västra Götaland,0.857
+SI-001,SI,01,3204853,Ajdovščina Municipality,Municipality of Ajdovščina,0.87
+SI-008,SI,09,3239071,Brezovica Municipality,Municipality of Brezovica,0.857
+SI-012,SI,12,3239110,Cerklje na Gorenjskem Municipality,Municipality of Cerklje na Gorenjskem,0.933
+SI-025,SI,25,3201252,Dravograd Municipality,Municipality of Dravograd,0.857
+SI-028,SI,28,3239245,Gorišnica Municipality,Municipality of Gorišnica,0.857
+SI-039,SI,39,3239191,Ivančna Gorica Municipality,Municipality of Ivančna Gorica,0.903
+SI-078,SI,78,3239279,Moravske Toplice Municipality,Municipality of Moravske Toplice,0.914
+SI-092,SI,92,3239241,Podčetrtek Municipality,Municipality of Podčetrtek,0.87
+SI-106,SI,A7,3239234,Rogaška Slatina Municipality,Municipality of Rogaška Slatina,0.909
+SI-114,SI,C4,3190529,Slovenske Konjice Municipality,Municipality of Slovenske Konjice,0.919
+SI-142,SI,E7,3186905,Zagorje ob Savi Municipality,Municipality of Zagorje ob Savi,0.909
+SI-153,SI,F9,3344929,Cerkvenjak Municipality,Municipality of Cerkvenjak,0.87
+SI-160,SI,H1,3344920,Hoče-Slivnica Municipality,Municipality of Hoče–Slivnica,0.897
+SI-209,SI,O9,8133586,Rečica ob Savinji Municipality,Municipality of Rečica ob Savinji,0.919
+SO-NU,SO,18,53477,Nugal,Nugaal,0.909
+SO-SD,SO,13,51967,Middle Shabelle,Middle Shabele,0.966
+SO-SH,SO,14,51966,Lower Shabelle,Lower Shabeelle,0.966
+SS-BN,SS,05,408665,Northern Bahr el Ghazal State,Northern Bahr al Ghazal,0.957
+SS-BW,SS,09,408657,Western Bahr el Ghazal State,Western Bahr al Ghazal,0.955
+TD-BG,TD,22,7603255,Bahr el Gazel,Barh el Gazel,0.923
+TD-OD,TD,12,242246,Ouaddaï,Ouadaï,0.923
+TH-20,TH,46,1611108,Chonburi Province,Chon Buri,0.941
+TL-MF,TL,MF,1636309,Manafahi,Manufahi,0.875
+TL-OE,TL,OE,1651539,Oecussi,Oecusse,0.857
+TO-02,TO,01,4032637,Ha'apai,Haapai,0.923
+TO-03,TO,NI,7668055,Niua Islands,Niuas,0.889
+TO-05,TO,03,4032231,Vava'u,Vavau,0.909
+UA-23,UA,26,687699,Zaporizhia Oblast,Zaporizhzhia,0.909
+UA-51,UA,17,698738,Odessa Oblast,Odesa,0.909
+UZ-QR,UZ,09,453752,Republic of Karakalpakstan,Karakalpakstan,0.903
+WS-FA,WS,04,4035383,Fa'aaaleleaga District,Fa'asaleleaga,0.923
+YE-TA,YE,25,70222,Taiz Governorate,Ta‘izz,0.889
