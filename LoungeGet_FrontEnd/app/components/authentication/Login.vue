@@ -264,10 +264,8 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import type { LoginResponse } from "~/types/auth";
 import * as z from "zod";
 const toast = useToast();
-const { request, pending, error } = useClientSideFetch();
 const store = useLoungeGetAppStore();
 const LoginButtonDisabled: Ref<boolean> = ref(false);
 
@@ -286,9 +284,9 @@ const AdminLoginSchema = z.object({
 	adminPassword: z
 		.string()
 		.trim()
-		.regex(/^[a-z]+$/)
+		.regex(/^[A-Za-z]+@[0-9]+$/i, "Admin Password must be letters followed by '@' and then digits")
 		.min(8, "Admin Passowrd must be atleast 8 characters")
-		.max(32, "Admin Passowrd must be atmost 32 characters"),
+		.max(32, "Admin Passowrd must be atmost 32 characters")
 });
 
 type AdminLoginSchema = z.output<typeof AdminLoginSchema>;
@@ -332,46 +330,85 @@ const showPassword = ref(false);
 const UserLoginFormSubmit = async (
 	e: FormSubmitEvent<any>,
 ) => {
-	try {
-		LoginButtonDisabled.value = true;
+	LoginButtonDisabled.value = true;
+	await useClientSideFetch<any>("/accounts/login-user/", {
+		method: "POST",
+		body: userState.value,
+		async onResponse({ response }) {
+			if (response.ok) {
+				const responseData=response._data;
+				console.log(responseData);
+				await store.hydrateStoreFromResponse(responseData);
+				toast.add({
+					title:
+						"Login Successful! Redirecting you in 5 seconds...",
+					icon: "material-symbols:check-circle",
+					color: "success",
+					duration: 5000,
+				});
 
-		const responseData = await request<LoginResponse>(
-			"/accounts/login-user/",
-			{ method: "POST", body: userState.value },
-		);
-
-		store.hydrateStoreFromResponse(responseData);
-
-		toast.add({
-			title:
-				"Login Successful! Redirecting you in 5 seconds...",
-			icon: "material-symbols:check-circle",
-			color: "success",
-			duration: 5000,
-		});
-
-		setTimeout(() => {
-			navigateTo(
-				`/profile/${responseData.user.user_profile_id}`,
-			);
-		}, 5000);
-	} catch (e: any) {
-		console.log(e);
-		if (error) {
-			LoginButtonDisabled.value = false;
-			toast.add({
-				title: `Login Failed!`,
-				description: `${error.value?.data.message[0] || "Unknown error"}`,
-				color: "error",
-				duration: 5000,
-			});
-		}
-	}
+				setTimeout(() => {
+					navigateTo(
+						`/profile/${responseData.user.user_profile_id}`,
+					);
+				}, 5000);
+				LoginButtonDisabled.value = false;
+			}
+		},
+		onResponseError({ response }) {
+			if (!response.ok) {
+				toast.add({
+					title: `Login Failed!`,
+					description: `${response._data.message[0] || "Unknown error"}`,
+					color: "error",
+					duration: 5000,
+				});
+				LoginButtonDisabled.value = false;
+			}
+		},
+	});
 };
 
-const AdminLoginFormSubmit = (e: FormSubmitEvent<any>) => {
-	console.log(e.data.adminEmail);
-	console.log(e.data.adminPassword);
+const AdminLoginFormSubmit=async (e: FormSubmitEvent<any>) => {
+	LoginButtonDisabled.value = true;
+	await useClientSideFetch<any>("/accounts/login-admin/", {
+		method: "POST",
+		body: adminState.value,
+		async onResponse({ response }) {
+			if (response.ok) {
+				const responseData=response._data;
+				console.log(responseData);
+				console.log(responseData.user);
+				await store.hydrateStoreFromResponse(responseData.user);
+				toast.add({
+					title:
+						"Login Successful! Redirecting you in 5 seconds...",
+					icon: "material-symbols:check-circle",
+					color: "success",
+					duration: 5000,
+				});
+
+				setTimeout(() => {
+					navigateTo(
+						`/admin/dashboard/`,
+					);
+				}, 5000);
+				LoginButtonDisabled.value = false;
+			}
+		},
+		onResponseError({ response }) {
+			if (!response.ok) {
+				console.log(response);
+				toast.add({
+					title: `Login Failed!`,
+					// description: `${response._data.message[0] || "Unknown error"}`,
+					color: "error",
+					duration: 5000,
+				});
+				LoginButtonDisabled.value = false;
+			}
+		},
+	});
 };
 </script>
 

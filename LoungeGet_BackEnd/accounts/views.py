@@ -1,6 +1,5 @@
-import datetime
-
 # Create your views here.
+import datetime
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.views import APIView
 from django.contrib.auth import authenticate
@@ -15,6 +14,7 @@ from .serializers import (
     UserSerializer,
     LoungeGetTokenObtainPairSerializer,
     ProfileSerializer,
+    AdminSerializer,
     ProfileUpdateSerializer,
     PasswordResetRequestSerializer,
 )
@@ -29,10 +29,11 @@ from django.core.mail import send_mail
 from django.utils import timezone
 import hashlib
 import secrets
-from django.views.decorators.cache import cache_page
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework.throttling import ScopedRateThrottle
+from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.exceptions import AuthenticationFailed
 
 User = get_user_model()
 
@@ -149,7 +150,9 @@ def AuthenticateUser(request):
 
 @api_view(["PATCH"])
 def EditProfileData(request, uuid):
-    editProfileUser = get_object_or_404(Profile, user_profile_id=uuid)
+    editProfileUser = get_object_or_404(
+        Profile, user_profile_id=uuid, user=request.user
+    )
     update_serializer = ProfileUpdateSerializer(
         instance=editProfileUser,
         data=request.data,
@@ -162,6 +165,12 @@ def EditProfileData(request, uuid):
         editProfileUser,
         context={"request": request},
     )
+    profile_cache_key = f"profile-{uuid}"
+    cache.set(
+        profile_cache_key,
+        updated_profile.data,
+        settings.CACHE_TTL,
+    )
     return Response(
         data={
             "message": "Profile Updated Successfully!",
@@ -171,27 +180,63 @@ def EditProfileData(request, uuid):
     )
 
 
-@cache_page(
-    settings.CACHE_TTL
-)  # Cache the response for the duration specified in settings
 @api_view(["GET"])
 def GetProfileData(request):
-    print("View executed!")
-    user_profile = Profile.objects.filter(user=request.user).first()
-    profiledataserializer = ProfileSerializer(user_profile)
-    return Response(
-        data={
-            "message": "Profile data fetched successfully",
-            "data": profiledataserializer.data,
-        },
-        status=status.HTTP_200_OK,
-    )
+    print("Profile Refresh View executed!")
+    profile_cache_key = f"profile-{request.user.profile.user_profile_id}"
+    cached_data = cache.get(profile_cache_key)
+    if cached_data is not None:
+        return Response(
+            data={
+                "message": "Profile data fetched successfully",
+                "data": cached_data,
+            },
+            status=status.HTTP_200_OK,
+        )
+    else:
+        user_profile = Profile.objects.filter(user=request.user).first()
+        profiledataserializer = ProfileSerializer(user_profile)
+        cache.set(profile_cache_key, profiledataserializer.data, settings.CACHE_TTL)
+        return Response(
+            data={
+                "message": "Profile data fetched successfully",
+                "data": profiledataserializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 @api_view(["POST"])
+@permission_classes([AllowAny])
 def AuthenticateAdmin(request):
-    print("Profile data API")
-    pass
+    profile_data = get_object_or_404(Profile, user__email=request.data["adminEmail"])
+    serialized_profile = AdminSerializer(profile_data)
+    if not profile_data.user.is_active:
+        raise AuthenticationFailed("User is not active")
+
+    if not profile_data.user.is_staff:
+        raise AuthenticationFailed("Sorry! You are not admin!")
+
+    refresh_token = RefreshToken.for_user(profile_data.user)
+    access_token = refresh_token.access_token
+
+    response = Response()
+    response.data = {
+        "message": "Login Successful",
+        "user": {"user": serialized_profile.data},
+        "access": str(access_token),
+    }
+
+    response.set_cookie(
+        "refresh_token",
+        refresh_token,
+        secure=not settings.DEBUG,
+        httponly=True,
+        samesite="Lax" if settings.DEBUG else "None",
+        max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
+    )
+    response.status_code = status.HTTP_200_OK
+    return response
 
 
 @api_view(["POST"])
@@ -282,7 +327,7 @@ def RequestPasswordReset(request):
 
         PasswordResetToken.objects.create(
             user=user,
-            token_hash=hashlib.sha256(raw_t ("utf-8")).hexdigest(),
+            token_hash=hashlib.sha256(raw_t("utf-8")).hexdigest(),
             expires_at=expires_at,
             request_ip_address=request.META.get("REMOTE_ADDR"),
             user_agent=request.META.get("HTTP_USER_AGENT"),

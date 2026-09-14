@@ -1,6 +1,7 @@
 
 
 export interface State {
+	isAuthInitialized: boolean;
 	access: null | string;
 	isAuthenticated: boolean;
 	user: {

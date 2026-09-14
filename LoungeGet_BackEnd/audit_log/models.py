@@ -26,7 +26,7 @@ class AuditLog(models.Model):
     ("REINSTATED", "Reinstated"),
   ]
   auditlog_id = models.BigAutoField(primary_key=True, editable=False, verbose_name="Audit Log ID")
-  actor_profile_id = models.ForeignKey(Profile, on_delete=models.SET_NULL, null=True, related_name="audits", verbose_name="Actor")
+  actor_profile = models.ForeignKey(Profile, on_delete=models.SET_NULL, null=True, related_name="audits", verbose_name="Actor")
   entity_type = models.CharField(max_length=20, choices=ENTITY_TYPE_CHOICES, verbose_name="Entity Type")
   entity_id = models.UUIDField(editable=False, default=uuid.uuid7, verbose_name="Affected Entity ID")
   action_type = models.CharField(max_length=20, choices=ACTION_TYPE_CHOICES, verbose_name="Action Type")

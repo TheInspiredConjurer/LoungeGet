@@ -7,7 +7,7 @@
 			<UForm class="my-4 flex flex-col gap-4 items-center">
 				<UFormField
 					name="searchText"
-					:ui="{ root: 'min-w-full' }">
+					:ui="{ root: 'min-w-full text-center' }">
 					<UInput
 						icon="i-lucide-search"
 						size="xl"
@@ -15,8 +15,36 @@
 						color="info"
 						placeholder="Search airport by name, ICAO code or IATA Code"
 						class="min-w-full"
+						v-model.trim="airportSearchText"
 						:ui="{ base: 'text-center xl:text-start' }" />
+
+					<UButton
+						label="Search"
+						color="info"
+						variant="subtle"
+						size="xl"
+						icon="streamline:magnifying-glass-circle"
+						@click="advancedAirportSearch"
+						:ui="{
+							base: 'mt-6 cursor-pointer focus-visible:bg-info/30 hover:bg-info/50',
+							label: 'dark:text-white',
+						}" />
 				</UFormField>
+
+				<!-- Divider -->
+				<span class="my-10 flex w-full items-center">
+					<span
+						class="h-px flex-1 bg-linear-to-r from-transparent to-gray-300"></span>
+
+					<span
+						class="shrink-0 px-4 text-gray-900 dark:text-gray-300"
+						>Or Search By Filters</span
+					>
+
+					<span
+						class="h-px flex-1 bg-linear-to-l from-transparent to-gray-300"></span>
+				</span>
+
 				<div
 					class="w-full grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-3">
 					<UFormField name="countryDropdown">
@@ -40,8 +68,8 @@
 							}"
 							color="info"
 							size="xl"
-							@update:open="onOpen"
-							@update:modelValue="selectSubdivision">
+							virtualize
+							@update:open="onCountryDropdownOpen">
 							<template #leading="{ modelValue, ui }">
 								<UIcon
 									name="i-lucide-earth"
@@ -50,6 +78,73 @@
 						</USelectMenu>
 					</UFormField>
 
+					<UFormField
+						name="subdivisionDropdown"
+						v-if="selectedCountry">
+						<USelectMenu
+							:items="subdivisions"
+							v-model="selectedSubdivision"
+							:loading="
+								subdivisionFetchStatus === 'pending'
+							"
+							virtualize
+							label-key="name"
+							:search-input="{ icon: 'i-lucide-search' }"
+							placeholder="Select subdivision"
+							:ui="{
+								base: 'w-full lg:min-w-fit',
+								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+								itemLabel:
+									'group-data-[state=checked]:text-info! font-medium',
+								trailingIcon:
+									'group-data-[state=open]:rotate-180 transition-transform duration-200',
+								leadingIcon: 'text-info',
+								itemLeadingIcon:
+									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+							}"
+							color="info"
+							size="xl"
+							@update:open="onSubdivisionDropdownOpen">
+							<template #leading="{ modelValue, ui }">
+								<UIcon
+									name="i-lucide-earth"
+									:class="ui.leadingIcon()" />
+							</template>
+						</USelectMenu>
+					</UFormField>
+
+					<UFormField
+						name="subdivisionDropdown"
+						v-if="selectedSubdivision">
+						<USelectMenu
+							:items="cities"
+							v-model="selectedCity"
+							:loading="cityFetchStatus === 'pending'"
+							virtualize
+							label-key="name"
+							:search-input="{ icon: 'i-lucide-search' }"
+							placeholder="Select city"
+							:ui="{
+								base: 'w-full lg:min-w-fit',
+								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
+								itemLabel:
+									'group-data-[state=checked]:text-info! font-medium',
+								trailingIcon:
+									'group-data-[state=open]:rotate-180 transition-transform duration-200',
+								leadingIcon: 'text-info',
+								itemLeadingIcon:
+									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
+							}"
+							color="info"
+							size="xl"
+							@update:open="onCityDropdownOpen">
+							<template #leading="{ modelValue, ui }">
+								<UIcon
+									name="i-lucide-earth"
+									:class="ui.leadingIcon()" />
+							</template>
+						</USelectMenu>
+					</UFormField>
 					<UFormField name="airportype">
 						<USelect
 							:ui="{
@@ -65,46 +160,6 @@
 							}"
 							v-model="selectAirportType"
 							:items="airportype"
-							size="xl"
-							color="info" />
-					</UFormField>
-
-					<UFormField name="timeZone">
-						<USelect
-							:ui="{
-								base: 'w-full lg:min-w-fit',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectLounge"
-							:items="timeZone"
-							size="xl"
-							color="info" />
-					</UFormField>
-
-					<UFormField name="amenities">
-						<USelectMenu
-							:ui="{
-								base: 'w-full lg:min-w-38',
-								item: 'data-[state=checked]:bg-blue-100 dark:data-[state=checked]:bg-blue-500',
-								itemLabel:
-									'group-data-[state=checked]:text-info! font-medium',
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								leadingIcon: 'text-info',
-								itemLeadingIcon:
-									'text-amber-300 group-hover:text-blue-100! group-data-[state=checked]:text-info!',
-							}"
-							v-model="selectedAmenities"
-							multiple
-							:items="amenities"
-							placeholder="select amenity"
 							size="xl"
 							color="info" />
 					</UFormField>
@@ -135,8 +190,9 @@
 					variant="subtle"
 					size="xl"
 					icon="streamline:magnifying-glass-circle"
+					@click="advancedAirportSearch"
 					:ui="{
-						base: 'justify-center cursor-pointer focus-visible:bg-info/30 hover:bg-info/50',
+						base: 'mt-2 justify-center cursor-pointer focus-visible:bg-info/30 hover:bg-info/50',
 						label: 'dark:text-white',
 					}" />
 			</UForm>
@@ -150,41 +206,92 @@
 
 <script setup lang="ts">
 import type { SelectItem, SelectMenuItem } from "@nuxt/ui";
+const airportSearchText: Ref<string | null> = ref(null);
 const selectedCountry: Ref<
 	{ geoname_id: number; name: string } | undefined
 > = ref(undefined);
+const selectedSubdivision: Ref<
+	{ geoname_id: number; name: string } | undefined
+> = ref(undefined);
+const selectedCity: Ref<
+	{ geoname_id: number; name: string } | undefined
+> = ref(undefined);
+
+const router = useRouter();
+const route = useRoute();
 
 const airportResults: number = 0;
 
 const {
 	data: countries,
-	status:countryFetchStatus,
-	execute,
+	status: countryFetchStatus,
+	execute: countryFetchExecute,
 } = await useAPI<{ geoname_id: number; name: string }[]>(
 	"/reference/countries/",
 	{ key: "all-countries", immediate: false },
 );
 
-function onOpen() {
+function onCountryDropdownOpen() {
 	if (!countries.value?.length) {
-		execute();
+		countryFetchExecute();
 	}
-
 }
 
-async function selectSubdivision(selectedCountry: { geoname_id: number; name: string }) {
-	console.log(selectedCountry.geoname_id);
-	console.log("Fetching subdivisions");
-	const {
-		data: subdivisions,
-		status:subdivisionFetchStatus,
-		execute,
-	}=await useAPI<{geoname_id: number; name: string}[]>(
-		"/reference/subdivisions/",
-		{key: "all-subdivisions", immediate: true},);
-	console.log(subdivisions.value);
+watch(selectedCountry, () => {
+	subdivisionFetchExecute();
+});
+
+const computedSubdivisionURL: ComputedRef = computed(() => {
+	return (
+		`reference/subdivisions/` +
+		selectedCountry.value?.geoname_id
+	);
+});
+
+const {
+	data: subdivisions,
+	status: subdivisionFetchStatus,
+	execute: subdivisionFetchExecute,
+} = await useAPI<{ geoname_id: number; name: string }[]>(
+	computedSubdivisionURL,
+	{
+		key: "all-subdivisions",
+		immediate: false,
+		server: false,
+	},
+);
+
+function onSubdivisionDropdownOpen() {
+	if (!subdivisions.value?.length) {
+		subdivisionFetchExecute();
+	}
 }
 
+watch(selectedSubdivision, () => {
+	cityFetchExecute();
+});
+
+const computedCityURL: ComputedRef = computed(() => {
+	return (
+		`reference/cities/` +
+		selectedSubdivision.value?.geoname_id
+	);
+});
+
+const {
+	data: cities,
+	status: cityFetchStatus,
+	execute: cityFetchExecute,
+} = await useAPI<{ geoname_id: number; name: string }[]>(
+	computedCityURL,
+	{ key: "all-cities", immediate: false, server: false },
+);
+
+function onCityDropdownOpen() {
+	if (!cities.value?.length) {
+		cityFetchExecute();
+	}
+}
 
 // fetch airport data then show it in dropdown
 const airportype = ref([
@@ -195,23 +302,6 @@ const airportype = ref([
 ] satisfies SelectItem[]);
 
 const selectAirportType = ref(airportype.value[0]?.value);
-
-const timeZone = ref([
-	{ label: "Select Time Zone", value: null },
-	{ label: "UTC - 0", value: 1 },
-	{ label: "UTC + 1", value: 2 },
-	{ label: "UTC + 2", value: 3 },
-]);
-
-const selectLounge = ref(timeZone.value[0]?.value);
-
-const amenities = ref<SelectMenuItem[]>([
-	{ label: "Wi-Fi", type: "item", value: "wifi" },
-	{ label: "Food", type: "item", value: "food" },
-	{ label: "Shower", type: "item", value: "shower" },
-	{ label: "Spa", type: "item", value: "spa" },
-]);
-const selectedAmenities = ref<SelectMenuItem[]>([]);
 
 const sortOrder = ref<SelectMenuItem[]>([
 	{ label: "Name (A - Z)", type: "item", value: "name" },
@@ -229,6 +319,16 @@ const sortOrder = ref<SelectMenuItem[]>([
 ]);
 
 const selectedSortOrder = ref<SelectMenuItem[]>([]);
+
+const advancedAirportSearch = async () => {
+	let query = {};
+	if (airportSearchText.value) {
+		query = { ...query, q: airportSearchText.value };
+	}
+	await navigateTo({
+		query: { ...route.query, q: airportSearchText.value },
+	});
+};
 </script>
 
 <style scoped></style>

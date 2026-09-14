@@ -9,6 +9,6 @@
 	],
 	"compilerOptions": {
 		"strict": true,
-		"paths": { "@/*": ["./*"], "~/*": ["./*"],"@types": ["./types/*"], }
+		"paths": { "@/*": ["./*"], "~/*": ["./*"],"@types": ["./types/*"] }
 	}
 }

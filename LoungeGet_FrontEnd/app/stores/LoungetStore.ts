@@ -7,6 +7,7 @@ export const useLoungeGetAppStore = defineStore(
 	{
 		state: (): State => {
 			return {
+				isAuthInitialized: false,
 				access: null,
 				isAuthenticated: false,
 				user: {
@@ -29,6 +30,7 @@ export const useLoungeGetAppStore = defineStore(
 
 		actions: {
 			async hydrateStoreFromResponse(payload: LoginResponse) {
+				this.isAuthInitialized=true;
 				this.isAuthenticated = true;
 				this.access = payload.access;
 
@@ -38,7 +40,6 @@ export const useLoungeGetAppStore = defineStore(
 					is_email_verified:
 						payload.user.user.is_email_verified,
 				});
-
 				Object.assign(this.user.role, payload.user.role);
 
 				Object.assign(this.user.profile, {
@@ -71,6 +72,7 @@ export const useLoungeGetAppStore = defineStore(
 						about: "",
 					},
 				};
+				this.isAuthInitialized=false;
 
 				const profileCookie = useCookie("user_profile");
 				profileCookie.value = null; // Deletes the cookie

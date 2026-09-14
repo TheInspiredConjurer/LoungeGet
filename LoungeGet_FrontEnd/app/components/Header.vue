@@ -122,6 +122,15 @@ const items = computed<DropdownMenuItem[][]>(() => [
 			icon: "material-symbols:person-2-outline",
 			to: `/profile/${store.user.profile.profile_id}`,
 		},
+		{
+			...(store.user?.role?.role === "ADMIN"
+				? {
+						label: "Admin",
+						icon: "i-lucide-layout-dashboard",
+						to: "/admin/dashboard/",
+					}
+				: {}),
+		},
 	],
 	[
 		{
@@ -145,7 +154,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
 		{
 			label: "Settings",
 			icon: "i-lucide-cog",
-			to: "/profile/${store.user.profile.profile_id}/settings",
+			to: `/profile/${store.user.profile.profile_id}/settings`,
 		},
 		{
 			label: "Logout",
@@ -201,7 +210,7 @@ const authenticationStatus: ComputedRef<Boolean> = computed(
 
 onMounted(() => {});
 
-const headerLinks=computed<NavigationMenuItem[]>(() => [
+const headerLinks = computed<NavigationMenuItem[]>(() => [
 	{
 		label: "Airports",
 		icon: "material-symbols:plane-contrails",

@@ -5,7 +5,6 @@ export default defineNuxtConfig({
 	css: ["~/assets/css/main.css"],
 	modules: [
 		"@nuxt/eslint",
-		"@nuxt/hints",
 		"@nuxt/image",
 		"@nuxt/ui",
 		"@nuxt/icon",
@@ -78,12 +77,14 @@ export default defineNuxtConfig({
 	vite: {
 		optimizeDeps: {
 			include: [
+				"@nuxt/ui > prosemirror-gapcursor",
+				"@nuxt/ui > prosemirror-model",
 				"@nuxt/ui > prosemirror-state",
 				"@nuxt/ui > prosemirror-transform",
-				"@nuxt/ui > prosemirror-model",
 				"@nuxt/ui > prosemirror-view",
-				"@nuxt/ui > prosemirror-gapcursor",
 				"@tanstack/vue-table",
+				"@vue/devtools-core",
+				"@vue/devtools-kit,",
 				"chart.js",
 				"vue-chartjs",
 				"zod",
@@ -94,6 +95,7 @@ export default defineNuxtConfig({
 	routeRules: {
 		"/admin": { redirect: "/admin/dashboard/" },
 		"/profile/**": { ssr: false },
+		"/admin/**": { ssr: false },
 	},
 	runtimeConfig: { public: { apiBase: "", mediaBase: "" } },
 });

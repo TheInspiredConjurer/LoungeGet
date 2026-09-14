@@ -176,7 +176,12 @@
 									"
 									:aria-pressed="showPassword"
 									aria-controls="password"
-									@click="() => {showPassword=!showPassword}",
+									@click="
+										() => {
+											showPassword = !showPassword;
+										}
+									"
+									,
 									:ui="{
 										base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
 										leadingIcon:
@@ -216,10 +221,11 @@
 									"
 									:aria-pressed="showConfirmPassword"
 									aria-controls="password"
-									@click="() => {
-										showConfirmPassword=
-											!showConfirmPassword
-									}
+									@click="
+										() => {
+											showConfirmPassword =
+												!showConfirmPassword;
+										}
 									"
 									:ui="{
 										base: 'group cursor-pointer focus-visible:bg-info/20 transition-all duration-200 ease-in-out hover:bg-info/20',
@@ -348,7 +354,6 @@
 </template>
 
 <script setup lang="ts">
-const { request, pending, error } = useClientSideFetch();
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
 const showPassword: Ref<boolean> = ref(false);
@@ -407,11 +412,10 @@ async function handleRegistration(
 	event: FormSubmitEvent<UserRegisterSchema>,
 ) {
 	try {
-		const responseData =
-			await request<RegistrationResponse>(
-				"/accounts/register/",
-				{ method: "POST", body: UserFormData.value },
-			);
+		await useClientSideFetch<RegistrationResponse>(
+			"/accounts/register/",
+			{ method: "POST", body: UserFormData.value },
+		);
 		toast.add({
 			title:
 				"Registration Successful! Redirecting in 5 seconds...",
@@ -422,18 +426,46 @@ async function handleRegistration(
 		setTimeout(() => {
 			navigateTo("/login");
 		}, 5000);
-	} catch (e) {
+	} catch (e: any) {
 		console.log(e);
-		console.log(error);
-		if (error) {
-			toast.add({
-				title: `Registration Failed!`,
-				description: `${error?.value?.data.email[0] || "Unknown error"}`,
-				color: "error",
-				duration: 5000,
-			});
-		}
+		toast.add({
+			title: `Registration Failed!`,
+			description: `${e?.value?.data.email[0] || "Unknown error"}`,
+			color: "error",
+			duration: 5000,
+		});
 	}
+
+	await useClientSideFetch<any>("/accounts/register/", {
+		method: "POST",
+		body: UserFormData.value,
+		async onResponse({ response }) {
+			if (response.ok) {
+				const responseData = response._data;
+				console.log(responseData);
+				toast.add({
+					title:
+						"Registration Successful! Redirecting in 5 seconds...",
+					icon: "material-symbols:check-circle",
+					color: "success",
+				});
+
+				setTimeout(() => {
+					navigateTo("/login");
+				}, 5000);
+			}
+		},
+		onResponseError({ response }) {
+			if (!response.ok) {
+				toast.add({
+					title: `Registration Failed!`,
+					description: `${response._data.message[0] || "Unknown error"}`,
+					color: "error",
+					duration: 5000,
+				});
+			}
+		},
+	});
 }
 </script>
 

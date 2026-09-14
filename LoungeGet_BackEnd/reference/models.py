@@ -126,7 +126,7 @@ class Subdivision(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.subdivision_name} ({self.country.name})"
+        return f"{self.name} ({self.country.name})"
 
 
 class City(models.Model):

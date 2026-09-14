@@ -195,7 +195,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(seconds=30),
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=1),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": False,
@@ -233,6 +233,7 @@ SIMPLE_JWT = {
     "CHECK_USER_IS_ACTIVE": True,
 }
 
+
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
@@ -241,10 +242,13 @@ CACHES = {
             "USERNAME": "default",
             "PASSWORD": "password",
         },
+        "KEY_PREFIX": "loungeget-cache",
+        "VERSION": 1,
     }
 }
 
 CACHE_TTL = 60 * 60 * 24  # 1 day
+
 
 MEDIA_URL = "loungegetmedia/"
 MEDIA_ROOT = BASE_DIR / "loungegetmedia"

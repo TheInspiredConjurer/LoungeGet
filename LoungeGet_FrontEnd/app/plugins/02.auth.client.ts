@@ -1,9 +1,9 @@
-export default defineNuxtPlugin(async (nuxtApp) => {
-	const { request, pending, error } = useClientSideFetch();
+export default defineNuxtPlugin(async () => {
 	const store = useLoungeGetAppStore();
+	const { resolveAuthReady } = useAuthInitialization();
 
 	try {
-		const refreshResponse = await request<{
+		const refreshResponse = await $fetch<{
 			access: string;
 			data: {
 				about: string;
@@ -22,17 +22,20 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 			method: "POST",
 			credentials: "include",
 		});
-		store.access=refreshResponse.access;
 
-		const response: any = await request(
+		store.access = refreshResponse.access;
+
+		const response: any = await $fetch(
 			"/accounts/profile/me/",
 			{
+				baseURL: useRuntimeConfig().public.apiBase,
 				headers: new Headers({
 					Authorization: `Bearer ${store.access}`,
 				}),
 			},
 		);
-		const newObj = Object.assign(store.$state, {
+
+		store.$patch({
 			access: refreshResponse.access,
 			isAuthenticated: true,
 			user: {
@@ -55,10 +58,9 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 				},
 			},
 		});
-		store.$patch(newObj);
-	} catch (error) {
-		// no valid refresh cookie — user isn't logged in, that's fine
+	} catch {
 		store.$reset();
-		// store.access = null;
+	} finally {
+		resolveAuthReady();
 	}
 });

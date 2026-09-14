@@ -51,13 +51,29 @@ class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
 
         return super().validate(attrs)
 
-
 class RoleSerializer(ModelSerializer):
     class Meta:
         model = Role
         fields = [
             "role_id",
             "role",
+        ]
+
+
+class AdminSerializer(ModelSerializer):
+    password = serializers.CharField(write_only=True)
+    user = UserSerializer(read_only=True)
+    role = RoleSerializer(read_only=True)
+    class Meta:
+        model = Profile
+        fields = [
+            "user_id",
+            "password",
+            "first_name",
+            "middle_name",
+            "last_name",
+            "role",
+            "user",
         ]
 
 

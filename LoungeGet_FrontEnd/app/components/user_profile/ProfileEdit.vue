@@ -156,7 +156,6 @@
 
 <script setup lang="ts">
 import * as z from "zod";
-const { request, pending } = useClientSideFetch();
 import type { FormSubmitEvent } from "@nuxt/ui";
 import ProfileEditModalClient from "./ProfileEditModal.client.vue";
 const toast = useToast();
@@ -246,7 +245,6 @@ const removeProfilePicture = () => {
 };
 
 onMounted(async () => {
-	pending.value = true;
 	populateForm();
 });
 
@@ -297,43 +295,89 @@ const handleProfileEdit = async (
 		formData.append("user_profile_picture", "");
 	}
 	modal.open();
-	try {
-		const data: any = await request(
-			`/accounts/profile/${store.user.profile.profile_id}/edit/`,
-			{ method: "PATCH", body: formData },
-		);
+	// try {
+	// 	const data: any = await useClientSideFetch(
+	// 		`/accounts/profile/${store.user.profile.profile_id}/edit/`,
+	// 		{ method: "PATCH", body: formData },
+	// 	);
 
-		store.$patch((state) => {
-			state.user.profile.profile_picture =
-				data.data.user_profile_picture;
-			state.user.profile.first_name =
-				data.data.user_first_name;
-		});
+	// 	store.$patch((state) => {
+	// 		state.user.profile.profile_picture =
+	// 			data.data.user_profile_picture;
+	// 		state.user.profile.first_name =
+	// 			data.data.user_first_name;
+	// 	});
 
-		isDeleted.value = false;
-		if (previewUrl.value) {
-			URL.revokeObjectURL(previewUrl.value);
-			previewUrl.value = null;
-		}
+	// 	isDeleted.value = false;
+	// 	if (previewUrl.value) {
+	// 		URL.revokeObjectURL(previewUrl.value);
+	// 		previewUrl.value = null;
+	// 	}
 
-		profileState.value.profile_picture = null;
+	// 	profileState.value.profile_picture = null;
 
-		modal.close();
-		toast.add({
-			title: `Success!`,
-			description: `Profile updated successfully`,
-			color: "success",
-			duration: 5000,
-		});
-	} catch (error: any) {
-		modal.close();
-		toast.add({
-			title: `Update Failed!`,
-			description: `${error?.data?.message || "Unknown error"}`,
-			color: "error",
-			duration: 5000,
-		});
-	}
+	// 	modal.close();
+	// 	toast.add({
+	// 		title: `Success!`,
+	// 		description: `Profile updated successfully`,
+	// 		color: "success",
+	// 		duration: 5000,
+	// 	});
+	// } catch (error: any) {
+	// 	modal.close();
+	// 	toast.add({
+	// 		title: `Update Failed!`,
+	// 		description: `${error?.data?.message || "Unknown error"}`,
+	// 		color: "error",
+	// 		duration: 5000,
+	// 	});
+	// }
+	await useClientSideFetch<any>(
+		`/accounts/profile/${store.user.profile.profile_id}/edit/`,
+		{
+			method: "PATCH",
+			body: formData,
+			async onResponse({ response }) {
+				if (response.ok) {
+					const data = response._data;
+					store.$patch((state) => {
+						state.user.profile.profile_picture =
+							data.data.user_profile_picture;
+						state.user.profile.first_name =
+							data.data.user_first_name;
+					});
+
+					isDeleted.value = false;
+					if (previewUrl.value) {
+						URL.revokeObjectURL(previewUrl.value);
+						previewUrl.value = null;
+					}
+
+					profileState.value.profile_picture = null;
+
+					modal.close();
+					toast.add({
+						title: `Success!`,
+						description: `Profile updated successfully`,
+						color: "success",
+						duration: 5000,
+					});
+				}
+			},
+			onResponseError({ response }) {
+				if (!response.ok) {
+					console.log(response._data)
+					modal.close();
+					toast.add({
+						title: `Update Failed!`,
+						// description: `${response._data.message[0] || "Unknown error"}`,
+						color: "error",
+						duration: 5000,
+					});
+				}
+			},
+		},
+	);
 };
 </script>
 
