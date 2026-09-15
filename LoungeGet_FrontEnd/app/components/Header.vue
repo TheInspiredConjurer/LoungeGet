@@ -187,7 +187,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
 
 						setTimeout(() => {
 							navigateTo(`/`, { replace: true });
-						}, 1100);
+						}, 1000);
 					} catch (e) {
 						console.log(e);
 						useToast().add({

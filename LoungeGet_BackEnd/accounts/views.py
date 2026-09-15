@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.password_validation import validate_password
 from rest_framework.permissions import AllowAny
 from django.contrib.auth import get_user_model
+from django.contrib.auth.hashers import check_password
 from rest_framework.response import Response
 from rest_framework.serializers import ValidationError
 from rest_framework import status
@@ -212,10 +213,15 @@ def AuthenticateAdmin(request):
     profile_data = get_object_or_404(Profile, user__email=request.data["adminEmail"])
     serialized_profile = AdminSerializer(profile_data)
     if not profile_data.user.is_active:
-        raise AuthenticationFailed("User is not active")
+        raise AuthenticationFailed("User is not active", code=403)
 
     if not profile_data.user.is_staff:
-        raise AuthenticationFailed("Sorry! You are not admin!")
+        raise AuthenticationFailed("Sorry! You are not admin!" ,code=403)
+
+    passwordCheck = check_password(request.data["adminPassword"], profile_data.user.password)
+
+    if not passwordCheck:
+        raise AuthenticationFailed("Invalid Password! Please try again")
 
     refresh_token = RefreshToken.for_user(profile_data.user)
     access_token = refresh_token.access_token
