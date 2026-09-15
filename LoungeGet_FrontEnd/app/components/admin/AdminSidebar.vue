@@ -1,13 +1,13 @@
 <template>
 	<aside
 		:class="[
-			'relative hidden lg:flex flex-col bg-slate-900 text-slate-200 transition-all duration-300 ease-in-out',
+			'relative hidden lg:flex flex-col bg-white dark:bg-slate-900 text-slate-200 transition-all duration-300 ease-in-out',
 			sidebarCollapsed ? 'w-20' : 'w-64',
 		]">
 		<!-- Brand -->
 		<div
 			class="flex h-16 mb-4 mt-2 items-center gap-2 px-4 transition-all duration-300 ease-in-out"
-			:class="sidebarCollapsed ? 'ms-3' : ''">
+			:class="sidebarCollapsed ? 'ms-2.5' : ''">
 			<NuxtImg
 				src="/onlyplane.png"
 				alt="LoungeGet logo"
@@ -15,7 +15,7 @@
 				placeholder />
 
 			<span
-				class="whitespace-nowrap text-lg font-semibold transition-all duration-300 ease-in-out pt-1"
+				class="whitespace-nowrap text-lg font-semibold text-slate-800 dark:text-gray-200 transition-all duration-300 ease-in-out pt-1"
 				:class="
 					sidebarCollapsed ? 'opacity-0' : 'opacity-100'
 				">
@@ -35,7 +35,7 @@
 				:items="adminNavigationItems"
 				:ui="{
 					list: 'space-y-4',
-					link: `text-xl text-gray-200 aria-[current=page]:text-info transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'justify-center' : 'justify-start'}`,
+					link: `text-xl dark:text-gray-200 aria-[current=page]:text-info transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'justify-center' : 'justify-start'}`,
 					childList: 'space-y-4 my-4',
 					separator: 'bg-info dark:bg-gray-600',
 					linkLabel: 'text-wrap',

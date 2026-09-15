@@ -381,6 +381,7 @@ const UserLoginFormSubmit = async (
 		},
 		onResponseError({ response }) {
 			if (!response.ok) {
+				modal.close();
 				toast.add({
 					title: `Login Failed!`,
 					description: `${response._data.message[0] || "Unknown error"}`,
