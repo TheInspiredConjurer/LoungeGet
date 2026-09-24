@@ -1,0 +1,121 @@
+<!-- https://github.com/barelyhuman/snips/blob/dev/pages/css-loader.md -->
+<div class="loader-wrapper">
+	<div class="loader">
+		<span>L</span>
+		<span>O</span>
+		<span>U</span>
+		<span>N</span>
+		<span>G</span>
+		<span>E</span>
+		<span>G</span>
+		<span>E</span>
+		<span>T</span>
+	</div>
+</div>
+<style>
+	body {
+		background-color: #141414;
+		padding: 0;
+		margin: 0;
+		height: 100vh;
+		width: 100vw;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-family: sans-serif;
+	}
+
+	.loader-wrapper {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100vw;
+		overflow: hidden; /* prevents scrollbars */
+	}
+
+	.loader {
+		-webkit-perspective: 700px;
+		perspective: 700px;
+	}
+
+	.loader > span {
+		font-size: 130px;
+		display: inline-block;
+		animation: flip 4s infinite linear;
+		transform-origin: 0 70%;
+		transform-style: preserve-3d;
+		-webkit-transform-style: preserve-3d;
+		font-weight: 800;
+		color: #00b376;
+	}
+
+	@media (max-width: 768px) {
+		.loader {
+			-webkit-perspective: 500px;
+			perspective: 500px;
+			transform: scale(0.65);
+		}
+		.loader > span {
+			font-size: 90px;
+			display: block;
+		}
+
+		@keyframes flip {
+			35% {
+				transform: rotateX(360deg);
+			}
+			100% {
+				transform: rotateX(360deg);
+			}
+		}
+	}
+
+	@keyframes flip {
+		35% {
+			transform: rotateX(360deg);
+		}
+		100% {
+			transform: rotateX(360deg);
+		}
+	}
+
+	.loader > span:nth-child(-n + 3) {
+		color: rgb(0, 255, 106);
+	}
+	.loader > span:nth-child(n + 4):nth-child(-n + 6) {
+		color: rgb(255, 94, 0);
+	}
+	.loader > span:nth-child(n + 7):nth-child(-n + 9) {
+		color: blue;
+	}
+
+	.loader > span:nth-child(2) {
+		animation-delay: 0.3s;
+	}
+
+	.loader > span:nth-child(3) {
+		animation-delay: 0.6s;
+	}
+
+	.loader > span:nth-child(4) {
+		animation-delay: 0.9s;
+	}
+
+	.loader > span:nth-child(5) {
+		animation-delay: 1.2s;
+	}
+
+	.loader > span:nth-child(6) {
+		animation-delay: 1.5s;
+	}
+
+	.loader > span:nth-child(7) {
+		animation-delay: 1.8s;
+	}
+	.loader > span:nth-child(8) {
+		animation-delay: 2.1s;
+	}
+	.loader > span:nth-child(9) {
+		animation-delay: 2.7s;
+	}
+</style>

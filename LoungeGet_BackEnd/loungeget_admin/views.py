@@ -1,0 +1,50 @@
+from django.db.models import Q
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet
+from rest_framework import status
+from airport.models import Airport
+from loungegetpagination.custompagination import LoungeGetPagination
+from airport.serializers import AdvancedAirportSearchSerializer, AirportSerializer
+
+# Create your views here.
+
+
+@api_view(["GET"])
+def GetPaginatedAirportListForAdmin(request):
+    ALLOWED_SORT_FIELDS = {
+        "airport_id",
+        "name",
+        "iata_code",
+        "airport_type",
+    }
+
+    qs = Airport.objects.all().order_by("airport_id")
+    if len(request.query_params) != 0:
+        searchParams = request.query_params
+        if "q" in searchParams:
+            q = str(searchParams.get("q"))
+            if len(q) == 3 and q.isalpha():
+                qs = qs.filter(iata_code__iexact=q)
+            else:
+                qs = qs.filter(name__icontains=q)
+        sorting = request.query_params.get("sort")
+
+        if sorting:
+            descending = sorting.startswith("-")
+            field = sorting[1:] if descending else sorting
+
+            if field in ALLOWED_SORT_FIELDS:
+                qs = qs.order_by(f"-{field}" if descending else field)
+
+    paginator = LoungeGetPagination()
+    paginated_list = paginator.paginate_queryset(queryset=qs, request=request)
+    serializer = AdvancedAirportSearchSerializer(paginated_list, many=True)
+    response = paginator.get_paginated_response(data=serializer.data)
+
+    return Response(data=response.data, status=status.HTTP_200_OK)
+
+
+class AirportViewSet(ModelViewSet):
+    queryset = Airport.objects.all()
+    serializer_class = AirportSerializer

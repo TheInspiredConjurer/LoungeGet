@@ -407,10 +407,11 @@ const AdminLoginFormSubmit = async (
 	// is to check retry on access token expiry. Hence, we are using the normal $fetch here.
 
 	await $fetch<any>(
-		`${useRuntimeConfig().public.apiBase}/accounts/login-admin/`,
+		`${useRuntimeConfig().public.apiBase}accounts/login-admin/`,
 		{
 			method: "POST",
 			body: adminState.value,
+			credentials: "include",
 			async onResponse({ response }) {
 				if (response.ok) {
 					const responseData = response._data;

@@ -7,7 +7,6 @@ export default defineNuxtConfig({
 		"@nuxt/eslint",
 		"@nuxt/image",
 		"@nuxt/ui",
-		"@nuxt/icon",
 		"@vueuse/nuxt",
 		"@pinia/nuxt",
 	],
@@ -91,11 +90,13 @@ export default defineNuxtConfig({
 			],
 		},
 	},
+	
 
 	routeRules: {
 		"/admin": { redirect: "/admin/dashboard/" },
 		"/profile/**": { ssr: false },
 		"/admin/**": { ssr: false },
 	},
-	runtimeConfig: { public: { apiBase: "", mediaBase: "" } },
+	runtimeConfig: { public: { apiBase: "", mediaBase: "", DEFAULT_DEBOUNCE_TIMER: 3000 } },
+	spaLoadingTemplate: "components/skeletons/loading.html",
 });
