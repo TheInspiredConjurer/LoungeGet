@@ -7,7 +7,7 @@
 						<h1 class="text-center text-4xl sm:text-5xl lg:text-2xl font-semibold text-gray-900 truncate">
 							Airports
 						</h1>
-						<UButton color="info" size="xl" label="Add Airport" to="/admin/airports/add-or-edit/"
+						<UButton color="info" size="xl" label="Add Airport" :to="{ name: 'admin-airport-add' }"
 							leadingIcon="mdi:plus-circle-outline" :ui="{
 								base: 'justify-center lg:justify-start',
 							}" />
@@ -16,13 +16,15 @@
 
 				<template #default>
 					<div class="w-full mb-4 flex gap-4">
-						<UInput color="info" v-model.trim="searchQuery" placeholder="Search by Airport Name or IATA code"
-							:ui="{root: 'w-full', trailing: 'pe-1'}" size="xl">
+						<UInput color="info" v-model.trim="searchQuery"
+							@input="(e: Event) => updateSearchQuery((e.target as HTMLInputElement).value)"
+							placeholder="Search by Airport Name or IATA code" :ui="{root: 'w-full', trailing: 'pe-1'}" size="xl">
 							<template v-if="searchQuery?.length" #trailing>
 								<UButton color="neutral" variant="link" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
 									@click="
 										() => {
 											searchQuery=null;
+											updateTableState('searchQuery', null)
 										}
 									" />
 							</template>
@@ -31,15 +33,16 @@
 					<div v-if="tableDataLoading">
 						<SkeletonsAdminTableLoadingSkeleton />
 					</div>
-					<UTable v-else ref="AirportTable" v-model:pagination="AirportPagination" sticky :data="airportData"
-						:columns="AirportDataColumns" :column-filters-options="{
-							manualFiltering: false
+					<UTable v-else ref="AirportTable" v-model:pagination="AirportPagination" sticky="header" :data="airportData"
+						:empty="tableEmptyMessage" :columns="AirportDataColumns" :column-filters-options="{
+							manualFiltering: false,
 						}" :pagination-options="{
 							manualPagination: true,
 							pageCount: -1,
 							autoResetPageIndex: true,
 						}" v-model:sorting="selectedSortOrder" :sorting-options="{
 							manualSorting: true,
+
 						}" class="flex-1 max-h-screen [&_tbody_tr:hover]:bg-info-500/10 dark:[&_tbody_tr:hover]:bg-info/25 [&_tbody_tr]:transition-colors [&_tbody_tr]:duration-200 ease-in-out" />
 				</template>
 
@@ -50,14 +53,11 @@
 					<div v-else
 						class="flex flex-col lg:flex-row items-center lg:items-center justify-between w-full gap-10 lg:gap-0">
 						<div class="flex items-center gap-2 mt-4 lg:mt-0">
-							<USelect color="info" v-model="PageSize" :items="PageSizeOptions" :ui="{
-								trailingIcon:
-									'group-data-[state=open]:rotate-180 transition-transform duration-200',
-							}" @update:model-value="
-								AirportTable?.tableApi.setPageSize(
-									PageSize,
-								)
-								" class="w-18" />
+							<USelect color="info" v-model="PageSize" :items="PageSizeOptions"
+								@change="updateTableState('per_page', PageSize)" :ui="{
+									trailingIcon:
+										'group-data-[state=open]:rotate-180 transition-transform duration-200',
+								}" class="w-18" />
 							<h3 class="font-medium">per page</h3>
 						</div>
 						<div>
@@ -65,7 +65,7 @@
 								:items-per-page.number="AirportTable?.tableApi?.getState()
 									.pagination.pageSize
 									" :total="totalPages" @update:page="
-										(p) => updatePaginationState(p)
+										(p) => updateTableState('page', p)
 									" />
 						</div>
 					</div>
@@ -82,6 +82,8 @@ import type {SortingState} from "@tanstack/vue-table";
 import {LazyAdminConfirmationModal, PendingModal} from "#components";
 import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
+import {FetchError} from "ofetch"
+import type {LocationQueryRaw} from "vue-router";
 useSeoMeta({title: "Airports List"});
 
 definePageMeta({
@@ -92,10 +94,12 @@ definePageMeta({
 const decisionModal=useOverlay().create(
 	LazyAdminConfirmationModal,
 );
+const toast=useToast();
 const pendingModal=useOverlay().create(PendingModal);
 
 const route=useRoute();
 const tableDataLoading: Ref<boolean>=ref(false);
+const tableEmptyMessage: Ref<string>=ref("");
 const selectedSortOrder: Ref<SortingState>=ref([]);
 
 const airportData: Ref<Airport[]|undefined>=
@@ -126,6 +130,7 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 					} else {
 						column.toggleSorting(isSorted==="asc");
 					}
+					updateTableState('sort', selectedSortOrder.value[0]);
 				},
 			});
 		},
@@ -155,6 +160,7 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 					} else {
 						column.toggleSorting(isSorted==="asc");
 					}
+					updateTableState('sort', selectedSortOrder.value[0]);
 				},
 			});
 		},
@@ -320,6 +326,7 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 					} else {
 						column.toggleSorting(isSorted==="asc");
 					}
+					updateTableState('sort', selectedSortOrder.value[0]);
 				},
 			});
 		},
@@ -368,15 +375,13 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 						icon: "i-lucide-pencil",
 						variant: "subtle",
 						color: "warning",
+						to: {
+							name: 'admin-airport-edit',
+							params: {id: row.getValue("airport_id")}
+						},
 						ui: {
 							base: "cursor-pointer group focus-visible:bg-amber-200 dark:focus-visible:bg-amber/60",
 							leadingIcon: "dark:group-focus:text-white",
-						},
-						onClick: () => {
-							console.log(
-								"Editing row number --> ",
-								row.getValue("airport_id"),
-							);
 						},
 					}),
 					h(resolveComponent("UButton"), {
@@ -400,13 +405,12 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 	},
 ];
 const searchQuery: Ref<string|null>=ref(null);
-const debouncedSearchQuery: Ref<string|null>=ref("");
-const debounceTimerRef: Ref<null|number>=ref(null);
+let debouncedSearchTimeOutValue: ReturnType<typeof setTimeout>|undefined;
 
 const DEBOUNCE_DELAY: number=
 	useRuntimeConfig().public.DEFAULT_DEBOUNCE_TIMER;
 
-const PageSize=ref(10);
+const PageSize: Ref<number>=ref(10);
 const currentPage: Ref<number>=ref(1);
 const AirportPagination=ref({
 	pageIndex: currentPage.value-1,
@@ -415,18 +419,36 @@ const AirportPagination=ref({
 
 const PageSizeOptions=ref([10, 25, 50, 100]);
 
+
+const cancelPendingSearch=(): void => {
+	if (debouncedSearchTimeOutValue) {
+		clearTimeout(debouncedSearchTimeOutValue);
+		debouncedSearchTimeOutValue=undefined;
+	}
+};
 const parsePage=(value: unknown): number => {
-	const n=Number(value)
-	return Number.isNaN(n)||n<1? 1:Math.floor(n)
-}
+	const n=Number(value);
+
+	return !Number.isFinite(n)||n<1
+		? 1
+		:Math.floor(n);
+};
+
+
+const getQueryString=(value: unknown): string => {
+	if (Array.isArray(value)) {
+		return value[0]??"";
+	}
+
+	return typeof value==="string"? value:"";
+};
 
 const deleteAirport=async (id: number, model: string, name: string): Promise<void> => {
 	const instance=decisionModal.open({id, model, name});
 
 	const result=await instance.result;
-	console.log(result);
 	if (result) {
-			const response: {
+		const response: {
 			total_items: number;
 			total_pages: number;
 			next: string;
@@ -434,185 +456,276 @@ const deleteAirport=async (id: number, model: string, name: string): Promise<voi
 			results: [];
 		}=await useClientSideFetch(
 			"/loungeget_admin/paginated-airport-list-for-admin/", {method: "DELETE"}
-				);
+		);
 		console.log(response);
 	}
-	else {
-		// console.log(1);
-		// return 1;
-	}
-
-	// const shouldIncrement=await instance.result
-
-	// if (shouldIncrement) {
-	// 	count.value++
-
-	// 	toast.add({
-	// 		title: `Success: ${shouldIncrement}`,
-	// 		color: 'success',
-	// 		id: 'decisionModal-success'
-	// 	})
-
-	// 	// Update the count
-	// 	decisionModal.patch({
-	// 		count: count.value
-	// 	})
-	// 	return
-	// }
-
 	// toast.add({
-	// 	title: `Dismissed: ${shouldIncrement}`,
-	// 	color: 'error',
+	// 	title: ``,
+	// 	color: 'success',
 	// 	id: 'decisionModal-dismiss'
 	// })
-}
-
-watch(selectedSortOrder, async (sortOrder: SortingState) => {
-	const prevSort=route.query.sort as string|undefined;
-
-	const currentSort={...route.query};
-
-	const sort=sortOrder[0];
-
-	const newSort=sort
-		? sort.desc
-			? `-${sort.id}`
-			:sort.id
-		:undefined;
-
-	if (!newSort) {
-		delete currentSort.sort;
-	} else {
-		currentSort.sort=newSort;
-	}
-
-	if (prevSort!==newSort) {
-		currentSort.page="1";
-	}
-
-	await navigateTo({
-		name: "admin-airports",
-		query: currentSort,
-		replace: true,
-	});
-
-	callAPI(currentSort);
-});
-
-// Debounce searchQuery
-watch(searchQuery, (newQuery) => {
-	tableDataLoading.value=true;
-
-	if (debounceTimerRef.value)
-		clearTimeout(debounceTimerRef.value);
-
-	debounceTimerRef.value=setTimeout(() => {
-		debouncedSearchQuery.value=newQuery;
-	}, DEBOUNCE_DELAY);
-});
-
-// Perform search after the query is debounced
-watch(debouncedSearchQuery, async (currentQuery) => {
-	const trimmed=currentQuery?.trim()??'';
-
-	const newQuery={...route.query};
-
-	if (trimmed) {
-		newQuery.q=trimmed;
-	}
 	else {
-		delete newQuery.q;
+		decisionModal.close();
 	}
-
-	const prevTerm=(route.query.q as string|undefined)??'';
-
-	if (prevTerm!==trimmed) newQuery.page='1';
-
-	// ---- navigate + fetch ----
-	await navigateTo({
-		name: 'admin-airports',
-		query: newQuery,
-		replace: true,
-	})
-
-	// after navigation the `watch` on route.query.page will set
-	// `currentPage.value` to `1` (or whatever the URL now holds)
-	callAPI(newQuery)
-
-	// keep the input model in sync with the URL
-	searchQuery.value=trimmed||null
-	tableDataLoading.value=false
-})
-
-watch(PageSize, async (newSize) => {
-	AirportPagination.value.pageSize=newSize;
-	AirportPagination.value.pageIndex=1; // reset to first page (recommended)
-	const newQuery={...route.query, per_page: AirportPagination.value.pageSize, }
-	await navigateTo({
-		name: "admin-airports",
-		query: newQuery
-	});
-	callAPI(newQuery);
-});
-
-const updatePaginationState=async (page: number) => {
-	const newQuery={...route.query, page: String(page)}
-
-	await navigateTo({
-		name: 'admin-airports',
-		query: newQuery,
-		replace: true,
-	})
-
-	// The route‑watch will update `currentPage` automatically,
-	// but we can also set it directly for immediate UI feedback:
-	currentPage.value=page
-
-	callAPI(newQuery)
 }
 
-onMounted(() => {
-	tableDataLoading.value=true;
-	const query=route.query;
-	callAPI(query);
+const restoreTableStateFromQuery=(
+	query: LocationQueryRaw,
+): LocationQueryRaw => {
+	const querySearch=getQueryString(query.q);
 
-});
+	if (querySearch) {
+		searchQuery.value=querySearch;
+		query.q=querySearch;
+	} else {
+		searchQuery.value="";
+		delete query.q;
+	}
 
-const callAPI=async (query: any) => {
-	tableDataLoading.value=true;
-	const finalQuery={...query};
-	const response: {
-		total_items: number;
-		total_pages: number;
-		next: string;
-		previous: string;
-		results: [];
-	}=await useClientSideFetch(
-		"/loungeget_admin/paginated-airport-list-for-admin/",
-		{query: finalQuery},
-	);
-	totalPages.value=response.total_pages;
-	airportData.value=response.results;
-	let spreadQuery={...finalQuery};
-	if (Object.hasOwn(spreadQuery, "q")) {
-		searchQuery.value=spreadQuery.q;
+	if (Object.hasOwn(query, "per_page")) {
+		const requestedSize=Number(query.per_page);
+
+		const acceptedSize=
+			[...PageSizeOptions.value]
+				.reverse()
+				.find(size => size<=requestedSize)
+			??10;
+
+		PageSize.value=acceptedSize;
+		query.per_page=String(acceptedSize);
 	}
-	if (Object.hasOwn(spreadQuery, "per_page")) {
-		PageSize.value=parsePage(spreadQuery.per_page);
+
+	if (Object.hasOwn(query, "page")) {
+		currentPage.value=parsePage(query.page);
+		query.page=String(currentPage.value);
+	} else {
+		currentPage.value=1;
 	}
-	if (Object.hasOwn(spreadQuery, "page")) {
-		currentPage.value=parsePage(spreadQuery.page);
+
+
+	const ALLOWED_SORTING_FIELDS=[
+		"airport_id",
+		"iata_code",
+		"scheduled_service",
+	];
+
+	const sortQuery=getQueryString(query.sort);
+
+	if (!sortQuery) {
+		selectedSortOrder.value=[];
+		delete query.sort;
+	} else {
+		const desc=sortQuery.startsWith("-");
+		const id=desc? sortQuery.slice(1):sortQuery;
+
+		if (ALLOWED_SORTING_FIELDS.includes(id)) {
+			selectedSortOrder.value=[
+				{
+					id,
+					desc,
+				},
+			];
+			query.sort=desc? `-${id}`:id;
+		} else {
+			selectedSortOrder.value=[];
+			delete query.sort;
+		}
 	}
-	tableDataLoading.value=false;
+
+	// Keep pagination state in sync with restored URL state.
+	AirportPagination.value.pageIndex=currentPage.value-1;
+	AirportPagination.value.pageSize=PageSize.value;
+
+	return query;
+
 };
 
+const updateTableState=async (
+	type: "searchQuery"|"page"|"per_page"|"sort",
+	args: any,
+): Promise<void> => {
+	if (type!=="searchQuery") {
+		cancelPendingSearch();
+	}
+	const newQuery: LocationQueryRaw={
+		...route.query,
+	};
+
+	switch (type) {
+		case "searchQuery": {
+			const newSearchQuery=String(args??"").trim();
+
+			const previousQuery=getQueryString(newQuery.q);
+
+			if (newSearchQuery) {
+				newQuery.q=newSearchQuery;
+			} else {
+				delete newQuery.q;
+			}
+
+			if (newSearchQuery!==previousQuery) {
+				currentPage.value=1;
+				newQuery.page="1";
+
+				AirportPagination.value.pageIndex=0;
+			}
+
+			break;
+		}
+
+		case "page": {
+			currentPage.value=parsePage(args);
+
+			// TanStack pagination is zero-based.
+			// URL / UPagination are one-based.
+			AirportPagination.value.pageIndex=
+				currentPage.value-1;
+
+			newQuery.page=String(currentPage.value);
+
+			break;
+		}
+
+		case "per_page": {
+			const newPageSize=Number(args);
+
+			PageSize.value=newPageSize;
+			AirportPagination.value.pageSize=newPageSize;
+
+			currentPage.value=1;
+			AirportPagination.value.pageIndex=0;
+
+			newQuery.per_page=String(newPageSize);
+			newQuery.page="1";
+
+			break;
+		}
+
+		case "sort": {
+			const previousSort=getQueryString(route.query.sort);
+
+			const sort=selectedSortOrder.value[0];
+
+			const newSort=sort
+				? sort.desc
+					? `-${sort.id}`
+					:sort.id
+				:undefined;
+
+			if (newSort) {
+				newQuery.sort=newSort;
+			} else {
+				delete newQuery.sort;
+			}
+
+			if (previousSort!==(newSort??"")) {
+				currentPage.value=1;
+				newQuery.page="1";
+
+				AirportPagination.value.pageIndex=0;
+			}
+
+			break;
+		}
+	}
+
+	await navigateTo({
+		name: route.name,
+		query: newQuery,
+		replace: true,
+	});
+
+	await callAPI(newQuery);
+};
+
+
+const updateSearchQuery=(
+	immediateQuery: string|null,
+): void => {
+	if (debouncedSearchTimeOutValue) {
+		clearTimeout(debouncedSearchTimeOutValue);
+	}
+
+	debouncedSearchTimeOutValue=setTimeout(async () => {
+		debouncedSearchTimeOutValue=undefined;
+
+		await updateTableState(
+			"searchQuery",
+			immediateQuery,
+		);
+	}, DEBOUNCE_DELAY);
+};
+
+onMounted(async () => {
+	const initialQuery: LocationQueryRaw={
+		...route.query,
+	};
+
+	const normalizedQuery=
+		restoreTableStateFromQuery(initialQuery);
+
+	await navigateTo({
+		name: "admin-airports",
+		query: normalizedQuery,
+		replace: true,
+	});
+
+	await callAPI(normalizedQuery);
+});
+
+
+const callAPI=async (
+	query: LocationQueryRaw,
+): Promise<void> => {
+	tableDataLoading.value=true;
+
+	try {
+		const response: {
+			total_items: number;
+			total_pages: number;
+			next: string|null;
+			previous: string|null;
+			results: Airport[];
+		}=await useClientSideFetch(
+			"/loungeget_admin/paginated-airport-list-for-admin/",
+			{
+				query,
+			},
+		);
+
+		if (response.total_items===0) {
+			airportData.value=undefined;
+			totalPages.value=1;
+
+			tableEmptyMessage.value=
+				"No airports match the given query. Please refine your query.";
+		} else {
+			airportData.value=response.results;
+			totalPages.value=response.total_pages;
+
+			// Clear an old error/empty message.
+			tableEmptyMessage.value="";
+		}
+	} catch (exception) {
+		const error=exception as FetchError;
+
+		airportData.value=undefined;
+
+		tableEmptyMessage.value=
+			error.data?.detail??
+			"Unable to load airports.";
+	} finally {
+		tableDataLoading.value=false;
+	}
+};
 
 
 
 // Cleanup debounding timers
 onBeforeUnmount(() => {
-	if (debounceTimerRef.value)
-		clearTimeout(debounceTimerRef.value);
+	if (debouncedSearchTimeOutValue) {
+		clearTimeout(debouncedSearchTimeOutValue);
+	}
 });
 
 </script>

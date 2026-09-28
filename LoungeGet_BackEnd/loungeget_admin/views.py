@@ -16,7 +16,7 @@ def GetPaginatedAirportListForAdmin(request):
         "airport_id",
         "name",
         "iata_code",
-        "airport_type",
+        "scheduled_service",
     }
 
     qs = Airport.objects.all().order_by("airport_id")
@@ -28,6 +28,7 @@ def GetPaginatedAirportListForAdmin(request):
                 qs = qs.filter(iata_code__iexact=q)
             else:
                 qs = qs.filter(name__icontains=q)
+
         sorting = request.query_params.get("sort")
 
         if sorting:

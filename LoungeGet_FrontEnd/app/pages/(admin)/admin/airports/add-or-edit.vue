@@ -490,19 +490,19 @@ const clearAllInputs = () => {
 };
 
 const deleteAirport = async (ObjectID: any = 1) => {
-	const overlay = useOverlay()
-		.create(LazyAdminConfirmationModal)
-		.open({ id: ObjectID, model: "Airport" });
+	// const overlay = useOverlay()
+	// 	.create(LazyAdminConfirmationModal)
+	// 	.open({ id: ObjectID, model: "Airport" });
 
-	const result = await overlay.result;
-	if (result) {
-		navigateTo("/admin/airports/");
-		toast.add({
-			title: "Airport Deleted successfully",
-			icon: "material-symbols:check-circle",
-			color: "success",
-		});
-	}
+	// const result = await overlay.result;
+	// if (result) {
+	// 	navigateTo("/admin/airports/");
+	// 	toast.add({
+	// 		title: "Airport Deleted successfully",
+	// 		icon: "material-symbols:check-circle",
+	// 		color: "success",
+	// 	});
+	// }
 };
 
 const {
@@ -519,7 +519,15 @@ function onOpen() {
 	}
 }
 
-const emit = defineEmits<{ close: [boolean] }>();
+const emit=defineEmits<{close: [boolean]}>();
+
+onMounted(() => {
+	console.log(useRoute());
+	console.log(useRoute().fullPath);
+	console.log(useRoute().name);
+	console.log(useRoute().meta.addMode);
+	console.log(useRoute().meta.editMode);
+})
 </script>
 
 <style scoped></style>

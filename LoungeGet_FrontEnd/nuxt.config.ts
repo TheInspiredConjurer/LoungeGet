@@ -73,6 +73,23 @@ export default defineNuxtConfig({
 			// ],
 		},
 	},
+	hooks: {
+		'pages:extend'(pages) {
+			// add a route
+			pages.push({
+				name: 'admin-airport-add',
+				path: '/admin/airports/add',
+				file: '~/pages/(admin)/admin/airports/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-airport-edit',
+				path: '/admin/airports/:id',
+				file: '~/pages/(admin)/admin/airports/add-or-edit.vue',
+				meta: {addMode: false, editMode: true}
+			})
+		}
+	},
 	vite: {
 		optimizeDeps: {
 			include: [
