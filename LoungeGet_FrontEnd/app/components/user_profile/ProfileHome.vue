@@ -220,19 +220,19 @@
 
 <script setup lang="ts">
 const store = useLoungeGetAppStore();
-type User = {
-	isAuthenticated: Boolean;
-	user: {
-		user_id: string;
-		email: string;
-		is_email_verified: boolean;
-		profile: {
-			profile_id: string;
-			profile_picture: string;
-			name: string;
-		};
-	};
-};
+// type User = {
+// 	isAuthenticated: Boolean;
+// 	user: {
+// 		user_id: string;
+// 		email: string;
+// 		is_email_verified: boolean;
+// 		profile: {
+// 			profile_id: string;
+// 			profile_picture: string;
+// 			name: string;
+// 		};
+// 	};
+// };
 
 const stats: { value: number; label: string }[] = [
 	{ value: 5, label: "Blogs" },
@@ -330,7 +330,7 @@ const premiumAccess: {
 	expiry: "25 December 2026",
 };
 
-const profilePicture = computed(() => {
+const profilePicture:ComputedRef<string> = computed(() => {
 	const picture = store.user.profile.profile_picture;
 
 	if (

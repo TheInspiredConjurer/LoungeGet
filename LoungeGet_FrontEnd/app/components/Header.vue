@@ -244,7 +244,7 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 ]);
 
 const avatarUrl = computed(() => {
-	const dbPicture = store.user?.profile?.profile_picture;
+	const dbPicture=store.user?.profile?.profile_picture;
 
 	if (dbPicture) {
 		// If the DB string already starts with http:// or https://, just return it directly!

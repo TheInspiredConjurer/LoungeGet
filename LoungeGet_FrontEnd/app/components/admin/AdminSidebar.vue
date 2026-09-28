@@ -77,6 +77,22 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 			],
 		},
 		{
+			label: "Terminals",
+			icon: "material-symbols:connecting-airports",
+			children: [
+				{
+					label: "All Terminals",
+					icon: "material-symbols:format-list-bulleted",
+					to: "/admin/terminals/",
+				},
+				{
+					label: "Add Terminal",
+					icon: "material-symbols:add-business",
+					to: "/admin/terminals/add-or-edit/",
+				},
+			],
+		},
+		{
 			label: "Lounges",
 			icon: "i-lucide-sofa",
 			children: [

@@ -100,9 +100,7 @@
 
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
-import type { BreadcrumbItem } from "@nuxt/ui";
 const sidebarCollapsed = ref(false);
-const route=useRoute();
 
 useSeoMeta({
 	titleTemplate: (title) =>`${title} - LounGet Admin`
