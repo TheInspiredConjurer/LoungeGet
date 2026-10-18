@@ -3,7 +3,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 from rest_framework import status
-from airport.models import Airport
+from airport.models import Airport, AirportImage
 from loungegetpagination.custompagination import LoungeGetPagination
 from airport.serializers import AdvancedAirportSearchSerializer, AirportSerializer
 
@@ -47,5 +47,45 @@ def GetPaginatedAirportListForAdmin(request):
 
 
 class AirportViewSet(ModelViewSet):
-    queryset = Airport.objects.all()
-    serializer_class = AirportSerializer
+    # queryset = Airport.objects.select_related("country", "subdivision", "city")
+
+    def get_serializer_class(self):
+        print("\nInside get serializer method\n")
+        # print(self.__dict__)
+        # print("\nReturning Appropriate serializer\n")
+        print(f"\nRequest Method: {self.request.method}\n")
+        return AirportSerializer
+
+    def get_queryset(self):
+        # print("Inside get queryset method")
+        # print(self)
+        queryset = Airport.objects.select_related("country", "subdivision", "city")
+        # print(queryset)
+        return queryset
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        NewAirport = serializer.save()
+        print(request.FILES.getlist("images"))
+        images = request.FILES.getlist("images")
+
+        AirportImage.objects.bulk_create(
+            [
+                AirportImage(
+                    airport=NewAirport,
+                    image=image,
+                    airport_image_order=index,
+                    airport_image_alt_text=image
+                    .name.replace(" ", "_")
+                    .replace("-", "_")
+                    .strip(),
+                )
+                for index, image in enumerate(images, start=1)
+            ]
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+        )

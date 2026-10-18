@@ -1,7 +1,11 @@
 from django.db import models
 from reference.models import Country, Subdivision, City
 
+
 # Create your models here.
+def airport_picture_path(instance, filename):
+    # file will be uploaded to MEDIA_ROOT / airports/ airport_<id>/images/<filename>
+    return f"airports/{instance.airport.airport_id}/images/{filename}"
 
 
 class Airport(models.Model):
@@ -25,6 +29,7 @@ class Airport(models.Model):
         max_length=12,
         unique=True,
         verbose_name="Airport Identifier",
+        db_comment="Same as GPS Code, if applicable",
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
@@ -118,18 +123,25 @@ class AirportImage(models.Model):
         related_name="images",
         verbose_name="Airport ID",
     )
+    image = models.ImageField(
+        upload_to=airport_picture_path,
+        verbose_name="Airport Images",
+        null=True,
+        blank=True,
+    )
     airport_image_alt_text = models.CharField(
         max_length=255,
         null=True,
         blank=True,
         verbose_name="Airport Image Alternative Text",
     )
-    airport_image_s3_key = models.CharField(
-        max_length=512,
-        null=True,
-        blank=True,
-        verbose_name="Airport Image Amazon S3 Key",
-    )
+    # Use this eventually when we integrate amazon S3
+    # airport_image_s3_key = models.CharField(
+    #     max_length=512,
+    #     null=True,
+    #     blank=True,
+    #     verbose_name="Airport Image Amazon S3 Key",
+    # )
     airport_image_order = models.PositiveSmallIntegerField(
         default=1, verbose_name="Airport Image Order"
     )

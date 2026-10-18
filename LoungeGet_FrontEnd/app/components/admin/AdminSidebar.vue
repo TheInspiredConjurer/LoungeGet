@@ -205,6 +205,61 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				
 			],
 		},
+		{
+			label: "Reference",
+			icon: "material-symbols:quick-reference-all",
+			children: [
+				{
+					label: "Countries",
+					icon: "material-symbols:counter-1",
+					children: [
+						{
+							label: "All Countries",
+							icon: "uil:user-arrows",
+							to: "/admin/reference/countries/",
+						},
+						{
+							label: "Add Country",
+							icon: "i-lucide-circle-plus",
+							to: "/admin/reference/country/add-or-edit/",
+						}
+					]
+				},
+				{
+					label: "Subdivisions",
+					icon: "material-symbols:counter-2",
+					children: [
+						{
+							label: "All Subdivisions",
+							icon: "uil:user-arrows",
+							to: "/admin/reference/subdivisions/",
+						},
+						{
+							label: "Add Subdivisiom",
+							icon: "i-lucide-circle-plus",
+							to: "/admin/reference/subdivision/add-or-edit/",
+						}
+					]
+				},
+				{
+					label: "Cities",
+					icon: "material-symbols:counter-3",
+					children: [
+						{
+							label: "All Cities",
+							icon: "uil:user-arrows",
+							to: "/admin/reference/cities/",
+						},
+						{
+							label: "Add Subdivisiom",
+							icon: "i-lucide-circle-plus",
+							to: "/admin/reference/city/add-or-edit/",
+						}
+					]
+				},
+
+			],
+		},
 	],
 	[
 		{

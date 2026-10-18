@@ -84,6 +84,9 @@ class Country(models.Model):
         blank=True,
     )
 
+    class Meta:
+        db_table = "country"
+
     def __str__(self):
         return self.name
 
@@ -118,6 +121,7 @@ class Subdivision(models.Model):
     )
 
     class Meta:
+        db_table = "subdivision"
         constraints = [
             models.UniqueConstraint(
                 fields=["country", "code"],
@@ -180,6 +184,9 @@ class City(models.Model):
         blank=True,
         verbose_name="City Feature Code",
     )
+
+    class Meta:
+        db_table = "city"
 
     def __str__(self):
         if self.subdivision:

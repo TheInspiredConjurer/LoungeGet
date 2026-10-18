@@ -3,7 +3,7 @@ from . import views
 from rest_framework.routers import DefaultRouter
 
 airportRouter = DefaultRouter()
-airportRouter.register(r"airports", views.AirportViewSet)
+airportRouter.register(r"airports", views.AirportViewSet, basename='airports')
 
 urlpatterns = [
     path(

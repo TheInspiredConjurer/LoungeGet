@@ -23,3 +23,4 @@ class CitySerializer(ModelSerializer):
         model = City    
         fields = ["geoname_id", "name"]
         read_only_fields = fields
+
