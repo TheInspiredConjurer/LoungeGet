@@ -19,32 +19,9 @@ class UserManager(BaseUserManager):
         user = self.model(email=email, **extra_fields)
         user.set_password(password)
 
-        if extra_fields.get("admin_code") is not None:
-            user.admin_code = extra_fields["admin_code"]
-        else:
-            user.admin_code = None
-
         user.save(using=self._db)
 
         return user
-
-    def create_superuser(self, email, password=None, **extra_fields):
-        extra_fields.setdefault("is_staff", True)
-        extra_fields.setdefault("is_superuser", True)
-        extra_fields.setdefault("is_email_verified", True)
-
-        if extra_fields.get("is_staff") is not True:
-            raise ValueError("Superuser must have is_staff=True.")
-
-        if extra_fields.get("is_superuser") is not True:
-            raise ValueError("Superuser must have is_superuser=True.")
-
-        # if extra_fields.get("admin_code") is not None:
-        # 	extra_fields["admin_code"] = extra_fields.get("admin_code")
-        # else:
-        # 	extra_fields.setdefault["admin_code"] = None
-
-        return self.create_user(email, password, **extra_fields)
 
 
 class User(AbstractBaseUser, PermissionsMixin):
@@ -72,35 +49,13 @@ class User(AbstractBaseUser, PermissionsMixin):
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
 
-
-class Role(models.Model):
-
-    class RoleChoices(models.TextChoices):
-        ADMIN = "ADMIN", "Admin"
-        USER = "USER", "User"
-
-    role_id = models.SmallAutoField(primary_key=True, verbose_name="Role ID")
-    role = models.CharField(
-        max_length=20, choices=RoleChoices.choices, verbose_name="Role"
-    )
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
-    updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
-
-    class Meta:
-        db_table = "role"
-        ordering = ["-created_at"]
-
-    def __str__(self) -> str:
-        return f"{self.role}"
-
-
 def profile_picture_path(instance, filename):
     # file will be uploaded to MEDIA_ROOT / user_<id>/profile_picture/<filename>
     return f"{instance.user.user_id}/profile_picture/{filename}"
 
 
 class Profile(models.Model):
-    user_profile_id = models.UUIDField(
+    profile_id = models.UUIDField(
         primary_key=True, default=uuid.uuid7, editable=False, verbose_name="Profile ID"
     )
     user = models.OneToOneField(
@@ -109,22 +64,21 @@ class Profile(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
     first_name = models.CharField(
-        max_length=255, verbose_name="First Name", null=True, blank=True
+        max_length=255, verbose_name="First Name", null=False, blank=False
     )
     middle_name = models.CharField(
         max_length=255, verbose_name="Middle Name", null=True, blank=True
     )
     last_name = models.CharField(
-        max_length=255, verbose_name="Last Name", null=True, blank=True
+        max_length=255, verbose_name="Last Name", null=False, blank=False
     )
-    user_profile_picture = models.ImageField(
+    profile_picture = models.ImageField(
         upload_to=profile_picture_path,
         verbose_name="Profile Picture",
         null=True,
         blank=True,
     )
     about = models.TextField(verbose_name="About", null=True, blank=True)
-    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="users")
 
     class Meta:
         db_table = "profiles"

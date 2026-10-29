@@ -5,10 +5,9 @@ export interface State {
 	access: null | string;
 	isAuthenticated: boolean;
 	user: {
-		user_id: null | string;
 		email: null | string;
 		is_email_verified: null | boolean;
-		role: { role_id: null | number; role: null | string };
+		role: { id: null | number; name: null | string };
 		profile: {
 			profile_id: null | string;
 			profile_picture: null | string;

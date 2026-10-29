@@ -25,7 +25,7 @@ export default defineNuxtPlugin(async () => {
 
 		store.access = refreshResponse.access;
 
-		const response: any = await $fetch(
+		const userData: any = await $fetch(
 			"/accounts/profile/me/",
 			{
 				baseURL: useRuntimeConfig().public.apiBase,
@@ -34,29 +34,23 @@ export default defineNuxtPlugin(async () => {
 				}),
 			},
 		);
-
 		store.$patch({
 			access: refreshResponse.access,
 			isAuthenticated: true,
+			isAuthInitialized: true,
 			user: {
-				user_id: response.data.user.user_id,
-				email: response.data.user.email,
-				is_email_verified:
-					response.data.user.is_email_verified,
-				role: {
-					role_id: response.data.role.role_id,
-					role: response.data.role.role,
+					email: userData.data.user.email,
+					is_email_verified: userData.data.user.is_email_verified,
+					role: { id: userData.data.role[0].id, name: userData.data.role[0].name },
+					profile: {
+						profile_id: userData.data.profile_id,
+						profile_picture: userData.data.profile_picture,
+						first_name: userData.data.first_name,
+						middle_name: userData.data.middle_name,
+						last_name: userData.data.last_name,
+						about: userData.data.about,
+					},
 				},
-				profile: {
-					profile_id: response.data.user_profile_id,
-					profile_picture:
-						response.data.user_profile_picture,
-					first_name: response.data.first_name,
-					middle_name: response.data.middle_name,
-					last_name: response.data.last_name,
-					about: response.data.about,
-				},
-			},
 		});
 	} catch {
 		store.$reset();

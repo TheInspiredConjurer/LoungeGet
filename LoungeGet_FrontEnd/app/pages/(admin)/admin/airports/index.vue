@@ -79,7 +79,7 @@
 import type {TableColumn} from "@nuxt/ui";
 import {h, resolveComponent} from "vue";
 import type {SortingState} from "@tanstack/vue-table";
-import {LazyAdminConfirmationModal, PendingModal} from "#components";
+import {LazyModalsAdminConfirmationModal, ModalsPendingModal} from "#components";
 import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
 import {FetchError} from "ofetch"
@@ -92,10 +92,10 @@ definePageMeta({
 });
 
 const decisionModal=useOverlay().create(
-	LazyAdminConfirmationModal,
+	LazyModalsAdminConfirmationModal,
 );
 const toast=useToast();
-const pendingModal=useOverlay().create(PendingModal);
+const pendingModal=useOverlay().create(ModalsPendingModal);
 
 const route=useRoute();
 const tableDataLoading: Ref<boolean>=ref(false);

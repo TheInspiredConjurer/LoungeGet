@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import type { LoginResponse } from "~/types/auth";
+import type { LoginResponse, LoginPayload } from "~/types/auth";
 import type { State } from "~/types/store";
 
 export const useLoungeGetAppStore = defineStore(
@@ -11,10 +11,9 @@ export const useLoungeGetAppStore = defineStore(
 				access: null,
 				isAuthenticated: false,
 				user: {
-					user_id: null,
 					email: null,
 					is_email_verified: null,
-					role: { role_id: null, role: null },
+					role: { id: null, name: null },
 					profile: {
 						profile_id: null,
 						profile_picture: null,
@@ -29,28 +28,28 @@ export const useLoungeGetAppStore = defineStore(
 		
 
 		actions: {
-			async hydrateStoreFromResponse(payload: LoginResponse) {
+			async hydrateStoreFromResponse(payload: LoginPayload) {
 				this.isAuthInitialized=true;
-				this.isAuthenticated = true;
+				this.isAuthenticated=true;
 				this.access = payload.access;
 
 				Object.assign(this.user, {
-					user_id: payload.user.user.user_id,
-					email: payload.user.user.email,
+					email: payload.user.email,
 					is_email_verified:
-						payload.user.user.is_email_verified,
+						payload.user.is_email_verified,
 				});
-				Object.assign(this.user.role, payload.user.role);
+				Object.assign(this.user.role, payload.role[0]);
 
 				Object.assign(this.user.profile, {
-					profile_id: payload.user.user_profile_id,
-					first_name: payload.user.first_name,
-					middle_name: payload.user.middle_name,
-					last_name: payload.user.last_name,
-					about: payload.user.about,
+					profile_id: payload.profile_id,
+					first_name: payload.first_name,
+					middle_name: payload.middle_name,
+					last_name: payload.last_name,
+					about: payload.about,
 					profile_picture:
-						payload.user.user_profile_picture,
+						payload.profile_picture,
 				});
+
 			},
 
 			
@@ -59,23 +58,22 @@ export const useLoungeGetAppStore = defineStore(
 				this.isAuthenticated = false;
 				this.access = null;
 				this.user = {
-					user_id: null,
-					email: "",
+					email: null,
 					is_email_verified: false,
-					role: { role_id: null, role: "" },
+					role: { id: null, name: null },
 					profile: {
 						profile_id: null,
-						first_name: "",
-						middle_name: "",
-						last_name: "",
+						first_name: null,
+						middle_name: null,
+						last_name: null,
 						profile_picture: null,
-						about: "",
+						about: null,
 					},
 				};
 				this.isAuthInitialized=false;
 
 				const profileCookie = useCookie("user_profile");
-				profileCookie.value = null; // Deletes the cookie
+				profileCookie.value=null; // Deletes the cookie
 			},
 		},
 	},
