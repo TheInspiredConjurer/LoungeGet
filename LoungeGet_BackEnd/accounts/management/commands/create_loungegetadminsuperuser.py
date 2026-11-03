@@ -6,7 +6,6 @@ from django.core.validators import RegexValidator, EmailValidator
 from django.core.exceptions import ValidationError
 from django.db.utils import IntegrityError
 from accounts.models import Profile
-import datetime
 import getpass
 
 USER_PERMISSION_CODENAMES = [

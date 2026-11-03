@@ -187,7 +187,7 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent, SelectItem } from "@nuxt/ui";
-import { ModalsAdminConfirmationModal } from "#components";
+import { LazyAdminConfirmationModal } from "#components";
 import * as z from "zod";
 
 definePageMeta({
@@ -350,8 +350,8 @@ const clearAllInputs = () => {
 
 const deleteAmenity = async (ObjectID: any = 1) => {
 	const overlay = useOverlay()
-		.create(ModalsAdminConfirmationModal)
-		.open({ id: ObjectID, model: "Amenity", name: "Some" });
+		.create(LazyAdminConfirmationModal)
+		.open({ id: ObjectID, model: "Amenity" });
 
 	const result = await overlay.result;
 	if (result) {

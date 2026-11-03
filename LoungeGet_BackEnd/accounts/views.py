@@ -1,44 +1,41 @@
 # Create your views here.
 import datetime
-from django.contrib.auth import authenticate
-from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Group
-from django.contrib.auth.hashers import check_password
-from django.contrib.auth.password_validation import validate_password
-from django.views.decorators.csrf import csrf_exempt
-from django.conf import settings
-from django.utils.decorators import method_decorator
-from django.shortcuts import get_object_or_404
-from django.core.cache import cache
-from django.core.mail import send_mail
-from django.utils import timezone
-from django.http import Http404
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.views import APIView
+from django.contrib.auth import authenticate
+from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth.password_validation import validate_password
 from rest_framework.permissions import AllowAny
+from django.contrib.auth import get_user_model
+from django.contrib.auth.hashers import check_password
 from rest_framework.response import Response
 from rest_framework.serializers import ValidationError
 from rest_framework import status
+from .serializers import (
+    UserSerializer,
+    LoungeGetTokenObtainPairSerializer,
+    ProfileSerializer,
+    AdminSerializer,
+    ProfileUpdateSerializer,
+    PasswordResetRequestSerializer,
+)
+from .models import PasswordResetToken, Profile
+from django.conf import settings
+from django.utils.decorators import method_decorator
+from django.shortcuts import get_object_or_404
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+from django.core.cache import cache
+from django.core.mail import send_mail
+from django.utils import timezone
+import hashlib
+import secrets
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import AuthenticationFailed
-from rest_framework.exceptions import PermissionDenied
-from .serializers import (
-    LoungeGetTokenObtainPairSerializer,
-    RegisterReadSerializer,
-    ProfileReadSerializer,
-    LoginReadSerializer,
-    AdminReadSerializer,
-    ProfileUpdateSerializer,
-    PasswordResetRequestSerializer,
-)
-from .models import PasswordResetToken, Profile
-import hashlib
-import secrets
+from django.contrib.auth.models import Group
 
 User = get_user_model()
 
@@ -46,10 +43,12 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
-    serializer = RegisterReadSerializer(
-        data=request.data, context={"somasdad": "13234234234"}
-    )
+    serializer = UserSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
+    try:
+        validate_password(serializer.validated_data["password"])
+    except ValidationError as e:
+        return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
     u = User.objects.create_user(
         email=serializer.validated_data["email"],
         password=serializer.validated_data["password"],
@@ -58,10 +57,10 @@ def RegisterUser(request):
         user=u,
         first_name="John",
         last_name="Doe",
-        profile_picture=None,
+        user_profile_picture=None,
         about=None,
+        role=Role.objects.filter(role_id=2).first(),
     )
-    u.groups.add(Group.objects.filter(name="USER").first())
     return Response(
         data={"message": "User Registered Successfully!"},
         status=status.HTTP_201_CREATED,
@@ -128,30 +127,20 @@ def RequestPasswordReset(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def AuthenticateUser(request):
-    loginDetailsSerializer = LoginReadSerializer(data=request.data)
-
-    loginDetailsSerializer.is_valid(raise_exception=True)
-    tokenSerializer = LoungeGetTokenObtainPairSerializer(
-        data=loginDetailsSerializer.validated_data
-    )
-    tokenSerializer.is_valid(raise_exception=True)
-
-    profile_data = get_object_or_404(
-        Profile, user__email=loginDetailsSerializer.validated_data["email"]
-    )
-    profile = ProfileReadSerializer(profile_data)
-    profile_cache_key = f"profile-{profile_data.pk}"
-    cache.set(profile_cache_key, profile.data, settings.CACHE_TTL)
+    serializer = LoungeGetTokenObtainPairSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    profile_data = get_object_or_404(Profile, user__email=request.data["email"])
+    profile = ProfileSerializer(profile_data)
     response = Response()
     response.data = {
         "message": "Login Successful",
-        "data": profile.data,
-        "access": tokenSerializer.validated_data["access"],
+        "user": profile.data,
+        "access": serializer.validated_data["access"],
     }
 
     response.set_cookie(
         "refresh_token",
-        tokenSerializer.validated_data["refresh"],
+        serializer.validated_data["refresh"],
         secure=not settings.DEBUG,
         httponly=True,
         samesite="Lax" if settings.DEBUG else "None",
@@ -163,73 +152,27 @@ def AuthenticateUser(request):
 
 @api_view(["PATCH"])
 def EditProfileData(request, uuid):
-
-    if str(uuid) != str(request.user.profile.profile_id):
-        raise PermissionDenied(
-            detail="Sorry! you are not authorized to perform this action"
-        )
-
     editProfileUser = get_object_or_404(
-        Profile,
-        profile_id=uuid,
-        user=request.user,
+        Profile, user_profile_id=uuid, user=request.user
     )
-
     update_serializer = ProfileUpdateSerializer(
         instance=editProfileUser,
         data=request.data,
         partial=True,
         context={"request": request},
     )
-
     update_serializer.is_valid(raise_exception=True)
-
-    # Remember the existing picture before making changes.
-    old_picture_name = (
-        editProfileUser.profile_picture.name
-        if editProfileUser.profile_picture
-        else None
-    )
-
-    # Determine the user's picture-related intentions.
-    validated_data = update_serializer.validated_data
-
-    remove_picture = validated_data.pop("remove_profile_picture", False)
-
-    new_picture_uploaded = "profile_picture" in validated_data
-
-    # Explicit deletion: clear the model field.
-    if remove_picture:
-        editProfileUser.profile_picture = None
-
-    # Save all profile changes.
     update_serializer.save()
-
-    # Delete the old stored file only after the database save succeeds.
-    if old_picture_name:
-        should_delete_old_picture = remove_picture or (
-            new_picture_uploaded
-            and editProfileUser.profile_picture.name != old_picture_name
-        )
-
-        if should_delete_old_picture:
-            editProfileUser.profile_picture.storage.delete(old_picture_name)
-
-    # Serialize the updated profile.
-    updated_profile = ProfileReadSerializer(
+    updated_profile = ProfileSerializer(
         editProfileUser,
         context={"request": request},
     )
-
-    # Update the profile cache.
     profile_cache_key = f"profile-{uuid}"
-
     cache.set(
         profile_cache_key,
         updated_profile.data,
         settings.CACHE_TTL,
     )
-
     return Response(
         data={
             "message": "Profile Updated Successfully!",
@@ -239,46 +182,10 @@ def EditProfileData(request, uuid):
     )
 
 
-@api_view(["DELETE"])
-def DeleteProfile(request, uuid):
-    if uuid == request.user.profile.profile_id:
-        print("both ids are equal")
-        editProfileUser = get_object_or_404(Profile, profile_id=uuid, user=request.user)
-        update_serializer = ProfileUpdateSerializer(
-            instance=editProfileUser,
-            data=request.data,
-            partial=True,
-            context={"request": request},
-        )
-        update_serializer.is_valid(raise_exception=True)
-        update_serializer.save()
-        updated_profile = ProfileReadSerializer(
-            editProfileUser,
-            context={"request": request},
-        )
-        profile_cache_key = f"profile-{uuid}"
-        cache.set(
-            profile_cache_key,
-            updated_profile.data,
-            settings.CACHE_TTL,
-        )
-        return Response(
-            data={
-                "message": "Profile Updated Successfully!",
-                "data": updated_profile.data,
-            },
-            status=status.HTTP_200_OK,
-        )
-    else:
-        raise ValidationError(
-            detail="Sorry! you are not authorized to perform this action", code=401
-        )
-
-
 @api_view(["GET"])
 def GetProfileData(request):
     print("Profile Refresh View executed!")
-    profile_cache_key = f"profile-{request.user.profile.pk}"
+    profile_cache_key = f"profile-{request.user.profile.user_profile_id}"
     cached_data = cache.get(profile_cache_key)
     if cached_data is not None:
         return Response(
@@ -290,7 +197,7 @@ def GetProfileData(request):
         )
     else:
         user_profile = Profile.objects.filter(user=request.user).first()
-        profiledataserializer = ProfileReadSerializer(user_profile)
+        profiledataserializer = ProfileSerializer(user_profile)
         cache.set(profile_cache_key, profiledataserializer.data, settings.CACHE_TTL)
         return Response(
             data={
@@ -304,54 +211,38 @@ def GetProfileData(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def AuthenticateAdmin(request):
-    serializer = AdminReadSerializer(data=request.data)
+    profile_data = get_object_or_404(Profile, user__email=request.data["adminEmail"])
+    serialized_profile = AdminSerializer(profile_data)
+    if not profile_data.user.is_active:
+        raise AuthenticationFailed("User is not active", code=403)
+
+    if not profile_data.user.is_staff:
+        raise AuthenticationFailed("Sorry! You are not admin!" ,code=403)
+
+    passwordCheck = check_password(request.data["adminPassword"], profile_data.user.password)
+
+    if not passwordCheck:
+        raise AuthenticationFailed("Invalid Password! Please try again")
+
+    refresh_token = RefreshToken.for_user(profile_data.user)
+    access_token = refresh_token.access_token
+
     response = Response()
+    response.data = {
+        "message": "Login Successful",
+        "user": {"user": serialized_profile.data},
+        "access": str(access_token),
+    }
 
-    if serializer.is_valid():
-        try:
-            profile_data = get_object_or_404(
-                Profile, user__email=serializer.validated_data["user"]["email"]
-            )
-            serialized_profile = ProfileReadSerializer(profile_data)
-        except Http404:
-            raise AuthenticationFailed(
-                "No Profile exists for those credentials", code=404
-            )
-
-        passwordCheck = check_password(
-            request.data["adminPassword"], profile_data.user.password
-        )
-        if not passwordCheck:
-            raise AuthenticationFailed("Invalid Password", code=401)
-        if not profile_data.user.is_active:
-            raise AuthenticationFailed("User is not active", code=403)
-
-        if not profile_data.user.is_staff:
-            raise AuthenticationFailed("Sorry! You are not admin!", code=403)
-
-        refresh_token = RefreshToken.for_user(profile_data.user)
-        access_token = refresh_token.access_token
-        response.data = {
-            "message": "Login Successful",
-            "data": serialized_profile.data,
-            "access": str(access_token),
-        }
-
-        response.set_cookie(
-            "refresh_token",
-            refresh_token,
-            secure=not settings.DEBUG,
-            httponly=True,
-            samesite="Lax" if settings.DEBUG else "None",
-            max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
-        )
-        response.status_code = status.HTTP_200_OK
-    else:
-        response.data = {
-            "message": "Login Failed",
-            "error": serializer.errors,
-        }
-        response.status_code = status.HTTP_200_OK
+    response.set_cookie(
+        "refresh_token",
+        refresh_token,
+        secure=not settings.DEBUG,
+        httponly=True,
+        samesite="Lax" if settings.DEBUG else "None",
+        max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
+    )
+    response.status_code = status.HTTP_200_OK
     return response
 
 
@@ -379,8 +270,12 @@ def TokenRefresh(request):
 
         validated_data = serializer.validated_data
         new_access_token = validated_data["access"]
+        user_profile = Profile.objects.get(
+            user__email=RefreshToken(refresh_token)["email"]
+        )
+        profiledataserializer = ProfileSerializer(user_profile)
         response = Response(
-            {"access": new_access_token},
+            {"access": new_access_token, "data": profiledataserializer.data},
             status=status.HTTP_200_OK,
         )
 
@@ -399,12 +294,7 @@ def TokenRefresh(request):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
-@csrf_exempt
 def LogOut(request):
-    # print(request.data)
-    # print(cache.get(f"profile-{request.data['profile_id']}"))
-    cache.delete(f"profile-{request.data['profile_id']}")
-    # print(cache.get(f"profile-{request.data['profile_id']}"))
     refresh_token = request.COOKIES.get("refresh_token")
 
     if refresh_token:

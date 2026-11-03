@@ -1,9 +1,3 @@
-<script setup lang="ts">
-defineProps<{id: number; model: string, name: string}>();
-
-const emit=defineEmits<{close: [boolean]}>();
-</script>
-
 <template>
 	<UModal title="Deletion Action"
 		description="This is a modal that is displayed when deleting any model (Airport, Lounge, Amenity, etc. by an admin)"
@@ -32,3 +26,9 @@ const emit=defineEmits<{close: [boolean]}>();
 		</template>
 	</UModal>
 </template>
+
+<script setup lang="ts">
+defineProps<{id: number; model: string, name: string}>();
+
+const emit=defineEmits<{close: [boolean]}>();
+</script>

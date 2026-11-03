@@ -98,7 +98,7 @@
 
 <script setup lang="ts">
 import * as z from "zod";
-import type {FormSubmitEvent} from "@nuxt/ui";
+import type {FormSubmitEvent, FileUploadItem} from "@nuxt/ui";
 import {ModalsProfileEditModal, ModalsUserConfirmationModal} from "#components";
 
 const toast=useToast();
@@ -205,16 +205,6 @@ const removeProfilePicture=() => {
 		store.user.profile.profile_picture,
 	);
 };
-
-onMounted(async () => {
-	populateForm();
-});
-
-onBeforeUnmount(() => {
-	if (previewUrl.value?.startsWith("blob:")) {
-		URL.revokeObjectURL(previewUrl.value);
-	}
-});
 
 const profileEditFormRef=useTemplateRef(
 	"profileEditForm",
@@ -344,6 +334,18 @@ const handleProfileDelete=async (
 	await deleteProfileConfirmationModal.open({title: "Delete Profile?", description: "Are you sure you want to delete your profile and all associated data? THIS ACTION CANNOT BE UNDONE", acceptButtonMessage: "Delete Profile", acceptButtonColor: "error"});
 
 };
+
+
+onMounted(async () => {
+	populateForm();
+});
+
+onBeforeUnmount(() => {
+	if (previewUrl.value?.startsWith("blob:")) {
+		URL.revokeObjectURL(previewUrl.value);
+	}
+});
+
 </script>
 
 <style scoped></style>

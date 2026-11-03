@@ -15,9 +15,8 @@
 		</template>
 		<template #body>
 			<p class="font-medium text-gray-950">
-				Please wait while your profile is being updated...
+				Please wait while your profile updates...
 			</p>
-			<UProgress color="info" class="min-w-full mt-4" />
 		</template>
 	</UModal>
 </template>

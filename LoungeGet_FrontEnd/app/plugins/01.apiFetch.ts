@@ -8,7 +8,7 @@ export default defineNuxtPlugin(() => {
 		retry: 1,
 		retryStatusCodes: [401],
 
-		onRequest({options}: FetchContext) {
+		onRequest({ options }: FetchContext) {
 			if (store.access) {
 				options.headers = options.headers || {};
 				const headers = new Headers(options.headers);
@@ -18,7 +18,7 @@ export default defineNuxtPlugin(() => {
 				);
 				options.headers = headers;
 			}
-			options.credentials="include";
+			options.credentials = "include";
 		},
 
 		async onResponseError(
@@ -26,9 +26,8 @@ export default defineNuxtPlugin(() => {
 				response: FetchResponse<any>;
 			},
 		): Promise<void> {
-			
-			const {request, response}=context;
-			
+			const { request, response } = context;
+
 			const isRefreshCall =
 				typeof request === "string" &&
 				request.includes("/accounts/token-refresh/");

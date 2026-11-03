@@ -82,10 +82,10 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import { ModalsPendingModal } from "#components";
+import { PendingModal } from "#components";
 import * as z from "zod";
 const toast = useToast();
-const modal = useOverlay().create(ModalsPendingModal);
+const modal = useOverlay().create(PendingModal);
 
 const ForgotPasswordSchema = z.object({
 	email: z.email("Please enter a valid email address"),

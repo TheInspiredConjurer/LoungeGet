@@ -6,7 +6,7 @@ from django.conf import settings
 
 
 class Command(BaseCommand):
-    help = "Imports countries from data/country.sql"
+    help = "Imports all reference data from data/[country, subdivision, city, airport].sql"
     BASE_DIR = Path(__file__).resolve().parents[3]
 
     COUNTRY_FILE = BASE_DIR / "data" / "country.sql"

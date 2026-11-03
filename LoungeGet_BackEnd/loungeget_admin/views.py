@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 from rest_framework import status
 from airport.models import Airport, AirportImage
-from utils.custompagination import LoungeGetPagination
+from loungeget_admin.loungegetpagination import LoungeGetPagination
 from airport.serializers import AdvancedAirportSearchSerializer, AirportSerializer
 
 # Create your views here.

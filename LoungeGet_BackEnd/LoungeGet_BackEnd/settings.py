@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "blogs",
     "comment",
     "lounge",
+    "loungeget_admin",
     "terminal",
     "reference",
     "reviews",
@@ -120,27 +121,12 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-        "OPTIONS": {
-            "min_length": 8,
-        },
     },
     {
         "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
-    {
-        "NAME": "utils.passwordvalidators.MaximumLengthValidator",
-        "OPTIONS": {
-            "max_length": 32,
-        },
-    },
-    {
-        "NAME": "utils.passwordvalidators.UniquePatternValidator",
-        "OPTIONS": {
-            "unique_pattern": r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^])(?!^[!@#$%^])(?![^!@#$%^]*[!@#$%^]$)[A-Za-z\d!@#$%^]{8,32}$",
-        },
     },
 ]
 
@@ -151,12 +137,12 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    "DEFAULT_THROTTLE_CLASSES": [
-        "rest_framework.throttling.ScopedRateThrottle",
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.ScopedRateThrottle',
     ],
-    "DEFAULT_THROTTLE_RATES": {
-        "forgotpassword": "5/minute",
-    },
+    'DEFAULT_THROTTLE_RATES': {
+        'forgotpassword': '5/minute',
+    }
 }
 
 
@@ -189,6 +175,24 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
     "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
     "django.contrib.auth.hashers.ScryptPasswordHasher",
+]
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {
+            "min_length": 8,
+        },
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
 ]
 
 SIMPLE_JWT = {
