@@ -10,7 +10,7 @@ export interface UserResponse {
 }
 
 export interface ProfileResponse {
-	user_profile_id: string;
+	profile_id: string;
 	user_profile_picture: string | null;
 	first_name: string;
 	middle_name: string | null;
@@ -34,7 +34,7 @@ export interface RegistrationResponse {
 		middle_name: string | null;
 		last_name: string;
 		user_profile_picture: string | null;
-		user_profile_id: string;
+		profile_id: string;
 		user: {
 			user_id: string;
 			email: string;

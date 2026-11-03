@@ -43,7 +43,7 @@ export const useLoungeGetAppStore = defineStore(
 				Object.assign(this.user.role, payload.user.role);
 
 				Object.assign(this.user.profile, {
-					profile_id: payload.user.user_profile_id,
+					profile_id: payload.user.profile_id,
 					first_name: payload.user.first_name,
 					middle_name: payload.user.middle_name,
 					last_name: payload.user.last_name,

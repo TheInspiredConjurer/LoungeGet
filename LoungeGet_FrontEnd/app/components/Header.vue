@@ -107,13 +107,13 @@ import type {
 	NavigationMenuItem,
 	DropdownMenuItem,
 } from "@nuxt/ui";
-import { ConfirmationModal } from "#components";
+import { ModalsAdminConfirmationModal } from "#components";
 const store = useLoungeGetAppStore();
 
 const toggle = ref<boolean>(false);
 
 const route = useRoute();
-const modal = useOverlay().create(ConfirmationModal);
+const modal = useOverlay().create(ModalsAdminConfirmationModal);
 
 const items = computed<DropdownMenuItem[][]>(() => [
 	[
@@ -162,7 +162,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
 			color: "error",
 			onSelect: async (e) => {
 				const overlay = useOverlay()
-					.create(ConfirmationModal)
+					.create(ModalsAdminConfirmationModal)
 					.open();
 
 				const result = await overlay.result;

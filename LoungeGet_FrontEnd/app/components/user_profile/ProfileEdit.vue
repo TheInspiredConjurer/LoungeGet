@@ -9,7 +9,7 @@
 						{{store.user.profile.middle_name??null}}
 						{{store.user.profile.last_name??null}}
 					</h2>
-					<UBadge :label="store.user.role.name!" as="h2" class="text-lg block rounded-full w-fit mx-auto mb-4"
+					<UBadge :label="store.user.role.role!" as="h2" class="text-lg block rounded-full w-fit mx-auto mb-4"
 						color="info" />
 					<UForm @submit="handleProfileEdit" :schema="ProfileEditSchema" :state="profileState" ref="profileEditForm"
 						class="space-y-6">
@@ -98,7 +98,7 @@
 
 <script setup lang="ts">
 import * as z from "zod";
-import type {FormSubmitEvent, FileUploadItem} from "@nuxt/ui";
+import type {FormSubmitEvent} from "@nuxt/ui";
 import {ModalsProfileEditModal, ModalsUserConfirmationModal} from "#components";
 
 const toast=useToast();
@@ -331,7 +331,7 @@ const handleProfileEdit=async (
 const handleProfileDelete=async (
 	event: Event,
 ) => {
-	await deleteProfileConfirmationModal.open({title: "Delete Profile?", description: "Are you sure you want to delete your profile and all associated data? THIS ACTION CANNOT BE UNDONE", acceptButtonMessage: "Delete Profile", acceptButtonColor: "error"});
+	await deleteProfileConfirmationModal.open({title: "Delete Profile?", description: "Are you sure you want to delete your profile and all associated data? THIS ACTION CANNOT BE UNDONE", confirmActionMessage: "Delete Profile", confirmActionButtonColor: "error"});
 
 };
 

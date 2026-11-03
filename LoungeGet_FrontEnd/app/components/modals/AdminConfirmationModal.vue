@@ -15,6 +15,7 @@
 		</template>
 		<template #body>
 			<p class="font-medium dark:text-gray-950">Are you sure you want to delete '{{name}}'?</p>
+			<p>THIS ACTION CANNOT BE UNDONE</p>
 		</template>
 		<template #footer>
 			<div class="flex gap-4">

@@ -86,7 +86,7 @@ class ProfileSerializer(ModelSerializer):
         model = Profile
         fields = [
             "profile_id",
-            "user_profile_picture",
+            "profile_picture",
             "first_name",
             "middle_name",
             "last_name",

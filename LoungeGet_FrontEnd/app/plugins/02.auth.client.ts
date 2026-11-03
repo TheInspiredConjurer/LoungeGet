@@ -48,7 +48,7 @@ export default defineNuxtPlugin(async () => {
 					role: response.data.role.role,
 				},
 				profile: {
-					profile_id: response.data.user_profile_id,
+					profile_id: response.data.profile_id,
 					profile_picture:
 						response.data.user_profile_picture,
 					first_name: response.data.first_name,

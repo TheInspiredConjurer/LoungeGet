@@ -153,7 +153,7 @@ def AuthenticateUser(request):
 @api_view(["PATCH"])
 def EditProfileData(request, uuid):
     editProfileUser = get_object_or_404(
-        Profile, user_profile_id=uuid, user=request.user
+        Profile, profile_id=uuid, user=request.user
     )
     update_serializer = ProfileUpdateSerializer(
         instance=editProfileUser,
@@ -185,7 +185,7 @@ def EditProfileData(request, uuid):
 @api_view(["GET"])
 def GetProfileData(request):
     print("Profile Refresh View executed!")
-    profile_cache_key = f"profile-{request.user.profile.user_profile_id}"
+    profile_cache_key = f"profile-{request.user.profile.profile_id}"
     cached_data = cache.get(profile_cache_key)
     if cached_data is not None:
         return Response(

@@ -82,10 +82,10 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import { PendingModal } from "#components";
+import { ModalsPendingModal } from "#components";
 import * as z from "zod";
 const toast = useToast();
-const modal = useOverlay().create(PendingModal);
+const modal = useOverlay().create(ModalsPendingModal);
 
 const ForgotPasswordSchema = z.object({
 	email: z.email("Please enter a valid email address"),
@@ -96,14 +96,13 @@ type ForgotPasswordSchema = z.output<
 >;
 const ForgotPasswordFormData: Ref<ForgotPasswordSchema> =
 	ref({ email: "" });
-const { request, error } = useClientSideFetch();
 
 async function handleForgotPassword(
 	event: FormSubmitEvent<any>,
 ) {
 	try {
 		modal.open();
-		const response: any = await request(
+		const response: any = await useClientSideFetch(
 			"/accounts/password-reset/request/",
 			{ method: "POST", body: { email: event.data.email } },
 		);
@@ -115,15 +114,16 @@ async function handleForgotPassword(
 		});
 		console.log(response);
 		modal.close();
-	} catch {
+	} catch(error) {
 		modal.close();
-		toast.add({
-			title: "Unable to send reset link",
-			description:
-				error.value?.data?.detail ||
-				"Please try again in a moment.",
-			color: "error",
-		});
+		console.log(error);
+		// toast.add({
+		// 	title: "Unable to send reset link",
+		// 	description:
+		// 		error.value?.data?.detail ||
+		// 		"Please try again in a moment.",
+		// 	color: "error",
+		// });
 	} finally {
 		ForgotPasswordFormData.value.email = "";
 	}

@@ -265,11 +265,11 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
 import * as z from "zod";
-import { PendingModal } from "#components";
+import { ModalsPendingModal } from "#components";
 const toast = useToast();
 const store = useLoungeGetAppStore();
 const LoginButtonDisabled: Ref<boolean>=ref(false);
-const modal = useOverlay().create(PendingModal);
+const modal = useOverlay().create(ModalsPendingModal);
 
 const UserLoginSchema = z.object({
 	email: z.email("Please enter a valid email address"),
@@ -372,7 +372,7 @@ const UserLoginFormSubmit = async (
 
 					setTimeout(() => {
 						navigateTo(
-							`/profile/${responseData.user.user_profile_id}`,
+							`/profile/${responseData.user.profile_id}`,
 						);
 					}, 5000);
 				}

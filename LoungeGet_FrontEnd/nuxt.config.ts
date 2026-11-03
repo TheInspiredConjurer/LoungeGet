@@ -100,7 +100,7 @@ export default defineNuxtConfig({
 				"@nuxt/ui > prosemirror-view",
 				"@tanstack/vue-table",
 				"@vue/devtools-core",
-				"@vue/devtools-kit,",
+				"@vue/devtools-kit",
 				"chart.js",
 				"vue-chartjs",
 				"zod",
