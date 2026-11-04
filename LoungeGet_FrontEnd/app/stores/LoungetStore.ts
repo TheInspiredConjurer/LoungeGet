@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import type { LoginResponse } from "~/types/auth";
+import type {LoginResponse} from "~/types/auth";
 import type { State } from "~/types/store";
 
 export const useLoungeGetAppStore = defineStore(
@@ -14,7 +14,7 @@ export const useLoungeGetAppStore = defineStore(
 					user_id: null,
 					email: null,
 					is_email_verified: null,
-					role: { role_id: null, role: null },
+					role: [{ id: null, name: null }],
 					profile: {
 						profile_id: null,
 						profile_picture: null,
@@ -29,28 +29,31 @@ export const useLoungeGetAppStore = defineStore(
 		
 
 		actions: {
-			async hydrateStoreFromResponse(payload: LoginResponse) {
+			async hydrateStoreFromResponse(payload:LoginResponse) {
+				console.log("payload:\n", payload);
 				this.isAuthInitialized=true;
 				this.isAuthenticated = true;
 				this.access = payload.access;
 
 				Object.assign(this.user, {
-					user_id: payload.user.user.user_id,
-					email: payload.user.user.email,
+					user_id: payload.data.user.user_id,
+					email: payload.data.user.email,
 					is_email_verified:
-						payload.user.user.is_email_verified,
+						payload.data.user.is_email_verified,
 				});
-				Object.assign(this.user.role, payload.user.role);
+				this.user.role=payload.data.role;
 
 				Object.assign(this.user.profile, {
-					profile_id: payload.user.profile_id,
-					first_name: payload.user.first_name,
-					middle_name: payload.user.middle_name,
-					last_name: payload.user.last_name,
-					about: payload.user.about,
+					profile_id: payload.data.profile_id,
+					first_name: payload.data.first_name,
+					middle_name: payload.data.middle_name,
+					last_name: payload.data.last_name,
+					about: payload.data.about,
 					profile_picture:
-						payload.user.user_profile_picture,
+						payload.data.profile_picture,
 				});
+
+				console.log(this.$state);
 			},
 
 			
@@ -62,7 +65,7 @@ export const useLoungeGetAppStore = defineStore(
 					user_id: null,
 					email: "",
 					is_email_verified: false,
-					role: { role_id: null, role: "" },
+					role: [{ id: null, name: "" }],
 					profile: {
 						profile_id: null,
 						first_name: "",

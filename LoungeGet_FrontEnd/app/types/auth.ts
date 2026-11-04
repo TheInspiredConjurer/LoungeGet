@@ -1,6 +1,6 @@
 export interface RoleResponse {
-	role_id: number;
-	role: string;
+	id: number;
+	name: string;
 }
 
 export interface UserResponse {
@@ -11,20 +11,20 @@ export interface UserResponse {
 
 export interface ProfileResponse {
 	profile_id: string;
-	user_profile_picture: string | null;
+	profile_picture: string | null;
 	first_name: string;
 	middle_name: string | null;
 	last_name: string;
 	about: string | null;
 
 	user: UserResponse;
-	role: RoleResponse;
+	role: Array<RoleResponse>;
 }
 
 export interface LoginResponse {
 	message: string;
 	access: string;
-	user: ProfileResponse;
+	data: ProfileResponse;
 }
 
 export interface RegistrationResponse {

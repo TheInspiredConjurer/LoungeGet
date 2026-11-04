@@ -4,7 +4,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 	
 	const hasProfile = !!store.user?.profile?.profile_id;
 
-	const role=store.user?.role?.role;
+	const role=store.user?.role[0]?.name;
 
 	if (to.path.startsWith("/admin") && role !== "ADMIN" && import.meta.server) {return;}
 

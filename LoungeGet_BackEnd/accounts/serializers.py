@@ -21,7 +21,6 @@ class UserSerializer(ModelSerializer):
         fields = [
             "user_id",
             "email",
-            "password",
             "is_email_verified",
         ]
 
@@ -56,7 +55,7 @@ class GroupSerializer(ModelSerializer):
     class Meta:
         model = Group
         fields = [
-            "group_id",
+            "id",
             "name",
         ]
 
@@ -64,24 +63,25 @@ class GroupSerializer(ModelSerializer):
 class AdminSerializer(ModelSerializer):
     password = serializers.CharField(write_only=True)
     user = UserSerializer(read_only=True)
-    group = GroupSerializer(read_only=True)
+    role = GroupSerializer(read_only=True, many=True, source='user.groups')
     class Meta:
         model = Profile
         fields = [
-            "user_id",
+            "profile_id",
             "password",
             "first_name",
             "middle_name",
             "last_name",
-            "role",
+            "about",
+            "profile_picture",
             "user",
+            "role"
         ]
 
 
 class ProfileSerializer(ModelSerializer):
-    role = GroupSerializer(read_only=True)
+    role = GroupSerializer(read_only=True, many=True, source="user.groups")
     user = UserSerializer(read_only=True)
-
     class Meta:
         model = Profile
         fields = [
@@ -91,13 +91,13 @@ class ProfileSerializer(ModelSerializer):
             "middle_name",
             "last_name",
             "about",
+            "about",
             "role",
             "user",
         ]
 
 
 class ProfileUpdateSerializer(ModelSerializer):
-
     class Meta:
         model = Profile
         fields = [

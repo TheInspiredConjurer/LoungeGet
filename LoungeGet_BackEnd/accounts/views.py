@@ -129,12 +129,12 @@ def RequestPasswordReset(request):
 def AuthenticateUser(request):
     serializer = LoungeGetTokenObtainPairSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
-    profile_data = get_object_or_404(Profile, user__email=request.data["email"])
+    profile_data = get_object_or_404(Profile.objects.select_related('user').prefetch_related('user__groups'), user__email=request.data["email"])
     profile = ProfileSerializer(profile_data)
     response = Response()
     response.data = {
         "message": "Login Successful",
-        "user": profile.data,
+        "data": profile.data,
         "access": serializer.validated_data["access"],
     }
 
@@ -211,7 +211,7 @@ def GetProfileData(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def AuthenticateAdmin(request):
-    profile_data = get_object_or_404(Profile, user__email=request.data["adminEmail"])
+    profile_data = get_object_or_404(Profile.objects.select_related('user').prefetch_related('user__groups'), user__email=request.data["adminEmail"])
     serialized_profile = AdminSerializer(profile_data)
     if not profile_data.user.is_active:
         raise AuthenticationFailed("User is not active", code=403)
@@ -230,7 +230,7 @@ def AuthenticateAdmin(request):
     response = Response()
     response.data = {
         "message": "Login Successful",
-        "user": {"user": serialized_profile.data},
+        "data": serialized_profile.data,
         "access": str(access_token),
     }
 
