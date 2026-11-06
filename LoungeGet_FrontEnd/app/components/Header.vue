@@ -123,7 +123,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
 			to: `/profile/${store.user.profile.profile_id}`,
 		},
 		{
-			...(store.user?.role?.role === "ADMIN"
+			...(store.user?.role[0]?.name === "ADMIN"
 				? {
 						label: "Admin",
 						icon: "i-lucide-layout-dashboard",

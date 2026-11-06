@@ -103,7 +103,7 @@ class Command(BaseCommand):
                 )
                 user_group.permissions.set(user_perms)
                 user_group.save()
-            self.stdout.write(self.style.SUCCESS("User Groups Successfully!"))
+            self.stdout.write(self.style.SUCCESS("User Groups Created Successfully!"))
 
         except ValidationError as ve:
             for message in ve:
