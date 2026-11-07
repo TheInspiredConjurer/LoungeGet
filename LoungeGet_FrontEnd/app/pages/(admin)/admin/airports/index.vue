@@ -79,7 +79,7 @@
 import type {TableColumn} from "@nuxt/ui";
 import {h, resolveComponent} from "vue";
 import type {SortingState} from "@tanstack/vue-table";
-import {LazyAdminConfirmationModal, PendingModal} from "#components";
+import {ModalsUserConfirmationModal, ModalsPendingModal} from "#components";
 import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
 import {FetchError} from "ofetch"
@@ -92,10 +92,10 @@ definePageMeta({
 });
 
 const decisionModal=useOverlay().create(
-	LazyAdminConfirmationModal,
+	ModalsUserConfirmationModal,
 );
 const toast=useToast();
-const pendingModal=useOverlay().create(PendingModal);
+const pendingModal=useOverlay().create(ModalsPendingModal);
 
 const route=useRoute();
 const tableDataLoading: Ref<boolean>=ref(false);
@@ -444,7 +444,7 @@ const getQueryString=(value: unknown): string => {
 };
 
 const deleteAirport=async (id: number, model: string, name: string): Promise<void> => {
-	const instance=decisionModal.open({id, model, name});
+	const instance=decisionModal.open({admin: true, id: id, model: model, name: name, title: "Delete Airport", description: "Are you sure you want to delete this airport?", confirmActionMessage: "Delete", confirmActionButtonColor: "error"});
 
 	const result=await instance.result;
 	if (result) {

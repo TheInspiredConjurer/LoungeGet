@@ -1,8 +1,3 @@
-from rest_framework.serializers import (
-    ModelSerializer,
-    ValidationError,
-    SerializerMethodField,
-)
 from rest_framework import serializers
 from django.contrib.auth import get_user_model, authenticate
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
@@ -15,7 +10,7 @@ from django.contrib.auth.models import Group
 User = get_user_model()
 
 
-class UserSerializer(ModelSerializer):
+class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
@@ -25,7 +20,7 @@ class UserSerializer(ModelSerializer):
         ]
 
 
-class PasswordResetRequestSerializer(ModelSerializer):
+class PasswordResetRequestSerializer(serializers.ModelSerializer):
     email = serializers.EmailField()
     class Meta:
         model = User
@@ -47,11 +42,11 @@ class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
         user = authenticate(**authenticate_kwargs)
 
         if user is None:
-            raise ValidationError({"message": "Invalid email or password."})
+            raise serializers.ValidationError({"message": "Invalid email or password."})
 
         return super().validate(attrs)
 
-class GroupSerializer(ModelSerializer):
+class GroupSerializer(serializers.ModelSerializer):
     class Meta:
         model = Group
         fields = [
@@ -60,7 +55,7 @@ class GroupSerializer(ModelSerializer):
         ]
 
 
-class AdminSerializer(ModelSerializer):
+class AdminSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     user = UserSerializer(read_only=True)
     role = GroupSerializer(read_only=True, many=True, source='user.groups')
@@ -79,7 +74,7 @@ class AdminSerializer(ModelSerializer):
         ]
 
 
-class ProfileSerializer(ModelSerializer):
+class ProfileSerializer(serializers.ModelSerializer):
     role = GroupSerializer(read_only=True, many=True, source="user.groups")
     user = UserSerializer(read_only=True)
     class Meta:
@@ -97,7 +92,7 @@ class ProfileSerializer(ModelSerializer):
         ]
 
 
-class ProfileUpdateSerializer(ModelSerializer):
+class ProfileUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
         fields = [
@@ -106,4 +101,12 @@ class ProfileUpdateSerializer(ModelSerializer):
             "last_name",
             "about",
             "user_profile_picture",
+        ]
+
+
+class UserCreationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Profile
+        fields = [
+            
         ]

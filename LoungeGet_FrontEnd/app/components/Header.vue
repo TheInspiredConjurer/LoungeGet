@@ -1,97 +1,59 @@
 <template>
-	<UHeader
-		title="LoungeGet"
-		mode="slideover"
-		to="/"
-		:toggle="toggle"
-		:ui="{
-			container: 'justify-center xl:justify-between',
-			center: 'hidden lg:hidden xl:flex',
-			left: 'lg:flex-none xl:flex-1',
-			right: 'hidden xl:flex',
-		}">
+	<UHeader title="LoungeGet" mode="slideover" to="/" :toggle="toggle" :ui="{
+		container: 'justify-center xl:justify-between',
+		center: 'hidden lg:hidden xl:flex',
+		left: 'lg:flex-none xl:flex-1',
+		right: 'hidden xl:flex',
+	}">
 		<template #left>
-			<NuxtLink
-				to="/"
+			<NuxtLink to="/"
 				class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 hover:bg-info/10 transition-all duration-200 ease-in-out">
-				<NuxtImg
-					src="/logo.svg"
-					alt="LoungeGet logo"
-					class="h-10"
-					fit="cover"
-					placeholder />
+				<NuxtImg src="/logo.svg" alt="LoungeGet logo" class="h-10" fit="cover" placeholder />
 			</NuxtLink>
 		</template>
 
-		<UNavigationMenu
-			:items="headerLinks"
-			color="info"
-			:ui="{
-				list: 'hidden xl:flex xl:gap-x-2 ',
-				item: 'group hover:bg-none',
-				link: 'group-hover:bg-info/10 dark:group-focus:text-white rounded py-full focus-visible:bg-info/10 focus-visible:text-info focus-visible:font-bold dark:focus-visible:bg-info/30 dark:focus-visible:text-white',
-				linkLeadingIcon:
-					'group-hover:bg-info group-hover:rounded group-focus:text-info dark:group-focus:text-white',
-				linkLabel: 'group-hover:text-info ',
-			}" />
+		<UNavigationMenu :items="headerLinks" color="info" :ui="{
+			list: 'hidden xl:flex xl:gap-x-2 ',
+			item: 'group hover:bg-none',
+			link: 'group-hover:bg-info/10 dark:group-focus:text-white rounded py-full focus-visible:bg-info/10 focus-visible:text-info focus-visible:font-bold dark:focus-visible:bg-info/30 dark:focus-visible:text-white',
+			linkLeadingIcon:
+				'group-hover:bg-info group-hover:rounded group-focus:text-info dark:group-focus:text-white',
+			linkLabel: 'group-hover:text-info ',
+		}" />
 
 		<template #right>
 			<ClientOnly>
-				<span
-					class="flex gap-x-4"
-					v-if="authenticationStatus"
-					><UColorModeButton
-						:ui="{
-							base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
-						}">
+				<span class="flex gap-x-4" v-if="authenticationStatus">
+					<UColorModeButton :ui="{
+						base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
+					}">
 						<template #fallback>
-							<UButton
-								loading
-								variant="ghost"
-								color="neutral" />
+							<UButton loading variant="ghost" color="neutral" />
 						</template>
 					</UColorModeButton>
-					<UDropdownMenu
-						:items="items"
-						:content="{ align: 'end', side: 'bottom' }">
-						<UButton
-							:avatar="{ src: `${avatarUrl}` }"
-							:loading="!store.isAuthenticated"
-							size="md"
-							color="info"
-							variant="ghost"
-							:ui="{
+					
+					<UDropdownMenu :items="items" :content="{align: 'end', side: 'bottom'}">
+						<UButton :avatar="{src: `${avatarUrl}`}" :loading="!store.isAuthenticated" size="md" color="info"
+							variant="ghost" :ui="{
 								base: 'hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
-							}" /> </UDropdownMenu
-				></span>
+							}" />
+					</UDropdownMenu>
+				</span>
 
 				<span class="flex gap-x-4" v-else>
-					<UColorModeButton
-						:ui="{
-							base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
-						}">
+					<UColorModeButton :ui="{
+						base: 'cursor-pointer hover:bg-info/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-info focus-visible:bg-info/20 dark:focus-visible:bg-info/40',
+					}">
 						<template #fallback>
-							<UButton
-								loading
-								variant="ghost"
-								color="neutral" />
+							<UButton loading variant="ghost" color="neutral" />
 						</template>
 					</UColorModeButton>
 
 					<div class="flex gap-2">
-						<UButton
-							label="Sign in"
-							color="info"
-							variant="outline"
+						<UButton label="Sign in" color="info" variant="outline"
 							class="focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
-							aria-label="Sign In to LounGet"
-							to="/login" />
-						<UButton
-							label="Sign up"
-							color="info"
-							variant="solid"
-							to="/register"
-							aria-label="Sign Up to LounGet" />
+							aria-label="Sign In to LounGet" to="/login" />
+						<UButton label="Sign up" color="info" variant="solid" to="/register" aria-label="Sign Up to LounGet" />
 					</div>
 				</span>
 				<template #fallback>
@@ -107,15 +69,14 @@ import type {
 	NavigationMenuItem,
 	DropdownMenuItem,
 } from "@nuxt/ui";
-import { ModalsAdminConfirmationModal } from "#components";
-const store = useLoungeGetAppStore();
+import {ModalsUserConfirmationModal} from "#components";
+const store=useLoungeGetAppStore();
 
-const toggle = ref<boolean>(false);
+const toggle=ref<boolean>(false);
 
-const route = useRoute();
-const modal = useOverlay().create(ModalsAdminConfirmationModal);
+const route=useRoute();
 
-const items = computed<DropdownMenuItem[][]>(() => [
+const items=computed<DropdownMenuItem[][]>(() => [
 	[
 		{
 			label: "My Profile",
@@ -123,13 +84,13 @@ const items = computed<DropdownMenuItem[][]>(() => [
 			to: `/profile/${store.user.profile.profile_id}`,
 		},
 		{
-			...(store.user?.role[0]?.name === "ADMIN"
+			...(store.user?.role[0]?.name==="ADMIN"
 				? {
-						label: "Admin",
-						icon: "i-lucide-layout-dashboard",
-						to: "/admin/dashboard/",
-					}
-				: {}),
+					label: "Admin",
+					icon: "i-lucide-layout-dashboard",
+					to: "/admin/dashboard/",
+				}
+				:{}),
 		},
 	],
 	[
@@ -161,11 +122,11 @@ const items = computed<DropdownMenuItem[][]>(() => [
 			icon: "material-symbols:logout-rounded",
 			color: "error",
 			onSelect: async (e) => {
-				const overlay = useOverlay()
-					.create(ModalsAdminConfirmationModal)
-					.open();
+				const overlay=useOverlay()
+					.create(ModalsUserConfirmationModal)
+					.open({title: "Sign Out of Loungeget?", description: 'Are you sure you want to log out of Loungeget?', confirmActionButtonColor: "error", confirmActionMessage: "Log Out"});
 
-				const result = await overlay.result;
+				const result=await overlay.result;
 				if (result) {
 					try {
 						await $fetch("/accounts/logout/", {
@@ -186,7 +147,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
 						});
 
 						setTimeout(() => {
-							navigateTo(`/`, { replace: true });
+							navigateTo(`/`, {replace: true});
 						}, 1000);
 					} catch (e) {
 						console.log(e);
@@ -202,15 +163,14 @@ const items = computed<DropdownMenuItem[][]>(() => [
 	],
 ]);
 
-const authenticationStatus: ComputedRef<Boolean> = computed(
+const authenticationStatus: ComputedRef<Boolean>=computed(
 	() => {
 		return store.isAuthenticated;
 	},
 );
 
-onMounted(() => {});
 
-const headerLinks = computed<NavigationMenuItem[]>(() => [
+const headerLinks=computed<NavigationMenuItem[]>(() => [
 	{
 		label: "Airports",
 		icon: "material-symbols:plane-contrails",
@@ -243,13 +203,13 @@ const headerLinks = computed<NavigationMenuItem[]>(() => [
 	},
 ]);
 
-const avatarUrl = computed(() => {
+const avatarUrl=computed(() => {
 	const dbPicture=store.user?.profile?.profile_picture;
 
 	if (dbPicture) {
 		// If the DB string already starts with http:// or https://, just return it directly!
 		if (
-			dbPicture.startsWith("http://") ||
+			dbPicture.startsWith("http://")||
 			dbPicture.startsWith("https://")
 		) {
 			return dbPicture;
@@ -258,9 +218,9 @@ const avatarUrl = computed(() => {
 		return `${useRuntimeConfig().public.mediaBase}${dbPicture}`;
 	}
 
-	return useColorMode().value === "dark"
+	return useColorMode().value==="dark"
 		? "/default-user-profile-dark.png"
-		: "/default-user-profile.png";
+		:"/default-user-profile.png";
 });
 </script>
 

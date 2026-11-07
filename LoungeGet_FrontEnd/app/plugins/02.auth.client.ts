@@ -10,7 +10,7 @@ export default defineNuxtPlugin(async () => {
 				first_name: string;
 				middle_name: string;
 				last_name: string;
-				role: { role_id: number; role: string };
+				role: [{ id: number; name: string }];
 				user: {
 					user_id: string;
 					email: string;
@@ -23,17 +23,18 @@ export default defineNuxtPlugin(async () => {
 			credentials: "include",
 		});
 
-		store.access = refreshResponse.access;
 
 		const response: any = await $fetch(
 			"/accounts/profile/me/",
 			{
 				baseURL: useRuntimeConfig().public.apiBase,
 				headers: new Headers({
-					Authorization: `Bearer ${store.access}`,
+					Authorization: `Bearer ${refreshResponse.access}`,
 				}),
 			},
 		);
+
+		console.log(response);
 
 		store.$patch({
 			access: refreshResponse.access,
@@ -43,10 +44,10 @@ export default defineNuxtPlugin(async () => {
 				email: response.data.user.email,
 				is_email_verified:
 					response.data.user.is_email_verified,
-				role: {
-					role_id: response.data.role.role_id,
-					role: response.data.role.role,
-				},
+				role: [{
+					id: response.data.role[0].id,
+					name: response.data.role[0].name,
+				}],
 				profile: {
 					profile_id: response.data.profile_id,
 					profile_picture:

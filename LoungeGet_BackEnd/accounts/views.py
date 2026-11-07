@@ -43,6 +43,7 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
+    print(request.data)
     serializer = UserSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     try:
