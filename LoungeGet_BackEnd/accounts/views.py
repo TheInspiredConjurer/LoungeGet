@@ -18,6 +18,7 @@ from .serializers import (
     AdminSerializer,
     ProfileUpdateSerializer,
     PasswordResetRequestSerializer,
+    UserCreationSerializer,
 )
 from .models import PasswordResetToken, Profile
 from django.conf import settings
@@ -43,29 +44,50 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
-    print(request.data)
-    serializer = UserSerializer(data=request.data)
-    serializer.is_valid(raise_exception=True)
-    try:
-        validate_password(serializer.validated_data["password"])
-    except ValidationError as e:
-        return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
-    u = User.objects.create_user(
-        email=serializer.validated_data["email"],
-        password=serializer.validated_data["password"],
-    )
-    p = Profile.objects.create(
-        user=u,
-        first_name="John",
-        last_name="Doe",
-        user_profile_picture=None,
-        about=None,
-        role=Role.objects.filter(role_id=2).first(),
-    )
-    return Response(
-        data={"message": "User Registered Successfully!"},
-        status=status.HTTP_201_CREATED,
-    )
+    serializer = UserCreationSerializer(data=request.data)
+    if serializer.is_valid():
+        u = User.objects.create_user(
+            email=serializer.validated_data["user"]['email'],
+            password=serializer.validated_data["user"]['password'],
+        )
+        u.groups.set([Group.objects.get(name="USER")])
+        p = Profile.objects.create(
+            user=u,
+            first_name=serializer.validated_data["first_name"],
+            middle_name=(
+                serializer.validated_data["middle_name"]
+                if serializer.validated_data["middle_name"]
+                else None
+            ),
+            last_name=serializer.validated_data["last_name"],
+            profile_picture=None,
+            about=None,
+            
+        )
+        return Response(
+            data={"message": "User Registered Successfully!"},
+            status=status.HTTP_201_CREATED,
+        )
+    else:
+        return Response(
+            {"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST
+        )
+    # try:
+    #     validate_password(serializer.validated_data["password"])
+    # except ValidationError as e:
+    #
+    # u = User.objects.create_user(
+    #     email=serializer.validated_data["email"],
+    #     password=serializer.validated_data["password"],
+    # )
+    # p = Profile.objects.create(
+    #     user=u,
+    #     first_name="John",
+    #     last_name="Doe",
+    #     user_profile_picture=None,
+    #     about=None,
+    #     role=Role.objects.filter(role_id=2).first(),
+    # )
 
 
 @api_view(["POST"])
@@ -130,7 +152,10 @@ def RequestPasswordReset(request):
 def AuthenticateUser(request):
     serializer = LoungeGetTokenObtainPairSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
-    profile_data = get_object_or_404(Profile.objects.select_related('user').prefetch_related('user__groups'), user__email=request.data["email"])
+    profile_data = get_object_or_404(
+        Profile.objects.select_related("user").prefetch_related("user__groups"),
+        user__email=request.data["email"],
+    )
     profile = ProfileSerializer(profile_data)
     response = Response()
     response.data = {
@@ -153,9 +178,7 @@ def AuthenticateUser(request):
 
 @api_view(["PATCH"])
 def EditProfileData(request, uuid):
-    editProfileUser = get_object_or_404(
-        Profile, profile_id=uuid, user=request.user
-    )
+    editProfileUser = get_object_or_404(Profile, profile_id=uuid, user=request.user)
     update_serializer = ProfileUpdateSerializer(
         instance=editProfileUser,
         data=request.data,
@@ -212,15 +235,20 @@ def GetProfileData(request):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def AuthenticateAdmin(request):
-    profile_data = get_object_or_404(Profile.objects.select_related('user').prefetch_related('user__groups'), user__email=request.data["adminEmail"])
+    profile_data = get_object_or_404(
+        Profile.objects.select_related("user").prefetch_related("user__groups"),
+        user__email=request.data["adminEmail"],
+    )
     serialized_profile = AdminSerializer(profile_data)
     if not profile_data.user.is_active:
         raise AuthenticationFailed("User is not active", code=403)
 
     if not profile_data.user.is_staff:
-        raise AuthenticationFailed("Sorry! You are not admin!" ,code=403)
+        raise AuthenticationFailed("Sorry! You are not admin!", code=403)
 
-    passwordCheck = check_password(request.data["adminPassword"], profile_data.user.password)
+    passwordCheck = check_password(
+        request.data["adminPassword"], profile_data.user.password
+    )
 
     if not passwordCheck:
         raise AuthenticationFailed("Invalid Password! Please try again")
