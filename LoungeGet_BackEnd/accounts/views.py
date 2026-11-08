@@ -18,7 +18,7 @@ from .serializers import (
     AdminSerializer,
     ProfileUpdateSerializer,
     PasswordResetRequestSerializer,
-    UserCreationSerializer,
+    UserCreationSerializer
 )
 from .models import PasswordResetToken, Profile
 from django.conf import settings
@@ -44,33 +44,30 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
+    print(request.data)
     serializer = UserCreationSerializer(data=request.data)
-    if serializer.is_valid():
-        u = User.objects.create_user(
-            email=serializer.validated_data["user"]["email"],
-            password=serializer.validated_data["user"]["password"],
-        )
-        u.groups.set([Group.objects.get(name="USER")])
-        p = Profile.objects.create(
-            user=u,
-            first_name=serializer.validated_data["first_name"],
-            middle_name=(
-                serializer.validated_data["middle_name"]
-                if serializer.validated_data["middle_name"]
-                else None
-            ),
-            last_name=serializer.validated_data["last_name"],
-            profile_picture=None,
-            about=None,
-        )
-        return Response(
-            data={"message": "User Registered Successfully!"},
-            status=status.HTTP_201_CREATED,
-        )
-    else:
-        return Response(
-            {"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST
-        )
+    serializer.is_valid(raise_exception=True)
+    print(serializer.validated_data)
+    # try:
+    #     validate_password(serializer.validated_data["password"])
+    # except ValidationError as e:
+    #     return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
+    # u = User.objects.create_user(
+    #     email=serializer.validated_data["email"],
+    #     password=serializer.validated_data["password"],
+    # )
+    # p = Profile.objects.create(
+    #     user=u,
+    #     first_name="John",
+    #     last_name="Doe",
+    #     user_profile_picture=None,
+    #     about=None,
+    #     role=Role.objects.filter(role_id=2).first(),
+    # )
+    return Response(
+        data={"message": "User Registered Successfully!"},
+        status=status.HTTP_201_CREATED,
+    )
 
 
 @api_view(["POST"])

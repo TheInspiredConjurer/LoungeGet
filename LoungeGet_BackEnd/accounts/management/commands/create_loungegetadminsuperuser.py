@@ -65,6 +65,12 @@ class Command(BaseCommand):
         admin_middle_name = input("Please enter Middle Name. Leave blank otherwise: ")
         admin_last_name = input("Please enter Last Name: ")
         try:
+            validate_email = EmailValidator(
+                message="Sorry! This email is not valid!",
+                code="invalid_email",
+            )
+            validate_email(email)
+            validate_password(password=password)
             if password.strip() != passwordConfirm.strip():
                 raise ValidationError("Error: Passwords don't match")
 
