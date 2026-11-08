@@ -79,7 +79,7 @@
 import type {TableColumn} from "@nuxt/ui";
 import {h, resolveComponent} from "vue";
 import type {SortingState} from "@tanstack/vue-table";
-import {LazyAdminConfirmationModal, PendingModal} from "#components";
+import {ConfirmationModal, ModalsPendingModal} from "#components";
 import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
 useSeoMeta({title: "Airports List"});
@@ -90,9 +90,9 @@ definePageMeta({
 });
 
 const decisionModal=useOverlay().create(
-	LazyAdminConfirmationModal,
+	ConfirmationModal,
 );
-const pendingModal=useOverlay().create(PendingModal);
+const ModalsPendingModal=useOverlay().create(ModalsPendingModal);
 
 const route=useRoute();
 const tableDataLoading: Ref<boolean>=ref(false);
@@ -426,7 +426,7 @@ const deleteAirport=async (id: number, model: string, name: string): Promise<voi
 	const result=await instance.result;
 	console.log(result);
 	if (result) {
-			const response: {
+		const response: {
 			total_items: number;
 			total_pages: number;
 			next: string;
@@ -434,7 +434,7 @@ const deleteAirport=async (id: number, model: string, name: string): Promise<voi
 			results: [];
 		}=await useClientSideFetch(
 			"/loungeget_admin/paginated-airport-list-for-admin/", {method: "DELETE"}
-				);
+		);
 		console.log(response);
 	}
 	else {

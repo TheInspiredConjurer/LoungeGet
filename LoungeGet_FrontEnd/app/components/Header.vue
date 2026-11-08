@@ -31,7 +31,7 @@
 							<UButton loading variant="ghost" color="neutral" />
 						</template>
 					</UColorModeButton>
-					
+
 					<UDropdownMenu :items="items" :content="{align: 'end', side: 'bottom'}">
 						<UButton :avatar="{src: `${avatarUrl}`}" :loading="!store.isAuthenticated" size="md" color="info"
 							variant="ghost" :ui="{
@@ -69,7 +69,7 @@ import type {
 	NavigationMenuItem,
 	DropdownMenuItem,
 } from "@nuxt/ui";
-import {ModalsUserConfirmationModal} from "#components";
+import {ModalsConfirmationModal} from "#components";
 const store=useLoungeGetAppStore();
 
 const toggle=ref<boolean>(false);
@@ -123,7 +123,7 @@ const items=computed<DropdownMenuItem[][]>(() => [
 			color: "error",
 			onSelect: async (e) => {
 				const overlay=useOverlay()
-					.create(ModalsUserConfirmationModal)
+					.create(ModalsConfirmationModal)
 					.open({title: "Sign Out of Loungeget?", description: 'Are you sure you want to log out of Loungeget?', confirmActionButtonColor: "error", confirmActionMessage: "Log Out"});
 
 				const result=await overlay.result;
@@ -133,6 +133,9 @@ const items=computed<DropdownMenuItem[][]>(() => [
 							baseURL: useRuntimeConfig().public.apiBase,
 							method: "POST",
 							credentials: "include",
+							body: {
+								"profile_id" : store.user.profile.profile_id
+							}
 						});
 
 						localStorage.clear();

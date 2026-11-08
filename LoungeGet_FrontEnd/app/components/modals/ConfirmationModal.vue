@@ -2,20 +2,25 @@
 	<UModal v-if="admin" :title="title"
 		:description="description"
 		:dismissible="false" :ui="{
-			content: 'bg-red-50',
+	content: 'bg-red-50',
+			description: 'space-y-5 mt-6',
 			header: 'justify-center',
 			body: 'text-center',
 	footer: 'justify-center',
 			
 		}">
 		<template #title>
-			<h1 class="text-red-600 font-bold">Deleting {{model}}</h1>
+			<h1 class="text-red-600 text-center text-2xl font-bold">Deleting {{modelType}}</h1>
 		</template>
 
-		<template #body>
+		<template #description>
 			<p class="font-medium dark:text-gray-950">Are you sure you want to delete '{{name}}'?</p>
-			<p>THIS ACTION CANNOT BE UNDONE</p>
+			<p class="uppercase font-bold text-center text-lg">THIS ACTION CANNOT BE UNDONE</p>
 		</template>
+
+		<!-- <template #body>
+			
+		</template> -->
 		<template #footer>
 			<div class="flex gap-4">
 				<UButton color="neutral" label="Cancel" size="xl" type="button" class="cursor-pointer"
@@ -53,7 +58,7 @@
 
 <script setup lang="ts">
 const emit=defineEmits<{close: [boolean]}>();
-const {title, description, confirmActionMessage, confirmActionButtonColor="neutral", admin=false, id=null, model=null, name=null}=defineProps<{
+const {title, description, confirmActionMessage, confirmActionButtonColor="neutral", admin=false, id=null, modelType=null, name=null}=defineProps<{
 	title: string;
 	description: string;
 	confirmActionMessage: string;
@@ -66,6 +71,6 @@ const {title, description, confirmActionMessage, confirmActionButtonColor="neutr
 	|"warning"
 	|"neutral";
 	admin?: boolean;
-	id?: number; model?: string, name?: string
+	id?: number; modelType?: "Airport"|"Lounge"|"Terminal"|"Amenity"|"User"|"Role", name?: string
 }>();
 </script>

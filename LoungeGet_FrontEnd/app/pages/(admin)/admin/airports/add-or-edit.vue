@@ -272,9 +272,9 @@ import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
 import type {FormErrorEvent, FormError, SelectItem, SelectMenuItem, FormSubmitEvent} from '@nuxt/ui'
 import {FetchError} from "ofetch";
-import {LazyAdminConfirmationModal, PendingModal} from "#components";
+import {ModalsConfirmationModal, ModalsPendingModal} from "#components";
 
-const modal=useOverlay().create(PendingModal);
+const modal=useOverlay().create(ModalsPendingModal);
 
 const route=useRoute();
 const airportId=Number(route.params.id);
@@ -784,7 +784,7 @@ const removeSelectedSubdivision=() => {
 }
 const deleteAirport=async (airportId: number) => {
 	// const overlay = useOverlay()
-	// 	.create(LazyAdminConfirmationModal)
+	// 	.create(ConfirmationModal)
 	// 	.open({ id: ObjectID, model: "Airport" });
 
 	// const result = await overlay.result;

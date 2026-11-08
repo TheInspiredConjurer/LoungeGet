@@ -226,11 +226,11 @@
 
 <script setup lang="ts">
 import type {FormSubmitEvent} from "@nuxt/ui";
+import type {RegistrationResponse} from "~/types/auth.ts";
 import * as z from "zod";
 const showPassword: Ref<boolean>=ref(false);
 const showConfirmPassword: Ref<boolean>=ref(false);
 const toast=useToast();
-import type {RegistrationResponse} from "~/types/auth.ts";
 
 const UserRegisterSchema=z
 	.object({
@@ -260,7 +260,6 @@ const UserRegisterSchema=z
 			}),
 	})
 	.superRefine((val, ctx) => {
-		console.log(val)
 		if ((val.middleName?.trim())&&(val.middleName.trim().length<=2)) {
 			ctx.addIssue({
 				code: "too_small",

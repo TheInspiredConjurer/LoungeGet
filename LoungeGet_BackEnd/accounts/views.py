@@ -305,6 +305,8 @@ def LogOut(request):
         except TokenError:
             pass  # already invalid/expired — nothing to blacklist
 
+    profile_cache_key = f"profile-{request.data['profile_id']}"
+    cache.delete(profile_cache_key)
     response = Response(status=status.HTTP_204_NO_CONTENT)
     response.delete_cookie("refresh_token")
     response.delete_cookie("user_profile")

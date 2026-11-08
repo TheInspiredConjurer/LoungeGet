@@ -30,7 +30,6 @@ export const useLoungeGetAppStore = defineStore(
 
 		actions: {
 			async hydrateStoreFromResponse(payload:LoginResponse) {
-				console.log("payload:\n", payload);
 				this.isAuthInitialized=true;
 				this.isAuthenticated = true;
 				this.access = payload.access;
@@ -53,7 +52,6 @@ export const useLoungeGetAppStore = defineStore(
 						payload.data.profile_picture,
 				});
 
-				console.log(this.$state);
 			},
 
 			

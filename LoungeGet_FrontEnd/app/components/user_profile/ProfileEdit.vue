@@ -99,7 +99,7 @@
 <script setup lang="ts">
 import * as z from "zod";
 import type {FormSubmitEvent} from "@nuxt/ui";
-import {ModalsProfileEditModal, ModalsUserConfirmationModal} from "#components";
+import {ModalsProfileEditModal, ModalsConfirmationModal} from "#components";
 
 const toast=useToast();
 const ProfileEditSchema=z.object({
@@ -124,7 +124,7 @@ const profileState=ref<ProfileEditSchema>({
 });
 
 const profileEditModal=useOverlay().create(ModalsProfileEditModal);
-const deleteProfileConfirmationModal=useOverlay().create(ModalsUserConfirmationModal);
+const deleteProfileConfirmationModal=useOverlay().create(ModalsConfirmationModal);
 
 const hasCustomProfilePicture=computed(() => {
 	if (previewUrl.value) {

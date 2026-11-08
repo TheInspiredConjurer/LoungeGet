@@ -167,7 +167,6 @@
 import type {FormSubmitEvent} from "@nuxt/ui";
 import * as z from "zod";
 import {ModalsPendingModal} from "#components";
-import {C} from "vue-router/dist/router-CWoNjPRp.mjs";
 import type {LoginResponse} from "~/types/auth";
 const toast=useToast();
 const store=useLoungeGetAppStore();

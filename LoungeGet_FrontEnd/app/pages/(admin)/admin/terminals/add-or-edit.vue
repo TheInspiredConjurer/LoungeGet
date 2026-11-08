@@ -1,262 +1,150 @@
 <template>
 	<section id="airport_add_or_edit">
-		<UCard :ui="{ root: 'min-h-full' }">
+		<UCard :ui="{root: 'min-h-full'}">
 			<template #header>
-				<div
-					:class="[
-						'w-full flex flex-col lg:flex-row gap-5',
+				<div :class="[
+					'w-full flex flex-col lg:flex-row gap-5',
+					route.meta.edit
+						? 'justify-between'
+						:'justify-center',
+				]">
+					<h1 :class="[
+						'text-center font-semibold text-gray-900 truncate text-4xl sm:text-5xl',
 						route.meta.edit
-							? 'justify-between'
-							: 'justify-center',
+							? 'lg:text-2xl'
+							:'lg:text-5xl',
 					]">
-					<h1
-						:class="[
-							'text-center font-semibold text-gray-900 truncate text-4xl sm:text-5xl',
-							route.meta.edit
-								? 'lg:text-2xl'
-								: 'lg:text-5xl',
-						]">
 						{{
 							route.meta.edit
 								? "Airport Name here"
-								: "Add Airport"
+								:"Add Airport"
 						}}
 					</h1>
 
-					<UButton
-						color="error"
-						size="xl"
-						label="Delete"
-						type="button"
-						leadingIcon="material-symbols:delete-forever-outline"
-						:ui="{
+					<UButton color="error" size="xl" label="Delete" type="button"
+						leadingIcon="material-symbols:delete-forever-outline" :ui="{
 							base: 'justify-center lg:justify-start cursor-pointer ',
-						}"
-						@click="deleteAirport(2)"
-						v-if="route.meta.edit" />
+						}" @click="deleteAirport(2)" v-if="route.meta.edit" />
 				</div>
 			</template>
 
 			<template #default>
-				<UForm
-					:schema="NewAirportAddSchema"
-					:state="NewAirportFormData"
-					@submit="handleAddNewAirport"
-					ref="formRef"
+				<UForm :schema="NewAirportAddSchema" :state="NewAirportFormData" @submit="handleAddNewAirport" ref="formRef"
 					class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
-					<UFormField
-						label="Airport Name"
-						name="AirportName"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.AirportName"
-							placeholder="Enter airport name"
-							color="info"
-							size="xl"
+					<UFormField label="Airport Name" name="AirportName" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.AirportName" placeholder="Enter airport name" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="ICAO Code"
-						name="icao"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.icao"
-							placeholder="Enter ICAO code (e.g. EGLL)"
-							color="info"
-							size="xl"
+					<UFormField label="ICAO Code" name="icao" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.icao" placeholder="Enter ICAO code (e.g. EGLL)" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="IATA Code (optional)"
-						name="iata"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.iata"
-							placeholder="Enter IATA code (e.g. LHR)"
-							color="info"
-							size="xl"
+					<UFormField label="IATA Code (optional)" name="iata" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.iata" placeholder="Enter IATA code (e.g. LHR)" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="City"
-						name="city"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.city"
-							placeholder="Enter airport city"
-							color="info"
-							size="xl"
+					<UFormField label="City" name="city" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.city" placeholder="Enter airport city" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Subd"
-						name="subd"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.subd"
-							placeholder="Enter Subd name"
-							color="info"
-							size="xl"
+					<UFormField label="Subd" name="subd" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.subd" placeholder="Enter Subd name" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Country"
-						name="country"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<USelectMenu
-							size="xl"
-							color="info"
-							:items="countries"
-							:loading="status === 'pending'"
-							label-key="name"
-							:search-input="{ icon: 'i-lucide-search' }"
-							placeholder="Select country"
-							class="w-full"
-							@update:open="onOpen"
-							>
-							
-							<template #item-leading="{ item }">
+					<UFormField label="Country" name="country" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<USelectMenu size="xl" color="info" :items="countries" :loading="status==='pending'" label-key="name"
+							:search-input="{icon: 'i-lucide-search'}" placeholder="Select country" class="w-full"
+							@update:open="onOpen">
+
+							<template #item-leading="{item}">
 								<span class="size-5 text-center">
-									{{ item.emoji }}
+									{{item.emoji}}
 								</span>
 							</template>
 						</USelectMenu>
 					</UFormField>
 
-					<UFormField
-						label="Latitude"
-						name="latitude"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.latitude"
-							placeholder="Enter latitude co-ordinates"
-							color="info"
-							size="xl"
-							class="w-full" />
+					<UFormField label="Latitude" name="latitude" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.latitude" placeholder="Enter latitude co-ordinates" color="info"
+							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Longitude"
-						name="longitude"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.longitude"
-							placeholder="Enter longitude co-ordinates"
-							color="info"
-							size="xl"
-							class="w-full" />
+					<UFormField label="Longitude" name="longitude" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.longitude" placeholder="Enter longitude co-ordinates" color="info"
+							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Time Zone"
-						name="timeZone"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.timeZone"
-							placeholder="Enter Time Zone (in IANA format)"
-							color="info"
-							size="xl"
-							class="w-full" />
+					<UFormField label="Time Zone" name="timeZone" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.timeZone" placeholder="Enter Time Zone (in IANA format)" color="info"
+							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Location Identifier (LID)"
-						name="LID"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAirportFormData.LID"
-							placeholder="Enter US LID (Location Identifier code)"
-							color="info"
-							size="xl"
-							class="w-full" />
+					<UFormField label="Location Identifier (LID)" name="LID" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAirportFormData.LID" placeholder="Enter US LID (Location Identifier code)" color="info"
+							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Airport Images"
-						name="image"
-						:ui="{
-							root: 'col-span-12 lg:col-span-2',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UFileUpload
-							multiple
-							color="info"
-							highlight
-							size="xl"
-							label="Add Images Here"
-							description="JPG or PNG files only; max 10MB"
-							:dropzone="true"
-							:interactive="true"
-							v-model="NewAirportFormData.image"
-							accept="image/*" />
+					<UFormField label="Airport Images" name="image" :ui="{
+						root: 'col-span-12 lg:col-span-2',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UFileUpload multiple color="info" highlight size="xl" label="Add Images Here"
+							description="JPG or PNG files only; max 10MB" :dropzone="true" :interactive="true"
+							v-model="NewAirportFormData.image" accept="image/*" />
 					</UFormField>
 
 					<div class="col-span-12 lg:col-span-2">
-						<div
-							class="w-full flex flex-col lg:flex-row gap-2 lg:justify-end">
-							<UButton
-								:label="
-									route.meta.edit ? 'Update' : 'Submit'
-								"
-								color="success"
-								variant="solid"
-								size="xl"
-								type="submit"
-								class="justify-center" />
+						<div class="w-full flex flex-col lg:flex-row gap-2 lg:justify-end">
+							<UButton :label="route.meta.edit? 'Update':'Submit'
+								" color="success" variant="solid" size="xl" type="submit" class="justify-center" />
 
-							<UButton
-								label="Clear"
-								color="warning"
-								variant="solid"
-								size="xl"
-								type="button"
-								@click="clearAllInputs"
+							<UButton label="Clear" color="warning" variant="solid" size="xl" type="button" @click="clearAllInputs"
 								class="justify-center cursor-pointer" />
 						</div>
 					</div>
@@ -267,22 +155,22 @@
 </template>
 
 <script setup lang="ts">
-import type { FormSubmitEvent } from "@nuxt/ui";
-import { LazyAdminConfirmationModal } from "#components";
+import type {FormSubmitEvent} from "@nuxt/ui";
+import {ConfirmationModal} from "#components";
 import * as z from "zod";
 
-const route = useRoute();
+const route=useRoute();
 
 if (route.meta.edit) {
-	const id = computed(() => useRoute().params.id);
+	const id=computed(() => useRoute().params.id);
 
 	const {
 		data: countries,
 		status,
 		execute,
-	} = await useLazyFetch<
-		{ name: string; code: string; emoji: string }[]
-	>("/api/countries.json", { immediate: false });
+	}=await useLazyFetch<
+		{name: string; code: string; emoji: string}[]
+	>("/api/countries.json", {immediate: false});
 
 	useSeoMeta({
 		title: () => `Editing (Insert Airport name here)`,
@@ -293,22 +181,22 @@ definePageMeta({
 	layout: "admin-facing",
 });
 
-useSeoMeta({ title: "Add New Airport" });
+useSeoMeta({title: "Add New Airport"});
 
-const timezones = Intl.supportedValuesOf("timeZone");
-const toast = useToast();
-const formRef = ref();
+const timezones=Intl.supportedValuesOf("timeZone");
+const toast=useToast();
+const formRef=ref();
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-const MIN_DIMENSIONS = { width: 200, height: 200 };
-const MAX_DIMENSIONS = { width: 4096, height: 4096 };
-const ACCEPTED_IMAGE_TYPES = [
+const MAX_FILE_SIZE=10*1024*1024; // 10MB
+const MIN_DIMENSIONS={width: 200, height: 200};
+const MAX_DIMENSIONS={width: 4096, height: 4096};
+const ACCEPTED_IMAGE_TYPES=[
 	"image/jpeg",
 	"image/jpg",
 	"image/png",
 ];
 
-const NewAirportAddSchema = z.object({
+const NewAirportAddSchema=z.object({
 	AirportName: z
 		.string()
 		.trim()
@@ -323,7 +211,7 @@ const NewAirportAddSchema = z.object({
 	iata: z
 		.string()
 		.trim()
-		.transform((v) => (v === "" ? null : v))
+		.transform((v) => (v===""? null:v))
 		.pipe(
 			z
 				.string()
@@ -331,7 +219,7 @@ const NewAirportAddSchema = z.object({
 				.nullable(),
 		)
 		.transform((v) =>
-			typeof v === "string" ? v.toUpperCase() : v,
+			typeof v==="string"? v.toUpperCase():v,
 		),
 
 	city: z
@@ -354,9 +242,9 @@ const NewAirportAddSchema = z.object({
 		.trim()
 		.refine(
 			(val) => {
-				const num = Number(val);
+				const num=Number(val);
 				return (
-					Number.isFinite(num) && num >= -90 && num <= 90
+					Number.isFinite(num)&&num>=-90&&num<=90
 				);
 			},
 			{
@@ -370,9 +258,9 @@ const NewAirportAddSchema = z.object({
 		.trim()
 		.refine(
 			(val) => {
-				const num = Number(val);
+				const num=Number(val);
 				return (
-					Number.isFinite(num) && num >= -180 && num <= 180
+					Number.isFinite(num)&&num>=-180&&num<=180
 				);
 			},
 			{
@@ -402,7 +290,7 @@ const NewAirportAddSchema = z.object({
 				.instanceof(File, {
 					message: "Please select a valid image file.",
 				})
-				.refine((file) => file.size <= MAX_FILE_SIZE, {
+				.refine((file) => file.size<=MAX_FILE_SIZE, {
 					message: `The image is too large.`,
 				})
 				.refine(
@@ -415,41 +303,41 @@ const NewAirportAddSchema = z.object({
 				.refine(
 					(file) =>
 						new Promise<boolean>((resolve) => {
-							const img = new Image();
-							const url = URL.createObjectURL(file);
+							const img=new Image();
+							const url=URL.createObjectURL(file);
 
-							img.onload = () => {
+							img.onload=() => {
 								URL.revokeObjectURL(url);
 								resolve(
-									img.width >= MIN_DIMENSIONS.width &&
-										img.height >= MIN_DIMENSIONS.height &&
-										img.width <= MAX_DIMENSIONS.width &&
-										img.height <= MAX_DIMENSIONS.height,
+									img.width>=MIN_DIMENSIONS.width&&
+									img.height>=MIN_DIMENSIONS.height&&
+									img.width<=MAX_DIMENSIONS.width&&
+									img.height<=MAX_DIMENSIONS.height,
 								);
 							};
 
-							img.onerror = () => {
+							img.onerror=() => {
 								URL.revokeObjectURL(url);
 								resolve(false);
 							};
 
-							img.src = url;
+							img.src=url;
 						}),
-					{ message: "Invalid image dimensions." },
+					{message: "Invalid image dimensions."},
 				),
 		)
 		.nullable()
 		.optional(),
 });
 
-type NewAirportFormInput = z.input<
+type NewAirportFormInput=z.input<
 	typeof NewAirportAddSchema
 >;
-type NewAirportFormOutput = z.output<
+type NewAirportFormOutput=z.output<
 	typeof NewAirportAddSchema
 >;
 
-const createEmptyAirportForm = (): NewAirportFormInput => ({
+const createEmptyAirportForm=(): NewAirportFormInput => ({
 	AirportName: "",
 	icao: "",
 	iata: "",
@@ -460,10 +348,10 @@ const createEmptyAirportForm = (): NewAirportFormInput => ({
 	longitude: "",
 	timeZone: "",
 	LID: "",
-	image: null as File[] | null,
+	image: null as File[]|null,
 });
 
-const NewAirportFormData: Ref<NewAirportFormInput> = ref(
+const NewAirportFormData: Ref<NewAirportFormInput>=ref(
 	createEmptyAirportForm(),
 );
 
@@ -479,9 +367,9 @@ async function handleAddNewAirport(
 	});
 }
 
-const clearAllInputs = () => {
+const clearAllInputs=() => {
 	formRef.value?.clear();
-	NewAirportFormData.value = createEmptyAirportForm();
+	NewAirportFormData.value=createEmptyAirportForm();
 	toast.add({
 		title: "All Fields cleared successfully",
 		icon: "material-symbols:check-circle",
@@ -489,12 +377,12 @@ const clearAllInputs = () => {
 	});
 };
 
-const deleteAirport = async (ObjectID: any = 1) => {
-	const overlay = useOverlay()
-		.create(LazyAdminConfirmationModal)
-		.open({ id: ObjectID, model: "Airport" });
+const deleteAirport=async (ObjectID: any=1) => {
+	const overlay=useOverlay()
+		.create(ConfirmationModal)
+		.open({id: ObjectID, model: "Airport"});
 
-	const result = await overlay.result;
+	const result=await overlay.result;
 	if (result) {
 		navigateTo("/admin/airports/");
 		toast.add({
@@ -509,9 +397,9 @@ const {
 	data: countries,
 	status,
 	execute,
-} = await useLazyFetch<
-	{ name: string; code: string; emoji: string }[]
->("/api/countries.json", { immediate: false });
+}=await useLazyFetch<
+	{name: string; code: string; emoji: string}[]
+>("/api/countries.json", {immediate: false});
 
 function onOpen() {
 	if (!countries.value?.length) {
@@ -519,7 +407,7 @@ function onOpen() {
 	}
 }
 
-const emit = defineEmits<{ close: [boolean] }>();
+const emit=defineEmits<{close: [boolean]}>();
 </script>
 
 <style scoped></style>

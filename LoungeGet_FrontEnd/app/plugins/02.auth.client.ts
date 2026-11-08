@@ -34,8 +34,6 @@ export default defineNuxtPlugin(async () => {
 			},
 		);
 
-		console.log(response);
-
 		store.$patch({
 			access: refreshResponse.access,
 			isAuthenticated: true,

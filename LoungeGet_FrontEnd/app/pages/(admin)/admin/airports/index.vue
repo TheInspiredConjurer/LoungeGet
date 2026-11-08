@@ -7,7 +7,7 @@
 						<h1 class="text-center text-4xl sm:text-5xl lg:text-2xl font-semibold text-gray-900 truncate">
 							Airports
 						</h1>
-						<UButton color="info" size="xl" label="Add Airport" :to="{ name: 'admin-airport-add' }"
+						<UButton color="info" size="xl" label="Add Airport" :to="{name: 'admin-airport-add'}"
 							leadingIcon="mdi:plus-circle-outline" :ui="{
 								base: 'justify-center lg:justify-start',
 							}" />
@@ -79,7 +79,7 @@
 import type {TableColumn} from "@nuxt/ui";
 import {h, resolveComponent} from "vue";
 import type {SortingState} from "@tanstack/vue-table";
-import {ModalsUserConfirmationModal, ModalsPendingModal} from "#components";
+import {ModalsConfirmationModal, ModalsPendingModal} from "#components";
 import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
 import {FetchError} from "ofetch"
@@ -92,7 +92,7 @@ definePageMeta({
 });
 
 const decisionModal=useOverlay().create(
-	ModalsUserConfirmationModal,
+	ModalsConfirmationModal,
 );
 const toast=useToast();
 const pendingModal=useOverlay().create(ModalsPendingModal);
@@ -393,7 +393,7 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 							base: "cursor-pointer group focus-visible:bg-red-200 dark:focus-visible:bg-red/60",
 						},
 						onClick: async (e: Event) => {
-							await deleteAirport(parseInt(row.getValue("airport_id")), "Airport", row.getValue("name"));
+							await deleteAirport(parseInt(row.getValue("airport_id")), row.getValue("name"));
 						},
 					}),
 				],
@@ -443,8 +443,8 @@ const getQueryString=(value: unknown): string => {
 	return typeof value==="string"? value:"";
 };
 
-const deleteAirport=async (id: number, model: string, name: string): Promise<void> => {
-	const instance=decisionModal.open({admin: true, id: id, model: model, name: name, title: "Delete Airport", description: "Are you sure you want to delete this airport?", confirmActionMessage: "Delete", confirmActionButtonColor: "error"});
+const deleteAirport=async (id: number, name: string): Promise<void> => {
+	const instance=decisionModal.open({admin: true, id: id, modelType: "Airport", name: name, title: "Delete Airport", description: "Are you sure you want to delete this airport?", confirmActionMessage: "Delete", confirmActionButtonColor: "error"});
 
 	const result=await instance.result;
 	if (result) {

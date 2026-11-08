@@ -1,137 +1,79 @@
 <template>
 	<section id="amenity_add_or_edit">
-		<UCard :ui="{ root: 'min-h-full' }">
+		<UCard :ui="{root: 'min-h-full'}">
 			<template #header>
-				<div
-					:class="[
-						'w-full flex flex-col lg:flex-row gap-5',
+				<div :class="[
+					'w-full flex flex-col lg:flex-row gap-5',
+					route.meta.edit
+						? 'justify-between'
+						:'justify-center',
+				]">
+					<h1 :class="[
+						'text-center font-semibold text-gray-900 truncate text-4xl sm:text-5xl',
 						route.meta.edit
-							? 'justify-between'
-							: 'justify-center',
+							? 'lg:text-2xl'
+							:'lg:text-5xl',
 					]">
-					<h1
-						:class="[
-							'text-center font-semibold text-gray-900 truncate text-4xl sm:text-5xl',
-							route.meta.edit
-								? 'lg:text-2xl'
-								: 'lg:text-5xl',
-						]">
 						{{
 							route.meta.edit
 								? "Amenity Name here"
-								: "Add Amenity"
+								:"Add Amenity"
 						}}
 					</h1>
 
-					<UButton
-						color="error"
-						size="xl"
-						label="Delete"
-						type="button"
-						leadingIcon="material-symbols:delete-forever-outline"
-						:ui="{
+					<UButton color="error" size="xl" label="Delete" type="button"
+						leadingIcon="material-symbols:delete-forever-outline" :ui="{
 							base: 'justify-center lg:justify-start cursor-pointer ',
-						}"
-						@click="deleteAmenity(2)"
-						v-if="route.meta.edit" />
+						}" @click="deleteAmenity(2)" v-if="route.meta.edit" />
 				</div>
 			</template>
 
 			<template #default>
-				<UForm
-					:schema="NewAmenityAddSchema"
-					:state="NewAmenityFormData"
-					@submit="handleAddNewAmenity"
-					ref="formRef"
+				<UForm :schema="NewAmenityAddSchema" :state="NewAmenityFormData" @submit="handleAddNewAmenity" ref="formRef"
 					class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
-					<UFormField
-						label="Amenity Name"
-						name="name"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAmenityFormData.name"
-							placeholder="Enter amenity name"
-							color="info"
-							size="xl"
+					<UFormField label="Amenity Name" name="name" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAmenityFormData.name" placeholder="Enter amenity name" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Slug"
-						name="slug"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAmenityFormData.slug"
-							placeholder="slug will appear here"
-							disabled
-							color="info"
-							size="xl"
-							class="w-full" />
+					<UFormField label="Slug" name="slug" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAmenityFormData.slug" placeholder="slug will appear here" disabled color="info"
+							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Icon"
-						description="Any icon code from https://icones.js.org/"
-						name="icon"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<UInput
-							v-model="NewAmenityFormData.icon"
-							placeholder="icon code"
-							color="info"
-							size="xl"
-							class="w-full" />
+					<UFormField label="Icon" description="Any icon code from https://icones.js.org/" name="icon" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model="NewAmenityFormData.icon" placeholder="icon code" color="info" size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField
-						label="Premium?"
-						name="status"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1 mt-5',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<USelect
-							:items="AmenityStatusCriteria"
-							v-model="defaultAmenityStatusCriteria"
-							value-key="value"
-							color="info"
-							size="xl"
-							class="w-full"
-							placeholder="Select status" />
+					<UFormField label="Premium?" name="status" :ui="{
+						root: 'col-span-12 lg:col-span-1 mt-5',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<USelect :items="AmenityStatusCriteria" v-model="defaultAmenityStatusCriteria" value-key="value"
+							color="info" size="xl" class="w-full" placeholder="Select status" />
 					</UFormField>
 
-					<UFormField
-						label="Category"
-						name="category"
-						:ui="{
-							root: 'col-span-12 lg:col-span-1',
-							labelWrapper:
-								'justify-center lg:justify-start',
-						}">
-						<USelectMenu
-							size="xl"
-							color="info"
-							:items="amenityCategories"
-							:loading="
-								amenityCategoryFetchStatus === 'pending'
-							"
-							label-key="name"
-							:search-input="{ icon: 'i-lucide-search' }"
-							placeholder="Select amenity category"
-							class="w-full"
-							@update:open="onOpen" />
+					<UFormField label="Category" name="category" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<USelectMenu size="xl" color="info" :items="amenityCategories" :loading="amenityCategoryFetchStatus==='pending'
+							" label-key="name" :search-input="{icon: 'i-lucide-search'}" placeholder="Select amenity category"
+							class="w-full" @update:open="onOpen" />
 					</UFormField>
 
 					<!-- <UFormField
@@ -157,25 +99,11 @@
 					</UFormField> -->
 
 					<div class="col-span-12 lg:col-span-2">
-						<div
-							class="w-full flex flex-col lg:flex-row gap-2 lg:justify-end">
-							<UButton
-								:label="
-									route.meta.edit ? 'Update' : 'Submit'
-								"
-								color="success"
-								variant="solid"
-								size="xl"
-								type="submit"
-								class="justify-center" />
+						<div class="w-full flex flex-col lg:flex-row gap-2 lg:justify-end">
+							<UButton :label="route.meta.edit? 'Update':'Submit'
+								" color="success" variant="solid" size="xl" type="submit" class="justify-center" />
 
-							<UButton
-								label="Clear"
-								color="warning"
-								variant="solid"
-								size="xl"
-								type="button"
-								@click="clearAllInputs"
+							<UButton label="Clear" color="warning" variant="solid" size="xl" type="button" @click="clearAllInputs"
 								class="justify-center cursor-pointer" />
 						</div>
 					</div>
@@ -186,8 +114,8 @@
 </template>
 
 <script setup lang="ts">
-import type { FormSubmitEvent, SelectItem } from "@nuxt/ui";
-import { LazyAdminConfirmationModal } from "#components";
+import type {FormSubmitEvent, SelectItem} from "@nuxt/ui";
+import {ConfirmationModal} from "#components";
 import * as z from "zod";
 
 definePageMeta({
@@ -197,30 +125,30 @@ useSeoMeta({title: "Add New Amenity"});
 
 
 
-const route = useRoute();
+const route=useRoute();
 if (route.meta.edit) {
-	const id = computed(() => useRoute().params.id);
+	const id=computed(() => useRoute().params.id);
 
 	const {
 		data: amenity,
 		status,
 		refresh,
-	} = await useLazyFetch<
-		{ name: string; code: string; emoji: string }[]
-	>("/api/countries.json", { immediate: false });
+	}=await useLazyFetch<
+		{name: string; code: string; emoji: string}[]
+	>("/api/countries.json", {immediate: false});
 
 	useSeoMeta({
 		title: () => `Editing (Insert Amenity name here)`,
 	});
 }
 
-const toast = useToast();
-const formRef = ref();
+const toast=useToast();
+const formRef=ref();
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-const MIN_DIMENSIONS = { width: 200, height: 200 };
-const MAX_DIMENSIONS = { width: 4096, height: 4096 };
-const ACCEPTED_IMAGE_TYPES = [
+const MAX_FILE_SIZE=10*1024*1024; // 10MB
+const MIN_DIMENSIONS={width: 200, height: 200};
+const MAX_DIMENSIONS={width: 4096, height: 4096};
+const ACCEPTED_IMAGE_TYPES=[
 	"image/jpeg",
 	"image/jpg",
 	"image/png",
@@ -228,7 +156,7 @@ const ACCEPTED_IMAGE_TYPES = [
 
 
 
-const NewAmenityAddSchema = z.object({
+const NewAmenityAddSchema=z.object({
 	name: z
 		.string()
 		.trim()
@@ -257,7 +185,7 @@ const NewAmenityAddSchema = z.object({
 				.instanceof(File, {
 					message: "Please select a valid image file.",
 				})
-				.refine((file) => file.size <= MAX_FILE_SIZE, {
+				.refine((file) => file.size<=MAX_FILE_SIZE, {
 					message: `The image is too large.`,
 				})
 				.refine(
@@ -270,50 +198,50 @@ const NewAmenityAddSchema = z.object({
 				.refine(
 					(file) =>
 						new Promise<boolean>((resolve) => {
-							const img = new Image();
-							const url = URL.createObjectURL(file);
+							const img=new Image();
+							const url=URL.createObjectURL(file);
 
-							img.onload = () => {
+							img.onload=() => {
 								URL.revokeObjectURL(url);
 								resolve(
-									img.width >= MIN_DIMENSIONS.width &&
-										img.height >= MIN_DIMENSIONS.height &&
-										img.width <= MAX_DIMENSIONS.width &&
-										img.height <= MAX_DIMENSIONS.height,
+									img.width>=MIN_DIMENSIONS.width&&
+									img.height>=MIN_DIMENSIONS.height&&
+									img.width<=MAX_DIMENSIONS.width&&
+									img.height<=MAX_DIMENSIONS.height,
 								);
 							};
 
-							img.onerror = () => {
+							img.onerror=() => {
 								URL.revokeObjectURL(url);
 								resolve(false);
 							};
 
-							img.src = url;
+							img.src=url;
 						}),
-					{ message: "Invalid image dimensions." },
+					{message: "Invalid image dimensions."},
 				),
 		)
 		.nullable()
 		.optional(),
 });
 
-type NewAmenityFormInput = z.input<
+type NewAmenityFormInput=z.input<
 	typeof NewAmenityAddSchema
 >;
-type NewAmenityFormOutput = z.output<
+type NewAmenityFormOutput=z.output<
 	typeof NewAmenityAddSchema
 >;
 
-const AmenityStatusCriteria = ref([
-	{ label: "Yes", value: true },
-	{ label: "No", value: false },
+const AmenityStatusCriteria=ref([
+	{label: "Yes", value: true},
+	{label: "No", value: false},
 ] satisfies SelectItem[]);
 
-const defaultAmenityStatusCriteria = ref<true | false>(
+const defaultAmenityStatusCriteria=ref<true|false>(
 	false,
 );
 
-const createEmptyAmenityForm = (): NewAmenityFormInput => ({
+const createEmptyAmenityForm=(): NewAmenityFormInput => ({
 	name: "",
 	slug: "",
 	icon: "",
@@ -322,7 +250,7 @@ const createEmptyAmenityForm = (): NewAmenityFormInput => ({
 	// images: null as File[] | null,
 });
 
-const NewAmenityFormData: Ref<NewAmenityFormInput> = ref(
+const NewAmenityFormData: Ref<NewAmenityFormInput>=ref(
 	createEmptyAmenityForm(),
 );
 
@@ -338,9 +266,9 @@ async function handleAddNewAmenity(
 	});
 }
 
-const clearAllInputs = () => {
+const clearAllInputs=() => {
 	formRef.value?.clear();
-	NewAmenityFormData.value = createEmptyAmenityForm();
+	NewAmenityFormData.value=createEmptyAmenityForm();
 	toast.add({
 		title: "All Fields cleared successfully",
 		icon: "material-symbols:check-circle",
@@ -348,12 +276,12 @@ const clearAllInputs = () => {
 	});
 };
 
-const deleteAmenity = async (ObjectID: any = 1) => {
-	const overlay = useOverlay()
-		.create(LazyAdminConfirmationModal)
-		.open({ id: ObjectID, model: "Amenity" });
+const deleteAmenity=async (ObjectID: any=1) => {
+	const overlay=useOverlay()
+		.create(ConfirmationModal)
+		.open({id: ObjectID, model: "Amenity"});
 
-	const result = await overlay.result;
+	const result=await overlay.result;
 	if (result) {
 		navigateTo("/admin/amenities/");
 		toast.add({
@@ -368,33 +296,33 @@ const {
 	data: amenities,
 	status: amenityFetchStatus,
 	refresh: amenityFunctionRefresh,
-} = await useLazyFetch<{ id: number; name: string }[]>(
+}=await useLazyFetch<{id: number; name: string}[]>(
 	"/api/countries.json",
-	{ immediate: false },
+	{immediate: false},
 );
 
 const {
 	data: amenityCategories,
 	status: amenityCategoryFetchStatus,
 	refresh: amenityCategoryFunctionRefresh,
-} = await useLazyFetch<
+}=await useLazyFetch<
 	{
 		id: number;
 		name: string;
 		code: string;
 		emoji: string;
 	}[]
->("/api/countries.json", { immediate: false });
+>("/api/countries.json", {immediate: false});
 
 watch(
 	() => NewAmenityFormData.value.name,
 	(newName) => {
 		if (!newName) {
-			NewAmenityFormData.value.slug = "";
+			NewAmenityFormData.value.slug="";
 			return;
 		}
 
-		NewAmenityFormData.value.slug =
+		NewAmenityFormData.value.slug=
 			NewAmenityFormData.value.name
 				.toLowerCase()
 				.trim()
@@ -413,7 +341,7 @@ function onOpen() {
 		amenityCategoryFunctionRefresh();
 	}
 }
-const emit = defineEmits<{ close: [boolean] }>();
+const emit=defineEmits<{close: [boolean]}>();
 </script>
 
 <style scoped></style>
