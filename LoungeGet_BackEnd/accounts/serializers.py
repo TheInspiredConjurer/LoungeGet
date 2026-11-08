@@ -6,6 +6,7 @@ from django.contrib.auth.hashers import check_password
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 from .models import Profile
 from django.contrib.auth.models import Group
+from django.contrib.auth.password_validation import validate_password
 
 User = get_user_model()
 
@@ -22,6 +23,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 class PasswordResetRequestSerializer(serializers.ModelSerializer):
     email = serializers.EmailField()
+
     class Meta:
         model = User
         fields = ["email"]
@@ -46,6 +48,7 @@ class LoungeGetTokenObtainPairSerializer(TokenObtainPairSerializer):
 
         return super().validate(attrs)
 
+
 class GroupSerializer(serializers.ModelSerializer):
     class Meta:
         model = Group
@@ -58,7 +61,8 @@ class GroupSerializer(serializers.ModelSerializer):
 class AdminSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
     user = UserSerializer(read_only=True)
-    role = GroupSerializer(read_only=True, many=True, source='user.groups')
+    role = GroupSerializer(read_only=True, many=True, source="user.groups")
+
     class Meta:
         model = Profile
         fields = [
@@ -70,13 +74,14 @@ class AdminSerializer(serializers.ModelSerializer):
             "about",
             "profile_picture",
             "user",
-            "role"
+            "role",
         ]
 
 
 class ProfileSerializer(serializers.ModelSerializer):
     role = GroupSerializer(read_only=True, many=True, source="user.groups")
     user = UserSerializer(read_only=True)
+
     class Meta:
         model = Profile
         fields = [
@@ -105,8 +110,24 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
 
 
 class UserCreationSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(source='user.password', write_only=True)
+
     class Meta:
         model = Profile
         fields = [
-            
+            "first_name",
+            "middle_name",
+            "last_name",
+            "email",
+            "password",
         ]
+
+    def validate_password(self, value):
+        print("Inside password validator")
+        print("password value to validate: ", value)
+        print(validate_password(value))
+        if validate_password(value) is None:
+            return value
+        else:
+            raise serializers.ValidationError("Invalid Password Format")

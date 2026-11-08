@@ -339,37 +339,6 @@ async function handleRegistration(
 			duration: 5000,
 		});
 	}
-
-	await useClientSideFetch<any>("/accounts/register/", {
-		method: "POST",
-		body: UserFormData.value,
-		async onResponse({response}) {
-			if (response.ok) {
-				const responseData=response._data;
-				console.log(responseData);
-				toast.add({
-					title:
-						"Registration Successful! Redirecting in 5 seconds...",
-					icon: "material-symbols:check-circle",
-					color: "success",
-				});
-
-				setTimeout(() => {
-					navigateTo("/login");
-				}, 5000);
-			}
-		},
-		onResponseError({response}) {
-			if (!response.ok) {
-				toast.add({
-					title: `Registration Failed!`,
-					description: `${response._data.message[0]||"Unknown error"}`,
-					color: "error",
-					duration: 5000,
-				});
-			}
-		},
-	});
 }
 </script>
 
