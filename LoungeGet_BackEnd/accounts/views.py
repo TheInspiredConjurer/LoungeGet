@@ -18,6 +18,7 @@ from .serializers import (
     AdminSerializer,
     ProfileUpdateSerializer,
     PasswordResetRequestSerializer,
+    UserCreationSerializer
 )
 from .models import PasswordResetToken, Profile
 from django.conf import settings
@@ -44,24 +45,25 @@ User = get_user_model()
 @permission_classes([AllowAny])
 def RegisterUser(request):
     print(request.data)
-    serializer = UserSerializer(data=request.data)
+    serializer = UserCreationSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
-    try:
-        validate_password(serializer.validated_data["password"])
-    except ValidationError as e:
-        return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
-    u = User.objects.create_user(
-        email=serializer.validated_data["email"],
-        password=serializer.validated_data["password"],
-    )
-    p = Profile.objects.create(
-        user=u,
-        first_name="John",
-        last_name="Doe",
-        user_profile_picture=None,
-        about=None,
-        role=Role.objects.filter(role_id=2).first(),
-    )
+    print(serializer.validated_data)
+    # try:
+    #     validate_password(serializer.validated_data["password"])
+    # except ValidationError as e:
+    #     return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
+    # u = User.objects.create_user(
+    #     email=serializer.validated_data["email"],
+    #     password=serializer.validated_data["password"],
+    # )
+    # p = Profile.objects.create(
+    #     user=u,
+    #     first_name="John",
+    #     last_name="Doe",
+    #     user_profile_picture=None,
+    #     about=None,
+    #     role=Role.objects.filter(role_id=2).first(),
+    # )
     return Response(
         data={"message": "User Registered Successfully!"},
         status=status.HTTP_201_CREATED,

@@ -6,6 +6,7 @@ from django.core.validators import RegexValidator, EmailValidator
 from django.core.exceptions import ValidationError
 from django.db.utils import IntegrityError
 from accounts.models import Profile
+import datetime
 import getpass
 
 USER_PERMISSION_CODENAMES = [
@@ -70,6 +71,13 @@ class Command(BaseCommand):
             )
             validate_email(email)
             validate_password(password=password)
+            EmailValidator(
+                message="Sorry! This email is not valid!", code="Invalid Email"
+            ).__call__(email)
+            RegexValidator(
+                regex=r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^])(?!^[!@#$%^])(?![^!@#$%^]*[!@#$%^]$)[A-Za-z\d!@#$%^]{8,32}$",
+                message="Sorry! This password is not valid! Password must be between 8-32 characters. be a combination of letters and numbers with an '@' between them",
+            ).__call__(password)
             if password.strip() != passwordConfirm.strip():
                 raise ValidationError("Error: Passwords don't match")
 
