@@ -87,18 +87,18 @@
 				<!-- {/* Registration Form */} -->
 				<UForm @submit="handleRegistration" :schema="UserRegisterSchema" :state="UserFormData"
 					class="my-4 flex flex-col gap-10 items-center">
-					<UFormField label="First Name" name="firstName" class="min-w-full">
-						<UInput v-model="UserFormData.firstName" type="text" size="xl" color="info" placeholder="Enter first name"
+					<UFormField label="First Name" name="first_name" class="min-w-full">
+						<UInput v-model="UserFormData.first_name" type="text" size="xl" color="info" placeholder="Enter first name"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField label="Middle Name" name="middleName" class="min-w-full">
-						<UInput v-model="UserFormData.middleName" type="text" size="xl" color="info" placeholder="Enter middle name"
+					<UFormField label="Middle Name" name="middle_name" class="min-w-full">
+						<UInput v-model="UserFormData.middle_name" type="text" size="xl" color="info" placeholder="Enter middle name"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField label="Last Name" name="lastName" class="min-w-full">
-						<UInput v-model="UserFormData.lastName" type="text" size="xl" color="info" placeholder="Enter last name"
+					<UFormField label="Last Name" name="last_name" class="min-w-full">
+						<UInput v-model="UserFormData.last_name" type="text" size="xl" color="info" placeholder="Enter last name"
 							class="w-full" />
 					</UFormField>
 
@@ -234,22 +234,22 @@ const toast=useToast();
 
 const UserRegisterSchema=z
 	.object({
-		firstName: z
+		first_name: z
 			.string().trim()
 			.min(2, "First name must be at least 2 characters"),
-		middleName: z
+		middle_name: z
 			.string()
 			.trim()
 			.optional(),
-		lastName: z
+		last_name: z
 			.string().trim()
-			.optional(),
+			.min(2, "Last name must be at least 2 characters"),
 
 		email: z.email("Please enter a valid email address"),
 
 		password: z
 			.string().trim()
-			.min(8, "Password must be at least 8 characters"),
+			.regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^])[A-Za-z\d!@#$%^]{8,32}$/, {error: "Sorry! This password is not valid! Password must be between 8-32 characters. be a combination of letters and numbers and special characters (! @ # $ % ^), must contain at least one uppercase and at least one lowercase letter, must have at least one digit, and must not begin or end with a special character"}),
 
 		confirmPassword: z.string().trim(),
 
@@ -260,27 +260,27 @@ const UserRegisterSchema=z
 			}),
 	})
 	.superRefine((val, ctx) => {
-		if ((val.middleName?.trim())&&(val.middleName.trim().length<=2)) {
+		if ((val.middle_name?.trim())&&(val.middle_name.trim().length<=2)) {
 			ctx.addIssue({
 				code: "too_small",
 				minimum: 2,
 				origin: "string",
 				inclusive: true,
-				path: ["middleName"],
+				path: ["middle_name"],
 				message: "Middle Name, when present, must be at least 2 characters",
 			});
 		}
-		if ((val.lastName?.trim())&&(val.lastName.trim().length<=2)) {
+		if ((val.last_name?.trim())&&(val.last_name.trim().length<=2)) {
 			ctx.addIssue({
 				code: "too_small",
 				minimum: 2,
 				origin: "string",
 				inclusive: true,
-				path: ["lastName"],
+				path: ["last_name"],
 				message: "Last Name, when present, must be at least 2 characters",
 			});
 		}
-		if (val.password !== val.confirmPassword) {
+		if (val.password!==val.confirmPassword) {
 			ctx.addIssue({
 				code: "custom",
 				origin: "string",
@@ -289,16 +289,16 @@ const UserRegisterSchema=z
 				message: "Passwords do not match",
 			});
 		}
-});
+	});
 
 type UserRegisterSchema=z.output<
 	typeof UserRegisterSchema
 >;
 
 const UserFormData: Ref<UserRegisterSchema>=ref({
-	firstName: "",
-	middleName: "",
-	lastName: "",
+	first_name: "",
+	middle_name: "",
+	last_name: "",
 	email: "",
 	password: "",
 	confirmPassword: "",
@@ -331,13 +331,14 @@ async function handleRegistration(
 			navigateTo("/login");
 		}, 5000);
 	} catch (e: any) {
-		console.log(e);
-		toast.add({
-			title: `Registration Failed!`,
-			description: `${e?.value?.data.email[0]||"Unknown error"}`,
-			color: "error",
-			duration: 5000,
-		});
+		for (const error in e.data.errors) {
+			toast.add({
+				title: `Registration Failed!`,
+				description: `${e.data.errors[error][0]||"Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		}
 	}
 }
 </script>
