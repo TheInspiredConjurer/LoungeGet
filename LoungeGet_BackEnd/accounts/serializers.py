@@ -7,6 +7,7 @@ from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 from .models import Profile
 from django.contrib.auth.models import Group
 from django.contrib.auth.password_validation import validate_password
+from rest_framework.validators import UniqueValidator
 
 User = get_user_model()
 
@@ -110,9 +111,16 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
 
 
 class UserCreationSerializer(serializers.ModelSerializer):
-    email = serializers.EmailField()
+    email = serializers.EmailField(
+        source="user.email",
+        validators=[
+            UniqueValidator(
+                queryset=User.objects.all(),
+                message="An account with this email already exists.",
+            )
+        ],
+    )
     password = serializers.CharField(source='user.password', write_only=True)
-
     class Meta:
         model = Profile
         fields = [

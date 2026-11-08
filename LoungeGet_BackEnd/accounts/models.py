@@ -67,7 +67,7 @@ class Profile(models.Model):
         max_length=255, verbose_name="First Name", null=False, blank=False
     )
     middle_name = models.CharField(
-        max_length=255, verbose_name="Middle Name", null=True, blank=True
+        max_length=255, verbose_name="Middle Name", null=True, blank=True, default=None
     )
     last_name = models.CharField(
         max_length=255, verbose_name="Last Name", null=False, blank=False
@@ -77,6 +77,7 @@ class Profile(models.Model):
         verbose_name="Profile Picture",
         null=True,
         blank=True,
+        default=None
     )
     about = models.TextField(verbose_name="About", null=True, blank=True)
 
