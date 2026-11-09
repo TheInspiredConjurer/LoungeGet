@@ -47,8 +47,8 @@ def RegisterUser(request):
     serializer = UserCreationSerializer(data=request.data)
     if serializer.is_valid():
         u = User.objects.create_user(
-            email=serializer.validated_data["user"]['email'],
-            password=serializer.validated_data["user"]['password'],
+            email=serializer.validated_data["user"]["email"],
+            password=serializer.validated_data["user"]["password"],
         )
         u.groups.set([Group.objects.get(name="USER")])
         p = Profile.objects.create(
@@ -62,7 +62,6 @@ def RegisterUser(request):
             last_name=serializer.validated_data["last_name"],
             profile_picture=None,
             about=None,
-            
         )
         return Response(
             data={"message": "User Registered Successfully!"},
@@ -72,22 +71,6 @@ def RegisterUser(request):
         return Response(
             {"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST
         )
-    # try:
-    #     validate_password(serializer.validated_data["password"])
-    # except ValidationError as e:
-    #
-    # u = User.objects.create_user(
-    #     email=serializer.validated_data["email"],
-    #     password=serializer.validated_data["password"],
-    # )
-    # p = Profile.objects.create(
-    #     user=u,
-    #     first_name="John",
-    #     last_name="Doe",
-    #     user_profile_picture=None,
-    #     about=None,
-    #     role=Role.objects.filter(role_id=2).first(),
-    # )
 
 
 @api_view(["POST"])
@@ -156,11 +139,12 @@ def AuthenticateUser(request):
         Profile.objects.select_related("user").prefetch_related("user__groups"),
         user__email=request.data["email"],
     )
-    profile = ProfileSerializer(profile_data)
+    profilesrlzr = ProfileSerializer(profile_data)
+
     response = Response()
     response.data = {
         "message": "Login Successful",
-        "data": profile.data,
+        "data": profilesrlzr.data,
         "access": serializer.validated_data["access"],
     }
 

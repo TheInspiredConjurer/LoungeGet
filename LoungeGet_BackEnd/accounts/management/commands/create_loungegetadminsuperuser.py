@@ -54,7 +54,7 @@ class Command(BaseCommand):
     help = "Creates a superuser / superadmin for the app on invocation"
 
     def handle(self, *args, **options):
-        user = get_user_model()
+        User = get_user_model()
         self.stdout.write(self.style.NOTICE("Creating SUPERUSER/ADMIN!!!"))
         email = input("Please enter email: ")
         password = getpass.getpass("Please enter password: ", echo_char="*")
@@ -65,53 +65,22 @@ class Command(BaseCommand):
         admin_middle_name = input("Please enter Middle Name. Leave blank otherwise: ")
         admin_last_name = input("Please enter Last Name: ")
         try:
-            validate_email = EmailValidator(
-                message="Sorry! This email is not valid!",
-                code="invalid_email",
-            )
-            validate_email(email)
-            validate_password(password=password)
-            EmailValidator(
-                message="Sorry! This email is not valid!", code="Invalid Email"
-            ).__call__(email)
-            RegexValidator(
-                regex=r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^])(?!^[!@#$%^])(?![^!@#$%^]*[!@#$%^]$)[A-Za-z\d!@#$%^]{8,32}$",
-                message="Sorry! This password is not valid! Password must be between 8-32 characters. be a combination of letters and numbers with an '@' between them",
-            ).__call__(password)
             if password.strip() != passwordConfirm.strip():
                 raise ValidationError("Error: Passwords don't match")
 
-            admin_user = user.objects.create(
-                email=email, is_staff=True, is_superuser=True, is_email_verified=True
+            admin_user = User.objects.create_superuser(
+                email=email,
+                admin_first_name=admin_first_name,
+                admin_middle_name=admin_middle_name,
+                admin_last_name=admin_last_name,
+                password=password,
             )
-            admin_user.set_password(password)
-            admin_user.save()
-            admin_profile = Profile.objects.create(
-                user=admin_user,
-                first_name=admin_first_name,
-                middle_name=(
-                    admin_middle_name.strip()
-                    if (admin_middle_name and admin_middle_name.strip())
-                    else None
-                ),
-                last_name=admin_last_name,
-                profile_picture=None,
-                about=None,
-            )
-            admin_group, created = Group.objects.get_or_create(name="ADMIN")
-            if created:
-                admin_user.groups.set([admin_group])
-                admin_group.permissions.set(Permission.objects.all())
 
-            self.stdout.write(self.style.SUCCESS("Admin User Created Successfully!"))
-            user_group, created = Group.objects.get_or_create(name="USER")
-            if created:
-                user_perms = Permission.objects.filter(
-                    codename__in=USER_PERMISSION_CODENAMES
+            self.stdout.write(
+                self.style.SUCCESS(
+                    "Successfully Created Admin User, User Groups and set appropriate permissions!"
                 )
-                user_group.permissions.set(user_perms)
-                user_group.save()
-            self.stdout.write(self.style.SUCCESS("User Groups Created Successfully!"))
+            )
 
         except ValidationError as ve:
             for message in ve:
