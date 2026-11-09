@@ -4,24 +4,129 @@ from django.contrib.auth.models import (
     PermissionsMixin,
     BaseUserManager,
 )
+from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator, EmailValidator
+from django.contrib.auth.password_validation import validate_password
 import uuid
+from django.db import IntegrityError
+from django.contrib.auth.models import Group, Permission
 
 # Create your models here.
 
 
-class UserManager(BaseUserManager):
-    def create_user(self, email, password=None, **extra_fields):
+USER_PERMISSION_CODENAMES = [
+    "change_profile",
+    "view_profile",
+    "delete_profile",
+    "view_airline",
+    "view_airport",
+    "view_airportimage",
+    "view_amentiy",
+    "add_blogcategory",
+    "change_blogcategory",
+    "delete_blogcategory",
+    "view_blogcategory",
+    "add_blogpost",
+    "change_blogpost",
+    "delete_blogpost",
+    "add_blogpostimage",
+    "change_blogpostimage",
+    "delete_blogpostimage",
+    "view_blogpostimage",
+    "add_comment",
+    "change_comment",
+    "delete_comment",
+    "view_comment",
+    "view_lounge",
+    "view_loungeimage",
+    "view_terminal",
+    "view_terminalimage",
+    "view_country",
+    "view_subdivision",
+    "view_city",
+    "add_review",
+    "change_review",
+    "delete_review",
+    "view_review",
+    "view_airportstats",
+    "view_amenitystats",
+    "view_loungestats",
+    "view_terminalstats",
+]
+
+
+class LoungegetUserManager(BaseUserManager):
+    def validate_email_and_password(self, email, password):
+        validate_email = EmailValidator(
+            message="Sorry! This email is not valid!",
+            code="invalid_email",
+        )
+
+        validate_email(email)
+        validate_password(password=password)
+
+        return email, password
+
+    def create_user(self, email, password):
         if not email:
             raise ValueError("Email is required")
 
-        email = self.normalize_email(email)
+        validated_email, validated_password = self.validate_email_and_password(
+            email, password
+        )
 
-        user = self.model(email=email, **extra_fields)
-        user.set_password(password)
+        email = self.normalize_email(validated_email)
 
-        user.save(using=self._db)
+        user = self.model(email=email)
+        user.set_password(validated_password)
 
-        return user
+        if self.model.objects.filter(email=email).exists():
+            raise ValueError("A user with this email already exists.")
+        else:
+            user.save(using=self._db)
+            if not user.is_superuser:
+                user_group, created = Group.objects.get_or_create(name="USER")
+                if created:
+                    user_perms = Permission.objects.filter(
+                        codename__in=USER_PERMISSION_CODENAMES
+                    )
+                    user_group.permissions.set(user_perms)
+                    user_group.save()
+            return user
+
+    def create_superuser(
+        self, email, password, admin_first_name, admin_middle_name, admin_last_name
+    ):
+        admin_user = self.create_user(email, password)
+        admin_user.is_staff = True
+        admin_user.is_superuser = True
+        admin_user.is_email_verified = True
+
+        if admin_user.is_staff is not True:
+            raise ValueError("Superuser must have is_staff=True")
+
+        if admin_user.is_superuser is not True:
+            raise ValueError("Superuser must have is_superuser=True")
+
+        admin_user.save(using=self._db)
+        admin_profile = Profile.objects.create(
+            user=admin_user,
+            first_name=admin_first_name,
+            middle_name=(
+                admin_middle_name.strip()
+                if (admin_middle_name and admin_middle_name.strip())
+                else None
+            ),
+            last_name=admin_last_name,
+            profile_picture=None,
+            about=None,
+        )
+        admin_group, created = Group.objects.get_or_create(name="ADMIN")
+        if created:
+            admin_user.groups.set([admin_group])
+            admin_group.permissions.set(Permission.objects.all())
+
+        return admin_user
 
 
 class User(AbstractBaseUser, PermissionsMixin):
@@ -37,7 +142,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True, verbose_name="Active?")
     is_staff = models.BooleanField(default=False, verbose_name="Staff?")
 
-    objects = UserManager()
+    objects = LoungegetUserManager()
 
     class Meta:
         db_table = "users"
@@ -48,6 +153,7 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
+
 
 def profile_picture_path(instance, filename):
     # file will be uploaded to MEDIA_ROOT / user_<id>/profile_picture/<filename>
