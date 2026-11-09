@@ -23,6 +23,7 @@ loungeget-env/
 LoungeGet_BackEnd/LoungeGet_BackEnd/.env
 LoungeGet_BackEnd/accounts/__pycache__/
 LoungeGet_BackEnd/airport/__pycache__/
+LoungeGet_BackEnd/airlines/__pycache__/
 LoungeGet_BackEnd/amenity/__pycache__/
 LoungeGet_BackEnd/audit_log/__pycache__/
 LoungeGet_BackEnd/blogs/__pycache__/
