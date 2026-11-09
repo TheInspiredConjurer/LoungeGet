@@ -36,6 +36,7 @@ LoungeGet_BackEnd/reference/management/commands/__pycache__/
 LoungeGet_BackEnd/reviews/__pycache__/
 LoungeGet_BackEnd/stats/__pycache__/
 LoungeGet_BackEnd/terminal/__pycache__/
+LoungeGet_BackEnd/utils/__pycache__/
 LoungeGet_BackEnd/loungeget_admin/__pycache__/
 LoungeGet_BackEnd/LoungeGet_BackEnd/__pycache__/
 typings/
