@@ -1,6 +1,10 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
+from rest_framework.routers import DefaultRouter
+
+airportRouter = DefaultRouter()
+airportRouter.register(r"airports-list", views.AirportViewSet, basename="airports")
 
 urlpatterns = [
-    # path("advanced-search/", views.AdvancedAirportSearch, name="advanced_airport_search"),
+    path("", include(airportRouter.urls)),
 ]

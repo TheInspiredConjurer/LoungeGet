@@ -249,7 +249,7 @@ const UserRegisterSchema=z
 
 		password: z
 			.string().trim()
-			.regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^])[A-Za-z\d!@#$%^]{8,32}$/, {error: "Sorry! This password is not valid! Password must be between 8-32 characters. be a combination of letters and numbers and special characters (! @ # $ % ^), must contain at least one uppercase and at least one lowercase letter, must have at least one digit, and must not begin or end with a special character"}),
+			.regex(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^])[A-Za-z\d!@#$%^]{8,32}$/, {error: "Sorry! This password is not valid! Password must be between 8-32 characters. be a combination of letters and numbers and special characters (! @ # $ % ^), must contain at least one uppercase and at least one lowercase letter, must have at least one digit"}),
 
 		confirmPassword: z.string().trim(),
 

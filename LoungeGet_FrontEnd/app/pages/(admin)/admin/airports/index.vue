@@ -16,7 +16,7 @@
 
 				<template #default>
 					<div class="w-full mb-4 flex gap-4">
-						<UInput color="info" v-model.trim="searchQuery"
+						<UInput color="info" v-model.trim.nullable="searchQuery"
 							@input="(e: Event) => updateSearchQuery((e.target as HTMLInputElement).value)"
 							placeholder="Search by Airport Name or IATA code" :ui="{root: 'w-full', trailing: 'pe-1'}" size="xl">
 							<template v-if="searchQuery?.length" #trailing>
@@ -687,7 +687,7 @@ const callAPI=async (
 			previous: string|null;
 			results: Airport[];
 		}=await useClientSideFetch(
-			"/loungeget_admin/paginated-airport-list-for-admin/",
+			"/airports/airports-list/",
 			{
 				query,
 			},

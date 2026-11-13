@@ -4,10 +4,12 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView
 from django.contrib.auth.hashers import check_password
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
+from rest_framework.validators import UniqueValidator
 from .models import Profile
 from django.contrib.auth.models import Group
 from django.contrib.auth.password_validation import validate_password
-
+import os
+from pathlib import Path
 User = get_user_model()
 
 
@@ -105,8 +107,19 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
             "middle_name",
             "last_name",
             "about",
-            "user_profile_picture",
+            "profile_picture",
         ]
+
+    def validate_profile_picture(self, value):
+        print("Inside validate profile picture method")
+        print(value)
+        if value:
+            print("file: ", value.file)
+            print("file name: ", value.name)
+            print("file size in bytes: ", int(value.size))
+            print("file size in megabytes: ", int(value.size)/(2 * 1024))
+        print("context request: ", self.context)
+        return value
 
 
 class UserCreationSerializer(serializers.ModelSerializer):
@@ -131,9 +144,6 @@ class UserCreationSerializer(serializers.ModelSerializer):
         ]
 
     def validate_password(self, value):
-        print("Inside password validator")
-        print("password value to validate: ", value)
-        print(validate_password(value))
         if validate_password(value) is None:
             return value
         else:

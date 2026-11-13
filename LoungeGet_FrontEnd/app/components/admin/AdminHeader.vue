@@ -17,7 +17,7 @@
 			</UButton>
 
 			<span class="font-semibold text-slate-800 dark:text-gray-300">
-				Welcome back, {{store.user.profile.first_name}} {{store.user.profile.last_name??null}}
+				Welcome back, {{store.profile.first_name}} {{store.profile.last_name??null}}
 			</span>
 		</div>
 
@@ -81,7 +81,7 @@
 		</div>
 
 		<span class="mx-auto lg:hidden font-semibold text-slate-800 dark:text-gray-300">
-			Welcome back, {{store.user.profile.first_name}}
+			Welcome back, {{store.profile.first_name}}
 		</span>
 	</header>
 </template>
@@ -131,7 +131,7 @@ const toggleFullScreen=() => {
 };
 
 const items=ref<DropdownMenuItem[]>([
-	{label: "Profile", icon: "i-lucide-user", to: `/profile/${store.user.profile.profile_id}/`},
+	{label: "Profile", icon: "i-lucide-user", to: `/profile/${store.profile.profile_id}/`},
 	{
 		label: "Account Settings",
 		icon: "material-symbols-light:shield-person-rounded",
@@ -153,12 +153,11 @@ const items=ref<DropdownMenuItem[]>([
 			const result=await overlay.result;
 			if (result) {
 				try {
-					await $fetch("/accounts/logout/", {
-						baseURL: useRuntimeConfig().public.apiBase,
+					await useClientSideFetch("/accounts/logout/", {
 						method: "POST",
 						credentials: "include",
 						body: {
-							"profile_id": store.user.profile.profile_id
+							"profile_id": store.profile.profile_id
 						}
 					});
 
@@ -190,7 +189,7 @@ const items=ref<DropdownMenuItem[]>([
 ]);
 
 const avatarUrl=computed(() => {
-	const dbPicture=store.user?.profile?.profile_picture;
+	const dbPicture=store.profile?.profile_picture;
 
 	if (dbPicture) {
 		// If the DB string already starts with http:// or https://, just return it directly!

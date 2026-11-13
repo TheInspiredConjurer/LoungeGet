@@ -24,11 +24,11 @@
 								<h2
 									class="mt-3 inline-flex rounded-full px-4 py-1 text-xl font-bold uppercase select-none cursor-default"
 									:class="[
-										store.user.role.role === 'USER'
+										store.profile.role[0]?.name === 'USER'
 											? 'bg-blue-700 text-rose-100'
 											: 'bg-red-700 text-rose-50',
 									]">
-									{{ store.user.role.role }}
+									{{ store.profile.role[0]?.name }}
 								</h2>
 
 								<div class="mt-6">
@@ -38,7 +38,7 @@
 										variant="outline"
 										class="rounded-full text-xl p-4 focus-visible:bg-info/15 dark:focus-visible:bg-info/50 dark:focus-visible:text-white dark:hover:bg-info/50 dark:hover:text-white"
 										aria-label="Sign In to LounGet"
-										:to="`${store.user.profile.profile_id}/edit`" />
+										:to="`${store.profile.profile_id}/edit`" />
 								</div>
 							</div>
 						</div>
@@ -120,7 +120,7 @@
 
 							<p class="text-slate-600">
 								{{
-									store.user.profile.about ||
+									store.profile.about ||
 									"Wow, so Empty..."
 								}}
 							</p>
@@ -330,14 +330,15 @@ const premiumAccess: {
 	expiry: "25 December 2026",
 };
 
-const profilePicture:ComputedRef<string> = computed(() => {
-	const picture = store.user.profile.profile_picture;
-
-	if (
-		picture &&
-		picture !== "null" &&
-		picture !== "undefined"
-	) {
+const profilePicture: ComputedRef<string>=computed(() => {
+	const picture=store.profile.profile_picture;
+	if (picture) {
+		if (
+			picture.startsWith("http://")||
+			picture.startsWith("https://")
+		) {
+			return picture;
+		}
 		return `${useRuntimeConfig().public.mediaBase}${picture}`;
 	}
 
@@ -347,7 +348,7 @@ const profilePicture:ComputedRef<string> = computed(() => {
 });
 
 const getFullName: ComputedRef<string> = computed(() => {
-	return `${store.user.profile.first_name} ${store.user.profile.middle_name ?? ""} ${store.user.profile.last_name ?? ""}`;
+	return `${store.profile.first_name} ${store.profile.middle_name ?? ""} ${store.profile.last_name ?? ""}`;
 });
 </script>
 

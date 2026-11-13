@@ -75,7 +75,7 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.trim="NewAirportFormData.name" placeholder="Enter airport name" color="info" size="xl"
+						<UInput v-model.trim.nullable="NewAirportFormData.name" placeholder="Enter airport name" color="info" size="xl"
 							class="w-full" :ui="{trailing: 'pe-1'}">
 							<template v-if="NewAirportFormData.name" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
@@ -89,7 +89,7 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.iata_code" placeholder="Enter IATA code (e.g. LHR)" color="info"
+						<UInput v-model.nullable="NewAirportFormData.iata_code" placeholder="Enter IATA code (e.g. LHR)" color="info"
 							@click="() => {NewAirportFormData.iata_code=null}" size="xl" class="w-full uppercase" />
 					</UFormField>
 
@@ -182,7 +182,7 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.gps_code" placeholder="Enter GPS Code" color="info" size="xl"
+						<UInput v-model.nullable="NewAirportFormData.gps_code" placeholder="Enter GPS Code" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
@@ -229,7 +229,7 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.wikipedia_url" placeholder="Enter Wikipedia URL" color="info" size="xl"
+						<UInput v-model.nullable="NewAirportFormData.wikipedia_url" placeholder="Enter Wikipedia URL" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 					<UFormField label="HomePage URL (optional)" name="home_url" :ui="{
@@ -237,7 +237,7 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.home_url" placeholder="Enter Home Page URL" color="info" size="xl"
+						<UInput v-model.nullable="NewAirportFormData.home_url" placeholder="Enter Home Page URL" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 

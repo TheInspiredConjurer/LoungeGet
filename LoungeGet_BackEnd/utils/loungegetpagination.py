@@ -8,7 +8,7 @@ class LoungeGetPagination(PageNumberPagination):
 
     page_size_query_param = "per_page"
     max_page_size = 100
-    page_size = 10
+    page_size = 100
     allowed_page_sizes = [10, 25, 50, 100]
 
     def paginate_queryset(self, queryset, request, view=None):
@@ -22,6 +22,7 @@ class LoungeGetPagination(PageNumberPagination):
         for actual_size in reversed(self.allowed_page_sizes):
             if actual_size <= current_page_from_request:
                 page_size = actual_size
+                self.page_size = actual_size
                 break
 
         if not page_size:
@@ -37,22 +38,13 @@ class LoungeGetPagination(PageNumberPagination):
                 page_number=page_number, message=str(exc)
             )
             raise NotFound(msg)
-
-        # print("items on current page: ", len(self.page.object_list))
-        # print("data: ", self.page.object_list)
-        # print("total pages: ", self.page.paginator.num_pages)
-        # print("current page: ", self.page.number)
-        # if paginator.num_pages > 1 and self.template is not None:
-        #     # The browsable API should display pagination controls.
-        #     self.display_page_controls = True
-
-        return list(self.page.object_list)
+        return self.page
 
     def get_paginated_response(self, data):
         return Response(
             {
                 "total_items": self.page.paginator.count,
-                "items_per_page": len(self.page.object_list),
+                "items_per_page": self.page_size,
                 "total_pages": self.page.paginator.num_pages,
                 "current_page": self.page.number,
                 "next": self.get_next_link(),

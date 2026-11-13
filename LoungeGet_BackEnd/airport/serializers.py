@@ -51,5 +51,5 @@ class AdvancedAirportSearchSerializer(ModelSerializer):
             "wikipedia_url",
             "home_url",
             "latitude",
-            "longitude"
+            "longitude",
         ]

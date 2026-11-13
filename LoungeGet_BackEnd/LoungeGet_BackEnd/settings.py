@@ -137,12 +137,14 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    'DEFAULT_THROTTLE_CLASSES': [
-        'rest_framework.throttling.ScopedRateThrottle',
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.ScopedRateThrottle",
     ],
-    'DEFAULT_THROTTLE_RATES': {
-        'forgotpassword': '5/minute',
-    }
+    "DEFAULT_THROTTLE_RATES": {
+        "forgotpassword": "5/minute",
+    },
+    "DEFAULT_PAGINATION_CLASS": "utils.loungegetpagination.LoungeGetPagination",
+    "PAGE_SIZE": 100,
 }
 
 

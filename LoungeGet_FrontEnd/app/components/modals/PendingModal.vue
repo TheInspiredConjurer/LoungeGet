@@ -8,12 +8,12 @@
 	}">
 		<template #title>
 			<h1 class="text-slate-800 font-bold text-3xl">
-				Please Wait
+				{{title  ?? 'Please Wait'}}
 			</h1>
 		</template>
 		<template #description>
 			<p class="font-medium text-gray-950">
-				Your request is being processed. Please wait...
+				{{description ?? 'Your request is being processed. Please wait...'}}
 			</p>
 				<UProgress color="info" class="min-w-full mt-4" />
 		</template>
@@ -23,4 +23,8 @@
 
 <script setup lang="ts">
 const emit=defineEmits<{close: [boolean]}>();
+const {title, description}=defineProps<{
+	title?: string;
+	description?: string;
+}>();
 </script>
