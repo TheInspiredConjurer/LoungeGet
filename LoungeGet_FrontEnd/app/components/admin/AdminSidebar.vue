@@ -221,7 +221,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 						{
 							label: "Add Country",
 							icon: "i-lucide-circle-plus",
-							to: "/admin/reference/country/add-or-edit/",
+							to: "/admin/reference/countries/add-or-edit/",
 						}
 					]
 				},

@@ -1,14 +1,17 @@
-from django.db.models import Q
+from django.db.models import Prefetch, Count, Q
 from django.views.decorators.cache import cache_page
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
-from reference.models import Country, City, Subdivision
-from .serializers import CountrySerializer, SubdivisionSerializer, CitySerializer
+from .models import Country, City, Subdivision
+from .serializers import (
+    CountrySerializer,
+    SubdivisionSerializer,
+    CitySerializer,
+    CountryListSerializer,
+)
 from rest_framework.response import Response
 from rest_framework import status
-import logging
-logger = logging.getLogger(__name__)
-# Create your views here.
+from rest_framework.viewsets import ModelViewSet
 
 
 @api_view(["GET"])
@@ -71,10 +74,90 @@ def GetCombinedSubdivisionsAndCitiesList(request, country_id):
         )
         subdivision_serializer = SubdivisionSerializer(subdivision_data, many=True)
         city_serializer = CitySerializer(city_data, many=True)
-        return Response(data={"subdivisions": subdivision_serializer.data, "cities_without_subdivisions": city_serializer.data}, status=status.HTTP_200_OK)
+        return Response(
+            data={
+                "subdivisions": subdivision_serializer.data,
+                "cities_without_subdivisions": city_serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )
     except Exception as e:
         logger.error(f"Error fetching relevant data: {e}")
         return Response(
             {"error": "Internal Server Error"},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
+
+
+class CountryViewSet(ModelViewSet):
+
+    def get_serializer_class(self):
+        return CountryListSerializer
+
+    def get_queryset(self):
+        queryset = Country.objects.annotate(
+            subdivision_count=Count("subdivisions", distinct=True),
+            city_count=Count("cities", distinct=True),
+        )
+        return queryset
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        NewAirport = serializer.save()
+        print(request.FILES.getlist("images"))
+        images = request.FILES.getlist("images")
+
+        AirportImage.objects.bulk_create(
+            [
+                AirportImage(
+                    airport=NewAirport,
+                    image=image,
+                    airport_image_order=index,
+                    airport_image_alt_text=image.name.replace(" ", "_")
+                    .replace("-", "_")
+                    .strip(),
+                )
+                for index, image in enumerate(images, start=1)
+            ]
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+        )
+
+    def list(self, request, *args, **kwargs):
+        print("Inside list method")
+        ALLOWED_SORT_FIELDS = {
+            "geoname_id",
+            "name",
+        }
+
+        qs = self.get_queryset()
+        if len(request.query_params) != 0:
+            searchParams = request.query_params
+            if "q" in searchParams:
+                q = str(searchParams.get("q"))
+                if q.isalpha():
+                    qs = qs.filter(name__icontains=q)
+                else:
+                    qs = qs.filter(geoname_id__iexact=q)
+
+            sorting = request.query_params.get("sort")
+
+            if sorting:
+                descending = sorting.startswith("-")
+                field = sorting[1:] if descending else sorting
+
+                if field in ALLOWED_SORT_FIELDS:
+                    qs = qs.order_by(f"-{field}" if descending else field)
+
+        paginator = self.pagination_class
+        paginator_instance = paginator()
+        print("paginator: ", paginator_instance)
+        page_objects = paginator_instance.paginate_queryset(
+            queryset=qs, request=request
+        )
+        srlzr = self.get_serializer(page_objects, many=True)
+        return paginator_instance.get_paginated_response(data=srlzr.data)

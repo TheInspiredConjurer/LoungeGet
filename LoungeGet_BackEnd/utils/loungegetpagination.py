@@ -8,7 +8,7 @@ class LoungeGetPagination(PageNumberPagination):
 
     page_size_query_param = "per_page"
     max_page_size = 100
-    page_size = 100
+    page_size = 10
     allowed_page_sizes = [10, 25, 50, 100]
 
     def paginate_queryset(self, queryset, request, view=None):
@@ -27,7 +27,6 @@ class LoungeGetPagination(PageNumberPagination):
 
         if not page_size:
             return None
-
         paginator = self.django_paginator_class(queryset, page_size)
         page_number = self.get_page_number(request, paginator) or 1
 

@@ -707,6 +707,7 @@ const fetchReferenceCountries=async () => {
 			const response: {geoname_id: number, name: string}[]=await useClientSideFetch(
 				'/references/countries/',
 			)
+			console.log(response);
 			countriesList.value=response;
 		}
 	} catch (error) {
@@ -879,7 +880,7 @@ onMounted(async () => {
 		console.log("Edit Existing Country");
 		console.log(countryId);
 		try {
-			const response=await useClientSideFetch(`/loungeget_admin/countrys/${countryId}`);
+			const response=await useClientSideFetch(`/references/countries/${countryId}/`);
 			console.log(response);
 		}
 		catch (exception) {

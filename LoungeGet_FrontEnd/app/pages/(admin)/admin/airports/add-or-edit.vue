@@ -705,7 +705,7 @@ const fetchReferenceCountries=async () => {
 	try {
 		if (countriesList.value.length===0) {
 			const response: {geoname_id: number, name: string}[]=await useClientSideFetch(
-				'/references/countries/',
+				'/references/countrieslist/',
 			)
 			countriesList.value=response;
 		}

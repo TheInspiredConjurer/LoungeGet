@@ -19,12 +19,10 @@ class Country(models.Model):
     iso2 = models.CharField(
         max_length=2,
         unique=True,
-        db_index=True,
     )
     iso3 = models.CharField(
         max_length=3,
         unique=True,
-        db_index=True,
     )
 
     iso_numeric = models.PositiveSmallIntegerField()
@@ -86,6 +84,11 @@ class Country(models.Model):
 
     class Meta:
         db_table = "country"
+        ordering = ["pk"]
+
+        indexes = [
+            models.Index(fields=["name"]),
+        ]
 
     def __str__(self):
         return self.name
@@ -127,6 +130,9 @@ class Subdivision(models.Model):
                 fields=["country", "code"],
                 name="unique_country_subdivision_code",
             )
+        ]
+        indexes = [
+            models.Index(fields=["country"]),
         ]
 
     def __str__(self):
@@ -187,6 +193,9 @@ class City(models.Model):
 
     class Meta:
         db_table = "city"
+        indexes = [
+            models.Index(fields=["subdivision"]),
+        ]
 
     def __str__(self):
         if self.subdivision:

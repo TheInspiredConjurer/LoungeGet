@@ -1,8 +1,13 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
+from rest_framework.routers import DefaultRouter
+
+countryRouter = DefaultRouter()
+countryRouter.register(r"countries", views.CountryViewSet, basename="countries")
+
 
 urlpatterns = [
-    path("countries/", views.GetCountriesList, name="get_country_list"),
+    path("countrieslist/", views.GetCountriesList, name="get_country_list"),
     path(
         "subdivisions/<int:country_id>",
         views.GetSubdivisionsList,
@@ -19,4 +24,5 @@ urlpatterns = [
         views.GetCombinedSubdivisionsAndCitiesList,
         name="get_combined_subdivisions_and_cities_list",
     ),
+    path("", include(countryRouter.urls)),
 ]

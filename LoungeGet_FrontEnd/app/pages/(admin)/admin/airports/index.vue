@@ -687,11 +687,12 @@ const callAPI=async (
 			previous: string|null;
 			results: Airport[];
 		}=await useClientSideFetch(
-			"/airports/airports-list/",
+			"/airports/airports/",
 			{
 				query,
 			},
-		);
+			);
+		console.log(response);
 
 		if (response.total_items===0) {
 			airportData.value=undefined;

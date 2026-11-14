@@ -6,7 +6,6 @@ from rest_framework import status
 from .models import Airport, AirportImage
 from utils.loungegetpagination import LoungeGetPagination
 from .serializers import AdvancedAirportSearchSerializer
-from rest_framework.permissions import AllowAny
 
 class AirportViewSet(ModelViewSet):
 

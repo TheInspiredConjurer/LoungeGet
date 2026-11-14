@@ -71,6 +71,6 @@ const {title, description, confirmActionMessage, confirmActionButtonColor="neutr
 	|"warning"
 	|"neutral";
 	admin?: boolean;
-	id?: number; modelType?: "Airport"|"Lounge"|"Terminal"|"Amenity"|"User"|"Role", name?: string
+	id?: number; modelType?: "Airport"|"Lounge"|"Terminal"|"Amenity"|"User"|"Role"|"Country"|"Subdivision"|"City", name?: string
 }>();
 </script>

@@ -1,7 +1,7 @@
-from rest_framework.serializers import ModelSerializer
+from rest_framework import serializers
 from .models import Country, Subdivision, City
 
-class CountrySerializer(ModelSerializer):
+class CountrySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Country
@@ -9,7 +9,7 @@ class CountrySerializer(ModelSerializer):
         read_only_fields = fields
 
 
-class SubdivisionSerializer(ModelSerializer):
+class SubdivisionSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Subdivision
@@ -17,10 +17,37 @@ class SubdivisionSerializer(ModelSerializer):
         read_only_fields = fields
 
 
-class CitySerializer(ModelSerializer):
+class CitySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = City    
         fields = ["geoname_id", "name"]
         read_only_fields = fields
 
+
+class CountryListSerializer(serializers.ModelSerializer):
+    subdivision_count = serializers.IntegerField()
+    city_count = serializers.IntegerField()
+    class Meta:
+        model = Country
+        fields = [
+            "id",
+            "geoname_id",
+            "name",
+            "iso2",
+            "iso3",
+            "iso_numeric",
+            "capital",
+            "continent",
+            "area_sq_km",
+            "population",
+            "tld",
+            "currency_code",
+            "currency_name",
+            "phone_prefix",
+            "languages",
+            "neighbours",
+            "subdivision_count",
+            "city_count",
+        ]
+        read_only_fields = fields

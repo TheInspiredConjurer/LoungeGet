@@ -88,6 +88,18 @@ export default defineNuxtConfig({
 				file: '~/pages/(admin)/admin/airports/add-or-edit.vue',
 				meta: {addMode: false, editMode: true}
 			})
+			pages.push({
+				name: 'admin-reference-country-add',
+				path: '/admin/reference/countries/add',
+				file: '~/pages/(admin)/admin/reference/countries/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-reference-country-edit',
+				path: '/admin/reference/countries/:id',
+				file: '~/pages/(admin)/admin/reference/countries/add-or-edit.vue',
+				meta: {addMode: false, editMode: true}
+			})
 		}
 	},
 	vite: {

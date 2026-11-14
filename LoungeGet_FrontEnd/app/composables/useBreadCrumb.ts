@@ -4,33 +4,37 @@ export interface BreadcrumbItem {
 	active?: boolean;
 }
 
-export const useBreadcrumbs = () => {
-	const route = useRoute();
+export const useBreadcrumbs=() => {
+	const route=useRoute();
 
-	const breadcrumbs = computed<BreadcrumbItem[]>(() => {
-		const pathSegments = route.path
+	const breadcrumbs=computed<BreadcrumbItem[]>(() => {
+		const pathSegments=route.path
 			.split("/")
 			.filter((s): s is string => Boolean(s));
 
-		const items: BreadcrumbItem[] = [];
-		let currentPath = "";
+		const items: BreadcrumbItem[]=[];
+		let currentPath="";
 
-		for (let i = 0; i < pathSegments.length; i++) {
-			const segment = pathSegments[i];
+		for (let i=0; i<pathSegments.length; i++) {
+			const segment=pathSegments[i];
 
-			currentPath += `/${segment}`;
-
-			items.push({
+			currentPath+=`/${segment}`;
+			let breadCrumbObject: BreadcrumbItem={
 				label: formatLabel(segment),
 				to: currentPath,
-				active: i === pathSegments.length - 1,
-			});
+				active: (i===(pathSegments.length)-1),
+			}
+			if (segment==='reference') {
+				delete breadCrumbObject.to;
+			}
+			items.push(breadCrumbObject);
+
 		}
 
 		return items;
 	});
 
-	return { breadcrumbs };
+	return {breadcrumbs};
 };
 
 function formatLabel(segment: any) {
