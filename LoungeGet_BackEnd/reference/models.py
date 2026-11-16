@@ -37,7 +37,6 @@ class Country(models.Model):
     continent = models.CharField(
         max_length=2,
         choices=Continent.choices,
-        db_index=True,
     )
 
     area_sq_km = models.DecimalField(

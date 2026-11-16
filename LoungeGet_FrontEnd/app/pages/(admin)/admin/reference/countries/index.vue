@@ -235,10 +235,11 @@ const CountryDataColumns: TableColumn<Country>[]=[
 	{
 		accessorKey: "capital",
 		header: "Capital",
+		cell: ({row}) => (row.getValue("capital") as String).trim()? row.getValue("capital"):"-",
 		meta: {
 			class: {
-				th: "pe-30",
-				td: "font-medium text-xl pe-30",
+				th: "text-center pe-30",
+				td: "text-center font-medium text-xl pe-30",
 			},
 		},
 	},
@@ -273,26 +274,31 @@ const CountryDataColumns: TableColumn<Country>[]=[
 	{
 		accessorKey: "currency_name",
 		header: "Currency",
+		cell: ({row}) => (row.getValue("currency_name") as String).trim()? row.getValue("currency_name"):"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "currency_code",
 		header: "Currency Code",
+		cell: ({row}) => (row.getValue("currency_code") as String).trim()? row.getValue("currency_code"):"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "phone_prefix",
 		header: "Phone Number Prefix",
+		cell: ({row}) => (row.getValue("phone_prefix") as String).trim()? row.getValue("phone_prefix"):"-",
 		meta: {class: {th: "", td: "pe-30 text-xl"}},
 	},
 	{
 		accessorKey: "languages",
 		header: "Languages",
+		cell: ({row}) => ((row.getValue("languages") as string[]).length!==0)? (row.getValue("languages") as string[]).map((language, index) => {return `${language}, `}):"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "neighbours",
 		header: "Neighbours",
+		cell: ({row}) => ((row.getValue("neighbours") as string[]).length!==0)? (row.getValue("neighbours") as string[]).map((language, index) => {return `${language}, `}):"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
@@ -624,8 +630,8 @@ const callAPI=async (
 			{
 				query,
 			},
-			);
-		console.log(response);
+		);
+		// console.log(response);
 
 		if (response.total_items===0) {
 			countryData.value=undefined;

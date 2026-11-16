@@ -5,9 +5,9 @@
 				<template #header>
 					<div class="w-full flex flex-col lg:flex-row gap-5 justify-between">
 						<h1 class="text-center text-4xl sm:text-5xl lg:text-2xl font-semibold text-gray-900 truncate">
-							Airports
+							Terminals
 						</h1>
-						<UButton color="info" size="xl" label="Add Airport" to="/admin/airports/add-or-edit/"
+						<UButton color="info" size="xl" label="Add Terminal" to="/admin/terminals/add-or-edit/"
 							leadingIcon="mdi:plus-circle-outline" :ui="{
 								base: 'justify-center lg:justify-start',
 							}" />
@@ -79,7 +79,7 @@
 import type {TableColumn} from "@nuxt/ui";
 import {h, resolveComponent} from "vue";
 import type {SortingState} from "@tanstack/vue-table";
-import {ConfirmationModal, ModalsPendingModal} from "#components";
+import {ModalsConfirmationModal,  ModalsPendingModal} from "#components";
 import {useRoute} from "#app";
 import type {Airport} from "~/types/airport";
 useSeoMeta({title: "Airports List"});
@@ -90,9 +90,9 @@ definePageMeta({
 });
 
 const decisionModal=useOverlay().create(
-	ConfirmationModal,
+	ModalsConfirmationModal,
 );
-const ModalsPendingModal=useOverlay().create(ModalsPendingModal);
+const pendingModal=useOverlay().create(ModalsPendingModal);
 
 const route=useRoute();
 const tableDataLoading: Ref<boolean>=ref(false);

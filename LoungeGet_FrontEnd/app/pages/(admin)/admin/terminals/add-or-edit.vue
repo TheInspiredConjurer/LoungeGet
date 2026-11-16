@@ -156,7 +156,7 @@
 
 <script setup lang="ts">
 import type {FormSubmitEvent} from "@nuxt/ui";
-import {ConfirmationModal} from "#components";
+import {ModalsConfirmationModal} from "#components";
 import * as z from "zod";
 
 const route=useRoute();
@@ -379,7 +379,7 @@ const clearAllInputs=() => {
 
 const deleteAirport=async (ObjectID: any=1) => {
 	const overlay=useOverlay()
-		.create(ConfirmationModal)
+		.create(ModalsConfirmationModal)
 		.open({id: ObjectID, model: "Airport"});
 
 	const result=await overlay.result;
