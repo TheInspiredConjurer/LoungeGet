@@ -75,23 +75,23 @@ class LoungegetUserManager(BaseUserManager):
             email, password
         )
 
-        email = self.normalize_email(validated_email)
+        normalized_email = self.normalize_email(validated_email)
 
-        user = self.model(email=email)
+        user = self.model(email=normalized_email)
         user.set_password(validated_password)
 
-        if self.model.objects.filter(email=email).exists():
+        if self.model.objects.filter(email=normalized_email).exists():
             raise ValueError("A user with this email already exists.")
         else:
             user.save(using=self._db)
-            if not user.is_superuser:
-                user_group, created = Group.objects.get_or_create(name="USER")
-                if created:
-                    user_perms = Permission.objects.filter(
-                        codename__in=USER_PERMISSION_CODENAMES
-                    )
-                    user_group.permissions.set(user_perms)
-                    user_group.save()
+            user_group, created = Group.objects.get_or_create(name="USER")
+            if created:
+                user_perms = Permission.objects.filter(
+                    codename__in=USER_PERMISSION_CODENAMES
+                )
+                user_group.permissions.set(user_perms)
+            user.groups.set([user_group])
+            user_group.save()
             return user
 
     def create_superuser(
@@ -122,9 +122,8 @@ class LoungegetUserManager(BaseUserManager):
             about=None,
         )
         admin_group, created = Group.objects.get_or_create(name="ADMIN")
-        if created:
-            admin_user.groups.set([admin_group])
-            admin_group.permissions.set(Permission.objects.all())
+        admin_user.groups.set([admin_group], clear=True)
+        admin_group.permissions.set(Permission.objects.all())
 
         return admin_user
 
@@ -156,8 +155,9 @@ class User(AbstractBaseUser, PermissionsMixin):
 
 
 def profile_picture_path(instance, filename):
-    # file will be uploaded to MEDIA_ROOT / user_<id>/profile_picture/<filename>
-    return f"{instance.user.user_id}/profile_picture/{filename}"
+    # file will be uploaded to MEDIA_ROOT / profile_<id> / profile_picture / <filename>
+    filename = filename.strip().lower().replace(" ", "_")
+    return f"{instance.profile_id}/profile_picture/{filename}"
 
 
 class Profile(models.Model):

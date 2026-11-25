@@ -115,7 +115,7 @@
 
 <script setup lang="ts">
 import type {FormSubmitEvent, SelectItem} from "@nuxt/ui";
-import {ConfirmationModal} from "#components";
+import {ModalsConfirmationModal} from "#components";
 import * as z from "zod";
 
 definePageMeta({
@@ -278,7 +278,7 @@ const clearAllInputs=() => {
 
 const deleteAmenity=async (ObjectID: any=1) => {
 	const overlay=useOverlay()
-		.create(ConfirmationModal)
+		.create(ModalsConfirmationModal)
 		.open({id: ObjectID, model: "Amenity"});
 
 	const result=await overlay.result;

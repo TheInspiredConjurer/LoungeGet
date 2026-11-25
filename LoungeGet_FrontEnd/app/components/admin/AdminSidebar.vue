@@ -1,41 +1,27 @@
 <template>
-	<aside
-		:class="[
-			'relative hidden lg:flex flex-col bg-white dark:bg-slate-900 text-slate-200 transition-all duration-300 ease-in-out',
-			sidebarCollapsed ? 'w-20' : 'w-64',
-		]">
+	<aside :class="[
+		'relative hidden lg:flex flex-col bg-white dark:bg-slate-900 text-slate-200 transition-all duration-300 ease-in-out',
+		sidebarCollapsed? 'w-20':'w-64',
+	]">
 		<!-- Brand -->
-		<div
-			class="flex h-16 mb-4 mt-2 items-center gap-2 px-4 transition-all duration-300 ease-in-out"
-			:class="sidebarCollapsed ? 'ms-2.5' : ''">
-			<NuxtImg
-				src="/onlyplane.png"
-				alt="LoungeGet logo"
-				class="size-8 rounded"
-				placeholder />
+		<div class="flex h-16 mb-4 mt-2 items-center gap-2 px-4 transition-all duration-300 ease-in-out"
+			:class="sidebarCollapsed? 'ms-2.5':''">
+			<NuxtImg src="/onlyplane.png" alt="LoungeGet logo" class="size-8 rounded" placeholder />
 
 			<span
 				class="whitespace-nowrap text-lg font-semibold text-slate-800 dark:text-gray-200 transition-all duration-300 ease-in-out pt-1"
-				:class="
-					sidebarCollapsed ? 'opacity-0' : 'opacity-100'
-				">
+				:class="sidebarCollapsed? 'opacity-0':'opacity-100'
+					">
 				LounGet Admin
 			</span>
 		</div>
 
 		<!-- Navigation -->
-		<nav
-			class="sticky top-16 flex flex-col flex-1 gap-4 overflow-x-hidden px-2">
-			<UNavigationMenu
-				:collapsed="sidebarCollapsed"
-				orientation="vertical"
-				highlight
-				popover
-				color="info"
-				:items="adminNavigationItems"
-				:ui="{
+		<nav class="sticky top-16 flex flex-col flex-1 gap-4 overflow-x-hidden px-2">
+			<UNavigationMenu :collapsed="sidebarCollapsed" orientation="vertical" highlight popover color="info"
+				:items="adminNavigationItems" :ui="{
 					list: 'space-y-4',
-					link: `text-xl dark:text-gray-200 aria-[current=page]:text-info transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'justify-center' : 'justify-start'}`,
+					link: `text-xl dark:text-gray-200 aria-[current=page]:text-info transition-all duration-300 ease-in-out ${sidebarCollapsed? 'justify-center':'justify-start'}`,
 					childList: 'space-y-4 my-4',
 					separator: 'bg-info dark:bg-gray-600',
 					linkLabel: 'text-wrap',
@@ -45,14 +31,18 @@
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from "@nuxt/ui";
-const route = useRoute();
+import type {NavigationMenuItem} from "@nuxt/ui";
+const route=useRoute();
 
-const { sidebarCollapsed } = defineProps<{
+const {sidebarCollapsed}=defineProps<{
 	sidebarCollapsed: boolean;
 }>();
 
-const adminNavigationItems = ref<NavigationMenuItem[][]>([
+const isCurrentPathTheSameAsActiveSidebarMenu=(SidebarMenuParentItemName: "airports"|"terminals"|"lounges"|"amenities"|"reviews"|"blogs"|"users"|"roles"|"reference"|"countries"|"subdivisions"|"cities"|"settings"): ComputedRef<boolean> => {
+	return computed(() => route.path.includes(SidebarMenuParentItemName));
+};
+
+const adminNavigationItems=computed<NavigationMenuItem[][]>(() => [
 	[
 		{
 			label: "Dashboard",
@@ -62,7 +52,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 		{
 			label: "Airports",
 			icon: "i-lucide-plane",
-
+			active: isCurrentPathTheSameAsActiveSidebarMenu("airports").value,
 			children: [
 				{
 					label: "All Airports",
@@ -72,13 +62,14 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Airport",
 					icon: "mdi:airplane-plus",
-					to: "/admin/airports/add-or-edit/",
+					to: "/admin/airports/add-airport/",
 				},
 			],
 		},
 		{
 			label: "Terminals",
 			icon: "material-symbols:connecting-airports",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("terminals").value,
 			children: [
 				{
 					label: "All Terminals",
@@ -88,13 +79,14 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Terminal",
 					icon: "material-symbols:add-business",
-					to: "/admin/terminals/add-or-edit/",
+					to: "/admin/terminals/add-terminal/",
 				},
 			],
 		},
 		{
 			label: "Lounges",
 			icon: "i-lucide-sofa",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("lounges").value,
 			children: [
 				{
 					label: "All Lounges",
@@ -104,13 +96,14 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Lounge",
 					icon: "i-lucide-circle-plus",
-					to: "/admin/lounges/add-or-edit/",
+					to: "/admin/lounges/add-lounge/",
 				},
 			],
 		},
 		{
 			label: "Amenities",
 			icon: "material-symbols:concierge-outline",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("amenities").value,
 			children: [
 				{
 					label: "All Amenities",
@@ -120,13 +113,14 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Amenity",
 					icon: "material-symbols-light:notification-add-rounded",
-					to: "/admin/amenities/add-or-edit/",
+					to: "/admin/amenities/add/",
 				},
 			],
 		},
 		{
 			label: "Reviews",
 			icon: "i-lucide-star",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("reviews").value,
 			children: [
 				{
 					label: "All Reviews",
@@ -143,6 +137,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 		{
 			label: "Blogs",
 			icon: "i-lucide-pen-line",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("blogs").value,
 			children: [
 				{
 					label: "All Blogs",
@@ -152,7 +147,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add New Blog",
 					icon: "mdi:star-shooting",
-					to: "/admin/blogs/add-or-edit/",
+					to: "/admin/blogs/add/",
 				},
 				{
 					label: "Blog Moderation Queue",
@@ -164,6 +159,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 		{
 			label: "Users",
 			icon: "streamline-ultimate:multiple-users-1-bold",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("users").value,
 			children: [
 				{
 					label: "All Users",
@@ -180,12 +176,13 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 					icon: "material-symbols:person-raised-hand-outline",
 					to: "/admin/users/user-improvement",
 				},
-				
+
 			],
 		},
 		{
 			label: "Roles",
 			icon: "material-symbols:switch-account-outline",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("roles").value,
 			children: [
 				{
 					label: "All Roles",
@@ -195,23 +192,25 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 				{
 					label: "Add Role",
 					icon: "i-lucide-circle-plus",
-					to: "/admin/roles/add-or-edit/",
+					to: "/admin/roles/add/",
 				},
 				{
 					label: "Role Info",
 					icon: "material-symbols:ac-unit",
 					to: "/admin/roles/role-info/",
 				},
-				
+
 			],
 		},
 		{
 			label: "Reference",
 			icon: "material-symbols:quick-reference-all",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("reference").value,
 			children: [
 				{
 					label: "Countries",
 					icon: "material-symbols:counter-1",
+					active: isCurrentPathTheSameAsActiveSidebarMenu("countries").value,
 					children: [
 						{
 							label: "All Countries",
@@ -221,13 +220,14 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 						{
 							label: "Add Country",
 							icon: "i-lucide-circle-plus",
-							to: "/admin/reference/country/add-or-edit/",
+							to: "/admin/reference/countries/add/",
 						}
 					]
 				},
 				{
 					label: "Subdivisions",
 					icon: "material-symbols:counter-2",
+					active: isCurrentPathTheSameAsActiveSidebarMenu("subdivisions").value,
 					children: [
 						{
 							label: "All Subdivisions",
@@ -237,13 +237,14 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 						{
 							label: "Add Subdivisiom",
 							icon: "i-lucide-circle-plus",
-							to: "/admin/reference/subdivision/add-or-edit/",
+							to: "/admin/reference/subdivision/add/",
 						}
 					]
 				},
 				{
 					label: "Cities",
 					icon: "material-symbols:counter-3",
+					active: isCurrentPathTheSameAsActiveSidebarMenu("cities").value,
 					children: [
 						{
 							label: "All Cities",
@@ -253,7 +254,7 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 						{
 							label: "Add Subdivisiom",
 							icon: "i-lucide-circle-plus",
-							to: "/admin/reference/city/add-or-edit/",
+							to: "/admin/reference/city/add/",
 						}
 					]
 				},
@@ -266,9 +267,9 @@ const adminNavigationItems = ref<NavigationMenuItem[][]>([
 			label: "Settings",
 			icon: "i-lucide-settings",
 			to: "/admin/settings/",
-
+			active: isCurrentPathTheSameAsActiveSidebarMenu("settings").value,
 			children: [
-				{ label: "All Reviews", to: "/admin/reviews/all" },
+				{label: "All Reviews", to: "/admin/reviews/all"},
 				{
 					label: "Flagged Reviews",
 					to: "/admin/reviews/flagged",

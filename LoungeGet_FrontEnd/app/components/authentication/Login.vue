@@ -244,8 +244,8 @@ const UserLoginFormSubmit=async (
 		body: userState.value,
 		async onResponse({response}) {
 			if (response.ok) {
-				const {data: responseData}=response._data;
-				if (Number(responseData.role[0].id)===1) {
+				const {message: responseMessage, info: userInfo, access: accessToken}: LoginResponse=response._data;
+				if (Number(userInfo?.role[0]?.id)===2) {
 					modal.close();
 					toast.add({
 						title:
@@ -261,7 +261,7 @@ const UserLoginFormSubmit=async (
 					}
 				} else {
 					await store.hydrateStoreFromResponse(
-						responseData,
+						userInfo, accessToken
 					);
 					modal.close()
 					toast.add({
@@ -271,10 +271,15 @@ const UserLoginFormSubmit=async (
 						color: "success",
 						duration: 5000,
 					});
+					userState.value={
+						email: "",
+						password: ""
+
+					}
 
 					setTimeout(() => {
 						navigateTo(
-							`/profile/${responseData.profile_id}`,
+							`/profile/${userInfo.profile_id}`,
 						);
 					}, 5000);
 				}
@@ -291,6 +296,11 @@ const UserLoginFormSubmit=async (
 					color: "error",
 					duration: 5000,
 				});
+				userState.value={
+					email: "",
+					password: ""
+
+				}
 				LoginButtonDisabled.value=false;
 			}
 		},
@@ -301,6 +311,7 @@ const AdminLoginFormSubmit=async (
 	e: FormSubmitEvent<any>,
 ) => {
 	LoginButtonDisabled.value=true;
+	modal.open();
 
 	// Admin-side authentication has multiple use cases:
 	// what if admin user enters a wrong email?
@@ -317,14 +328,11 @@ const AdminLoginFormSubmit=async (
 			credentials: "include",
 			async onResponse({response}) {
 				if (response.ok) {
-					console.log(response._data);
-					const {data, message, access}=response._data;
-					const completeData: LoginResponse={
-						message, access, data
-					}
+					const {message: responseMessage, info: adminInfo, access: accessToken}: LoginResponse=response._data;
 					await store.hydrateStoreFromResponse(
-						completeData
+						adminInfo, accessToken
 					);
+					modal.close();
 					toast.add({
 						title:
 							"Login Successful! Redirecting you in 5 seconds...",
@@ -332,6 +340,11 @@ const AdminLoginFormSubmit=async (
 						color: "success",
 						duration: 5000,
 					});
+					adminState.value={
+						adminEmail: "",
+						adminPassword: ""
+
+					}
 
 					setTimeout(() => {
 						navigateTo(`/admin/dashboard/`);
@@ -340,9 +353,6 @@ const AdminLoginFormSubmit=async (
 				}
 			},
 			onResponseError({response}) {
-				console.log("🔥 LOGIN onResponseError");
-				console.log(response.status);
-				console.log(response._data);
 				if (!response.ok) {
 					toast.add({
 						title: `Login Failed!`,
@@ -350,6 +360,12 @@ const AdminLoginFormSubmit=async (
 						color: "error",
 						duration: 5000,
 					});
+					adminState.value={
+						adminEmail: "",
+						adminPassword: ""
+
+					}
+					modal.close();
 					LoginButtonDisabled.value=false;
 				}
 			},

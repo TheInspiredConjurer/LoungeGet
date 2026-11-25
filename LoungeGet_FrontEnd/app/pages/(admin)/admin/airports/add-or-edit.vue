@@ -32,8 +32,8 @@
 			</template>
 
 			<template #default>
-				<UForm :schema="NewAirportAddSchema" :state="NewAirportFormData" @submit="handleAddNewAirport"
-					ref="AirportFormRef" class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
+				<UForm :schema="AirportSchema" :state="NewAirportFormData" @submit="handleAddNewAirport" ref="AirportFormRef"
+					class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
 					<UFormField label="Airport ID" name="AirportId" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
@@ -65,7 +65,7 @@
 							class="w-full" :ui="{trailing: 'pe-1'}">
 							<template v-if="NewAirportFormData.ident" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewAirportFormData.ident=''}" />
+									@click="() => {NewAirportFormData.ident=undefined}" />
 							</template>
 						</UInput>
 					</UFormField>
@@ -79,18 +79,16 @@
 							class="w-full" :ui="{trailing: 'pe-1'}">
 							<template v-if="NewAirportFormData.name" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewAirportFormData.name=null}" />
+									@click="() => {NewAirportFormData.name=undefined}" />
 							</template>
 						</UInput>
 					</UFormField>
 
-					<UFormField label="IATA Code (optional)" name="iata_code" :ui="{
+					<UFormField label="IATA Code" name="iata_code" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model="NewAirportFormData.iata_code" placeholder="Enter IATA code (e.g. LHR)" color="info"
-							@click="() => {NewAirportFormData.iata_code=null}" size="xl" class="w-full uppercase" />
+							@click="() => {NewAirportFormData.iata_code=undefined}" size="xl" class="w-full uppercase" />
 					</UFormField>
 
 					<UFormField label="Country" name="country" :ui="{
@@ -121,9 +119,9 @@
 
 						<USelectMenu v-model="NewAirportFormData.subd" size="xl" color="info" :items="subdivisionsList" clear
 							:disabled="NewAirportFormData.country===null" clear-icon="material-symbols:delete-forever-outline"
-							label-key="name" :loading="referenceDataLoadingStatus" icon="material-symbols:globe"
-							loading-icon="material-symbols:globe" :search-input="{icon: 'i-lucide-search'}"
-							placeholder="Select subdivision" class="w-full" :ui="{
+							label-key="name" value-key="geoname_id" :loading="referenceDataLoadingStatus"
+							icon="material-symbols:globe" loading-icon="material-symbols:globe"
+							:search-input="{icon: 'i-lucide-search'}" placeholder="Select subdivision" class="w-full" :ui="{
 								trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200',
 								trailingClear: 'text-info dark:text-gray-400'
 							}" @update:open="handleSubdivisionMenuOpen"
@@ -177,19 +175,15 @@
 							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField label="GPS Code (optional)" name="gps_code" :ui="{
+					<UFormField label="GPS Code" name="gps_code" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.gps_code" placeholder="Enter GPS Code" color="info" size="xl"
+						<UInput v-model.nullable="NewAirportFormData.gps_code" placeholder="Enter GPS Code" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField label="Elevation (in feet)" name="elevation_in_feet" :ui="{
+					<UFormField label="Elevation" name="elevation_in_feet" hint="(in feet)" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model="NewAirportFormData.elevation_in_feet" placeholder="Enter Elevation (in feet)" color="info"
 							size="xl" class="w-full" />
@@ -224,21 +218,17 @@
 					</UFormField>
 
 
-					<UFormField label="Wikipedia URL (optional)" name="wikipedia_url" :ui="{
+					<UFormField label="Wikipedia URL" name="wikipedia_url" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.wikipedia_url" placeholder="Enter Wikipedia URL" color="info" size="xl"
-							class="w-full" />
+						<UInput v-model.nullable="NewAirportFormData.wikipedia_url" placeholder="Enter Wikipedia URL" color="info"
+							size="xl" class="w-full" />
 					</UFormField>
-					<UFormField label="HomePage URL (optional)" name="home_url" :ui="{
+					<UFormField label="HomePage URL" name="home_url" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewAirportFormData.home_url" placeholder="Enter Home Page URL" color="info" size="xl"
-							class="w-full" />
+						<UInput v-model.nullable="NewAirportFormData.home_url" placeholder="Enter Home Page URL" color="info"
+							size="xl" class="w-full" />
 					</UFormField>
 
 					<UFormField label="Airport Images" name="images" :ui="{
@@ -362,163 +352,79 @@ const providesScheduledServicesOptions: Ref<SelectItem[]>=ref([
 	}
 ])
 
-const NewAirportAddSchema=z.object({
-	AirportId: z.number().nullable(),
-	OurAirportsId: z.number("ID must be a number").default(-1),
-	ident: z.string().trim().uppercase("Identifier must always be in uppercase").max(12, ("Identifier cannot exceed 12 characters")),
+const AirportSchema=z.object({
+	AirportId: z.coerce.number().optional(),
+	OurAirportsId: z.coerce.number("ID must be a number"),
+	ident: z.string("Identifier is required").trim().uppercase("Identifier must always be in uppercase").max(12, ("Identifier cannot exceed 12 characters")),
 	name: z
-		.string()
+		.string("Airport Name is required")
 		.trim()
-		.min(2, "Airport Name must be at least 2 characters").nullable(),
+		.min(2, "Airport Name must be at least 2 characters"),
 
 	iata_code: z
 		.string()
 		.trim()
 		.length(3, "IATA code must be exactly 3 characters")
 		.regex(/^[A-Za-z]{3}$/, "IATA code must contain only letters")
-		.transform((value) => value.toUpperCase())
-		.nullable(),
+		.transform((value) => value.toUpperCase()).optional(),
 
 	country: z
 		.object({
-			name: z.string().nullable(),
-			geoname_id: z.number().positive(),
-		})
-		.nullable()
-		.refine((country) => country!==null, {
-			message: "Please select a country",
-		}),
+			name: z.string(),
+			geoname_id: z.coerce.number().positive(),
+		}, {error: "Please select a country"}),
+
 
 	subd: z
 		.object({
 			name: z.string(),
-			geoname_id: z.number().positive(),
+			geoname_id: z.coerce.number().positive(),
 		})
-		.nullable(),
+		.optional(),
 
 	city: z
 		.object({
 			label: z.string(),
-			value: z.number().positive(),
+			value: z.coerce.number().positive(),
 		})
-		.nullable(),
-	gps_code: z.string().uppercase().max(4, "GPS Code cannot exceed 4 characters").nullable(),
+		.nullish(),
+	gps_code: z.coerce.string().uppercase().max(8, "GPS Code cannot exceed 8 characters").optional(),
 
-	latitude: z
-		.string()
-		.trim()
-		.superRefine(
-			(val, ctx) => {
-				if (val.length===0) {
-					ctx.addIssue({
-						code: "custom",
-						origin: "string",
-						inclusive: true,
-						message: "Latitude is required",
-						input: val,
-					});
-				}
-				const [integer_value, decimal_value]=val.split(".");
-				if (integer_value&&Number(integer_value)<-90) {
-					ctx.addIssue({
-						code: "too_small",
-						minimum: -90,
-						origin: "number",
-						inclusive: true,
-						message: "Latitude cannot be less than -90 degrees",
-						input: val,
-					});
-				}
-
-				if (decimal_value&&Number(decimal_value)<0&&((Number(integer_value)===-90)&&(Number(decimal_value)>9))) {
-					ctx.addIssue({
-						code: "too_small",
-						minimum: -999999,
-						origin: "number",
-						inclusive: true,
-						message: "Latitude's decimal places cannot be negative",
-						input: val,
-					});
-				}
-
-				if (decimal_value&&Number(decimal_value)>999999) {
-					ctx.addIssue({
-						code: "too_big",
-						maximum: 90,
-						origin: "number",
-						inclusive: true,
-						message: "Latitude's decimal places cannot be more than 999999 degrees",
-						input: val,
-					});
-				}
-			},
-		),
-
-	longitude: z
-		.string()
-		.trim()
-		.superRefine(
-			(val, ctx) => {
-				if (val.length===0) {
-					ctx.addIssue({
-						code: "custom",
-						origin: "string",
-						inclusive: true,
-						message: "Longitude is required",
-						input: val,
-					});
-				}
-				const [integer_value, decimal_value]=val.split(".");
-				if (integer_value&&Number(integer_value)<-90) {
-					ctx.addIssue({
-						code: "too_small",
-						minimum: -90,
-						origin: "number",
-						inclusive: true,
-						message: "Longitude cannot be less than -90 degrees",
-						input: val,
-					});
-				}
-
-				if (decimal_value&&Number(decimal_value)<0&&((Number(integer_value)===-90)&&(Number(decimal_value)>9))) {
-					ctx.addIssue({
-						code: "too_small",
-						minimum: -999999,
-						origin: "number",
-						inclusive: true,
-						message: "Longitude's decimal places cannot be negative",
-						input: val,
-					});
-				}
-
-				if (decimal_value&&Number(decimal_value)>999999) {
-					ctx.addIssue({
-						code: "too_big",
-						maximum: 90,
-						origin: "number",
-						inclusive: true,
-						message: "Longitude's decimal places cannot be more than 999999 degrees",
-						input: val,
-					});
-				}
-			},
-		),
-	elevation_in_feet: z
+	latitude: z.coerce
 		.number()
-		.max(255, "Please enter a suitable elevation feet").nullable(),
+		.min(-90)
+		.max(90)
+		.refine(
+			(latitude) => Number.isInteger(latitude*1000000),
+			{
+				message: "Maximum 6 decimal places allowed",
+			}
+		).optional(),
+
+	longitude: z.coerce
+		.number()
+		.min(-180)
+		.max(180)
+		.refine(
+			(longitude) => Number.isInteger(longitude*1000000),
+			{
+				message: "Maximum 6 decimal places allowed",
+			}
+		).optional(),
+	elevation_in_feet: z.coerce
+		.number("Please enter a valid elevation feet value")
+		.max(255, "Please enter a suitable elevation feet").optional(),
 
 	airportType: z
 		.object({
 			label: z.string(),
 			value: z.string().uppercase(),
 			icon: z.string(),
-		}).nullable()
-		.refine((airportType) => airportType!==null, {
-			message: "Please select an Airport Type",
-		}),
+		}, {error: "Please select an Airport Type"}).nullable(),
+
 	providesScheduledServices: z.boolean(),
 	wikipedia_url: z.url({hostname: /^wikipedia\.org$/, error: "URL must have wikipedia in the value"}).nullable(),
-	home_url: z.url().nullable(),
+	home_url: z.url("Please enter a valid URL").nullable(),
 	images: z
 		.array(z.instanceof(File))
 		.refine(
@@ -536,44 +442,39 @@ const NewAirportAddSchema=z.object({
 		)
 });
 
-type NewAirportFormInput=z.input<
-	typeof NewAirportAddSchema
->;
-type NewAirportFormOutput=z.output<
-	typeof NewAirportAddSchema
->;
-const createEmptyAirportForm=(): NewAirportFormInput => ({
-	AirportId: null,
+type AirportSchemaType=z.output<typeof AirportSchema>;
+
+const createEmptyAirportForm=(): Partial<AirportSchemaType> => ({
+	AirportId: undefined,
 	OurAirportsId: undefined,
-	ident: '',
-	name: null,
-	iata_code: null,
-	country: null,
-	subd: null,
-	city: null,
-	latitude: "",
-	longitude: "",
-	gps_code: null,
-	elevation_in_feet: null,
-	airportType: null,
+	ident: undefined,
+	name: undefined,
+	iata_code: undefined,
+	country: undefined,
+	subd: undefined,
+	city: undefined,
+	latitude: undefined,
+	longitude: undefined,
+	gps_code: undefined,
+	elevation_in_feet: undefined,
+	airportType: undefined,
 	providesScheduledServices: false,
-	wikipedia_url: null,
-	home_url: null,
+	wikipedia_url: undefined,
+	home_url: undefined,
 	images: [],
 });
 
-const NewAirportFormData: Ref<NewAirportFormInput>=ref(
+const NewAirportFormData: Ref<Partial<AirportSchemaType>>=ref(
 	createEmptyAirportForm(),
 );
 
 const handleAddNewAirport=async (
-	event: FormSubmitEvent<NewAirportFormOutput>,
+	event: FormSubmitEvent<AirportSchemaType>,
 ) => {
-	console.log("Adding new airport...")
 	const AirportFormData=new FormData();
 	AirportFormData.append(
 		"ourairports_id",
-		String(NewAirportFormData.value.OurAirportsId??"")
+		String(NewAirportFormData.value.OurAirportsId??undefined)
 	);
 
 	AirportFormData.append(
@@ -625,8 +526,10 @@ const handleAddNewAirport=async (
 		String(NewAirportFormData.value.airportType?.value??null)
 	);
 
-	for (const image of NewAirportFormData.value.images) {
-		AirportFormData.append("images", image);
+	if (NewAirportFormData.value.images?.length!==0) {
+		for (const image of NewAirportFormData.value.images!) {
+			AirportFormData.append("images", image);
+		}
 	}
 
 	modal.open();
@@ -634,7 +537,6 @@ const handleAddNewAirport=async (
 		const response: {id: number, name: string}[]=await useClientSideFetch(
 			'/loungeget_admin/airports/', {method: 'POST', body: AirportFormData}
 		)
-		console.log(response);
 		toast.add({
 			title:
 				"Airport Added Successfully!",
@@ -705,7 +607,7 @@ const fetchReferenceCountries=async () => {
 	try {
 		if (countriesList.value.length===0) {
 			const response: {geoname_id: number, name: string}[]=await useClientSideFetch(
-				'/references/countries/',
+				'/references/countrieslist/',
 			)
 			countriesList.value=response;
 		}
@@ -723,7 +625,7 @@ const handleSubdivisionMenuOpen=(open: boolean) => {
 	}
 }
 
-const fetchReferenceSubdivisionsAsWellAsReferenceLessCitiesForCountry=async (country: {geoname_id: number, name: string|null}|null) => {
+const fetchReferenceSubdivisionsAsWellAsReferenceLessCitiesForCountry=async (country: {geoname_id: number, name: string}|undefined) => {
 	referenceDataLoadingStatus.value=true
 	try {
 		if (country) {
@@ -743,7 +645,7 @@ const fetchReferenceSubdivisionsAsWellAsReferenceLessCitiesForCountry=async (cou
 }
 
 
-const fetchReferenceCitiesForSubdivision=async (subdivision: {geoname_id: number, name: string|null}|null) => {
+const fetchReferenceCitiesForSubdivision=async (subdivision: {geoname_id: number, name: string}|undefined) => {
 	referenceDataLoadingStatus.value=true
 	try {
 
@@ -766,7 +668,7 @@ const fetchReferenceCitiesForSubdivision=async (subdivision: {geoname_id: number
 const removeSelectedCountry=() => {
 	if (subdivisionsList.value.length!==0) {
 		subdivisionsList.value=[];
-		NewAirportFormData.value.subd=null;
+		NewAirportFormData.value.subd=undefined;
 	}
 	if (citiesList.value.length!==0) {
 		citiesList.value=[];
@@ -784,7 +686,7 @@ const removeSelectedSubdivision=() => {
 }
 const deleteAirport=async (airportId: number) => {
 	// const overlay = useOverlay()
-	// 	.create(ConfirmationModal)
+	// 	.create(ModalsConfirmationModal)
 	// 	.open({ id: ObjectID, model: "Airport" });
 
 	// const result = await overlay.result;
@@ -876,14 +778,10 @@ const callAPI=async (
 onMounted(async () => {
 	if (!(route.meta.addMode)&&(route.meta.editMode)) {
 		dataLoading.value=true;
-		console.log("Edit Existing Airport");
-		console.log(airportId);
 		try {
 			const response=await useClientSideFetch(`/loungeget_admin/airports/${airportId}`);
-			console.log(response);
 		}
 		catch (exception) {
-			console.log(exception);
 		}
 		finally {
 			dataLoading.value=false;

@@ -140,7 +140,7 @@ import type {
 	GetModelValue,
 	SelectItem,
 } from "@nuxt/ui";
-import {ConfirmationModal} from "#components";
+import {ModalsConfirmationModal} from "#components";
 type LoungeHours={open: string; close: string};
 import * as z from "zod";
 import {
@@ -358,7 +358,7 @@ const clearAllInputs=() => {
 
 const deleteLounge=async (ObjectID: any=1) => {
 	const overlay=useOverlay()
-		.create(ConfirmationModal)
+		.create(ModalsConfirmationModal)
 		.open({id: ObjectID, model: "Lounge"});
 
 	const result=await overlay.result;

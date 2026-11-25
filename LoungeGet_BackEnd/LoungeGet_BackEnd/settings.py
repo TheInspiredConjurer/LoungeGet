@@ -137,12 +137,16 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    'DEFAULT_THROTTLE_CLASSES': [
-        'rest_framework.throttling.ScopedRateThrottle',
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.ScopedRateThrottle",
     ],
-    'DEFAULT_THROTTLE_RATES': {
-        'forgotpassword': '5/minute',
-    }
+    "DEFAULT_THROTTLE_RATES": {
+        "forgotpassword": "5/minute",
+    },
+    "DEFAULT_PAGINATION_CLASS": "utils.loungegetpagination.LoungeGetPagination",
+    "PAGE_SIZE": 10,
+    "DEFAULT_FILTER_BACKENDS": ["utils.loungegetfiltersbackend.LoungegetFilterBackend"],
+    "ORDERING_PARAM": "sort"
 }
 
 
@@ -248,7 +252,8 @@ CACHES = {
     }
 }
 
-CACHE_TTL = 60 * 60 * 24  # 1 day
+PROFILE_CACHE_TTL = 60 * 60 * 24  # 1 day
+REFERENCE_DATA_CACHE_TTL = 60 * 60 * 24 * 365  # 1 year
 
 
 MEDIA_URL = "loungegetmedia/"

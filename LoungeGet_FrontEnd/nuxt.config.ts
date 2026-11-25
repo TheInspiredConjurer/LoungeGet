@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import type {NuxtPage} from '@nuxt/schema'
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
 	devtools: { enabled: true },
@@ -74,11 +75,11 @@ export default defineNuxtConfig({
 		},
 	},
 	hooks: {
-		'pages:extend'(pages) {
+		'pages:extend'(pages:NuxtPage[]) {
 			// add a route
 			pages.push({
 				name: 'admin-airport-add',
-				path: '/admin/airports/add',
+				path: '/admin/airports/add-airport',
 				file: '~/pages/(admin)/admin/airports/add-or-edit.vue',
 				meta: {addMode: true, editMode: false}
 			})
@@ -87,6 +88,66 @@ export default defineNuxtConfig({
 				path: '/admin/airports/:id',
 				file: '~/pages/(admin)/admin/airports/add-or-edit.vue',
 				meta: {addMode: false, editMode: true}
+			})
+			pages.push({
+				name: 'admin-terminals-add',
+				path: '/admin/terminals/add-terminal',
+				file: '~/pages/(admin)/admin/terminals/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-terminals-edit',
+				path: '/admin/terminals/:id',
+				file: '~/pages/(admin)/admin/terminals/add-or-edit.vue',
+				meta: {addMode: false, editMode: true}
+			})
+			pages.push({
+				name: 'admin-lounges-add',
+				path: '/admin/lounges/add-lounge',
+				file: '~/pages/(admin)/admin/lounges/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-lounges-edit',
+				path: '/admin/lounges/:id',
+				file: '~/pages/(admin)/admin/lounges/add-or-edit.vue',
+				meta: {addMode: false, editMode: true}
+			})
+			pages.push({
+				name: 'admin-amenities-add',
+				path: '/admin/amenities/add-amenity',
+				file: '~/pages/(admin)/admin/amenities/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-amenities-edit',
+				path: '/admin/amenities/:id',
+				file: '~/pages/(admin)/admin/amenities/add-or-edit.vue',
+				meta: {addMode: false, editMode: true}
+			})
+			pages.push({
+				name: 'admin-blogs-add',
+				path: '/admin/blogs/add-blog',
+				file: '~/pages/(admin)/admin/blogs/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-blogs-edit',
+				path: '/admin/blogs/:id',
+				file: '~/pages/(admin)/admin/blogs/add-or-edit.vue',
+				meta: {addMode: false, editMode: true}
+			})
+			pages.push({
+				name: 'admin-reference-country-add',
+				path: '/admin/reference/countries/add',
+				file: '~/pages/(admin)/admin/reference/countries/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-reference-country-edit',
+				path: '/admin/reference/countries/:id',
+				file: '~/pages/(admin)/admin/reference/countries/add-or-edit.vue',
+				meta: {addMode: false, editMode: true},
 			})
 		}
 	},

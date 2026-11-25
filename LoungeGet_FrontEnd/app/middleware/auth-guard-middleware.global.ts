@@ -2,9 +2,9 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
 	const store=useLoungeGetAppStore();
 	
-	const hasProfile = !!store.user?.profile?.profile_id;
+	const hasProfile = !!store.profile?.profile_id;
 
-	const role=store.user?.role[0]?.name;
+	const role=store.profile.role[0]?.name;
 
 	if (to.path.startsWith("/admin") && role !== "ADMIN" && import.meta.server) {return;}
 

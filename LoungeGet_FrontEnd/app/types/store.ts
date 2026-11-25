@@ -4,19 +4,19 @@ export interface State {
 	isAuthInitialized: boolean;
 	access: null | string;
 	isAuthenticated: boolean;
-	user: {
-		user_id: null | string;
-		email: null | string;
-		is_email_verified: null | boolean;
-		role: Array<{ id: null | number; name: null | string }>;
-		profile: {
-			profile_id: null | string;
-			profile_picture: null | string;
-			first_name: null | string;
-			middle_name: null | string;
-			last_name: null | string;
-			about: null | string;
+	profile: {
+		profile_id: null | string;
+		profile_picture: null | string;
+		first_name: null | string;
+		middle_name: null | string;
+		last_name: null | string;
+		about: null | string;
+		user: {
+			user_id: null | string;
+			email: null | string;
+			is_email_verified: null | boolean;
 		};
+		role: Array<{ id: null | number; name: null | string }>;
 	};
 }
 

@@ -100,7 +100,7 @@ class Airport(models.Model):
 
     class Meta:
         db_table = "airport"
-        ordering = ["-created_at"]
+        ordering = ["airport_id"]
 
         indexes = [
             models.Index(fields=["name"]),
@@ -149,7 +149,7 @@ class AirportImage(models.Model):
 
     class Meta:
         db_table = "airport_images"
-        ordering = ["-created_at"]
+        ordering = ["airport_image_id"]
 
     def __str__(self) -> str:
         return f"{self.airport.name} - Image {self.airport_image_order}"

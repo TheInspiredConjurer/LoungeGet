@@ -16,7 +16,6 @@ export interface ProfileResponse {
 	middle_name: string | null;
 	last_name: string;
 	about: string | null;
-
 	user: UserResponse;
 	role: Array<RoleResponse>;
 }
@@ -24,7 +23,7 @@ export interface ProfileResponse {
 export interface LoginResponse {
 	message: string;
 	access: string;
-	data: ProfileResponse;
+	info: ProfileResponse;
 }
 
 export interface RegistrationResponse {

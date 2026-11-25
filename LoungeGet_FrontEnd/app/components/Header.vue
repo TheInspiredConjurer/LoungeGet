@@ -81,10 +81,10 @@ const items=computed<DropdownMenuItem[][]>(() => [
 		{
 			label: "My Profile",
 			icon: "material-symbols:person-2-outline",
-			to: `/profile/${store.user.profile.profile_id}`,
+			to: `/profile/${store.profile.profile_id}`,
 		},
 		{
-			...(store.user?.role[0]?.name==="ADMIN"
+			...(store.profile?.role[0]?.name==="ADMIN"
 				? {
 					label: "Admin",
 					icon: "i-lucide-layout-dashboard",
@@ -97,17 +97,17 @@ const items=computed<DropdownMenuItem[][]>(() => [
 		{
 			label: "My Reviews",
 			icon: "material-symbols-light:landscape-2-edit-rounded",
-			to: `/profile/${store.user.profile.profile_id}/reviews`,
+			to: `/profile/${store.profile.profile_id}/reviews`,
 		},
 		{
 			label: "My Blogs",
 			icon: "ri:blogger-fill",
-			to: `/profile/${store.user.profile.profile_id}/blogs`,
+			to: `/profile/${store.profile.profile_id}/blogs`,
 		},
 		{
 			label: "My Cards",
 			icon: "material-symbols:cards-stack",
-			to: `/profile/${store.user.profile.profile_id}/cards`,
+			to: `/profile/${store.profile.profile_id}/cards`,
 		},
 	],
 
@@ -115,7 +115,7 @@ const items=computed<DropdownMenuItem[][]>(() => [
 		{
 			label: "Settings",
 			icon: "i-lucide-cog",
-			to: `/profile/${store.user.profile.profile_id}/settings`,
+			to: `/profile/${store.profile.profile_id}/settings`,
 		},
 		{
 			label: "Logout",
@@ -124,22 +124,17 @@ const items=computed<DropdownMenuItem[][]>(() => [
 			onSelect: async (e) => {
 				const overlay=useOverlay()
 					.create(ModalsConfirmationModal)
-					.open({title: "Sign Out of Loungeget?", description: 'Are you sure you want to log out of Loungeget?', confirmActionButtonColor: "error", confirmActionMessage: "Log Out"});
+					.open({title: "Sign Out of Loungeget?", description: 'Are you sure you want to log out of Loungeget?', confirmActionButtonColor: "error", confirmActionMessage: "Log Out", deletionAction: false});
 
 				const result=await overlay.result;
 				if (result) {
 					try {
-						await $fetch("/accounts/logout/", {
-							baseURL: useRuntimeConfig().public.apiBase,
+						await useClientSideFetch("/accounts/logout/", {
 							method: "POST",
-							credentials: "include",
 							body: {
-								"profile_id" : store.user.profile.profile_id
+								"profile_id": store.profile.profile_id
 							}
 						});
-
-						localStorage.clear();
-						store.$reset();
 
 						useToast().add({
 							title:
@@ -151,6 +146,8 @@ const items=computed<DropdownMenuItem[][]>(() => [
 
 						setTimeout(() => {
 							navigateTo(`/`, {replace: true});
+							localStorage.clear();
+							store.$reset();
 						}, 1000);
 					} catch (e) {
 						console.log(e);
@@ -207,17 +204,15 @@ const headerLinks=computed<NavigationMenuItem[]>(() => [
 ]);
 
 const avatarUrl=computed(() => {
-	const dbPicture=store.user?.profile?.profile_picture;
+	const dbPicture=store.profile?.profile_picture;
 
 	if (dbPicture) {
-		// If the DB string already starts with http:// or https://, just return it directly!
 		if (
 			dbPicture.startsWith("http://")||
 			dbPicture.startsWith("https://")
 		) {
 			return dbPicture;
 		}
-		// Otherwise, prepend your media base safely
 		return `${useRuntimeConfig().public.mediaBase}${dbPicture}`;
 	}
 
