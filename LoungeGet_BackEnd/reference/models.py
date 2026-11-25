@@ -52,32 +52,38 @@ class Country(models.Model):
     )
 
     tld = models.CharField(
-        max_length=10,
+        max_length=3,
+        null=True,
         blank=True,
     )
 
     currency_code = models.CharField(
         max_length=5,
+        null=True,
         blank=True,
     )
 
     currency_name = models.CharField(
         max_length=50,
+        null=True,
         blank=True,
     )
 
     phone_prefix = models.CharField(
         max_length=20,
+        null=True,
         blank=True,
     )
 
     languages = models.JSONField(
         default=list,
+        null=True,
         blank=True,
     )
 
     neighbours = models.JSONField(
         default=list,
+        null=True,
         blank=True,
     )
 

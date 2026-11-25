@@ -19,19 +19,19 @@ class AirportSerializer(ModelSerializer):
         required=False
     )
 
-    country = CountrySerializer(many=True)
-    subdivision = SubdivisionSerializer(many=True)
-    city = CitySerializer(many=True)
+    country = CountrySerializer()
+    subdivision = SubdivisionSerializer()
+    city = CitySerializer()
 
     class Meta:
         model = Airport
         fields = '__all__'
 
 
-class AdvancedAirportSearchSerializer(ModelSerializer):
-    country = CountrySerializer(read_only=True)
-    subdivision = CountrySerializer(read_only=True)
-    city = CitySerializer(read_only=True)
+class AirportListSerializer(ModelSerializer):
+    country = CountrySerializer()
+    subdivision = SubdivisionSerializer()
+    city = CitySerializer()
 
     class Meta:
         model = Airport
@@ -53,3 +53,4 @@ class AdvancedAirportSearchSerializer(ModelSerializer):
             "latitude",
             "longitude",
         ]
+        read_only_fields = fields

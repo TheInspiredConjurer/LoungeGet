@@ -84,10 +84,8 @@
 						</UInput>
 					</UFormField>
 
-					<UFormField label="IATA Code (optional)" name="iata_code" :ui="{
+					<UFormField label="IATA Code" name="iata_code" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model="NewAirportFormData.iata_code" placeholder="Enter IATA code (e.g. LHR)" color="info"
 							@click="() => {NewAirportFormData.iata_code=undefined}" size="xl" class="w-full uppercase" />
@@ -177,19 +175,15 @@
 							size="xl" class="w-full" />
 					</UFormField>
 
-					<UFormField label="GPS Code (optional)" name="gps_code" :ui="{
+					<UFormField label="GPS Code" name="gps_code" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model.nullable="NewAirportFormData.gps_code" placeholder="Enter GPS Code" color="info" size="xl"
 							class="w-full" />
 					</UFormField>
 
-					<UFormField label="Elevation (in feet)" name="elevation_in_feet" :ui="{
+					<UFormField label="Elevation" name="elevation_in_feet" hint="(in feet)" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model="NewAirportFormData.elevation_in_feet" placeholder="Enter Elevation (in feet)" color="info"
 							size="xl" class="w-full" />
@@ -224,18 +218,14 @@
 					</UFormField>
 
 
-					<UFormField label="Wikipedia URL (optional)" name="wikipedia_url" :ui="{
+					<UFormField label="Wikipedia URL" name="wikipedia_url" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model.nullable="NewAirportFormData.wikipedia_url" placeholder="Enter Wikipedia URL" color="info"
 							size="xl" class="w-full" />
 					</UFormField>
-					<UFormField label="HomePage URL (optional)" name="home_url" :ui="{
+					<UFormField label="HomePage URL" name="home_url" hint="Optional" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
 						<UInput v-model.nullable="NewAirportFormData.home_url" placeholder="Enter Home Page URL" color="info"
 							size="xl" class="w-full" />
@@ -273,7 +263,6 @@ import type {Airport} from "~/types/airport";
 import type {FormErrorEvent, FormError, SelectItem, SelectMenuItem, FormSubmitEvent} from '@nuxt/ui'
 import {FetchError} from "ofetch";
 import {ModalsConfirmationModal, ModalsPendingModal} from "#components";
-import {error} from "#build/ui";
 
 const modal=useOverlay().create(ModalsPendingModal);
 
@@ -432,7 +421,7 @@ const AirportSchema=z.object({
 			value: z.string().uppercase(),
 			icon: z.string(),
 		}, {error: "Please select an Airport Type"}).nullable(),
-		
+
 	providesScheduledServices: z.boolean(),
 	wikipedia_url: z.url({hostname: /^wikipedia\.org$/, error: "URL must have wikipedia in the value"}).nullable(),
 	home_url: z.url("Please enter a valid URL").nullable(),

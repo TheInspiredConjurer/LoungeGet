@@ -13,7 +13,7 @@
 		</template>
 		<template #description>
 			<p class="font-medium text-gray-950">
-				{{description ?? 'Your request is being processed. Please wait...'}}
+				{{description ?? 'Please wait while your request is being processed...'}}
 			</p>
 				<UProgress color="info" class="min-w-full mt-4" />
 		</template>

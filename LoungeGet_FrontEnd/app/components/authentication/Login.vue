@@ -311,6 +311,7 @@ const AdminLoginFormSubmit=async (
 	e: FormSubmitEvent<any>,
 ) => {
 	LoginButtonDisabled.value=true;
+	modal.open();
 
 	// Admin-side authentication has multiple use cases:
 	// what if admin user enters a wrong email?
@@ -331,6 +332,7 @@ const AdminLoginFormSubmit=async (
 					await store.hydrateStoreFromResponse(
 						adminInfo, accessToken
 					);
+					modal.close();
 					toast.add({
 						title:
 							"Login Successful! Redirecting you in 5 seconds...",
@@ -363,6 +365,7 @@ const AdminLoginFormSubmit=async (
 						adminPassword: ""
 
 					}
+					modal.close();
 					LoginButtonDisabled.value=false;
 				}
 			},

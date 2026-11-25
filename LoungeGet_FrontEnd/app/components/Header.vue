@@ -124,7 +124,7 @@ const items=computed<DropdownMenuItem[][]>(() => [
 			onSelect: async (e) => {
 				const overlay=useOverlay()
 					.create(ModalsConfirmationModal)
-					.open({title: "Sign Out of Loungeget?", description: 'Are you sure you want to log out of Loungeget?', confirmActionButtonColor: "error", confirmActionMessage: "Log Out"});
+					.open({title: "Sign Out of Loungeget?", description: 'Are you sure you want to log out of Loungeget?', confirmActionButtonColor: "error", confirmActionMessage: "Log Out", deletionAction: false});
 
 				const result=await overlay.result;
 				if (result) {

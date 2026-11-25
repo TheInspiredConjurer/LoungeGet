@@ -692,7 +692,6 @@ const callAPI=async (
 				query,
 			},
 			);
-		console.log(response);
 
 		if (response.total_items===0) {
 			airportData.value=undefined;

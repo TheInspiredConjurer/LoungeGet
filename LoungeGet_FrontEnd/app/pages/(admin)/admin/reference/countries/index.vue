@@ -19,7 +19,7 @@
 					<div class="w-full mb-4 flex gap-4">
 						<UInput color="info" v-model.trim.nullable="searchQuery"
 							@input="(e: Event) => updateSearchQuery((e.target as HTMLInputElement).value)"
-							placeholder="Search by Country Name or IATA code" :ui="{root: 'w-full', trailing: 'pe-1'}" size="xl">
+							placeholder="Search by Country Name or Geoname ID" :ui="{root: 'w-full', trailing: 'pe-1'}" size="xl">
 							<template v-if="searchQuery?.length" #trailing>
 								<UButton color="neutral" variant="link" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
 									@click="
@@ -235,7 +235,7 @@ const CountryDataColumns: TableColumn<Country>[]=[
 	{
 		accessorKey: "capital",
 		header: "Capital",
-		cell: ({row}) => (row.getValue("capital") as String).trim()? row.getValue("capital"):"-",
+		// cell: ({row}) => ((row.getValue("capital")||((row.getValue("capital") as String).trim()))??"-"),
 		meta: {
 			class: {
 				th: "text-center pe-30",
@@ -269,24 +269,26 @@ const CountryDataColumns: TableColumn<Country>[]=[
 		accessorKey: "tld",
 		header: `ccTLD
 		(country code top-level-domain)`,
+		cell: ({row}) => (row.getValue("tld")??"-"),
+
 		meta: {class: {th: "text-center", td: "pe-30 text-xl"}},
 	},
 	{
 		accessorKey: "currency_name",
 		header: "Currency",
-		cell: ({row}) => (row.getValue("currency_name") as String).trim()? row.getValue("currency_name"):"-",
+		cell: ({row}) => (row.getValue("currency_name")??"-"),
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "currency_code",
 		header: "Currency Code",
-		cell: ({row}) => (row.getValue("currency_code") as String).trim()? row.getValue("currency_code"):"-",
+		cell: ({row}) => (row.getValue("currency_code")??"-"),
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "phone_prefix",
 		header: "Phone Number Prefix",
-		cell: ({row}) => (row.getValue("phone_prefix") as String).trim()? row.getValue("phone_prefix"):"-",
+		cell: ({row}) => (row.getValue("phone_prefix")??"-"),
 		meta: {class: {th: "", td: "pe-30 text-xl"}},
 	},
 	{
@@ -383,26 +385,58 @@ const getQueryString=(value: unknown): string => {
 };
 
 const deleteCountry=async (id: number, name: string): Promise<void> => {
-	const instance=decisionModal.open({admin: true, id: id, modelType: "Country", name: name, title: "Delete Country", description: "Are you sure you want to delete this country?", confirmActionMessage: "Delete", confirmActionButtonColor: "error"});
-
+	const instance=decisionModal.open({admin: true, id: id, modelType: "Country", name: name, title: "Delete Country", description: "Are you sure you want to delete this country?", confirmActionMessage: "Delete", confirmActionButtonColor: "error", deletionAction: true});
 	const result=await instance.result;
 	if (result) {
-		const response: {
-			total_items: number;
-			total_pages: number;
-			next: string;
-			previous: string;
-			results: [];
-		}=await useClientSideFetch(
-			"/reference/countries/", {method: "DELETE"}
-		);
-		console.log(response);
+		pendingModal.open();
+		try {
+			const response: {
+				total_items: number;
+				total_pages: number;
+				next: string;
+				previous: string;
+				results: [];
+			}=await useClientSideFetch(
+				`/references/countries/${id}/`, {method: "DELETE"}
+			);
+			toast.add({
+				title:
+					"Country Deleted Successfully!",
+				icon: "material-symbols:check-circle",
+				color: "success",
+				duration: 5000,
+			});
+			console.log(response);
+			const initialQuery: LocationQueryRaw={
+				...route.query,
+			};
+
+			const normalizedQuery=
+				restoreTableStateFromQuery(initialQuery);
+
+			await navigateTo({
+				name: "admin-reference-countries",
+				query: normalizedQuery,
+				replace: true,
+			});
+			await callAPI(normalizedQuery);
+		}
+		catch (error: any) {
+			const responseError: FetchError=error;
+			console.log(responseError);
+			console.log(responseError.data);
+			toast.add({
+				title: `Error!`,
+				description: `${error||"Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		}
+		finally {
+			pendingModal.close();
+		}
+
 	}
-	// toast.add({
-	// 	title: ``,
-	// 	color: 'success',
-	// 	id: 'decisionModal-dismiss'
-	// })
 	else {
 		decisionModal.close();
 	}
@@ -631,7 +665,7 @@ const callAPI=async (
 				query,
 			},
 		);
-		// console.log(response);
+		console.log(response);
 
 		if (response.total_items===0) {
 			countryData.value=undefined;
@@ -653,7 +687,7 @@ const callAPI=async (
 
 		tableEmptyMessage.value=
 			error.data?.detail??
-			"Unable to load countrys.";
+			"Unable to load countries.";
 	} finally {
 		tableDataLoading.value=false;
 	}

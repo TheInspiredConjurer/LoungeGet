@@ -51,3 +51,28 @@ class CountryListSerializer(serializers.ModelSerializer):
             "city_count",
         ]
         read_only_fields = fields
+
+
+class CountryCreateOrUpdateSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Country
+        fields = [
+            "id",
+            "geoname_id",
+            "name",
+            "iso2",
+            "iso3",
+            "iso_numeric",
+            "capital",
+            "continent",
+            "area_sq_km",
+            "population",
+            "tld",
+            "currency_code",
+            "currency_name",
+            "phone_prefix",
+            "languages",
+            "neighbours",
+        ]
+        read_only_fields = ["id"]

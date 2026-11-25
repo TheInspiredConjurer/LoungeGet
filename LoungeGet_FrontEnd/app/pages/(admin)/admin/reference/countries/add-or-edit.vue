@@ -19,7 +19,7 @@
 					]">
 						{{
 							route.meta.editMode
-								? "Country Name here"
+								? CountryFormData.name
 								:"Add Country"
 						}}
 					</h1>
@@ -27,32 +27,33 @@
 					<UButton color="error" size="xl" label="Delete" type="button"
 						leadingIcon="material-symbols:delete-forever-outline" :ui="{
 							base: 'justify-center lg:justify-start cursor-pointer ',
-						}" @click="deleteCountry(countryId)" v-if="route.meta.editMode" />
+						}" @click="deleteCountry(id)" v-if="route.meta.editMode" />
 				</div>
 			</template>
 
 			<template #default>
-				<UForm :schema="NewCountryAddSchema" :state="NewCountryFormData" @submit="handleAddNewCountry"
-					ref="CountryFormRef" class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
-					<UFormField label="Country ID" name="CountryId" :ui="{
+				<UForm :schema="NewCountryAddSchema" :state="CountryFormData"
+					@submit="handleAddNewCountryOrUpdateExistingCountry" ref="CountryFormRef"
+					class="my-4 flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-6">
+					<UFormField label="Country ID" name="id" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewCountryFormData.CountryId"
+						<UInput v-model="CountryFormData.id"
 							placeholder="This field will be automatically populated. No value is needed to enter" color="info"
 							size="xl" disabled class="w-full" />
 					</UFormField>
-					<UFormField label="Geoname ID" name="geonameId" :ui="{
+					<UFormField label="Geoname ID" name="geoname_id" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.number="NewCountryFormData.geonameId" placeholder="Enter Geoname ID" color="info" size="xl"
+						<UInput v-model.number="CountryFormData.geoname_id" placeholder="Enter Geoname ID" color="info" size="xl"
 							class="w-full" :ui="{trailing: 'pe-1'}">
-							<template v-if="NewCountryFormData.geonameId" #trailing>
+							<template v-if="CountryFormData.geoname_id" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewCountryFormData.geonameId=undefined; CountryFormRef?.clear('geonameId')}" />
+									@click="() => {CountryFormData.geoname_id=undefined; CountryFormRef?.clear('geoname_id')}" />
 							</template>
 						</UInput>
 					</UFormField>
@@ -63,11 +64,27 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.trim.nullable="NewCountryFormData.name" placeholder="Enter country name" color="info"
-							size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
-							<template v-if="NewCountryFormData.name" #trailing>
+						<UInput v-model.trim.nullable="CountryFormData.name" placeholder="Enter country name" color="info" size="xl"
+							class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.name" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewCountryFormData.name=undefined; CountryFormRef?.clear('name')}" />
+									@click="() => {CountryFormData.name=undefined; CountryFormRef?.clear('name')}" />
+							</template>
+						</UInput>
+					</UFormField>
+
+
+
+					<UFormField label="Capital City" name="capital" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+						labelWrapper:
+							'justify-center lg:justify-start',
+					}">
+						<UInput v-model.trim.nullable="CountryFormData.capital" placeholder="Enter capital city name" color="info"
+							size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.capital" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.capital=undefined; CountryFormRef?.clear('capital')}" />
 							</template>
 						</UInput>
 					</UFormField>
@@ -78,11 +95,11 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.trim="NewCountryFormData.iso2" placeholder="Enter ISO 2 Code" color="info" size="xl"
+						<UInput v-model.trim="CountryFormData.iso2" placeholder="Enter ISO 2 Code" color="info" size="xl"
 							class="w-full" :ui="{trailing: 'pe-1'}">
-							<template v-if="NewCountryFormData.iso2" #trailing>
+							<template v-if="CountryFormData.iso2" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewCountryFormData.iso2=undefined; CountryFormRef?.clear('iso2')}" />
+									@click="() => {CountryFormData.iso2=undefined; CountryFormRef?.clear('iso2')}" />
 							</template>
 						</UInput>
 					</UFormField>
@@ -93,153 +110,162 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.trim="NewCountryFormData.iso3" placeholder="Enter ISO 3 Code" color="info" size="xl"
+						<UInput v-model.trim="CountryFormData.iso3" placeholder="Enter ISO 3 Code" color="info" size="xl"
 							class="w-full" :ui="{trailing: 'pe-1'}">
-							<template v-if="NewCountryFormData.iso3" #trailing>
+							<template v-if="CountryFormData.iso3" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewCountryFormData.iso3=undefined; CountryFormRef?.clear('iso3')}" />
+									@click="() => {CountryFormData.iso3=undefined; CountryFormRef?.clear('iso3')}" />
 							</template>
 						</UInput>
 					</UFormField>
 
 
-					<UFormField label="ISO Numeric Code (Optional)" name="iso_numeric" :ui="{
+					<UFormField label="ISO Numeric Code" name="iso_numeric" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.trim="NewCountryFormData.iso_numeric" placeholder="Enter ISO Numeric Code" color="info"
+						<UInput v-model.trim="CountryFormData.iso_numeric" placeholder="Enter ISO Numeric Code" color="info"
 							size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
-							<template v-if="NewCountryFormData.iso_numeric" #trailing>
+							<template v-if="CountryFormData.iso_numeric" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewCountryFormData.iso_numeric=undefined; CountryFormRef?.clear('iso_numeric')}" />
+									@click="() => {CountryFormData.iso_numeric=undefined; CountryFormRef?.clear('iso_numeric')}" />
 							</template>
 						</UInput>
 					</UFormField>
 
 
-					<UFormField label="Continent Type" name="continent" :ui="{
+					<UFormField label="Continent" name="continent" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						{{NewCountryFormData.continent}}
-						<USelectMenu v-model="NewCountryFormData.continent" size="xl" color="info" :items="ContinentTypesList" clear
+						<USelectMenu v-model="CountryFormData.continent" size="xl" color="info" :items="ContinentTypesList" clear
 							value-key="value" clear-icon="material-symbols:delete-forever-outline"
 							icon="material-symbols:globe-uk-sharp" :search-input="{icon: 'i-lucide-search'}"
 							placeholder="Select continent" class="w-full"
-							@clear="() => {NewCountryFormData.continent=undefined; CountryFormRef?.clear('area_sq_km')}" :ui="{
+							@clear="() => {CountryFormData.continent=undefined; CountryFormRef?.clear('continent')}" :ui="{
 								trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200',
 								trailingClear: 'text-info dark:text-gray-400'
 							}" />
 					</UFormField>
 
 
-					<UFormField label="Area (in sq. km.)" name="area_sq_km" :ui="{
+					<UFormField label="Area" name="area_sq_km" hint=" (in sq. km.)" :ui="{
 						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.trim="NewCountryFormData.area_sq_km" placeholder="Enter Country area (in sq.km.)"
-							color="info" size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
-							<template v-if="NewCountryFormData.area_sq_km" #trailing>
+						<UInput v-model.trim="CountryFormData.area_sq_km" placeholder="Enter Country area (in sq.km.)" color="info"
+							size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.area_sq_km" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
-									@click="() => {NewCountryFormData.area_sq_km=undefined; CountryFormRef?.clear('area_sq_km')}" />
+									@click="() => {CountryFormData.area_sq_km=undefined; CountryFormRef?.clear('area_sq_km')}" />
 							</template>
 						</UInput>
 					</UFormField>
 
-					<!-- <UFormField label="Latitude" name="latitude" :ui="{
+
+					<UFormField label="Population" name="population" hint="Do not use comma separators" :ui="{
+						root: 'col-span-12 lg:col-span-1',
+					}">
+						<UInput v-model.trim="CountryFormData.population" placeholder="Enter Population size" size="xl" color="info"
+							class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.area_sq_km" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.population=undefined; CountryFormRef?.clear('population')}" />
+							</template>
+						</UInput>
+					</UFormField>
+
+
+					<UFormField label="TLD (Top-Level Domain)" name="tld" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewCountryFormData.latitude" placeholder="Enter latitude co-ordinates" color="info"
-							size="xl" class="w-full" />
+						<UInput v-model.trim="CountryFormData.tld" placeholder="Enter Country TLD" color="info" size="xl"
+							class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.tld" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.tld=undefined; CountryFormRef?.clear('tld')}" />
+							</template>
+						</UInput>
 					</UFormField>
 
-					<UFormField label="Longitude" name="longitude" :ui="{
+
+					<UFormField label="Currency Code" name="currency_code" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewCountryFormData.longitude" placeholder="Enter longitude co-ordinates" color="info"
-							size="xl" class="w-full" />
+						<UInput v-model.trim="CountryFormData.currency_code" placeholder="Enter Currency Code" color="info"
+							size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.currency_code" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.currency_code=undefined; CountryFormRef?.clear('currency_code')}" />
+							</template>
+						</UInput>
 					</UFormField>
 
-					<UFormField label="GPS Code (optional)" name="gps_code" :ui="{
+
+					<UFormField label="Currency Name" name="currency_name" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model.nullable="NewCountryFormData.gps_code" placeholder="Enter GPS Code" color="info" size="xl"
-							class="w-full" />
+						<UInput v-model.trim="CountryFormData.currency_name" placeholder="Enter Currency Name" color="info"
+							size="xl" class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.currency_name" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.currency_name=undefined; CountryFormRef?.clear('currency_name')}" />
+							</template>
+						</UInput>
 					</UFormField>
 
-					<UFormField label="Elevation (in feet)" name="elevation_in_feet" :ui="{
+
+					<UFormField label="Phone Prefix" name="phone_prefix" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="NewCountryFormData.elevation_in_feet" placeholder="Enter Elevation (in feet)" color="info"
-							size="xl" class="w-full" />
+						<UInput v-model.trim="CountryFormData.phone_prefix" placeholder="Enter Phone Prefix" color="info" size="xl"
+							class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.phone_prefix" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.phone_prefix=undefined; CountryFormRef?.clear('phone_prefix')}" />
+							</template>
+						</UInput>
 					</UFormField>
 
-					<UFormField label="Country Type" name="countryType" :ui="{
+
+
+					<UFormField label="Languages" name="languages" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<USelectMenu v-model="NewCountryFormData.countryType" size="xl" color="info" :items="CountryTypesList" clear
-							clear-icon="material-symbols:delete-forever-outline" :icon="NewCountryFormData.countryType?.icon"
-							:search-input="{icon: 'i-lucide-search'}" placeholder="Select country type" class="w-full" :ui="{
-								trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200',
-								trailingClear: 'text-info dark:text-gray-400'
-							}" />
+						<UInput v-model="CountryFormData.languages"
+							placeholder="Enter Languages spoken in the country, as an array of strings" color="info" size="lg"
+							class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.languages" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.languages=undefined; CountryFormRef?.clear('languages')}" />
+							</template>
+						</UInput>
 					</UFormField>
 
-					<UFormField label="Provides Scheduled Services?" name="providesScheduledServices" :ui="{
+
+					<UFormField label="neighbours" name="neighbours" :ui="{
 						root: 'col-span-12 lg:col-span-1',
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<URadioGroup :ui="{
-							fieldset: 'gap-20 justify-center lg:justify-start',
-
-							item: 'items-center',
-
-							container: 'size-10',
-						}" v-model="NewCountryFormData.providesScheduledServices" :items="providesScheduledServicesOptions" color="info"
-							orientation="horizontal" variant="list" size="xl" />
+						<UInput v-model="CountryFormData.neighbours"
+							placeholder="Enter neighbouring country ISO codes, as an array of strings" color="info" size="lg"
+							class="w-full" :ui="{trailing: 'pe-1'}">
+							<template v-if="CountryFormData.neighbours" #trailing>
+								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
+									@click="() => {CountryFormData.neighbours=undefined; CountryFormRef?.clear('neighbours')}" />
+							</template>
+						</UInput>
 					</UFormField>
-
-
-					<UFormField label="Wikipedia URL (optional)" name="wikipedia_url" :ui="{
-						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
-					}">
-						<UInput v-model.nullable="NewCountryFormData.wikipedia_url" placeholder="Enter Wikipedia URL" color="info"
-							size="xl" class="w-full" />
-					</UFormField>
-					<UFormField label="HomePage URL (optional)" name="home_url" :ui="{
-						root: 'col-span-12 lg:col-span-1',
-						labelWrapper:
-							'justify-center lg:justify-start',
-					}">
-						<UInput v-model.nullable="NewCountryFormData.home_url" placeholder="Enter Home Page URL" color="info"
-							size="xl" class="w-full" />
-					</UFormField>
-
-					<UFormField label="Country Images" name="images" :ui="{
-						root: 'col-span-12 lg:col-span-2',
-						labelWrapper:
-							'justify-center lg:justify-start',
-					}">
-						<UFileUpload multiple color="info" highlight size="xl" label="Add Images Here"
-							description="JPG or PNG files only; max 10MB" dropzone interactive v-model="NewCountryFormData.images"
-							accept="image/jpeg,image/png" />
-					</UFormField> -->
 
 					<div class="col-span-12 lg:col-span-2">
 						<div class="w-full flex flex-col lg:flex-row gap-2 lg:justify-end">
@@ -258,25 +284,17 @@
 
 <script setup lang="ts">
 import * as z from "zod";
-import {useRoute} from "#app";
-import type {Country} from "~/types/reference";
-import type {FormErrorEvent, FormError, SelectItem, SelectMenuItem, FormSubmitEvent} from '@nuxt/ui'
+import type {CountryResponse} from "~/types/reference";
+import type {SelectMenuItem, FormSubmitEvent} from '@nuxt/ui'
 import {FetchError} from "ofetch";
 import {ModalsConfirmationModal, ModalsPendingModal} from "#components";
 
-const modal=useOverlay().create(ModalsPendingModal);
+const pendingModal=useOverlay().create(ModalsPendingModal);
+const confirmationModal=useOverlay().create(ModalsConfirmationModal);
 
 const route=useRoute();
-const countryId=Number(route.params.id);
+const id=Number(route.params.id);
 
-if (route.meta.editMode) {
-	useSeoMeta({
-		title: () => `Editing (Insert Country name here)`,
-	});
-}
-else {
-	useSeoMeta({title: "Add New Country"});
-}
 
 definePageMeta({
 	layout: "admin-facing",
@@ -284,7 +302,6 @@ definePageMeta({
 const toast=useToast();
 const CountryFormRef=useTemplateRef('CountryFormRef');
 const dataLoading: Ref<boolean>=ref(false);
-const referenceDataLoadingStatus: Ref<boolean>=ref(false);
 const ContinentTypesList: Ref<SelectMenuItem[]>=ref([
 	{
 		label: 'Africa',
@@ -318,13 +335,12 @@ const ContinentTypesList: Ref<SelectMenuItem[]>=ref([
 
 
 const NewCountryAddSchema=z.object({
-	CountryId: z.coerce.number().optional(),
-	geonameId: z.coerce.number("Geoname ID is required and must be a number").int("Geoname ID must be a natural number").positive("Geoname ID cannot be negative"),
+	id: z.number().optional(),
+	geoname_id: z.number("Geoname ID is required and must be a number").int("Geoname ID must be a natural number").positive("Geoname ID cannot be negative"),
 	iso2: z
-		.string("ISO2 code must be a string")
-		.trim()
+		.string().trim().regex(/^[A-za-z]+$/, "ISO2 code must be a string and only consist of characters")
 		.uppercase("ISO2 code must always be in uppercase")
-		.length(3, "ISO2 code must be exactly 3 characters"),
+		.length(2, "ISO2 code must be exactly 2 characters"),
 
 	iso3: z
 		.string("ISO3 code must be a string")
@@ -334,7 +350,7 @@ const NewCountryAddSchema=z.object({
 
 
 	iso_numeric: z.coerce
-		.number("ISO Numeric code must be a number").positive("ISO Numeric code cannot be negative").optional(),
+		.number<string>("ISO Numeric code must be a number").positive("ISO Numeric code cannot be negative or 0"),
 
 	name: z
 		.string("Country name must be a string")
@@ -344,14 +360,14 @@ const NewCountryAddSchema=z.object({
 	capital: z
 		.string()
 		.trim()
-		.min(2, "Capital city name must be at least 2 characters"),
+		.min(2, "Capital city name must be at least 2 characters").optional(),
 
 	continent: z.enum(["AF", "AN", "AS", "EU", "NA", "OC", "SA"], "Please choose an appropriate continent"),
 
 	area_sq_km: z.coerce
-		.number()
-		.min(0)
-		.max(9999999999999.99)
+		.number<string>("Area in sq. km. must be a number")
+		.min(0, "Area in sq. km. cannot be negative")
+		.max(9999999999999.99, "Area in sq. km. cannot exceed 9999999999999.99")
 		.refine(
 			(area) => Number.isInteger(area*100),
 			{
@@ -359,410 +375,440 @@ const NewCountryAddSchema=z.object({
 			}
 		),
 
+	population: z.coerce
+		.number<string>("Population must be a number")
+		.min(0, "Population cannot be negative or 0")
+		.max(9999999999999, "Population count cannot exceed 9999999999999.99").optional(),
 
-	// subd: z
-	// 	.object({
-	// 		name: z.string(),
-	// 		geoname_id: z.number().positive(),
-	// 	})
-	// 	.nullable(),
 
-	// city: z
-	// 	.object({
-	// 		label: z.string(),
-	// 		value: z.number().positive(),
-	// 	})
-	// 	.nullable(),
-	// gps_code: z.string().uppercase().max(4, "GPS Code cannot exceed 4 characters").nullable(),
+	tld: z.union([
+		z.string().regex(/^\.[a-z]{2}$/, "Please enter a proper TLD format"),
+		z.literal(""),
+	]).optional(),
 
-	// latitude: z
-	// 	.string()
-	// 	.trim()
-	// 	.superRefine(
-	// 		(val, ctx) => {
-	// 			if (val.length===0) {
-	// 				ctx.addIssue({
-	// 					code: "custom",
-	// 					origin: "string",
-	// 					inclusive: true,
-	// 					message: "Latitude is required",
-	// 					input: val,
-	// 				});
-	// 			}
-	// 			const [integer_value, decimal_value]=val.split(".");
-	// 			if (integer_value&&Number(integer_value)<-90) {
-	// 				ctx.addIssue({
-	// 					code: "too_small",
-	// 					minimum: -90,
-	// 					origin: "number",
-	// 					inclusive: true,
-	// 					message: "Latitude cannot be less than -90 degrees",
-	// 					input: val,
-	// 				});
-	// 			}
 
-	// 			if (decimal_value&&Number(decimal_value)<0&&((Number(integer_value)===-90)&&(Number(decimal_value)>9))) {
-	// 				ctx.addIssue({
-	// 					code: "too_small",
-	// 					minimum: -999999,
-	// 					origin: "number",
-	// 					inclusive: true,
-	// 					message: "Latitude's decimal places cannot be negative",
-	// 					input: val,
-	// 				});
-	// 			}
+	currency_code: z
+		.string("Currency Code must be a string")
+		.uppercase("Currency code must always be in uppercase")
+		.length(3, "Currency code must be exactly 3 characters").optional(),
 
-	// 			if (decimal_value&&Number(decimal_value)>999999) {
-	// 				ctx.addIssue({
-	// 					code: "too_big",
-	// 					maximum: 90,
-	// 					origin: "number",
-	// 					inclusive: true,
-	// 					message: "Latitude's decimal places cannot be more than 999999 degrees",
-	// 					input: val,
-	// 				});
-	// 			}
-	// 		},
-	// 	),
+	currency_name: z
+		.string("Currency Name must be a string")
+		.trim()
+		.optional(),
 
-	// longitude: z
-	// 	.string()
-	// 	.trim()
-	// 	.superRefine(
-	// 		(val, ctx) => {
-	// 			if (val.length===0) {
-	// 				ctx.addIssue({
-	// 					code: "custom",
-	// 					origin: "string",
-	// 					inclusive: true,
-	// 					message: "Longitude is required",
-	// 					input: val,
-	// 				});
-	// 			}
-	// 			const [integer_value, decimal_value]=val.split(".");
-	// 			if (integer_value&&Number(integer_value)<-90) {
-	// 				ctx.addIssue({
-	// 					code: "too_small",
-	// 					minimum: -90,
-	// 					origin: "number",
-	// 					inclusive: true,
-	// 					message: "Longitude cannot be less than -90 degrees",
-	// 					input: val,
-	// 				});
-	// 			}
 
-	// 			if (decimal_value&&Number(decimal_value)<0&&((Number(integer_value)===-90)&&(Number(decimal_value)>9))) {
-	// 				ctx.addIssue({
-	// 					code: "too_small",
-	// 					minimum: -999999,
-	// 					origin: "number",
-	// 					inclusive: true,
-	// 					message: "Longitude's decimal places cannot be negative",
-	// 					input: val,
-	// 				});
-	// 			}
+	phone_prefix: z
+		.string("Phone Prefix must be a string")
+		.trim()
+		.optional(),
 
-	// 			if (decimal_value&&Number(decimal_value)>999999) {
-	// 				ctx.addIssue({
-	// 					code: "too_big",
-	// 					maximum: 90,
-	// 					origin: "number",
-	// 					inclusive: true,
-	// 					message: "Longitude's decimal places cannot be more than 999999 degrees",
-	// 					input: val,
-	// 				});
-	// 			}
-	// 		},
-	// 	),
-	// elevation_in_feet: z
-	// 	.number()
-	// 	.max(255, "Please enter a suitable elevation feet").optional(),
 
-	// countryType: z
-	// 	.object({
-	// 		label: z.string(),
-	// 		value: z.string().uppercase(),
-	// 		icon: z.string(),
-	// 	}).nullable()
-	// 	.refine((countryType) => countryType!==null, {
-	// 		message: "Please select an Country Type",
-	// 	}),
-	// providesScheduledServices: z.boolean(),
-	// wikipedia_url: z.url({hostname: /^wikipedia\.org$/, error: "URL must have wikipedia in the value"}).nullable(),
-	// home_url: z.url().nullable(),
-	// images: z
-	// 	.array(z.instanceof(File))
-	// 	.refine(
-	// 		(files) =>
-	// 			files.every((file) => ACCEPTED_IMAGE_TYPES.includes(file.type)),
-	// 		{
-	// 			message: 'Selected files must be JPG or PNG images.'
-	// 		}
-	// 	)
-	// 	.refine(
-	// 		(files) => files.every((file) => file.size<=MAX_FILE_SIZE),
-	// 		{
-	// 			message: `One or more images are too large. Please choose images smaller than ${formatBytes(MAX_FILE_SIZE)}.`
-	// 		}
-	// 	)
+	languages: z.string().transform((value, ctx) => {
+		if (value.trim().length===0) {
+			return [];
+		}
+
+		try {
+			const parsed: unknown=JSON.parse(value);
+			const result=z.array(z.string()).safeParse(parsed);
+
+			if (!result.success) {
+				ctx.addIssue({
+					code: "custom",
+					message: "Please enter a valid JSON array of strings."
+				});
+				return z.NEVER;
+			}
+
+			return result.data;
+		} catch {
+			ctx.addIssue({
+				code: "custom",
+				message: "Invalid JSON. Please enter a valid array of strings."
+			});
+			return z.NEVER;
+		}
+	}),
+
+
+	neighbours: z.string().transform((value, ctx) => {
+		if (value.trim().length===0) {
+			return [];
+		}
+
+		try {
+			const parsed: unknown=JSON.parse(value);
+			const result=z.array(z.string()).safeParse(parsed);
+
+			if (!result.success) {
+				ctx.addIssue({
+					code: "custom",
+					message: "Please enter a valid JSON array of strings."
+				});
+				return z.NEVER;
+			}
+
+			return result.data;
+		} catch {
+			ctx.addIssue({
+				code: "custom",
+				message: "Invalid JSON. Please enter a valid array of strings."
+			});
+			return z.NEVER;
+		}
+	}),
+
+
 });
 
-type CountrySchemaType=z.output<
-	typeof NewCountryAddSchema
->;
-const createEmptyCountryForm=(): Partial<CountrySchemaType> => ({
-	CountryId: undefined,
-	geonameId: undefined,
+
+type CountryFormInputType=z.input<typeof NewCountryAddSchema>;
+type CountryFormOutputType=z.output<typeof NewCountryAddSchema>;
+
+const createEmptyCountryForm=(): Partial<CountryFormInputType> => ({
+	id: undefined,
+	geoname_id: undefined,
 	iso2: undefined,
 	iso3: undefined,
 	name: undefined,
-	iso_numeric: undefined,
 	capital: undefined,
+	iso_numeric: undefined,
 	continent: undefined,
 	area_sq_km: undefined,
+	population: undefined,
+	tld: undefined,
+	currency_code: undefined,
+	currency_name: undefined,
+	phone_prefix: undefined,
+	languages: "[]",
+	neighbours: "[]"
 });
 
-const NewCountryFormData: Ref<Partial<CountrySchemaType>>=ref(
+
+const CountryFormData: Ref<Partial<CountryFormInputType>>=ref(
 	createEmptyCountryForm(),
 );
 
-const handleAddNewCountry=async (
-	event: FormSubmitEvent<CountrySchemaType>,
+useHead({
+	title: () => route.meta.editMode? `Editing ${CountryFormData.value.name}`:"Add New Country",
+})
+
+
+const handleAddNewCountryOrUpdateExistingCountry=async (
+	event: FormSubmitEvent<CountryFormOutputType>,
 ) => {
-	console.log("Adding new country...")
-	const CountryFormData=new FormData();
-	CountryFormData.append(
-		"ourcountrys_id",
-		String(NewCountryFormData.value.geonameId??undefined)
-	);
-
-	// CountryFormData.append(
-	// 	"country",
-	// 	String(NewCountryFormData.value.country??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"subdivision",
-	// 	String(NewCountryFormData.value.subd??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"city",
-	// 	String(NewCountryFormData.value.city??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"name",
-	// 	String(NewCountryFormData.value.name??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"ident",
-	// 	String(NewCountryFormData.value.ident??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"iata_code",
-	// 	String(NewCountryFormData.value.iata_code??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"latitude",
-	// 	String(NewCountryFormData.value.latitude??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"longitude",
-	// 	String(NewCountryFormData.value.longitude??null)
-	// );
-
-	// CountryFormData.append(
-	// 	"gps_code",
-	// 	String(NewCountryFormData.value.gps_code??null)
-	// );
-	// CountryFormData.append(
-	// 	"country_type",
-	// 	String(NewCountryFormData.value.countryType?.value??null)
-	// );
-
-	// for (const image of NewCountryFormData.value.images) {
-	// 	CountryFormData.append("images", image);
-	// }
-
-	modal.open();
-	try {
-		const response: {id: number, name: string}[]=await useClientSideFetch(
-			'/loungeget_admin/countrys/', {method: 'POST', body: CountryFormData}
-		)
-		console.log(response);
-		toast.add({
-			title:
-				"Country Added Successfully!",
-			icon: "material-symbols:check-circle",
-			color: "success",
-			duration: 5000,
-		});
-	} catch (error: any) {
-		const responseError: FetchError=error;
-		console.log()
-		const errorData: {ident: [any], ourcountrys_id: [any], latitude: [any], longitude: [any]}=responseError.data;
-		for (const error in errorData) {
-			console.log(error);
-			switch (error) {
-				case 'ident':
-					CountryFormRef.value?.setErrors([{name: 'ident', message: `${errorData.ident[0]}`}]);
-					break;
-
-				case 'ourcountrys_id':
-					console.log("our countrys ID field has error")
-					CountryFormRef.value?.setErrors([{name: 'ourcountrys_id', message: `${errorData.ourcountrys_id[0]}`}]);
-					break;
-
-				case 'latitude':
-					console.log("latitude field has error")
-					CountryFormRef.value?.setErrors([{name: 'latitude', message: `${errorData.latitude[0]}`}]);
-					break;
-
-				case 'longitude':
-					console.log("longitude field has error")
-					CountryFormRef.value?.setErrors([{name: 'longitude', message: `${errorData.longitude[0]}`}]);
-					break;
-
-				default:
-					break
-			};
+	const FORM_SUBMIT_URL: ComputedRef<string>=computed(() => {
+		if ((route.meta.addMode)&&!(route.meta.editMode)) {
+			return `/references/countries/`;
 		}
-		toast.add({
-			title: `Error!`,
-			description: `${error||"Unknown error"}`,
-			color: "error",
-			duration: 5000,
-		});
-	} finally {
-		modal.close();
-		referenceDataLoadingStatus.value=false
-	}
-
-}
-
-
-const clearAllInputs=() => {
-	CountryFormRef.value?.clear();
-	NewCountryFormData.value=createEmptyCountryForm();
-	toast.add({
-		title: "All Fields cleared successfully",
-		icon: "material-symbols:check-circle",
-		color: "neutral",
+		else {
+			const id: Number=Number(route.params.id);
+			console.log(id);
+			return `/references/countries/${id}/`;
+		}
 	});
-};
 
+	pendingModal.open();
+	if ((route.meta.addMode)&&!(route.meta.editMode)) {
+		try {
+			const response: CountryResponse=await useClientSideFetch(
+				FORM_SUBMIT_URL.value, {method: 'POST', body: event.data}
+			)
+			toast.add({
+				title:
+					"Country Added Successfully!",
+				icon: "material-symbols:check-circle",
+				color: "success",
+				duration: 5000,
+			});
 
+			setTimeout(() => {
+				navigateTo({
+					name: 'admin-reference-country-edit',
+					params: {id: response.id}
+				})
+			}, 5000)
 
-const handleSubdivisionMenuOpen=(open: boolean) => {
-	if (!open) {
-		return
+		} catch (error: any) {
+			const responseError: FetchError=error;
+			console.log(error);
+			console.log(error.data);
+			const errorData: {geoname_id: [any], name: [any], iso2: [any], iso3: [any], iso_numeric: [any], continent: [any], area: [any]}=responseError.data;
+			for (const error in errorData) {
+				switch (error) {
+					case 'geoname_id':
+						console.log("Geoname ID field has error")
+						CountryFormRef.value?.setErrors([{name: 'geoname_id', message: `${errorData.geoname_id[0]}`}]);
+						break;
+
+					case 'name':
+						console.log("Country name field has error")
+						CountryFormRef.value?.setErrors([{name: 'name', message: `${errorData.name[0]}`}]);
+						break;
+
+					case 'iso2':
+						console.log("iso2 field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso2', message: `${errorData.iso2[0]}`}]);
+						break;
+
+					case 'iso3':
+						console.log("iso3 field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso3', message: `${errorData.iso3[0]}`}]);
+						break;
+
+					case 'iso_numeric':
+						console.log("isonumeric field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso_numeric', message: `${errorData.iso_numeric[0]}`}]);
+						break;
+
+					case 'continent':
+						console.log("continent field has error")
+						CountryFormRef.value?.setErrors([{name: 'continent', message: `${errorData.continent[0]}`}]);
+						break;
+
+					case 'continent':
+						console.log("continent field has error")
+						CountryFormRef.value?.setErrors([{name: 'continent', message: `${errorData.continent[0]}`}]);
+						break;
+
+					case 'area':
+						console.log("area field has error")
+						CountryFormRef.value?.setErrors([{name: 'area', message: `${errorData.area[0]}`}]);
+						break;
+
+					default:
+						break
+				};
+			}
+			toast.add({
+				title: `Error!`,
+				description: `${error||"Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		} finally {
+			pendingModal.close();
+		}
 	}
+	else {
+		try {
+			const response: CountryResponse=await useClientSideFetch(
+				FORM_SUBMIT_URL.value, {method: 'PATCH', body: event.data}
+			)
+			toast.add({
+				title:
+					"Country Updated Successfully!",
+				icon: "material-symbols:check-circle",
+				color: "success",
+				duration: 5000,
+			});
+
+			setTimeout(() => {
+				navigateTo({
+					name: 'admin-reference-country-edit',
+					params: {id: response.id}
+				})
+			}, 5000)
+
+		} catch (error: any) {
+			const responseError: FetchError=error;
+			console.log(error);
+			console.log(error.data);
+			const errorData: {geoname_id: [any], name: [any], iso2: [any], iso3: [any], iso_numeric: [any], continent: [any], area: [any], population: [any]}=responseError.data;
+			for (const error in errorData) {
+				switch (error) {
+					case 'geoname_id':
+						console.log("Geoname ID field has error")
+						CountryFormRef.value?.setErrors([{name: 'geoname_id', message: `${errorData.geoname_id[0]}`}]);
+						break;
+
+					case 'name':
+						console.log("Country name field has error")
+						CountryFormRef.value?.setErrors([{name: 'name', message: `${errorData.name[0]}`}]);
+						break;
+
+					case 'iso2':
+						console.log("iso2 field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso2', message: `${errorData.iso2[0]}`}]);
+						break;
+
+					case 'iso3':
+						console.log("iso3 field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso3', message: `${errorData.iso3[0]}`}]);
+						break;
+
+					case 'iso_numeric':
+						console.log("isonumeric field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso_numeric', message: `${errorData.iso_numeric[0]}`}]);
+						break;
+
+					case 'continent':
+						console.log("continent field has error")
+						CountryFormRef.value?.setErrors([{name: 'continent', message: `${errorData.continent[0]}`}]);
+						break;
+
+					case 'continent':
+						console.log("continent field has error")
+						CountryFormRef.value?.setErrors([{name: 'continent', message: `${errorData.continent[0]}`}]);
+						break;
+
+					case 'area':
+						console.log("area field has error")
+						CountryFormRef.value?.setErrors([{name: 'area', message: `${errorData.area[0]}`}]);
+						break;
+
+					case 'population':
+						console.log("Population field has error")
+						CountryFormRef.value?.setErrors([{name: 'population', message: `${errorData.population[0]}`}]);
+						break;
+
+					default:
+						break
+				};
+			}
+			toast.add({
+				title: `Error!`,
+				description: `${error||"Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		} finally {
+			pendingModal.close();
+		}
+	}
+
 }
 
-const deleteCountry=async (countryId: number) => {
-	// const overlay = useOverlay()
-	// 	.create(ConfirmationModal)
-	// 	.open({ id: ObjectID, model: "Country" });
 
-	// const result = await overlay.result;
-	// if (result) {
-	// 	navigateTo("/admin/countrys/");
-	// 	toast.add({
-	// 		title: "Country Deleted successfully",
-	// 		icon: "material-symbols:check-circle",
-	// 		color: "success",
-	// 	});
-	// }
+const clearAllInputs=async () => {
+	const instance=confirmationModal.open({admin: true, title: "Confirm clear all input fields?", description: 'Are you sure you want to clear all input fields?', confirmActionMessage: 'Clear', confirmActionButtonColor: 'info', deletionAction: false})
+	const result=await instance.result;
+	if (result) {
+		CountryFormRef.value?.clear();
+		CountryFormData.value=createEmptyCountryForm();
+		toast.add({
+			title: "All Fields cleared successfully",
+			icon: "material-symbols:check-circle",
+			color: "neutral",
+		});
+	}
 };
 
-
-// const handleCountryModalOpen=(open: boolean) => {
-// 	if (!open) {
-// 		return;
-// 	}
-// 	fetchReferenceCountriesData();
-// 	CountryModalOpenValue.value=true;
-// 	referenceDataLoadingStatus.value=true;
-// 	try {
-// 		const response: {geoname_id: number, name: string}[]=await useClientSideFetch(`/references/countries/`);
-// 		countriesList.value=response;
-// 		console.log(response);
-// 	}
-// 	catch (exception) {
-// 		console.log(exception);
-// 	}
-// 	finally {
-// 		referenceDataLoadingStatus.value=false;
-// 	}
-// };
-
-// const {
-// 	data: countries,
-// 	status,
-// 	execute,
-// }=await useLazyFetch<
-// 	{name: string; code: string; emoji: string}[]
-// >("/api/countries.json", {immediate: false});
-
-// function onOpen() {
-// 	if (!countries.value?.length) {
-// 		execute();
-// 	}
-// }
+const deleteCountry=async (id: number) => {
+	console.log(id);
 
 
-const callAPI=async (
-): Promise<void> => {
-	try {
-		const response: {
-			country_id: number;
-			ourcountrys_id: number;
-			next: string|null;
-			previous: string|null;
-			results: Country[];
-		}=await useClientSideFetch(
-			"/countrys/paginated-country-list-for-admin/",
-		);
+	const instance=confirmationModal.open({admin: true, title: `Delete ${CountryFormData.value.name}`, modelType: "Country", description: 'Are you sure you want to delete this country? THIS ACTION CANNOT BE UNDONE', name: CountryFormData.value.name, confirmActionMessage: 'Delete', confirmActionButtonColor: 'error', deletionAction: true})
+	const result=await instance.result;
+	if (result) {
+		pendingModal.open();
+		try {
+			const response: CountryResponse=await useClientSideFetch(
+				`/references/countries/${id}/`, {method: 'DELETE'}
+			)
+			toast.add({
+				title:
+					"Country Deleted Successfully!",
+				icon: "material-symbols:check-circle",
+				color: "success",
+				duration: 5000,
+			});
 
-		// if (response.total_items===0) {
-		// 	countryData.value=undefined;
-		// 	totalPages.value=1;
+			console.log(response);
 
-		// 	tableEmptyMessage.value=
-		// 		"No countrys match the given query. Please refine your query.";
-		// } else {
-		// 	countryData.value=response.results;
-		// 	totalPages.value=response.total_pages;
+			setTimeout(() => {
+				navigateTo({
+					name: 'admin-reference-countries',
+				})
+			}, 4000)
 
-		// 	// Clear an old error/empty message.
-		// 	tableEmptyMessage.value="";
-		// }
-	} catch (exception) {
-		// const error=exception as FetchError;
+		} catch (error: any) {
+			const responseError: FetchError=error;
+			const errorData: {geoname_id: [any], name: [any], iso2: [any], iso3: [any], iso_numeric: [any], continent: [any], area: [any]}=responseError.data;
+			for (const error in errorData) {
+				switch (error) {
+					case 'geoname_id':
+						console.log("Geoname ID field has error")
+						CountryFormRef.value?.setErrors([{name: 'geoname_id', message: `${errorData.geoname_id[0]}`}]);
+						break;
 
-		// countryData.value=undefined;
+					case 'name':
+						console.log("Country name field has error")
+						CountryFormRef.value?.setErrors([{name: 'name', message: `${errorData.name[0]}`}]);
+						break;
 
-		// tableEmptyMessage.value=
-		// 	error.data?.detail??
-		// 	"Unable to load countrys.";
-	} finally {
-		// tableDataLoading.value=false;
+					case 'iso2':
+						console.log("iso2 field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso2', message: `${errorData.iso2[0]}`}]);
+						break;
+
+					case 'iso3':
+						console.log("iso3 field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso3', message: `${errorData.iso3[0]}`}]);
+						break;
+
+					case 'iso_numeric':
+						console.log("isonumeric field has error")
+						CountryFormRef.value?.setErrors([{name: 'iso_numeric', message: `${errorData.iso_numeric[0]}`}]);
+						break;
+
+					case 'continent':
+						console.log("continent field has error")
+						CountryFormRef.value?.setErrors([{name: 'continent', message: `${errorData.continent[0]}`}]);
+						break;
+
+					case 'continent':
+						console.log("continent field has error")
+						CountryFormRef.value?.setErrors([{name: 'continent', message: `${errorData.continent[0]}`}]);
+						break;
+
+					case 'area':
+						console.log("area field has error")
+						CountryFormRef.value?.setErrors([{name: 'area', message: `${errorData.area[0]}`}]);
+						break;
+
+					default:
+						break
+				};
+			}
+			toast.add({
+				title: `Error!`,
+				description: `${error||"Unknown error"}`,
+				color: "error",
+				duration: 5000,
+			});
+		} finally {
+			pendingModal.close();
+		}
+		CountryFormRef.value?.clear();
+		CountryFormData.value=createEmptyCountryForm();
+		toast.add({
+			title: "All Fields cleared successfully",
+			icon: "material-symbols:check-circle",
+			color: "neutral",
+		});
 	}
+	pendingModal.close();
 };
 
 onMounted(async () => {
 	if (!(route.meta.addMode)&&(route.meta.editMode)) {
 		console.log("Calling Country API")
 		dataLoading.value=true;
-		console.log(countryId);
+		console.log(id);
 		try {
-			const response=await useClientSideFetch(`/references/countries/${countryId}/`);
+			const response: CountryResponse=await useClientSideFetch(`/references/countries/${id}/`);
 			console.log(response);
+			console.log(CountryFormData.value);
+			CountryFormData.value={
+				...response,
+				population: String(response.population),
+				area_sq_km: String(response.area_sq_km),
+				iso_numeric: String(response.iso_numeric),
+				languages: JSON.stringify(response.languages??[]),
+				neighbours: JSON.stringify(response.neighbours??[])
+			};
 		}
 		catch (exception) {
 			console.log(exception);

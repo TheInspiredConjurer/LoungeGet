@@ -44,3 +44,24 @@ export type City={
 };
 
 
+export type CountryResponse={
+  id: number;
+  geoname_id: number;
+  iso2: string;
+  iso3: string;
+  iso_numeric: number;
+  name: string;
+  continent: "AF"|"AN"|"AS"|"EU"|"NA"|"OC"|"SA";
+  area_sq_km: number;
+  CountryId?: number|undefined;
+  capital?: string|undefined;
+  population?: number|undefined;
+  tld?: string|undefined;
+  currency_code?: string|undefined;
+  currency_name?: string|undefined;
+  phone_prefix?: string|undefined;
+  languages?: string[]|undefined;
+  neighbours?: string[]|undefined;
+};
+
+

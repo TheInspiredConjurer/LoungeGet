@@ -29,6 +29,7 @@ from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.core.cache import cache
 from django.core.mail import send_mail
 from django.utils import timezone
+from django.db import transaction
 import hashlib
 import secrets
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -50,17 +51,18 @@ def RegisterUser(request):
     serializer.is_valid(raise_exception=True)
     print(serializer.validated_data)
     try:
-        u = User.objects.create_user(
-            email=serializer.validated_data["user"]["email"],
-            password=serializer.validated_data["user"]["password"],
-        )
-        p = Profile.objects.create(
-            user=u,
-            first_name="John",
-            last_name="Doe",
-            profile_picture=None,
-            about=None,
-        )
+        with transaction.atomic():
+            u = User.objects.create_user(
+                email=serializer.validated_data["user"]["email"],
+                password=serializer.validated_data["user"]["password"],
+            )
+            p = Profile.objects.create(
+                user=u,
+                first_name="John",
+                last_name="Doe",
+                profile_picture=None,
+                about=None,
+            )
     except ValidationError as e:
         return Response({"password": e.messages}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -212,7 +214,9 @@ def GetProfileData(request):
     else:
         user_profile = Profile.objects.filter(user=request.user).first()
         profiledataserializer = ProfileSerializer(user_profile)
-        cache.set(profile_cache_key, profiledataserializer.data, settings.CACHE_TTL)
+        cache.set(
+            profile_cache_key, profiledataserializer.data, settings.PROFILE_CACHE_TTL
+        )
         return Response(
             data={
                 "message": "Profile data fetched successfully",
@@ -389,3 +393,8 @@ def RequestPasswordReset(request):
         },
         status=status.HTTP_200_OK,
     )
+
+
+# TODO: Delete Profile
+# def DeleteProfile(request, profile_id):
+# Set the User model to null, because we want user id to be set to Null when making auditLogs
