@@ -173,7 +173,7 @@ class Profile(models.Model):
         max_length=255, verbose_name="First Name", null=False, blank=False
     )
     middle_name = models.CharField(
-        max_length=255, verbose_name="Middle Name", null=True, blank=True, default=None
+        max_length=255, verbose_name="Middle Name", null=True
     )
     last_name = models.CharField(
         max_length=255, verbose_name="Last Name", null=False, blank=False
@@ -182,10 +182,8 @@ class Profile(models.Model):
         upload_to=profile_picture_path,
         verbose_name="Profile Picture",
         null=True,
-        blank=True,
-        default=None
     )
-    about = models.TextField(verbose_name="About", null=True, blank=True)
+    about = models.TextField(verbose_name="About", null=True)
 
     class Meta:
         db_table = "profiles"
@@ -210,13 +208,13 @@ class PasswordResetToken(models.Model):
     )
     token_hash = models.CharField(max_length=255, unique=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    used_at = models.DateTimeField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True)
     expires_at = models.DateTimeField(db_index=True)
-    revoked_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True)
     request_ip_address = models.GenericIPAddressField(
-        max_length=255, null=True, blank=True
+        max_length=255, null=True
     )
-    user_agent = models.TextField(null=True, blank=True)
+    user_agent = models.TextField(null=True)
 
     class Meta:
         db_table = "passwordresettokens"

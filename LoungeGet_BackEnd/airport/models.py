@@ -34,13 +34,12 @@ class Airport(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
     iata_code = models.CharField(
-        max_length=3, unique=True, null=True, blank=True, verbose_name="IATA Code"
+        max_length=3, unique=True, null=True, verbose_name="IATA Code"
     )
     gps_code = models.CharField(
         max_length=8,
         unique=True,
         null=True,
-        blank=True,
         verbose_name="GPS Code",
     )
     name = models.CharField(max_length=255, verbose_name="Airport Name")
@@ -55,7 +54,6 @@ class Airport(models.Model):
         on_delete=models.PROTECT,
         related_name="airports",
         null=True,
-        blank=True,
         verbose_name="City",
     )
     subdivision = models.ForeignKey(
@@ -63,7 +61,6 @@ class Airport(models.Model):
         on_delete=models.PROTECT,
         related_name="airports",
         null=True,
-        blank=True,
         verbose_name="Subdivision",
     )
 
@@ -71,32 +68,30 @@ class Airport(models.Model):
         max_digits=9,
         decimal_places=6,
         null=True,
-        blank=True,
         verbose_name="Airport Latitude",
     )
     longitude = models.DecimalField(
         max_digits=9,
         decimal_places=6,
         null=True,
-        blank=True,
         verbose_name="Airport Longitude",
     )
     elevation_in_feet = models.IntegerField(
-        verbose_name="Elevation in feet", null=True, blank=True
+        verbose_name="Elevation in feet", null=True
     )
     airport_type = models.CharField(
         max_length=30,
         choices=AirportType.choices,
         verbose_name="Airport Type",
-        blank=True,
+        null=True,
     )
     scheduled_service = models.BooleanField(
         default=False, verbose_name="Provides Scheduled Services Or Not"
     )
     wikipedia_url = models.URLField(
-        null=True, blank=True, verbose_name="Wikipedia Link"
+        null=True, verbose_name="Wikipedia Link"
     )
-    home_url = models.URLField(null=True, blank=True, verbose_name="Website Link")
+    home_url = models.URLField(null=True, verbose_name="Website Link")
 
     class Meta:
         db_table = "airport"
@@ -127,19 +122,16 @@ class AirportImage(models.Model):
         upload_to=airport_picture_path,
         verbose_name="Airport Images",
         null=True,
-        blank=True,
     )
     airport_image_alt_text = models.CharField(
         max_length=255,
         null=True,
-        blank=True,
         verbose_name="Airport Image Alternative Text",
     )
     # Use this eventually when we integrate amazon S3
     # airport_image_s3_key = models.CharField(
     #     max_length=512,
     #     null=True,
-    #     blank=True,
     #     verbose_name="Airport Image Amazon S3 Key",
     # )
     airport_image_order = models.PositiveSmallIntegerField(

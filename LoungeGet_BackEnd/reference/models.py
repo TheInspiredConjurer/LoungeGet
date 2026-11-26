@@ -31,7 +31,6 @@ class Country(models.Model):
 
     capital = models.CharField(
         max_length=200,
-        blank=True,
     )
 
     continent = models.CharField(
@@ -43,48 +42,40 @@ class Country(models.Model):
         max_digits=15,
         decimal_places=2,
         null=True,
-        blank=True,
     )
 
     population = models.BigIntegerField(
         null=True,
-        blank=True,
     )
 
     tld = models.CharField(
         max_length=3,
         null=True,
-        blank=True,
     )
 
     currency_code = models.CharField(
         max_length=5,
         null=True,
-        blank=True,
     )
 
     currency_name = models.CharField(
         max_length=50,
         null=True,
-        blank=True,
     )
 
     phone_prefix = models.CharField(
         max_length=20,
         null=True,
-        blank=True,
     )
 
     languages = models.JSONField(
         default=list,
         null=True,
-        blank=True,
     )
 
     neighbours = models.JSONField(
         default=list,
         null=True,
-        blank=True,
     )
 
     class Meta:
@@ -125,7 +116,6 @@ class Subdivision(models.Model):
 
     ascii_name = models.CharField(
         max_length=200,
-        blank=True,
     )
 
     class Meta:
@@ -161,38 +151,29 @@ class City(models.Model):
         on_delete=models.CASCADE,
         related_name="cities",
         null=True,
-        blank=True,
         verbose_name="Subdivision",
     )
     name = models.CharField(max_length=200, db_index=True, verbose_name="City Name")
-    ascii_name = models.CharField(
-        max_length=200, blank=True, verbose_name="City ASCII Name"
-    )
+    ascii_name = models.CharField(max_length=200, verbose_name="City ASCII Name")
     latitude = models.DecimalField(
         max_digits=9,
         decimal_places=6,
         null=True,
-        blank=True,
         verbose_name="City Latitude",
     )
     longitude = models.DecimalField(
         max_digits=9,
         decimal_places=6,
         null=True,
-        blank=True,
         verbose_name="City Longitude",
     )
-    population = models.BigIntegerField(
-        null=True, blank=True, verbose_name="City Population"
-    )
+    population = models.BigIntegerField(null=True, verbose_name="City Population")
     timezone = models.CharField(
         max_length=50,
-        blank=True,
         verbose_name="City Timezone",
     )
     feature_code = models.CharField(
         max_length=10,
-        blank=True,
         verbose_name="City Feature Code",
     )
 

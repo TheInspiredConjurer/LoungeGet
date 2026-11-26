@@ -6,6 +6,7 @@ from lounge.models import Lounge
 from amenity.models import Amenity
 from terminal.models import Terminal
 import uuid
+
 # Create your models here.
 
 
@@ -18,34 +19,30 @@ class Review(models.Model):
     )
 
     rating = models.PositiveSmallIntegerField(
-        validators=[MinValueValidator(1), MaxValueValidator(5)],
-        db_index=True
+        validators=[MinValueValidator(1), MaxValueValidator(5)], db_index=True
     )
-    title = models.CharField(max_length=200, blank=True)
-    comment = models.TextField(blank=True)
+    title = models.CharField(max_length=200)
+    comment = models.TextField()
 
     airport = models.ForeignKey(
-        Airport, on_delete=models.CASCADE, null=True, blank=True, related_name="reviews"
+        Airport, on_delete=models.CASCADE, null=True, related_name="reviews"
     )
     lounge = models.ForeignKey(
         Lounge,
         on_delete=models.CASCADE,
         null=True,
-        blank=True,
         related_name="reviews",
     )
     terminal = models.ForeignKey(
         Terminal,
         on_delete=models.CASCADE,
         null=True,
-        blank=True,
         related_name="reviews",
     )
     amenity = models.ForeignKey(
         Amenity,
         on_delete=models.CASCADE,
         null=True,
-        blank=True,
         related_name="reviews",
     )
 

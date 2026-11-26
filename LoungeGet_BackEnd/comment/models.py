@@ -10,7 +10,7 @@ class Comment(models.Model):
   comment_id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid7, verbose_name="Comment ID")
   author = models.ForeignKey(Profile, on_delete=models.SET_NULL, null=True, related_name="comments", verbose_name="Author")
   blog = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name="comments", verbose_name="Blog Post")
-  parent_comment = models.ForeignKey("self", on_delete=models.CASCADE, null=True, blank=True, related_name="replies", verbose_name="Parent Comment")
+  parent_comment = models.ForeignKey("self", on_delete=models.CASCADE, null=True, related_name="replies", verbose_name="Parent Comment")
   comment_content = models.TextField(verbose_name="Comment Content")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
   updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")

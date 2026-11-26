@@ -8,12 +8,12 @@ class Lounge(models.Model):
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
   updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
   lounge_name = models.CharField(max_length=255, verbose_name="Lounge Name")
-  lounge_description = models.TextField(null=True, blank=True, verbose_name="Lounge Description")
-  opening_time = models.TimeField(null=True, blank=True, verbose_name="Opening Time")
-  closing_time = models.TimeField(null=True, blank=True, verbose_name="Closing Time")
-  price = models.FloatField(max_length=100, null=True, blank=True, verbose_name="Price")
-  important_information = models.TextField(null=True, blank=True, verbose_name="Lounge Important Information")
-  lounge_policy = models.TextField(null=True, blank=True, verbose_name="Lounge Policy")
+  lounge_description = models.TextField(null=True, verbose_name="Lounge Description")
+  opening_time = models.TimeField(null=True, verbose_name="Opening Time")
+  closing_time = models.TimeField(null=True, verbose_name="Closing Time")
+  price = models.FloatField(max_length=100, null=True, verbose_name="Price")
+  important_information = models.TextField(null=True, verbose_name="Lounge Important Information")
+  lounge_policy = models.TextField(null=True, verbose_name="Lounge Policy")
   amenity = models.ManyToManyField(Amenity, related_name="lounges")  # type: ignore
 
   class Meta:
@@ -28,8 +28,8 @@ class Lounge(models.Model):
 class LoungeImage(models.Model):
   lounge_image_id = models.BigAutoField(primary_key=True, editable=False, verbose_name="Lounge Image ID")
   lounge = models.ForeignKey(Lounge, on_delete=models.CASCADE, related_name='images', verbose_name="Lounge ID")
-  lounge_image_alt_text = models.CharField(max_length=255, null=True, blank=True, verbose_name="Lounge Image Alternative Text")
-  lounge_image_s3_key = models.CharField(max_length=512, null=True, blank=True, verbose_name="Lounge Image Amazon S3 Key")
+  lounge_image_alt_text = models.CharField(max_length=255, null=True, verbose_name="Lounge Image Alternative Text")
+  lounge_image_s3_key = models.CharField(max_length=512, null=True, verbose_name="Lounge Image Amazon S3 Key")
   lounge_image_order = models.PositiveSmallIntegerField(default=1, verbose_name="Lounge Image Order")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
 

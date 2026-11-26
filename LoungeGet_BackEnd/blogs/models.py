@@ -12,18 +12,16 @@ class BlogCategory(models.Model):
     )
     category_name = models.CharField(max_length=255, verbose_name="Category Name")
     category_description = models.TextField(
-        verbose_name="Category Description", null=True, blank=True
+        verbose_name="Category Description", null=True
     )
     category_image_alt_text = models.CharField(
         max_length=255,
         null=True,
-        blank=True,
         verbose_name="Blog Category Image Alternative Text",
     )
     category_image_s3_key = models.CharField(
         max_length=512,
         null=True,
-        blank=True,
         verbose_name="Blog Category Image Amazon S3 Key",
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
@@ -49,7 +47,7 @@ class BlogPost(models.Model):
         null=True,
     )
     blog_title = models.CharField(max_length=255, verbose_name="Blog Title")
-    blog_content = models.TextField(verbose_name="Blog Content", null=True, blank=True)
+    blog_content = models.TextField(verbose_name="Blog Content", null=True)
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Updated")
     category = models.ManyToManyField(
@@ -80,13 +78,11 @@ class BlogPostImage(models.Model):
     blogpost_image_alt_text = models.CharField(
         max_length=255,
         null=True,
-        blank=True,
         verbose_name="Amenity Image Alternative Text",
     )
     blogpost_image_s3_key = models.CharField(
         max_length=512,
         null=True,
-        blank=True,
         verbose_name="Amenity Image Amazon S3 Key",
     )
     blogpost_image_order = models.PositiveSmallIntegerField(

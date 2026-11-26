@@ -14,7 +14,7 @@ class Amenity(models.Model):
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Last Updated")
     amenity_name = models.CharField(max_length=255, verbose_name="Amenity Name")
     amenity_description = models.TextField(
-        null=True, blank=True, verbose_name="Amenity Description"
+        null=True, verbose_name="Amenity Description"
     )
     amenity_type = models.CharField(
         max_length=20, choices=AMENITY_TYPE_CHOICES, verbose_name="Amenity Type"
@@ -31,8 +31,8 @@ class Amenity(models.Model):
 class AmenityImage(models.Model):
   amenity_image_id = models.BigAutoField(primary_key=True, editable=False, verbose_name="Amenity Image ID")
   amenity = models.ForeignKey(Amenity, on_delete=models.CASCADE, related_name='images', verbose_name="Amenity ID")
-  amenity_image_alt_text = models.CharField(max_length=255, null=True, blank=True, verbose_name="Amenity Image Alternative Text")
-  amenity_image_s3_key = models.CharField(max_length=512, null=True, blank=True, verbose_name="Amenity Image Amazon S3 Key")
+  amenity_image_alt_text = models.CharField(max_length=255, null=True, verbose_name="Amenity Image Alternative Text")
+  amenity_image_s3_key = models.CharField(max_length=512, null=True, verbose_name="Amenity Image Amazon S3 Key")
   amenity_image_order = models.PositiveSmallIntegerField(default=1, verbose_name="Amenity Image Order")
   created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
 
