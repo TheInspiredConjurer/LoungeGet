@@ -119,7 +119,7 @@
 
 						<USelectMenu v-model="NewAirportFormData.subd" size="xl" color="info" :items="subdivisionsList" clear
 							:disabled="NewAirportFormData.country===null" clear-icon="material-symbols:delete-forever-outline"
-							label-key="name" value-key="geoname_id" :loading="referenceDataLoadingStatus"
+							label-key="name" :loading="referenceDataLoadingStatus"
 							icon="material-symbols:globe" loading-icon="material-symbols:globe"
 							:search-input="{icon: 'i-lucide-search'}" placeholder="Select subdivision" class="w-full" :ui="{
 								trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200',
@@ -371,21 +371,21 @@ const AirportSchema=z.object({
 	country: z
 		.object({
 			name: z.string(),
-			geoname_id: z.coerce.number().positive(),
+			country_id: z.coerce.number().positive(),
 		}, {error: "Please select a country"}),
 
 
 	subd: z
 		.object({
 			name: z.string(),
-			geoname_id: z.coerce.number().positive(),
+			subdivision_id: z.coerce.number().positive(),
 		})
 		.optional(),
 
 	city: z
 		.object({
 			label: z.string(),
-			value: z.coerce.number().positive(),
+			city_id: z.coerce.number().positive(),
 		})
 		.nullish(),
 	gps_code: z.coerce.string().uppercase().max(8, "GPS Code cannot exceed 8 characters").optional(),
@@ -606,7 +606,7 @@ const fetchReferenceCountries=async () => {
 	referenceDataLoadingStatus.value=true
 	try {
 		if (countriesList.value.length===0) {
-			const response: {geoname_id: number, name: string}[]=await useClientSideFetch(
+			const response: {country_id: number, name: string}[]=await useClientSideFetch(
 				'/references/countrieslist/',
 			)
 			countriesList.value=response;
@@ -625,12 +625,12 @@ const handleSubdivisionMenuOpen=(open: boolean) => {
 	}
 }
 
-const fetchReferenceSubdivisionsAsWellAsReferenceLessCitiesForCountry=async (country: {geoname_id: number, name: string}|undefined) => {
+const fetchReferenceSubdivisionsAsWellAsReferenceLessCitiesForCountry=async (country: {country_id: number, name: string}|undefined) => {
 	referenceDataLoadingStatus.value=true
 	try {
 		if (country) {
-			const response: {subdivisions: {geoname_id: number, name: string}[], cities_without_subdivisions: {geoname_id: number, name: string}[]}=await useClientSideFetch(
-				`/references/combinedsubdivisionsandcitiesforcountry/${country.geoname_id}`,
+			const response: {subdivisions: {subdivision_id: number, name: string}[], cities_without_subdivisions: {subdivision_id: number, name: string}[]}=await useClientSideFetch(
+				`/references/combinedsubdivisionsandcitiesforcountry/${country.country_id}`,
 			)
 			subdivisionsList.value=response.subdivisions;
 			citiesWithoutSubdivisionsList.value=response.cities_without_subdivisions;
@@ -645,15 +645,15 @@ const fetchReferenceSubdivisionsAsWellAsReferenceLessCitiesForCountry=async (cou
 }
 
 
-const fetchReferenceCitiesForSubdivision=async (subdivision: {geoname_id: number, name: string}|undefined) => {
+const fetchReferenceCitiesForSubdivision=async (subdivision: {subdivision_id: number, name: string}|undefined) => {
 	referenceDataLoadingStatus.value=true
 	try {
 
 		if (subdivision) {
 			citiesList.value=[];
 			NewAirportFormData.value.city=null;
-			const response: {geoname_id: number, name: string}[]=await useClientSideFetch(
-				`/references/cities/${subdivision.geoname_id}`,
+			const response: {id: number, name: string}[]=await useClientSideFetch(
+				`/references/cities/${subdivision.subdivision_id}`,
 			)
 			citiesList.value=response;
 		}
@@ -709,7 +709,7 @@ const deleteAirport=async (airportId: number) => {
 // 	CountryModalOpenValue.value=true;
 // 	referenceDataLoadingStatus.value=true;
 // 	try {
-// 		const response: {geoname_id: number, name: string}[]=await useClientSideFetch(`/references/countries/`);
+// 		const response: {id: number, name: string}[]=await useClientSideFetch(`/references/countries/`);
 // 		countriesList.value=response;
 // 		console.log(response);
 // 	}

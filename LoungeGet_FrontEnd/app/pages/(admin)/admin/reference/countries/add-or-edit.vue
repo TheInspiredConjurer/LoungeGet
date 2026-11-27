@@ -27,7 +27,7 @@
 					<UButton color="error" size="xl" label="Delete" type="button"
 						leadingIcon="material-symbols:delete-forever-outline" :ui="{
 							base: 'justify-center lg:justify-start cursor-pointer ',
-						}" @click="deleteCountry(id)" v-if="route.meta.editMode" />
+						}" @click="deleteCountry(countryId)" v-if="route.meta.editMode" />
 				</div>
 			</template>
 
@@ -40,7 +40,7 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<UInput v-model="CountryFormData.id"
+						<UInput v-model="CountryFormData.country_id"
 							placeholder="This field will be automatically populated. No value is needed to enter" color="info"
 							size="xl" disabled class="w-full" />
 					</UFormField>
@@ -293,7 +293,7 @@ const pendingModal=useOverlay().create(ModalsPendingModal);
 const confirmationModal=useOverlay().create(ModalsConfirmationModal);
 
 const route=useRoute();
-const id=Number(route.params.id);
+const countryId=Number(route.params.countryId);
 
 
 definePageMeta({
@@ -335,15 +335,15 @@ const ContinentTypesList: Ref<SelectMenuItem[]>=ref([
 
 
 const NewCountryAddSchema=z.object({
-	id: z.number().optional(),
+	country_id: z.number().optional(),
 	geoname_id: z.number("Geoname ID is required and must be a number").int("Geoname ID must be a natural number").positive("Geoname ID cannot be negative"),
 	iso2: z
-		.string().trim().regex(/^[A-za-z]+$/, "ISO2 code must be a string and only consist of characters")
+		.string("ISO2 Code is required").trim().regex(/^[A-za-z]+$/, "ISO2 code must be a string and only consist of characters")
 		.uppercase("ISO2 code must always be in uppercase")
 		.length(2, "ISO2 code must be exactly 2 characters"),
 
 	iso3: z
-		.string("ISO3 code must be a string")
+		.string("ISO3 code is required")
 		.trim()
 		.uppercase("ISO3 code must always be in uppercase")
 		.length(3, "ISO3 code must be exactly 3 characters"),
@@ -353,7 +353,7 @@ const NewCountryAddSchema=z.object({
 		.number<string>("ISO Numeric code must be a number").positive("ISO Numeric code cannot be negative or 0"),
 
 	name: z
-		.string("Country name must be a string")
+		.string("Country name is required")
 		.trim()
 		.min(2, "Country name must be at least 2 characters"),
 
@@ -406,7 +406,7 @@ const NewCountryAddSchema=z.object({
 
 	languages: z.string().transform((value, ctx) => {
 		if (value.trim().length===0) {
-			return [];
+			return undefined;
 		}
 
 		try {
@@ -429,12 +429,12 @@ const NewCountryAddSchema=z.object({
 			});
 			return z.NEVER;
 		}
-	}),
+	}).optional(),
 
 
 	neighbours: z.string().transform((value, ctx) => {
 		if (value.trim().length===0) {
-			return [];
+			return undefined;
 		}
 
 		try {
@@ -457,7 +457,7 @@ const NewCountryAddSchema=z.object({
 			});
 			return z.NEVER;
 		}
-	}),
+	}).optional(),
 
 
 });
@@ -467,7 +467,7 @@ type CountryFormInputType=z.input<typeof NewCountryAddSchema>;
 type CountryFormOutputType=z.output<typeof NewCountryAddSchema>;
 
 const createEmptyCountryForm=(): Partial<CountryFormInputType> => ({
-	id: undefined,
+	country_id: undefined,
 	geoname_id: undefined,
 	iso2: undefined,
 	iso3: undefined,
@@ -481,8 +481,8 @@ const createEmptyCountryForm=(): Partial<CountryFormInputType> => ({
 	currency_code: undefined,
 	currency_name: undefined,
 	phone_prefix: undefined,
-	languages: "[]",
-	neighbours: "[]"
+	languages: undefined,
+	neighbours: undefined
 });
 
 
@@ -503,9 +503,10 @@ const handleAddNewCountryOrUpdateExistingCountry=async (
 			return `/references/countries/`;
 		}
 		else {
-			const id: Number=Number(route.params.id);
-			console.log(id);
-			return `/references/countries/${id}/`;
+			
+			const country_id: Number=Number(route.params.countryId);
+			console.log(country_id);
+			return `/references/countries/${country_id}/`;
 		}
 	});
 
@@ -526,7 +527,7 @@ const handleAddNewCountryOrUpdateExistingCountry=async (
 			setTimeout(() => {
 				navigateTo({
 					name: 'admin-reference-country-edit',
-					params: {id: response.id}
+					params: {countryId: response.country_id}
 				})
 			}, 5000)
 
@@ -607,7 +608,7 @@ const handleAddNewCountryOrUpdateExistingCountry=async (
 			setTimeout(() => {
 				navigateTo({
 					name: 'admin-reference-country-edit',
-					params: {id: response.id}
+					params: {countryId: response.country_id}
 				})
 			}, 5000)
 
@@ -796,9 +797,9 @@ onMounted(async () => {
 	if (!(route.meta.addMode)&&(route.meta.editMode)) {
 		console.log("Calling Country API")
 		dataLoading.value=true;
-		console.log(id);
+		console.log(countryId);
 		try {
-			const response: CountryResponse=await useClientSideFetch(`/references/countries/${id}/`);
+			const response: CountryResponse=await useClientSideFetch(`/references/countries/${countryId}/`);
 			console.log(response);
 			console.log(CountryFormData.value);
 			CountryFormData.value={

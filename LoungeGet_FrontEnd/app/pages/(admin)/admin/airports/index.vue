@@ -164,11 +164,7 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 				},
 			});
 		},
-		cell: ({row}) =>
-			row.getValue("iata_code")!==null
-				? row.getValue("iata_code")
-				:"-",
-
+		cell: ({row}) => row.getValue("iata_code")??"-",
 		meta: {class: {th: "pe-15", td: "text-xl pe-15"}},
 	},
 	{
@@ -196,9 +192,7 @@ const AirportDataColumns: TableColumn<Airport>[]=[
 	},
 	{
 		accessorKey: "city.name",
-		accessorFn: (originalRow: Airport) => {
-			return originalRow.city?.name??"-";
-		},
+		accessorFn: (originalRow: Airport) => originalRow.city?.name??"-",
 		header: "City",
 		meta: {class: {th: "pe-30", td: "text-xl pe-30"}},
 	},
@@ -444,7 +438,7 @@ const getQueryString=(value: unknown): string => {
 };
 
 const deleteAirport=async (id: number, name: string): Promise<void> => {
-	const instance=decisionModal.open({admin: true, id: id, modelType: "Airport", name: name, title: "Delete Airport", description: "Are you sure you want to delete this airport?", confirmActionMessage: "Delete", confirmActionButtonColor: "error"});
+	const instance=decisionModal.open({admin: true, id: id, modelType: "Airport", name: name, title: "Delete Airport", description: "Are you sure you want to delete this airport?", confirmActionMessage: "Delete", confirmActionButtonColor: "error", deletionAction: false});
 
 	const result=await instance.result;
 	if (result) {
@@ -691,7 +685,7 @@ const callAPI=async (
 			{
 				query,
 			},
-			);
+		);
 
 		if (response.total_items===0) {
 			airportData.value=undefined;

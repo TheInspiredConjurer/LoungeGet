@@ -112,7 +112,7 @@ const CountryTable=useTemplateRef("CountryTable");
 
 const CountryDataColumns: TableColumn<Country>[]=[
 	{
-		accessorKey: "id",
+		accessorKey: "country_id",
 		header: ({column}) => {
 			const isSorted=column.getIsSorted();
 			return h(resolveComponent("UButton"), {
@@ -194,11 +194,7 @@ const CountryDataColumns: TableColumn<Country>[]=[
 				},
 			});
 		},
-		cell: ({row}) =>
-			row.getValue("name")!==null
-				? row.getValue("name")
-				:"-",
-
+		cell: ({row}) => row.getValue("name")??"-",
 		meta: {class: {th: "pe-15", td: "text-xl pe-15"}},
 	},
 	{
@@ -235,7 +231,7 @@ const CountryDataColumns: TableColumn<Country>[]=[
 	{
 		accessorKey: "capital",
 		header: "Capital",
-		// cell: ({row}) => ((row.getValue("capital")||((row.getValue("capital") as String).trim()))??"-"),
+		cell: ({row}) => row.getValue("capital")??"-",
 		meta: {
 			class: {
 				th: "text-center pe-30",
@@ -269,38 +265,37 @@ const CountryDataColumns: TableColumn<Country>[]=[
 		accessorKey: "tld",
 		header: `ccTLD
 		(country code top-level-domain)`,
-		cell: ({row}) => (row.getValue("tld")??"-"),
-
+		cell: ({row}) => row.getValue("tld")??"-",
 		meta: {class: {th: "text-center", td: "pe-30 text-xl"}},
 	},
 	{
 		accessorKey: "currency_name",
 		header: "Currency",
-		cell: ({row}) => (row.getValue("currency_name")??"-"),
+		cell: ({row}) => row.getValue("currency_name")??"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "currency_code",
 		header: "Currency Code",
-		cell: ({row}) => (row.getValue("currency_code")??"-"),
+		cell: ({row}) => row.getValue("currency_code")??"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "phone_prefix",
 		header: "Phone Number Prefix",
-		cell: ({row}) => (row.getValue("phone_prefix")??"-"),
+		cell: ({row}) => row.getValue("phone_prefix")??"-",
 		meta: {class: {th: "", td: "pe-30 text-xl"}},
 	},
 	{
 		accessorKey: "languages",
 		header: "Languages",
-		cell: ({row}) => ((row.getValue("languages") as string[]).length!==0)? (row.getValue("languages") as string[]).map((language, index) => {return `${language}, `}):"-",
+		cell: ({row}) => (row.getValue("languages") as string[]|null)? (row.getValue("languages") as string[]).map((language, index) => {return `${language}, `}):"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
 		accessorKey: "neighbours",
 		header: "Neighbours",
-		cell: ({row}) => ((row.getValue("neighbours") as string[]).length!==0)? (row.getValue("neighbours") as string[]).map((language, index) => {return `${language}, `}):"-",
+		cell: ({row}) => (row.getValue("neighbours") as string[]|null)? (row.getValue("neighbours") as string[]).map((language, index) => {return `${language}, `}):"-",
 		meta: {class: {th: "pe-30", td: "text-xl"}},
 	},
 	{
@@ -318,7 +313,7 @@ const CountryDataColumns: TableColumn<Country>[]=[
 						color: "warning",
 						to: {
 							name: 'admin-reference-country-edit',
-							params: {id: row.getValue("id")}
+							params: {countryId: row.getValue("country_id")}
 						},
 						ui: {
 							base: "cursor-pointer group focus-visible:bg-amber-200 dark:focus-visible:bg-amber/60",
@@ -334,7 +329,7 @@ const CountryDataColumns: TableColumn<Country>[]=[
 							base: "cursor-pointer group focus-visible:bg-red-200 dark:focus-visible:bg-red/60",
 						},
 						onClick: async (e: Event) => {
-							await deleteCountry(parseInt(row.getValue("id")), row.getValue("name"));
+							await deleteCountry(parseInt(row.getValue("country_id")), row.getValue("name"));
 						},
 					}),
 				],
@@ -384,8 +379,8 @@ const getQueryString=(value: unknown): string => {
 	return typeof value==="string"? value:"";
 };
 
-const deleteCountry=async (id: number, name: string): Promise<void> => {
-	const instance=decisionModal.open({admin: true, id: id, modelType: "Country", name: name, title: "Delete Country", description: "Are you sure you want to delete this country?", confirmActionMessage: "Delete", confirmActionButtonColor: "error", deletionAction: true});
+const deleteCountry=async (country_id: number, name: string): Promise<void> => {
+	const instance=decisionModal.open({admin: true, id: country_id, modelType: "Country", name: name, title: "Delete Country", description: "Are you sure you want to delete this country?", confirmActionMessage: "Delete", confirmActionButtonColor: "error", deletionAction: true});
 	const result=await instance.result;
 	if (result) {
 		pendingModal.open();
@@ -397,7 +392,7 @@ const deleteCountry=async (id: number, name: string): Promise<void> => {
 				previous: string;
 				results: [];
 			}=await useClientSideFetch(
-				`/references/countries/${id}/`, {method: "DELETE"}
+				`/references/countries/${country_id}/`, {method: "DELETE"}
 			);
 			toast.add({
 				title:
@@ -406,7 +401,6 @@ const deleteCountry=async (id: number, name: string): Promise<void> => {
 				color: "success",
 				duration: 5000,
 			});
-			console.log(response);
 			const initialQuery: LocationQueryRaw={
 				...route.query,
 			};

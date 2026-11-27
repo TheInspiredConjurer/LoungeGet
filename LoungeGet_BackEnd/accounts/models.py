@@ -182,6 +182,7 @@ class Profile(models.Model):
         upload_to=profile_picture_path,
         verbose_name="Profile Picture",
         null=True,
+        default=None
     )
     about = models.TextField(verbose_name="About", null=True)
 

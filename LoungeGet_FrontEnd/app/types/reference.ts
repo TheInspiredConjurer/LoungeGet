@@ -1,5 +1,5 @@
 export type Country={
-  id: number;
+  country_id: number;
   geoname_id: number;
   name: string;
   iso2: string;
@@ -45,7 +45,7 @@ export type City={
 
 
 export type CountryResponse={
-  id: number;
+  country_id: number;
   geoname_id: number;
   iso2: string;
   iso3: string;

@@ -21,7 +21,7 @@ class LoungegetFilterBackend(filters.BaseFilterBackend):
         }
 
         COUNTRIES_ALLOWED_SORT_FIELDS = {
-            "id",
+            "country_id",
             "geoname_id",
             "name",
         }

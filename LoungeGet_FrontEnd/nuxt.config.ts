@@ -145,7 +145,7 @@ export default defineNuxtConfig({
 			})
 			pages.push({
 				name: 'admin-reference-country-edit',
-				path: '/admin/reference/countries/:id',
+				path: '/admin/reference/countries/:countryId',
 				file: '~/pages/(admin)/admin/reference/countries/add-or-edit.vue',
 				meta: {addMode: false, editMode: true},
 			})

@@ -5,7 +5,7 @@ class CountrySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Country
-        fields = ["geoname_id", "name"]
+        fields = ["country_id", "name"]
         read_only_fields = fields
 
 
@@ -13,7 +13,7 @@ class SubdivisionSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Subdivision
-        fields = ["geoname_id", "name"]
+        fields = ["subdivision_id", "name"]
         read_only_fields = fields
 
 
@@ -21,7 +21,7 @@ class CitySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = City    
-        fields = ["geoname_id", "name"]
+        fields = ["city_id", "name"]
         read_only_fields = fields
 
 
@@ -31,7 +31,7 @@ class CountryListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Country
         fields = [
-            "id",
+            "country_id",
             "geoname_id",
             "name",
             "iso2",
@@ -58,7 +58,7 @@ class CountryCreateOrUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Country
         fields = [
-            "id",
+            "country_id",
             "geoname_id",
             "name",
             "iso2",
@@ -75,4 +75,4 @@ class CountryCreateOrUpdateSerializer(serializers.ModelSerializer):
             "languages",
             "neighbours",
         ]
-        read_only_fields = ["id"]
+        read_only_fields = ["country_id"]

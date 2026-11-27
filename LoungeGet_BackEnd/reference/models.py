@@ -14,6 +14,9 @@ class Country(models.Model):
         OCEANIA = "OC", "Oceania"
         SOUTH_AMERICA = "SA", "South America"
 
+    country_id = models.BigAutoField(
+        primary_key=True, editable=False, verbose_name="Country ID"
+    )
     geoname_id = models.PositiveIntegerField(unique=True)
 
     iso2 = models.CharField(
@@ -31,6 +34,7 @@ class Country(models.Model):
 
     capital = models.CharField(
         max_length=200,
+        null=True
     )
 
     continent = models.CharField(
@@ -94,6 +98,7 @@ class Subdivision(models.Model):
     subdivision_id = models.BigAutoField(
         primary_key=True,
         editable=False,
+        verbose_name="Subdivision ID"
     )
 
     geoname_id = models.PositiveIntegerField(

@@ -8,8 +8,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3441,298113,'65','Van','Van',226),
 	 (519,2385105,'07','Lobaye','Lobaye',41),
 	 (1,3039162,'06','Sant Julià de Loria','Sant Julia de Loria',1),
-	 (2,3039676,'05','Ordino','Ordino',1);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2,3039676,'05','Ordino','Ordino',1),
 	 (3,3040131,'04','La Massana','La Massana',1),
 	 (4,3040684,'03','Encamp','Encamp',1),
 	 (5,3041203,'02','Canillo','Canillo',1),
@@ -19,8 +18,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (9,291075,'05','Ras Al Khaimah','Ras Al Khaimah',2),
 	 (10,292224,'03','Dubai','Dubai',2),
 	 (11,292673,'06','Sharjah','Sharjah',2),
-	 (12,292879,'04','Fujairah','Fujairah',2);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (12,292879,'04','Fujairah','Fujairah',2),
 	 (13,292933,'02','Ajman','Ajman',2),
 	 (14,292969,'01','Abu Dhabi','Abu Dhabi',2),
 	 (15,1121143,'28','Zabul','Zabul',3),
@@ -30,8 +28,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (19,1127766,'32','Samangan','Samangan',3),
 	 (20,1131054,'40','Parwan','Parwan',3),
 	 (21,1131256,'29','Paktika','Paktika',3),
-	 (22,1131257,'36','Paktia','Paktia',3);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (22,1131257,'36','Paktia','Paktia',3),
 	 (23,1131461,'39','Oruzgan','Oruzgan',3),
 	 (24,1131821,'19','Nimroz','Nimroz',3),
 	 (25,1132366,'18','Nangarhar','Nangarhar',3),
@@ -41,8 +38,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (29,1135702,'34','Kunar','Kunar',3),
 	 (30,1138255,'14','Kapisa','Kapisa',3),
 	 (31,1138335,'23','Kandahar','Kandahar',3),
-	 (32,1138957,'13','Kabul','Kabul',3);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (32,1138957,'13','Kabul','Kabul',3),
 	 (33,1139049,'31','Jowzjan','Jowzjan',3),
 	 (34,1140025,'11','Herat','Herat',3),
 	 (35,1140043,'10','Helmand','Helmand',3),
@@ -52,8 +48,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (39,1142263,'06','Farah','Farah',3),
 	 (40,1147239,'05','Bamyan','Bamyan',3),
 	 (41,1147288,'30','Balkh','Balkh',3),
-	 (42,1147537,'03','Baghlan','Baghlan',3);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (42,1147537,'03','Baghlan','Baghlan',3),
 	 (43,1147707,'02','Badghis','Badghis',3),
 	 (44,1147745,'01','Badakhshan','Badakhshan',3),
 	 (45,1444362,'37','Khowst','Khowst',3),
@@ -63,8 +58,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (49,3576015,'08','Saint Philip Parish','Saint Philip Parish',4),
 	 (50,3576016,'07','Saint Peter Parish','Saint Peter Parish',4),
 	 (51,3576017,'06','Saint Paul Parish','Saint Paul Parish',4),
-	 (52,3576018,'05','Saint Mary Parish','Saint Mary Parish',4);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (52,3576018,'05','Saint Mary Parish','Saint Mary Parish',4),
 	 (53,3576023,'04','Saint John Parish','Saint John Parish',4),
 	 (54,3576024,'03','Saint George Parish','Saint George Parish',4),
 	 (55,3576037,'09','Redonda','Redonda',4),
@@ -74,8 +68,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (59,11205393,'11205393','Sandy Hill','Sandy Hill',5),
 	 (60,11205396,'11205396','The Valley','The Valley',5),
 	 (61,11205433,'11205433','East End','East End',5),
-	 (62,11205436,'11205436','North Hill','North Hill',5);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (62,11205436,'11205436','North Hill','North Hill',5),
 	 (63,11205437,'11205437','West End','West End',5),
 	 (64,11205438,'11205438','South Hill','South Hill',5),
 	 (65,11205439,'11205439','The Quarter','The Quarter',5),
@@ -85,8 +78,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (69,11205443,'11205443','Stoney Ground','Stoney Ground',5),
 	 (70,11205444,'11205444','The Farrington','The Farrington',5),
 	 (71,865730,'40','Berat County','Berat County',6),
-	 (72,865731,'41','Dibër County','Diber County',6);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (72,865731,'41','Dibër County','Diber County',6),
 	 (73,865732,'43','Elbasan County','Elbasan County',6),
 	 (74,865733,'45','Gjirokastër County','Gjirokaster County',6),
 	 (75,865734,'46','Korçë County','Korce County',6),
@@ -96,8 +88,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (79,3344949,'48','Lezhë County','Lezhe County',6),
 	 (80,3344950,'49','Shkodër County','Shkoder County',6),
 	 (81,3344951,'50','Tirana','Tirana',6),
-	 (82,3344952,'51','Vlorë County','Vlore County',6);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (82,3344952,'51','Vlorë County','Vlore County',6),
 	 (83,409313,'02','Ararat','Ararat',7),
 	 (84,409314,'08','Syunik','Syunik',7),
 	 (85,409315,'10','Vayots Dzor','Vayots Dzor',7),
@@ -107,8 +98,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (89,828261,'04','Gegharkunik','Gegharkunik',7),
 	 (90,828262,'05','Kotayk','Kotayk',7),
 	 (91,828263,'06','Lori','Lori',7),
-	 (94,145701,'18','Lunda Sul','Lunda Sul',8);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (94,145701,'18','Lunda Sul','Lunda Sul',8),
 	 (95,145702,'17','Luanda Norte','Luanda Norte',8),
 	 (96,875996,'14','Moxico','Moxico',8),
 	 (97,2236355,'16','Zaire','Zaire',8),
@@ -118,8 +108,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (101,2241660,'05','Cuanza Norte','Cuanza Norte',8),
 	 (102,2243266,'03','Cabinda','Cabinda',8),
 	 (103,2243598,'19','Bengo','Bengo',8),
-	 (104,3347016,'13','Namibe','Namibe',8);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (104,3347016,'13','Namibe','Namibe',8),
 	 (105,3348303,'09','Huíla','Huila',8),
 	 (106,3348310,'08','Huambo','Huambo',8),
 	 (107,3349096,'07','Cunene','Cunene',8),
@@ -129,8 +118,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (111,13645449,'CBG','Cubango','Cubango',8),
 	 (112,13645450,'ICB','Icolo e Bengo Province','Icolo e Bengo Province',8),
 	 (113,13645451,'MLE','Moxico Leste Province','Moxico Leste Province',8),
-	 (114,13645452,'CUB','Cuando Province','Cuando Province',8);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (114,13645452,'CUB','Cuando Province','Cuando Province',8),
 	 (115,3430657,'14','Misiones','Misiones',10),
 	 (116,3433896,'09','Formosa','Formosa',10),
 	 (117,3433955,'07','Buenos Aires F.D.','Buenos Aires F.D.',10),
@@ -140,8 +128,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (121,3833578,'24','Tucuman','Tucuman',10),
 	 (122,3834450,'23','Tierra del Fuego','Tierra del Fuego',10),
 	 (123,3835868,'22','Santiago del Estero','Santiago del Estero',10),
-	 (124,3836276,'21','Santa Fe','Santa Fe',10);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (124,3836276,'21','Santa Fe','Santa Fe',10),
 	 (125,3836350,'20','Santa Cruz','Santa Cruz',10),
 	 (126,3837029,'19','San Luis','San Luis',10),
 	 (127,3837152,'18','San Juan','San Juan',10),
@@ -151,8 +138,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (131,3844419,'13','Mendoza','Mendoza',10),
 	 (132,3848949,'12','La Rioja','La Rioja',10),
 	 (133,3849574,'11','La Pampa','La Pampa',10),
-	 (134,3853404,'10','Jujuy','Jujuy',10);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (134,3853404,'10','Jujuy','Jujuy',10),
 	 (135,3860255,'05','Cordoba','Cordoba',10),
 	 (136,3861244,'04','Chubut','Chubut',10),
 	 (137,3861887,'03','Chaco','Chaco',10),
@@ -162,8 +148,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (141,5881219,'010','Eastern District','Eastern District',11),
 	 (142,5881436,'020','Manu''a','Manu''a',11),
 	 (143,7309441,'030','Rose Island','Rose Island',11),
-	 (144,2761367,'09','State of Vienna','State of Vienna',12);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (144,2761367,'09','State of Vienna','State of Vienna',12),
 	 (145,2762300,'08','Vorarlberg','Vorarlberg',12),
 	 (146,2763586,'07','Tyrol','Tyrol',12),
 	 (147,2764581,'06','Styria','Styria',12),
@@ -173,8 +158,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (151,2774686,'02','Carinthia','Carinthia',12),
 	 (152,2781194,'01','Burgenland','Burgenland',12),
 	 (153,2058645,'08','Western Australia','Western Australia',13),
-	 (154,2061327,'05','South Australia','South Australia',13);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (154,2061327,'05','South Australia','South Australia',13),
 	 (155,2064513,'03','Northern Territory','Northern Territory',13),
 	 (156,2145234,'07','Victoria','Victoria',13),
 	 (157,2147291,'06','Tasmania','Tasmania',13),
@@ -184,8 +168,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (161,9611689,'211','Mariehamn','Mariehamn',15),
 	 (162,9611692,'212','Ålands landsbygd','Alands landsbygd',15),
 	 (163,9611694,'213','Ålands skärgård','Alands skaergard',15),
-	 (164,146879,'12','Beyləqan','Beylaqan',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (164,146879,'12','Beyləqan','Beylaqan',16),
 	 (165,146900,'69','Zangilan District','Zangilan District',16),
 	 (166,146962,'66','Yardimli District','Yardimli District',16),
 	 (167,147163,'55','Shusha','Shusha',16),
@@ -195,8 +178,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (171,147310,'13','Bilasuvar District','Bilasuvar District',16),
 	 (172,147422,'36','Neftçala','Neftcala',16),
 	 (173,147435,'35','Nakhchivan','Nakhchivan',16),
-	 (174,147551,'32','Masally','Masally',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (174,147551,'32','Masally','Masally',16),
 	 (175,147610,'31','Lerik District','Lerik District',16),
 	 (176,147613,'29','Lənkəran','Lankaran',16),
 	 (177,147626,'28','Lachin Rayon','Lachin Rayon',16),
@@ -206,8 +188,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (181,148140,'14','Jabrayil','Jabrayil',16),
 	 (182,148155,'15','Jalilabad','Jalilabad',16),
 	 (183,148442,'08','Astara','Astara',16),
-	 (184,148449,'64','Khojaly','Khojaly',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (184,148449,'64','Khojaly','Khojaly',16),
 	 (185,148615,'02','Ağcabǝdi','Aghjabadi Rayon',16),
 	 (186,148617,'03','Ağdam','Agdam',16),
 	 (187,409417,'07','Shirvan','Shirvan',16),
@@ -217,8 +198,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (191,409421,'61','Xankǝndi','Xankandi Sahari',16),
 	 (192,409423,'65','Khojavend','Khojavend',16),
 	 (193,584583,'71','Zardab','Zardab',16),
-	 (194,584604,'70','Zaqatala District','Zaqatala District',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (194,584604,'70','Zaqatala District','Zaqatala District',16),
 	 (195,584650,'67','Yevlax','Yevlax',16),
 	 (196,584742,'37','Oğuz','Oguz',16),
 	 (197,584783,'59','Ucar','Ucar',16),
@@ -228,8 +208,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (203,585738,'38','Qabala District','Qabala District',16),
 	 (204,585749,'44','Qusar District','Qusar District',16),
 	 (205,585786,'42','Quba','Quba',16),
-	 (206,585967,'62','Goygol Rayon','Goygol Rayon',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (206,585967,'62','Goygol Rayon','Goygol Rayon',16),
 	 (207,586001,'60','Xaçmaz','Xacmaz',16),
 	 (208,586047,'26','Kalbajar','Kalbajar',16),
 	 (209,586087,'40','Qazax','Qazax',16),
@@ -239,8 +218,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (213,586482,'22','Göyçay','Goeycay',16),
 	 (214,586725,'17','Shabran','Shabran',16),
 	 (215,586771,'16','Daşkǝsǝn','Dashkasan Rayon',16),
-	 (216,587010,'10','Balakan District','Balakan District',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (216,587010,'10','Balakan District','Balakan District',16),
 	 (217,587056,'11','Barda','Barda',16),
 	 (218,587081,'09','Baki','Baki',16),
 	 (219,587245,'01','Abşeron','Abseron',16),
@@ -250,8 +228,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (223,828297,'05','Ağstafa','Agstafa',16),
 	 (224,828298,'20','Gǝncǝ','Ganja City',16),
 	 (225,828299,'33','Mingacevir City','Mingacevir City',16),
-	 (226,828300,'34','Naftalan','Naftalan',16);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (226,828300,'34','Naftalan','Naftalan',16),
 	 (227,828301,'41','Qobustan','Qobustan',16),
 	 (228,828302,'52','Samux','Samux',16),
 	 (229,828303,'48','Shaki City','Shaki City',16),
@@ -261,8 +238,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (233,828307,'68','Yevlax City','Yevlax City',16),
 	 (234,828315,'23','Hacıqabul','Haciqabul',16),
 	 (235,3229999,'01','Federation of B&H','Federation of B&H',17),
-	 (236,3230000,'02','Srpska','Srpska',17);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (236,3230000,'02','Srpska','Srpska',17),
 	 (237,3294903,'BRC','Brčko','Brcko',17),
 	 (238,3373551,'11','Saint Thomas','Saint Thomas',18),
 	 (239,3373553,'10','Saint Philip','Saint Philip',18),
@@ -272,8 +248,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (243,3373568,'06','Saint Joseph','Saint Joseph',18),
 	 (244,3373569,'05','Saint John','Saint John',18),
 	 (245,3373570,'04','Saint James','Saint James',18),
-	 (246,3373572,'03','Saint George','Saint George',18);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (246,3373572,'03','Saint George','Saint George',18),
 	 (247,3373580,'02','Saint Andrew','Saint Andrew',18),
 	 (248,3373988,'01','Christ Church','Christ Church',18),
 	 (249,1337166,'83','Rajshahi Division','Rajshahi Division',19),
@@ -283,8 +258,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (253,1337229,'85','Barisal Division','Barisal Division',19),
 	 (254,1477362,'86','Sylhet Division','Sylhet Division',19),
 	 (255,7671048,'87','Rangpur Division','Rangpur Division',19),
-	 (256,11287936,'H','Mymensingh Division','Mymensingh Division',19);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (256,11287936,'H','Mymensingh Division','Mymensingh Division',19),
 	 (257,2800867,'BRU','Brussels Capital','Brussels Capital',20),
 	 (258,3337387,'WAL','Wallonia','Wallonia',20),
 	 (259,3337388,'VLG','Flanders','Flanders',20),
@@ -294,8 +268,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (263,6930705,'04','Centre-Est','Centre-Est',21),
 	 (264,6930706,'05','Centre-Nord','Centre-Nord',21),
 	 (265,6930707,'06','Centre-Ouest','Centre-Ouest',21),
-	 (266,6930708,'07','Centre-Sud','Centre-Sud',21);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (266,6930708,'07','Centre-Sud','Centre-Sud',21),
 	 (267,6930709,'08','Est','Est',21),
 	 (268,6930710,'09','Hauts-Bassins','Hauts-Bassins',21),
 	 (269,6930711,'10','Nord','Nord',21),
@@ -305,8 +278,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (273,453751,'52','Razgrad','Razgrad',22),
 	 (274,453753,'47','Montana','Montana',22),
 	 (275,725713,'64','Vratsa','Vratsa',22),
-	 (276,726051,'61','Varna','Varna',22);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (276,726051,'61','Varna','Varna',22),
 	 (277,726419,'40','Dobrich','Dobrich',22),
 	 (278,727012,'58','Sofia','Sofia',22),
 	 (279,727524,'53','Ruse','Ruse',22),
@@ -316,8 +288,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (283,728379,'48','Pazardzhik','Pazardzhik',22),
 	 (284,729560,'46','Lovech','Lovech',22),
 	 (285,730436,'43','Haskovo','Haskovo',22),
-	 (286,731061,'42','Sofia-Capital','Sofia-Capital',22);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (286,731061,'42','Sofia-Capital','Sofia-Capital',22),
 	 (287,732771,'39','Burgas','Burgas',22),
 	 (288,733192,'38','Blagoevgrad','Blagoevgrad',22),
 	 (289,864552,'41','Gabrovo','Gabrovo',22),
@@ -327,8 +298,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (293,864556,'55','Silistra','Silistra',22),
 	 (294,864557,'56','Sliven','Sliven',22),
 	 (295,864558,'57','Smolyan','Smolyan',22),
-	 (296,864559,'59','Stara Zagora','Stara Zagora',22);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (296,864559,'59','Stara Zagora','Stara Zagora',22),
 	 (297,864560,'60','Targovishte','Targovishte',22),
 	 (298,864561,'62','Veliko Tarnovo','Veliko Tarnovo',22),
 	 (299,864562,'63','Vidin','Vidin',22),
@@ -338,8 +308,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (303,7090972,'17','Southern Governorate','Southern Governorate',23),
 	 (304,7090974,'19','Northern','Northern',23),
 	 (305,422233,'17','Makamba','Makamba',24),
-	 (306,423327,'10','Bururi','Bururi',24);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (306,423327,'10','Bururi','Bururi',24),
 	 (307,425550,'22','Muramvya','Muramvya',24),
 	 (308,426271,'13','Gitega','Gitega',24),
 	 (309,426699,'21','Ruyigi','Ruyigi',24),
@@ -349,8 +318,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (313,430567,'19','Ngozi','Ngozi',24),
 	 (314,430951,'15','Kayanza','Kayanza',24),
 	 (315,431747,'18','Muyinga','Muyinga',24),
-	 (316,432455,'16','Kirundo','Kirundo',24);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (316,432455,'16','Kirundo','Kirundo',24),
 	 (317,434147,'20','Rutana','Rutana',24),
 	 (318,7303939,'24','Bujumbura Mairie','Bujumbura Mairie',24),
 	 (319,7303940,'25','Bujumbura Rural','Bujumbura Rural',24),
@@ -360,8 +328,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (323,2392716,'15','Mono','Mono',25),
 	 (324,2394992,'10','Borgou','Borgou',25),
 	 (325,2395504,'09','Atlantique','Atlantique',25),
-	 (326,2395524,'08','Atakora','Atakora',25);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (326,2395524,'08','Atakora','Atakora',25),
 	 (327,2597271,'07','Alibori','Alibori',25),
 	 (328,2597272,'11','Collines','Collines',25),
 	 (329,2597273,'12','Kouffo','Kouffo',25),
@@ -371,8 +338,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (333,3572972,'11','Warwick','Warwick',27),
 	 (334,3573026,'10','Southampton','Southampton',27),
 	 (335,3573031,'09','Smithʼs','Smith''s Parish',27),
-	 (336,3573050,'08','Sandys','Sandys',27);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (336,3573050,'08','Sandys','Sandys',27),
 	 (337,3573057,'07','Saint Georgeʼs','Saint George''s Parish',27),
 	 (338,3573062,'06','Saint George','Saint George',27),
 	 (339,3573095,'05','Pembroke','Pembroke',27),
@@ -382,8 +348,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (343,3573251,'01','Devonshire','Devonshire',27),
 	 (344,1820068,'04','Tutong','Tutong',28),
 	 (345,1820106,'03','Temburong','Temburong',28),
-	 (346,1820818,'02','Brunei-Muara District','Brunei-Muara District',28);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (346,1820818,'02','Brunei-Muara District','Brunei-Muara District',28),
 	 (347,1820869,'01','Belait','Belait',28),
 	 (348,3903319,'09','Tarija Department','Tarija Department',29),
 	 (349,3904907,'08','Santa Cruz Department','Santa Cruz Department',29),
@@ -393,8 +358,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (353,3911924,'04','La Paz Department','La Paz Department',29),
 	 (354,3919966,'02','Cochabamba','Cochabamba',29),
 	 (355,3920177,'01','Chuquisaca Department','Chuquisaca Department',29),
-	 (356,3923172,'03','Beni Department','Beni Department',29);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (356,3923172,'03','Beni Department','Beni Department',29),
 	 (357,7609816,'BO','Bonaire','Bonaire',30),
 	 (358,7610358,'SB','Saba','Saba',30),
 	 (359,7610359,'SE','Sint Eustatius','Sint Eustatius',30),
@@ -404,8 +368,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (363,3393098,'17','Paraíba','Paraiba',31),
 	 (364,3393129,'16','Pará','Para',31),
 	 (365,3395443,'13','Maranhão','Maranhao',31),
-	 (366,3402362,'06','Ceará','Ceara',31);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (366,3402362,'06','Ceará','Ceara',31),
 	 (367,3407762,'03','Amapá','Amapa',31),
 	 (368,3408096,'02','Alagoas','Alagoas',31),
 	 (369,3447799,'28','Sergipe','Sergipe',31),
@@ -415,8 +378,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (373,3451189,'21','Rio de Janeiro','Rio de Janeiro',31),
 	 (374,3455077,'18','Paraná','Parana',31),
 	 (375,3457153,'15','Minas Gerais','Minas Gerais',31),
-	 (376,3457415,'11','Mato Grosso do Sul','Mato Grosso do Sul',31);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (376,3457415,'11','Mato Grosso do Sul','Mato Grosso do Sul',31),
 	 (377,3457419,'14','Mato Grosso','Mato Grosso',31),
 	 (378,3462372,'29','Goiás','Goias',31),
 	 (379,3463504,'07','Federal District','Federal District',31),
@@ -426,8 +388,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (383,3662560,'25','Roraima','Roraima',31),
 	 (384,3665361,'04','Amazonas','Amazonas',31),
 	 (385,3665474,'01','Acre','Acre',31),
-	 (386,3924825,'24','Rondônia','Rondonia',31);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (386,3924825,'24','Rondônia','Rondonia',31),
 	 (387,3571493,'35','San Salvador','San Salvador',32),
 	 (388,3571629,'18','Ragged Island','Ragged Island',32),
 	 (389,3571809,'32','Berry Islands','Berry Islands',32),
@@ -437,8 +398,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (393,3572154,'13','Inagua','Inagua',32),
 	 (394,3572238,'22','Harbour Island','Harbour Island',32),
 	 (395,3572374,'25','Freeport','Freeport',32),
-	 (396,3572427,'10','Exuma','Exuma',32);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (396,3572427,'10','Exuma','Exuma',32),
 	 (397,3572678,'06','Cat Island','Cat Island',32),
 	 (398,3572807,'05','Bimini','Bimini',32),
 	 (399,3572937,'24','Acklins','Acklins',32),
@@ -448,8 +408,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (403,8030544,'39','Central Eleuthera','Central Eleuthera',32),
 	 (404,8030545,'40','Crooked Island and Long Cay','Crooked Island and Long Cay',32),
 	 (405,8030546,'41','East Grand Bahama','East Grand Bahama',32),
-	 (406,8030547,'42','Grand Cay','Grand Cay',32);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (406,8030547,'42','Grand Cay','Grand Cay',32),
 	 (407,8030548,'43','Hope Town','Hope Town',32),
 	 (408,8030549,'44','Mangrove Cay','Mangrove Cay',32),
 	 (409,8030550,'45','Moore’s Island','Moore''s Island',32),
@@ -459,8 +418,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (414,8030555,'50','South Abaco','South Abaco',32),
 	 (415,8030556,'51','South Andros','South Andros',32),
 	 (416,8030557,'52','South Eleuthera','South Eleuthera',32),
-	 (417,8030558,'53','Spanish Wells','Spanish Wells',32);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (417,8030558,'53','Spanish Wells','Spanish Wells',32),
 	 (418,8030559,'54','West Grand Bahama','West Grand Bahama',32),
 	 (419,1337278,'05','Bumthang District','Bumthang District',33),
 	 (420,1337279,'06','Chukha','Chukha',33),
@@ -470,8 +428,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (424,1337283,'10','Haa','Haa',33),
 	 (425,1337284,'11','Lhuntse','Lhuntse',33),
 	 (426,1337285,'12','Mongar','Mongar',33),
-	 (427,1337286,'13','Paro','Paro',33);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (427,1337286,'13','Paro','Paro',33),
 	 (428,1337287,'14','Pemagatshel','Pemagatshel',33),
 	 (429,1337288,'15','Punakha','Punakha',33),
 	 (430,1337289,'16','Samtse District','Samtse District',33),
@@ -481,8 +438,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (434,1337293,'20','Thimphu District','Thimphu District',33),
 	 (435,1337294,'21','Tongsa','Tongsa',33),
 	 (436,1337295,'22','Wangdi Phodrang','Wangdi Phodrang',33),
-	 (437,7303651,'23','Gasa','Gasa',33);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (437,7303651,'23','Gasa','Gasa',33),
 	 (438,7303653,'24','Trashi Yangste','Trashi Yangste',33),
 	 (439,933043,'10','Ngwaketsi','Ngwaketsi',35),
 	 (440,933044,'09','South-East','South-East',35),
@@ -492,8 +448,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (444,933654,'05','Kgatleng','Kgatleng',35),
 	 (445,933657,'04','Kgalagadi','Kgalagadi',35),
 	 (446,933758,'03','Ghanzi','Ghanzi',35),
-	 (447,933840,'12','Chobe','Chobe',35);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (447,933840,'12','Chobe','Chobe',35),
 	 (448,933851,'01','Central','Central',35),
 	 (449,11778168,'13','City of Francistown','City of Francistown',35),
 	 (450,11778169,'14','Gaborone','Gaborone',35),
@@ -503,8 +458,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (454,11778173,'18','Sowa Town','Sowa Town',35),
 	 (455,620134,'07','Vitebsk','Vitebsk',36),
 	 (456,625073,'06','Mogilev','Mogilev',36),
-	 (457,625142,'05','Minsk','Minsk',36);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (457,625142,'05','Minsk','Minsk',36),
 	 (458,625143,'04','Minsk City','Minsk City',36),
 	 (459,628035,'03','Grodnenskaya','Grodnenskaya',36),
 	 (460,628281,'02','Homyel’ Voblasc’','Homyel'' Voblasc''',36),
@@ -514,8 +468,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (464,3581511,'04','Orange Walk District','Orange Walk District',37),
 	 (465,3582302,'03','Corozal District','Corozal District',37),
 	 (466,3582429,'02','Cayo District','Cayo District',37),
-	 (467,3582676,'01','Belize District','Belize District',37);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (467,3582676,'01','Belize District','Belize District',37),
 	 (468,5883102,'01','Alberta','Alberta',38),
 	 (469,5909050,'02','British Columbia','British Columbia',38),
 	 (470,6065171,'03','Manitoba','Manitoba',38),
@@ -525,8 +478,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (474,6091732,'14','Nunavut','Nunavut',38),
 	 (475,6093943,'08','Ontario','Ontario',38),
 	 (476,6113358,'09','Prince Edward Island','Prince Edward Island',38),
-	 (477,6115047,'10','Quebec','Quebec',38);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (477,6115047,'10','Quebec','Quebec',38),
 	 (478,6141242,'11','Saskatchewan','Saskatchewan',38),
 	 (479,6185811,'12','Yukon','Yukon',38),
 	 (480,6354959,'05','Newfoundland and Labrador','Newfoundland and Labrador',38),
@@ -536,8 +488,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (484,205413,'12','South Kivu','South Kivu',40),
 	 (485,205828,'27','Sankuru','Sankuru',40),
 	 (486,206938,'11','North Kivu','North Kivu',40),
-	 (487,208741,'25','Mongala','Mongala',40);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (487,208741,'25','Mongala','Mongala',40),
 	 (488,209610,'10','Maniema','Maniema',40),
 	 (489,210596,'23','Kasai-Central','Kasai-Central',40),
 	 (490,214138,'04','East Kasai','East Kasai',40),
@@ -547,8 +498,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (494,216141,'15','Haut-Lomami','Haut-Lomami',40),
 	 (495,216661,'02','Équateur','Equateur',40),
 	 (496,219402,'13','Bas-Uele','Bas-Uele',40),
-	 (497,922727,'22','Lualaba','Lualaba',40);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (497,922727,'22','Lualaba','Lualaba',40),
 	 (498,2313191,'24','Mai-Ndombe','Mai-Ndombe',40),
 	 (499,2313847,'20','Kwilu','Kwilu',40),
 	 (500,2313860,'19','Kwango','Kwango',40),
@@ -558,8 +508,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (504,11288214,'21','Lomami','Lomami',40),
 	 (505,11288215,'26','Nord-Ubangi','Nord-Ubangi',40),
 	 (506,11288216,'28','Sud-Ubangi','Sud-Ubangi',40),
-	 (507,236178,'14','Vakaga','Vakaga',41);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (507,236178,'14','Vakaga','Vakaga',41),
 	 (508,236887,'11','Ouaka','Ouaka',41),
 	 (509,237556,'08','Mbomou','Mbomou',41),
 	 (510,238639,'05','Haut-Mbomou','Haut-Mbomou',41),
@@ -569,8 +518,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (514,2383204,'16','Sangha-Mbaéré','Sangha-Mbaere',41),
 	 (515,2383650,'13','Ouham-Pendé','Ouham-Pende',41),
 	 (516,2383653,'12','Ouham','Ouham',41),
-	 (517,2383765,'17','Ombella-M''Poko','Ombella-M''Poko',41);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (517,2383765,'17','Ombella-M''Poko','Ombella-M''Poko',41),
 	 (518,2384205,'09','Nana-Mambéré','Nana-Mambere',41),
 	 (520,2385836,'06','Kémo','Kemo',41),
 	 (521,2386161,'04','Mambéré-Kadéï','Mambere-Kadei',41),
@@ -580,8 +528,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (525,12902746,'20','Ouham-Fafa','Ouham-Fafa',41),
 	 (526,12902747,'21','Lim-Pendé','Lim-Pende',41),
 	 (527,2255329,'10','Sangha','Sangha',42),
-	 (528,2255404,'11','Pool','Pool',42);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (528,2255404,'11','Pool','Pool',42),
 	 (529,2255422,'08','Plateaux','Plateaux',42),
 	 (530,2256175,'07','Niari','Niari',42),
 	 (531,2258431,'06','Likouala','Likouala',42),
@@ -591,8 +538,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (535,2260668,'01','Bouenza','Bouenza',42),
 	 (536,2572183,'12','Brazzaville','Brazzaville',42),
 	 (537,2593118,'14','Cuvette-Ouest','Cuvette-Ouest',42),
-	 (538,7280295,'15','Pointe-Noire','Pointe-Noire',42);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (538,7280295,'15','Pointe-Noire','Pointe-Noire',42),
 	 (539,2657895,'ZH','Zurich','Zurich',43),
 	 (540,2657907,'ZG','Zug','Zug',43),
 	 (541,2658182,'VD','Vaud','Vaud',43),
@@ -602,8 +548,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (545,2658372,'TG','Thurgau','Thurgau',43),
 	 (546,2658563,'SO','Solothurn','Solothurn',43),
 	 (547,2658664,'SZ','Schwyz','Schwyz',43),
-	 (548,2658760,'SH','Schaffhausen','Schaffhausen',43);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (548,2658760,'SH','Schaffhausen','Schaffhausen',43),
 	 (549,2658821,'SG','Saint Gallen','Saint Gallen',43),
 	 (550,2659315,'OW','Obwalden','Obwalden',43),
 	 (551,2659471,'NW','Nidwalden','Nidwalden',43),
@@ -613,8 +558,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (555,2660522,'GR','Grisons','Grisons',43),
 	 (556,2660593,'GL','Glarus','Glarus',43),
 	 (557,2660645,'GE','Geneva','Geneva',43),
-	 (558,2660717,'FR','Fribourg','Fribourg',43);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (558,2660717,'FR','Fribourg','Fribourg',43),
 	 (559,2661551,'BE','Bern','Bern',43),
 	 (560,2661602,'BS','Basel-City','Basel-City',43),
 	 (561,2661603,'BL','Basel-Landschaft','Basel-Landschaft',43),
@@ -624,8 +568,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (565,10629377,'98','Yamoussoukro','Yamoussoukro',44),
 	 (566,11153052,'76','Bas-Sassandra District','Bas-Sassandra District',44),
 	 (567,11153053,'94','Comoé District','Comoe District',44),
-	 (568,11153054,'77','Denguélé District','Denguele District',44);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (568,11153054,'77','Denguélé District','Denguele District',44),
 	 (569,11153055,'95','Goh-Djiboua','Goh-Djiboua',44),
 	 (570,11153056,'81','Lacs District','Lacs District',44),
 	 (571,11153057,'82','Lagunes District','Lagunes District',44),
@@ -635,8 +578,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (575,11153061,'90','Vallée du Bandama District','Vallee du Bandama District',44),
 	 (576,11153062,'97','Woroba','Woroba',44),
 	 (577,11153063,'92','Zanzan District','Zanzan District',44),
-	 (578,11153151,'93','Abidjan Autonomous District','Abidjan Autonomous District',44);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (578,11153151,'93','Abidjan Autonomous District','Abidjan Autonomous District',44),
 	 (579,11695124,'11695124','Aitutaki','Aitutaki',45),
 	 (580,11695126,'11695126','Atiu','Atiu',45),
 	 (581,11695127,'11695127','Mangaia','Mangaia',45),
@@ -646,8 +588,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (585,11695387,'11695387','Palmerston','Palmerston',45),
 	 (586,11695388,'11695388','Penrhyn','Penrhyn',45),
 	 (587,11695389,'11695389','Pukapuka','Pukapuka',45),
-	 (588,11695390,'11695390','Rakahanga','Rakahanga',45);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (588,11695390,'11695390','Rakahanga','Rakahanga',45),
 	 (589,11695425,'11695425','Rarotonga','Rarotonga',45),
 	 (590,3868621,'01','Valparaiso','Valparaiso',46),
 	 (591,3870116,'15','Tarapacá','Tarapaca',46),
@@ -657,8 +598,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (595,3883281,'08','O''Higgins Region','O''Higgins Region',46),
 	 (596,3893623,'07','Coquimbo Region','Coquimbo Region',46),
 	 (597,3898380,'06','Biobio','Biobio',46),
-	 (598,3899191,'05','Atacama','Atacama',46);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (598,3899191,'05','Atacama','Atacama',46),
 	 (599,3899463,'04','Araucania','Araucania',46),
 	 (600,3899537,'03','Antofagasta','Antofagasta',46),
 	 (601,3900333,'02','Aysén','Aysen',46),
@@ -668,8 +608,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (605,11979367,'18','Ñuble','Nuble',46),
 	 (606,2221788,'09','South-West','South-West',47),
 	 (607,2221789,'14','South','South',47),
-	 (608,2222934,'08','West','West',47);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (608,2222934,'08','West','West',47),
 	 (609,2223602,'07','North-West','North-West',47),
 	 (610,2223603,'13','North','North',47),
 	 (611,2229336,'05','Littoral','Littoral',47),
@@ -679,8 +618,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (615,2236015,'10','Adamaoua','Adamaoua',47),
 	 (616,1279685,'14','Tibet','Tibet',48),
 	 (617,1280239,'06','Qinghai','Qinghai',48),
-	 (618,1529047,'13','Xinjiang','Xinjiang',48);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (618,1529047,'13','Xinjiang','Xinjiang',48),
 	 (619,1784764,'02','Zhejiang','Zhejiang',48),
 	 (620,1785694,'29','Yunnan','Yunnan',48),
 	 (621,1792943,'28','Tianjin','Tianjin',48),
@@ -690,8 +628,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (820,2477457,'33','Tébessa','Tebessa',62),
 	 (625,1796328,'25','Shandong','Shandong',48),
 	 (626,1796480,'26','Shaanxi','Shaanxi',48),
-	 (627,1799355,'21','Ningxia','Ningxia',48);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (627,1799355,'21','Ningxia','Ningxia',48),
 	 (628,1806222,'03','Jiangxi','Jiangxi',48),
 	 (629,1806260,'04','Jiangsu','Jiangsu',48),
 	 (630,1806691,'11','Hunan','Hunan',48),
@@ -701,8 +638,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (634,1809054,'31','Hainan','Hainan',48),
 	 (635,1809445,'18','Guizhou','Guizhou',48),
 	 (636,1809867,'16','Guangxi','Guangxi',48),
-	 (637,1809935,'30','Guangdong','Guangdong',48);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (637,1809935,'30','Guangdong','Guangdong',48),
 	 (638,1810676,'15','Gansu','Gansu',48),
 	 (639,1811017,'07','Fujian','Fujian',48),
 	 (640,1814905,'33','Chongqing','Chongqing',48),
@@ -712,8 +648,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (644,2036500,'05','Jilin','Jilin',48),
 	 (645,2036965,'08','Heilongjiang','Heilongjiang',48),
 	 (646,2038349,'22','Beijing','Beijing',48),
-	 (647,3666082,'31','Vichada Department','Vichada Department',49);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (647,3666082,'31','Vichada Department','Vichada Department',49),
 	 (648,3666254,'30','Vaupés','Vaupes',49),
 	 (649,3666313,'29','Valle del Cauca Department','Valle del Cauca Department',49),
 	 (650,3666951,'28','Tolima Department','Tolima Department',49),
@@ -723,8 +658,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (654,3670698,'24','Risaralda Department','Risaralda Department',49),
 	 (655,3671087,'23','Quindío Department','Quindio Department',49),
 	 (656,3671178,'22','Putumayo Department','Putumayo Department',49),
-	 (657,3673798,'21','Norte de Santander Department','Norte de Santander Department',49);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (657,3673798,'21','Norte de Santander Department','Norte de Santander Department',49),
 	 (658,3674021,'20','Nariño','Narino',49),
 	 (659,3674810,'19','Meta Department','Meta Department',49),
 	 (660,3675686,'38','Magdalena Department','Magdalena Department',49),
@@ -734,8 +668,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (664,3681652,'15','Guainía Department','Guainia Department',49),
 	 (665,3685413,'33','Cundinamarca','Cundinamarca',49),
 	 (666,3685889,'12','Córdoba','Cordoba',49),
-	 (667,3686431,'11','Chocó','Choco',49);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (667,3686431,'11','Chocó','Choco',49),
 	 (668,3686880,'10','Cesar Department','Cesar Department',49),
 	 (669,3687029,'09','Cauca Department','Cauca Department',49),
 	 (670,3687173,'32','Casanare Department','Casanare Department',49),
@@ -745,8 +678,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (674,3688650,'35','Bolívar','Bolivar',49),
 	 (675,3688685,'34','Bogota D.C.','Bogota D.C.',49),
 	 (676,3689436,'04','Atlántico','Atlantico',49),
-	 (677,3689717,'03','Arauca Department','Arauca Department',49);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (677,3689717,'03','Arauca Department','Arauca Department',49),
 	 (678,3689815,'02','Antioquia','Antioquia',49),
 	 (679,3689982,'01','Amazonas Department','Amazonas Department',49),
 	 (680,3621837,'08','San José','San Jose',50),
@@ -756,8 +688,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (684,3623582,'03','Guanacaste Province','Guanacaste Province',50),
 	 (685,3624368,'02','Cartago Province','Cartago Province',50),
 	 (686,3624953,'01','Alajuela Province','Alajuela Province',50),
-	 (687,3534168,'16','Villa Clara Province','Villa Clara Province',51);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (687,3534168,'16','Villa Clara Province','Villa Clara Province',51),
 	 (688,3536725,'15','Santiago de Cuba Province','Santiago de Cuba Province',51),
 	 (689,3540665,'14','Sancti Spíritus Province','Sancti Spiritus Province',51),
 	 (690,3544088,'01','Pinar del Río','Pinar del Rio',51),
@@ -767,8 +698,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (694,3556965,'12','Holguín Province','Holguin Province',51),
 	 (695,3557685,'10','Guantánamo Province','Guantanamo Province',51),
 	 (696,3558052,'09','Granma Province','Granma Province',51),
-	 (697,3564073,'02','Havana','Havana',51);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (697,3564073,'02','Havana','Havana',51),
 	 (698,3564120,'08','Cienfuegos Province','Cienfuegos Province',51),
 	 (699,3564175,'07','Ciego de Ávila Province','Ciego de Avila Province',51),
 	 (700,3566062,'05','Camagüey','Camaguey',51),
@@ -778,8 +708,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (704,3374198,'11','São Vicente','Sao Vicente',52),
 	 (705,3374226,'15','Santa Catarina','Santa Catarina',52),
 	 (706,3374249,'08','Sal','Sal',52),
-	 (707,3374274,'07','Ribeira Grande','Ribeira Grande',52);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (707,3374274,'07','Ribeira Grande','Ribeira Grande',52),
 	 (708,3374332,'14','Praia','Praia',52),
 	 (709,3374391,'05','Paul','Paul',52),
 	 (710,3374487,'04','Maio','Maio',52),
@@ -789,8 +718,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (714,3411925,'16','Santa Cruz','Santa Cruz',52),
 	 (715,3411926,'17','São Domingos','Sao Domingos',52),
 	 (716,3411927,'18','São Filipe','Sao Filipe',52),
-	 (717,3411928,'19','São Miguel','Sao Miguel',52);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (717,3411928,'19','São Miguel','Sao Miguel',52),
 	 (718,7602868,'21','Porto Novo','Porto Novo',52),
 	 (719,7602869,'22','Ribeira Brava','Ribeira Brava',52),
 	 (720,7602870,'24','Santa Catarina do Fogo','Santa Catarina do Fogo',52),
@@ -800,8 +728,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (723,7602873,'25','São Lourenço dos Órgãos','Sao Lourenco dos Orgaos',52),
 	 (724,7603281,'23','Ribeira Grande de Santiago','Ribeira Grande de Santiago',52),
 	 (725,146213,'06','Pafos','Pafos',55),
-	 (726,146267,'04','Nicosia','Nicosia',55);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (726,146267,'04','Nicosia','Nicosia',55),
 	 (727,146383,'05','Limassol','Limassol',55),
 	 (728,146398,'03','Larnaka','Larnaka',55),
 	 (729,146411,'02','Keryneia','Keryneia',55),
@@ -811,8 +738,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (733,3339537,'79','South Bohemian Region','South Bohemian Region',56),
 	 (734,3339538,'80','Vysocina','Vysocina',56),
 	 (735,3339539,'81','Carlsbad Region','Carlsbad Region',56),
-	 (736,3339540,'82','Hradec Králové Region','Hradec Kralove Region',56);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (736,3339540,'82','Hradec Králové Region','Hradec Kralove Region',56),
 	 (737,3339541,'83','Liberec Region','Liberec Region',56),
 	 (738,3339542,'84','Olomouc Region','Olomouc Region',56),
 	 (739,3339573,'85','Moravian-Silesian Region','Moravian-Silesian Region',56),
@@ -822,8 +748,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (743,3339577,'89','Ústí nad Labem Region','Usti nad Labem Region',56),
 	 (744,3339578,'90','Zlín','Zlin',56),
 	 (745,2822542,'15','Thuringia','Thuringia',57),
-	 (746,2838632,'10','Schleswig-Holstein','Schleswig-Holstein',57);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (746,2838632,'10','Schleswig-Holstein','Schleswig-Holstein',57),
 	 (747,2842565,'14','Saxony-Anhalt','Saxony-Anhalt',57),
 	 (748,2842566,'13','Saxony','Saxony',57),
 	 (749,2842635,'09','Saarland','Saarland',57),
@@ -833,8 +758,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (753,2872567,'12','Mecklenburg-Vorpommern','Mecklenburg-Vorpommern',57),
 	 (754,2905330,'05','Hesse','Hesse',57),
 	 (755,2911297,'04','Hamburg','Hamburg',57),
-	 (756,2944387,'03','Bremen','Bremen',57);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (756,2944387,'03','Bremen','Bremen',57),
 	 (757,2945356,'11','Brandenburg','Brandenburg',57),
 	 (758,2950157,'16','State of Berlin','State of Berlin',57),
 	 (759,2951839,'02','Bavaria','Bavaria',57),
@@ -844,8 +768,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (763,223818,'07','Djibouti','Djibouti',58),
 	 (764,223889,'06','Dikhil','Dikhil',58),
 	 (765,225282,'01','Ali Sabieh','Ali Sabieh',58),
-	 (766,449265,'08','Arta','Arta',58);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (766,449265,'08','Arta','Arta',58),
 	 (767,6418538,'17','Capital Region','Capital Region',59),
 	 (768,6418539,'18','Central Jutland','Central Jutland',59),
 	 (769,6418540,'19','North Denmark','North Denmark',59),
@@ -855,8 +778,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (773,3575619,'10','Saint Paul Parish','Saint Paul Parish',60),
 	 (774,3575620,'09','Saint Patrick Parish','Saint Patrick Parish',60),
 	 (775,3575621,'08','Saint Mark Parish','Saint Mark Parish',60),
-	 (776,3575622,'07','Saint Luke Parish','Saint Luke Parish',60);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (776,3575622,'07','Saint Luke Parish','Saint Luke Parish',60),
 	 (777,3575625,'06','Saint Joseph Parish','Saint Joseph Parish',60),
 	 (778,3575626,'05','Saint John Parish','Saint John Parish',60),
 	 (779,3575628,'04','Saint George Parish','Saint George Parish',60),
@@ -866,8 +788,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (783,3492912,'26','Santiago Rodríguez','Santiago Rodriguez',61),
 	 (784,3492918,'25','Santiago Province','Santiago Province',61),
 	 (785,3493031,'24','San Pedro de Macorís','San Pedro de Macoris',61),
-	 (786,3493091,'23','San Juan Province','San Juan Province',61);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (786,3493091,'23','San Juan Province','San Juan Province',61),
 	 (787,3493186,'33','San Cristóbal','San Cristobal',61),
 	 (788,3493192,'21','Sánchez Ramírez','Sanchez Ramirez',61),
 	 (789,3493232,'20','Samaná','Samana',61),
@@ -877,8 +798,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (793,3495136,'16','Pedernales Province','Pedernales Province',61),
 	 (794,3496024,'34','Nacional','Nacional',61),
 	 (795,3496132,'32','Monte Plata Province','Monte Plata Province',61),
-	 (796,3496200,'15','Monte Cristi Province','Monte Cristi Province',61);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (796,3496200,'15','Monte Cristi Province','Monte Cristi Province',61),
 	 (797,3496274,'31','Monseñor Nouel','Monsenor Nouel',61),
 	 (798,3496772,'14','María Trinidad Sánchez','Maria Trinidad Sanchez',61),
 	 (799,3499977,'30','La Vega','La Vega',61),
@@ -888,8 +808,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (803,3504766,'29','Hato Mayor Province','Hato Mayor Province',61),
 	 (804,3505867,'08','Espaillat Province','Espaillat Province',61),
 	 (805,3506189,'28','El Seíbo','El Seibo',61),
-	 (806,3507269,'11','Elías Piña','Elias Pina',61);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (806,3507269,'11','Elías Piña','Elias Pina',61),
 	 (807,3508718,'06','Duarte Province','Duarte Province',61),
 	 (808,3508951,'04','Dajabón','Dajabon',61),
 	 (809,3512042,'03','Barahona Province','Barahona Province',61),
@@ -899,8 +818,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (813,6201373,'37','Santo Domingo Province','Santo Domingo Province',61),
 	 (814,2475683,'15','Tlemcen','Tlemcen',62),
 	 (815,2475741,'14','Tizi Ouzou','Tizi Ouzou',62),
-	 (816,2475858,'56','Tissemsilt','Tissemsilt',62);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (816,2475858,'56','Tissemsilt','Tissemsilt',62),
 	 (817,2476027,'55','Tipaza','Tipaza',62),
 	 (818,2476302,'54','Tindouf','Tindouf',62),
 	 (819,2476893,'13','Tiaret','Tiaret',62),
@@ -910,8 +828,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (824,2481001,'30','Sidi Bel Abbès','Sidi Bel Abbes',62),
 	 (825,2481696,'12','Sétif','Setif',62),
 	 (826,2482557,'10','Saida','Saida',62),
-	 (827,2483666,'51','Relizane','Relizane',62);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (827,2483666,'51','Relizane','Relizane',62),
 	 (828,2484618,'29','Oum el Bouaghi','Oum el Bouaghi',62),
 	 (829,2485794,'50','Ouargla','Ouargla',62),
 	 (830,2485920,'09','Oran','Oran',62),
@@ -921,8 +838,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (834,2487449,'48','Mila','Mila',62),
 	 (835,2488831,'06','Medea','Medea',62),
 	 (836,2490095,'26','Mascara','Mascara',62),
-	 (837,2491188,'25','Laghouat','Laghouat',62);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (837,2491188,'25','Laghouat','Laghouat',62),
 	 (838,2491887,'47','Khenchela','Khenchela',62),
 	 (839,2492910,'24','Jijel','Jijel',62),
 	 (840,2493455,'46','Illizi','Illizi',62),
@@ -932,8 +848,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (844,2497406,'43','El Oued','El Oued',62),
 	 (845,2498541,'42','El Bayadh','El Bayadh',62),
 	 (846,2500013,'22','Djelfa','Djelfa',62),
-	 (847,2501147,'04','Constantine','Constantine',62);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (847,2501147,'04','Constantine','Constantine',62),
 	 (848,2501296,'41','Chlef','Chlef',62),
 	 (849,2502638,'40','Boumerdes','Boumerdes',62),
 	 (850,2502951,'21','Bouira','Bouira',62),
@@ -943,8 +858,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (854,2505325,'18','Béjaïa','Bejaia',62),
 	 (855,2505525,'38','Béchar','Bechar',62),
 	 (856,2505569,'03','Batna','Batna',62),
-	 (857,2506994,'37','Annaba','Annaba',62);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (857,2506994,'37','Annaba','Annaba',62),
 	 (858,2507475,'01','Algiers','Algiers',62),
 	 (859,2507899,'36','Aïn Témouchent','Ain Temouchent',62),
 	 (860,2508226,'35','Aïn Defla','Ain Defla',62),
@@ -954,8 +868,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (864,12226385,'BA','Beni Abbes','Beni Abbes',62),
 	 (865,12226386,'IG','In Guezzam','In Guezzam',62),
 	 (866,12226387,'IS','In Salah','In Salah',62),
-	 (867,12226388,'DJ','Djanet','Djanet',62);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (867,12226388,'DJ','Djanet','Djanet',62),
 	 (868,12226389,'EM','El Menia','El Menia',62),
 	 (869,12226390,'TG','Touggourt','Touggourt',62),
 	 (870,12226391,'MG','El Mghair','El Mghair',62),
@@ -965,8 +878,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (874,3653224,'18','Pichincha','Pichincha',63),
 	 (875,3653392,'17','Pastaza Province','Pastaza Province',63),
 	 (876,3653890,'23','Napo','Napo',63),
-	 (877,3654005,'15','Morona-Santiago Province','Morona-Santiago Province',63);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (877,3654005,'15','Morona-Santiago Province','Morona-Santiago Province',63),
 	 (878,3654451,'14','Manabí','Manabi',63),
 	 (879,3654592,'13','Los Ríos','Los Rios',63),
 	 (880,3654665,'12','Loja','Loja',63),
@@ -976,8 +888,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (884,3657986,'09','Esmeraldas','Esmeraldas',63),
 	 (885,3658195,'08','El Oro','El Oro',63),
 	 (886,3658766,'07','Cotopaxi','Cotopaxi',63),
-	 (887,3659237,'06','Chimborazo Province','Chimborazo Province',63);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (887,3659237,'06','Chimborazo Province','Chimborazo Province',63),
 	 (888,3659718,'05','Carchi','Carchi',63),
 	 (889,3659849,'04','Canar','Canar',63),
 	 (890,3660130,'03','Bolívar','Bolivar',63),
@@ -987,8 +898,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (894,7062136,'26','Santo Domingo de los Tsáchilas','Santo Domingo de los Tsachilas',63),
 	 (895,7062138,'25','Santa Elena','Santa Elena',63),
 	 (896,587448,'21','Võrumaa','Vorumaa',64),
-	 (897,587590,'20','Viljandimaa','Viljandimaa',64);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (897,587590,'20','Viljandimaa','Viljandimaa',64),
 	 (898,587875,'19','Valgamaa','Valgamaa',64),
 	 (899,588334,'18','Tartu','Tartu',64),
 	 (900,588879,'14','Saare','Saare',64),
@@ -998,8 +908,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (904,590854,'08','Lääne-Virumaa','Laeaene-Virumaa',64),
 	 (905,590856,'07','Lääne','Laeaene',64),
 	 (906,591901,'05','Jõgevamaa','Jogevamaa',64),
-	 (907,591961,'04','Järvamaa','Jaervamaa',64);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (907,591961,'04','Järvamaa','Jaervamaa',64),
 	 (908,592075,'03','Ida-Virumaa','Ida-Virumaa',64),
 	 (909,592133,'02','Hiiumaa','Hiiumaa',64),
 	 (910,592170,'01','Harjumaa','Harjumaa',64),
@@ -1009,8 +918,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (914,352603,'22','Matruh','Matruh',65),
 	 (915,354500,'21','Kafr el-Sheikh','Kafr el-Sheikh',65),
 	 (916,355182,'26','South Sinai','South Sinai',65),
-	 (917,358044,'20','Damietta','Damietta',65);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (917,358044,'20','Damietta','Damietta',65),
 	 (918,358617,'19','Port Said','Port Said',65),
 	 (919,359171,'18','Beni Suweif','Beni Suweif',65),
 	 (920,359781,'17','Asyut','Asyut',65),
@@ -1020,8 +928,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (924,360483,'13','New Valley','New Valley',65),
 	 (925,360621,'12','Qalyubia','Qalyubia',65),
 	 (926,360631,'11','Cairo','Cairo',65),
-	 (927,360688,'10','Minya','Minya',65);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (927,360688,'10','Minya','Minya',65),
 	 (928,360689,'09','Monufia','Monufia',65),
 	 (929,360997,'08','Giza','Giza',65),
 	 (3319,1152467,'05','Lamphun','Lamphun',219),
@@ -1031,8 +938,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (933,361323,'04','Faiyum','Faiyum',65),
 	 (934,361370,'03','Beheira','Beheira',65),
 	 (935,361468,'02','Red Sea','Red Sea',65),
-	 (936,361849,'01','Dakahlia','Dakahlia',65);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (936,361849,'01','Dakahlia','Dakahlia',65),
 	 (937,7603259,'28','Luxor','Luxor',65),
 	 (938,448497,'01','Anseba','Anseba',67),
 	 (939,448498,'02','Debub','Debub',67),
@@ -1042,8 +948,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (943,448502,'06','Northern Red Sea','Northern Red Sea',67),
 	 (944,2513413,'31','Murcia','Murcia',68),
 	 (945,2519582,'CE','Ceuta','Ceuta',68),
-	 (946,2521383,'07','Balearic Islands','Balearic Islands',68);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (946,2521383,'07','Balearic Islands','Balearic Islands',68),
 	 (947,2593109,'51','Andalusia','Andalusia',68),
 	 (948,2593110,'53','Canary Islands','Canary Islands',68),
 	 (949,2593111,'54','Castille-La Mancha','Castille-La Mancha',68),
@@ -1053,8 +958,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (953,3115609,'32','Navarre','Navarre',68),
 	 (954,3117732,'29','Madrid','Madrid',68),
 	 (955,3336897,'27','La Rioja','La Rioja',68),
-	 (956,3336898,'39','Cantabria','Cantabria',68);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (956,3336898,'39','Cantabria','Cantabria',68),
 	 (957,3336899,'52','Aragon','Aragon',68),
 	 (958,3336900,'55','Castille and León','Castille and Leon',68),
 	 (959,3336901,'56','Catalonia','Catalonia',68),
@@ -1064,8 +968,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (963,444178,'44','Addis Ababa','Addis Ababa',69),
 	 (964,444179,'45','Āfar','Afar',69),
 	 (965,444180,'46','Amhara','Amhara',69),
-	 (966,444181,'47','Bīnshangul Gumuz','Binshangul Gumuz',69);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (966,444181,'47','Bīnshangul Gumuz','Binshangul Gumuz',69),
 	 (967,444182,'48','Dire Dawa','Dire Dawa',69),
 	 (968,444183,'49','Gambela','Gambela',69),
 	 (969,444184,'50','Harari','Harari',69),
@@ -1075,8 +978,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (973,8299784,'SI','Sidama Region','Sidama Region',69),
 	 (974,12902749,'55','Central Ethiopia Regional State','Central Ethiopia Regional State',69),
 	 (975,12902766,'56','South Ethiopia Regional State','South Ethiopia Regional State',69),
-	 (976,12902784,'SW','South West Ethiopia Peoples'' Region','South West Ethiopia Peoples'' Region',69);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (976,12902784,'SW','South West Ethiopia Peoples'' Region','South West Ethiopia Peoples'' Region',69),
 	 (977,830603,'19','Lapland','Lapland',70),
 	 (978,830664,'18','Kainuu','Kainuu',70),
 	 (979,830667,'17','North Ostrobothnia','North Ostrobothnia',70),
@@ -1086,8 +988,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (983,830685,'13','Central Finland','Central Finland',70),
 	 (984,830686,'12','North Karelia','North Karelia',70),
 	 (985,830690,'11','North Savo','North Savo',70),
-	 (986,830695,'10','South Savo','South Savo',70);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (986,830695,'10','South Savo','South Savo',70),
 	 (987,830699,'09','South Karelia','South Karelia',70),
 	 (988,830703,'08','Kymenlaakso','Kymenlaakso',70),
 	 (989,830704,'06','Pirkanmaa','Pirkanmaa',70),
@@ -1108,8 +1009,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1003,2082282,'03','Chuuk','Chuuk',73),
 	 (1004,2610816,'VG','Vágar','Vagar',74),
 	 (1005,2612137,'SU','Suðuroy','Suduroy',74),
-	 (1006,2612225,'ST','Streymoy','Streymoy',74);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1006,2612225,'ST','Streymoy','Streymoy',74),
 	 (1007,2614219,'SA','Sandoy','Sandoy',74),
 	 (1008,2616145,'NO','Norðoyar','Nordoyar',74),
 	 (1009,2622387,'OS','Eysturoy','Eysturoy',74),
@@ -1119,8 +1019,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1013,3023519,'94','Corsica','Corsica',75),
 	 (1014,3027939,'24','Centre-Val de Loire','Centre-Val de Loire',75),
 	 (1015,3030293,'53','Brittany','Brittany',75),
-	 (1016,11071619,'27','Bourgogne','Bourgogne',75);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1016,11071619,'27','Bourgogne','Bourgogne',75),
 	 (1017,11071620,'75','New Aquitaine','New Aquitaine',75),
 	 (1018,11071621,'28','Normandy','Normandy',75),
 	 (1019,11071622,'44','Grand Est','Grand Est',75),
@@ -1130,8 +1029,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1023,2396076,'09','Woleu-Ntem','Woleu-Ntem',76),
 	 (1024,2396924,'08','Ogooué-Maritime','Ogooue-Maritime',76),
 	 (1025,2396925,'07','Ogooué-Lolo','Ogooue-Lolo',76),
-	 (1026,2396926,'06','Ogooué-Ivindo','Ogooue-Ivindo',76);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1026,2396926,'06','Ogooué-Ivindo','Ogooue-Ivindo',76),
 	 (1027,2397141,'05','Nyanga','Nyanga',76),
 	 (1028,2397466,'04','Ngouni','Ngouni',76),
 	 (1029,2397842,'03','Moyen-Ogooué','Moyen-Ogooue',76),
@@ -1141,8 +1039,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1033,2638360,'SCT','Scotland','Scotland',77),
 	 (1034,2641364,'NIR','Northern Ireland','Northern Ireland',77),
 	 (1036,3579907,'06','Saint Patrick Parish','Saint Patrick Parish',78),
-	 (1037,3579913,'05','Saint Mark Parish','Saint Mark Parish',78);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1037,3579913,'05','Saint Mark Parish','Saint Mark Parish',78),
 	 (1038,3579919,'04','Saint John Parish','Saint John Parish',78),
 	 (1039,3579926,'03','Saint George Parish','Saint George Parish',78),
 	 (1040,3579932,'02','Saint David Parish','Saint David Parish',78),
@@ -1152,8 +1049,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1044,615929,'04','Adjara','Adjara',79),
 	 (1045,865536,'68','Kvemo Kartli','Kvemo Kartli',79),
 	 (1046,865537,'67','Kakheti','Kakheti',79),
-	 (1047,865538,'65','Guria','Guria',79);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1047,865538,'65','Guria','Guria',79),
 	 (1048,865539,'66','Imereti','Imereti',79),
 	 (1049,865540,'73','Shida Kartli','Shida Kartli',79),
 	 (1050,865541,'69','Mtskheta-Mtianeti','Mtskheta-Mtianeti',79),
@@ -1163,8 +1059,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1054,6643410,'02','Abkhazia','Abkhazia',79),
 	 (1055,6690605,'GF','Guyane','Guyane',80),
 	 (1056,6417213,'6417213','St Pierre du Bois','St Pierre du Bois',81),
-	 (1057,6417214,'6417214','Torteval','Torteval',81);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1057,6417214,'6417214','Torteval','Torteval',81),
 	 (1058,6417215,'6417215','Saint Saviour','Saint Saviour',81),
 	 (1059,6417223,'6417223','Forest','Forest',81),
 	 (1060,6417224,'6417224','St Martin','St Martin',81),
@@ -1174,8 +1069,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1064,6417230,'6417230','Vale','Vale',81),
 	 (1065,6417233,'6417233','St Sampson','St Sampson',81),
 	 (1066,8989934,'8989934','Alderney','Alderney',81),
-	 (1067,2294076,'09','Western','Western',82);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1067,2294076,'09','Western','Western',82),
 	 (1068,2294234,'08','Volta','Volta',82),
 	 (1069,2294286,'11','Upper West','Upper West',82),
 	 (1070,2294291,'10','Upper East','Upper East',82),
@@ -1185,8 +1079,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1074,2302353,'04','Central','Central',82),
 	 (1075,2304116,'02','Ashanti','Ashanti',82),
 	 (1076,12105069,'13','Bono','Bono',82),
-	 (1077,12105070,'16','Oti','Oti',82);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1077,12105070,'16','Oti','Oti',82),
 	 (1078,12105071,'15','North East','North East',82),
 	 (1079,12105072,'12','Ahafo','Ahafo',82),
 	 (1080,12105073,'14','Bono East','Bono East',82),
@@ -1196,8 +1089,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1084,7602006,'06','Qeqqata','Qeqqata',84),
 	 (1085,7602007,'07','Sermersooq','Sermersooq',84),
 	 (1086,11839534,'11839534','Qeqertalik','Qeqertalik',84),
-	 (1087,11839537,'11839537','Avannaata','Avannaata',84);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1087,11839537,'11839537','Avannaata','Avannaata',84),
 	 (1088,2411683,'05','Western','Western',85),
 	 (1089,2411711,'04','Upper River','Upper River',85),
 	 (1090,2412353,'07','North Bank','North Bank',85),
@@ -1207,8 +1099,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1094,2422464,'04','Conakry','Conakry',86),
 	 (1095,8335085,'B','Boké Region','Boke Region',86),
 	 (1096,8335086,'F','Faranah','Faranah',86),
-	 (1097,8335087,'K','Kankan Region','Kankan Region',86);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1097,8335087,'K','Kankan Region','Kankan Region',86),
 	 (1098,8335088,'D','Kindia','Kindia',86),
 	 (1099,8335089,'L','Labé Region','Labe Region',86),
 	 (1100,8335090,'M','Mamou Region','Mamou Region',86),
@@ -1218,8 +1109,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1104,2566978,'04','Bioko Norte','Bioko Norte',88),
 	 (1105,2566979,'05','Bioko Sur','Bioko Sur',88),
 	 (1106,2566980,'06','Centro Sur','Centro Sur',88),
-	 (1107,2566981,'07','Kié-Ntem','Kie-Ntem',88);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1107,2566981,'07','Kié-Ntem','Kie-Ntem',88),
 	 (1108,2566982,'08','Litoral','Litoral',88),
 	 (1109,2566983,'09','Wele-Nzas','Wele-Nzas',88),
 	 (1110,12168385,'10','Djibloho','Djibloho',88),
@@ -1229,8 +1119,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1114,6697801,'ESYE12','Central Macedonia','Central Macedonia',89),
 	 (1115,6697802,'ESYE43','Crete','Crete',89),
 	 (1116,6697803,'ESYE11','East Macedonia and Thrace','East Macedonia and Thrace',89),
-	 (1117,6697804,'ESYE21','Epirus','Epirus',89);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1117,6697804,'ESYE21','Epirus','Epirus',89),
 	 (1118,6697805,'ESYE22','Ionian Islands','Ionian Islands',89),
 	 (1119,6697806,'ESYE41','North Aegean','North Aegean',89),
 	 (1120,6697807,'ESYE25','Peloponnese','Peloponnese',89),
@@ -1240,8 +1129,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1124,6697811,'ESYE13','West Macedonia','West Macedonia',89),
 	 (1125,3587586,'22','Zacapa','Zacapa',91),
 	 (1126,3588257,'21','Totonicapán','Totonicapan',91),
-	 (1127,3588668,'20','Suchitepeque','Suchitepeque',91);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1127,3588668,'20','Suchitepeque','Suchitepeque',91),
 	 (1128,3588697,'19','Sololá','Solola',91),
 	 (1129,3589172,'18','Santa Rosa Department','Santa Rosa Department',91),
 	 (1130,3589801,'17','San Marcos','San Marcos',91),
@@ -1251,8 +1139,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1134,3590978,'13','Quetzaltenango','Quetzaltenango',91),
 	 (1135,3591410,'12','Petén','Peten',91),
 	 (1136,3595067,'11','Jutiapa','Jutiapa',91),
-	 (1137,3595236,'10','Jalapa','Jalapa',91);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1137,3595236,'10','Jalapa','Jalapa',91),
 	 (1138,3595259,'09','Izabal Department','Izabal Department',91),
 	 (1139,3595415,'08','Huehuetenango','Huehuetenango',91),
 	 (1140,3595530,'07','Guatemala','Guatemala',91),
@@ -1262,8 +1149,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1144,3598571,'03','Chimaltenango','Chimaltenango',91),
 	 (1145,3599602,'02','Baja Verapaz','Baja Verapaz',91),
 	 (1146,3599773,'01','Alta Verapaz','Alta Verapaz',91),
-	 (1147,4038478,'PI','Piti','Piti',92);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1147,4038478,'PI','Piti','Piti',92),
 	 (1148,4038555,'SR','Santa Rita','Santa Rita',92),
 	 (1149,4038590,'SJ','Sinajana','Sinajana',92),
 	 (1150,4038652,'TF','Talofofo','Talofofo',92),
@@ -1273,8 +1159,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1154,4038811,'YN','Yona','Yona',92),
 	 (1155,4043396,'ME','Merizo','Merizo',92),
 	 (1156,4043416,'MA','Mangilao','Mangilao',92),
-	 (1157,4043524,'AH','Agana Heights','Agana Heights',92);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1157,4043524,'AH','Agana Heights','Agana Heights',92),
 	 (1158,4043614,'CP','Chalan Pago-Ordot','Chalan Pago-Ordot',92),
 	 (1159,4043691,'AS','Asan','Asan',92),
 	 (1160,4043725,'AT','Agat','Agat',92),
@@ -1284,8 +1169,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1164,4044041,'IN','Inarajan','Inarajan',92),
 	 (1165,4044148,'MT','Mongmong-Toto-Maite','Mongmong-Toto-Maite',92),
 	 (1166,2368955,'07','Tombali','Tombali',93),
-	 (1167,2370360,'02','Quinara','Quinara',93);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1167,2370360,'02','Quinara','Quinara',93),
 	 (1168,2371071,'04','Oio','Oio',93),
 	 (1169,2372533,'10','Gabú','Gabu',93),
 	 (1170,2374312,'06','Cacheu','Cacheu',93),
@@ -1295,8 +1179,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1174,2375255,'01','Bafatá','Bafata',93),
 	 (1175,3375463,'19','Upper Takutu-Upper Essequibo','Upper Takutu-Upper Essequibo',94),
 	 (1176,3375469,'18','Upper Demerara-Berbice','Upper Demerara-Berbice',94),
-	 (1177,3376386,'17','Potaro-Siparuni','Potaro-Siparuni',94);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1177,3376386,'17','Potaro-Siparuni','Potaro-Siparuni',94),
 	 (1178,3376407,'16','Pomeroon-Supenaam','Pomeroon-Supenaam',94),
 	 (1179,3377274,'15','Mahaica-Berbice','Mahaica-Berbice',94),
 	 (1180,3378741,'14','Essequibo Islands-West Demerara','Essequibo Islands-West Demerara',94),
@@ -1306,8 +1189,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1184,3379515,'10','Barima-Waini','Barima-Waini',94),
 	 (1185,1818224,'NYL','Yuen Long','Yuen Long',95),
 	 (1186,1818458,'NTW','Tsuen Wan','Tsuen Wan',95),
-	 (1187,1818672,'NTP','Tai Po','Tai Po',95);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1187,1818672,'NTP','Tai Po','Tai Po',95),
 	 (1188,1819049,'NSK','Sai Kung District','Sai Kung District',95),
 	 (1189,1819708,'NIS','Islands','Islands',95),
 	 (1190,7533598,'HCW','Central and Western','Central and Western',95),
@@ -1317,8 +1199,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1194,7533610,'KYT','Yau Tsim Mong District','Yau Tsim Mong District',95),
 	 (1195,7533611,'KSS','Sham Shui Po District','Sham Shui Po District',95),
 	 (1196,7533612,'KKC','Kowloon City','Kowloon City',95),
-	 (1197,7533613,'KWT','Wong Tai Sin District','Wong Tai Sin District',95);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1197,7533613,'KWT','Wong Tai Sin District','Wong Tai Sin District',95),
 	 (1198,7533614,'KKT','Kwun Tong District','Kwun Tong District',95),
 	 (1199,7533615,'NKT','Kwai Tsing District','Kwai Tsing District',95),
 	 (1200,7533616,'NTM','Tuen Mun','Tuen Mun',95),
@@ -1328,8 +1209,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1204,3600456,'17','Valle Department','Valle Department',97),
 	 (1205,3601689,'16','Santa Bárbara Department','Santa Barbara Department',97),
 	 (1206,3604249,'15','Olancho Department','Olancho Department',97),
-	 (1207,3604318,'14','Ocotepeque Department','Ocotepeque Department',97);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1207,3604318,'14','Ocotepeque Department','Ocotepeque Department',97),
 	 (1208,3606066,'13','Lempira Department','Lempira Department',97),
 	 (1209,3607251,'12','La Paz Department','La Paz Department',97),
 	 (1210,3608814,'11','Bay Islands','Bay Islands',97),
@@ -1339,8 +1219,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1214,3610942,'07','El Paraíso Department','El Paraiso Department',97),
 	 (1215,3613140,'06','Cortés Department','Cortes Department',97),
 	 (1216,3613229,'05','Copán Department','Copan Department',97),
-	 (1217,3613319,'04','Comayagua Department','Comayagua Department',97);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1217,3613319,'04','Comayagua Department','Comayagua Department',97),
 	 (1218,3613358,'03','Colón Department','Colon Department',97),
 	 (1219,3613527,'02','Choluteca Department','Choluteca Department',97),
 	 (1220,3615027,'01','Atlántida Department','Atlantida Department',97),
@@ -1350,8 +1229,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1224,3337514,'04','Istria','Istria',98),
 	 (1225,3337515,'05','Karlovac','Karlovac',98),
 	 (1226,3337518,'06','Koprivnica-Križevci','Koprivnica-Krizevci',98),
-	 (1227,3337519,'07','Krapina-Zagorje','Krapina-Zagorje',98);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1227,3337519,'07','Krapina-Zagorje','Krapina-Zagorje',98),
 	 (1228,3337520,'08','Lika-Senj','Lika-Senj',98),
 	 (1229,3337521,'09','Međimurje','Megimurje',98),
 	 (1230,3337522,'10','County of Osijek-Baranja','County of Osijek-Baranja',98),
@@ -1361,8 +1239,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1234,3337526,'14','Sisak-Moslavina','Sisak-Moslavina',98),
 	 (1235,3337527,'15','Split-Dalmatia','Split-Dalmatia',98),
 	 (1236,3337528,'16','Varaždin','Varazdin',98),
-	 (1237,3337529,'18','Vukovar-Srijem','Vukovar-Srijem',98);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1237,3337529,'18','Vukovar-Srijem','Vukovar-Srijem',98),
 	 (1238,3337530,'19','Zadar','Zadar',98),
 	 (1239,3337531,'20','Zagreb County','Zagreb County',98),
 	 (1240,3337532,'21','Zagreb','Zagreb',98),
@@ -1372,8 +1249,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1244,3719432,'11','Ouest','Ouest',99),
 	 (1245,3719536,'03','Nord-Ouest','Nord-Ouest',99),
 	 (1246,3719540,'10','Nord-Est','Nord-Est',99),
-	 (1247,3719543,'09','Nord','Nord',99);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1247,3719543,'09','Nord','Nord',99),
 	 (1248,3724613,'14','Grand''Anse','Grand''Anse',99),
 	 (1249,3728069,'07','Centre','Centre',99),
 	 (1250,3731053,'06','Artibonite','Artibonite',99),
@@ -1383,8 +1259,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1254,720002,'11','Heves County','Heves County',100),
 	 (1255,720293,'10','Hajdú-Bihar','Hajdu-Bihar',100),
 	 (1256,721589,'06','Csongrád','Csongrad',100),
-	 (1257,722064,'04','Borsod-Abaúj-Zemplén','Borsod-Abauj-Zemplen',100);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1257,722064,'04','Borsod-Abaúj-Zemplén','Borsod-Abauj-Zemplen',100),
 	 (1258,722433,'03','Bekes County','Bekes County',100),
 	 (1259,3042613,'24','Zala County','Zala County',100),
 	 (1260,3042925,'23','Veszprém','Veszprem',100),
@@ -1394,8 +1269,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1264,3046431,'16','Pest County','Pest County',100),
 	 (1265,3047348,'14','Nógrád','Nograd',100),
 	 (1266,3049518,'12','Komárom-Esztergom','Komarom-Esztergom',100),
-	 (1267,3051977,'09','Győr-Moson-Sopron','Gyor-Moson-Sopron',100);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1267,3051977,'09','Győr-Moson-Sopron','Gyor-Moson-Sopron',100),
 	 (1268,3053028,'08','Fejér','Fejer',100),
 	 (1269,3054638,'05','Budapest','Budapest',100),
 	 (1270,3055399,'02','Baranya','Baranya',100),
@@ -1405,8 +1279,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1274,1621176,'10','Yogyakarta','Yogyakarta',101),
 	 (1275,1626196,'32','South Sumatra','South Sumatra',101),
 	 (1276,1626197,'24','West Sumatra','West Sumatra',101),
-	 (1277,1626229,'31','North Sulawesi','North Sulawesi',101);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1277,1626229,'31','North Sulawesi','North Sulawesi',101),
 	 (1278,1626230,'22','Southeast Sulawesi','Southeast Sulawesi',101),
 	 (1279,1626231,'21','Central Sulawesi','Central Sulawesi',101),
 	 (1280,1626232,'38','South Sulawesi','South Sulawesi',101),
@@ -1416,8 +1289,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1284,1636627,'28','Maluku','Maluku',101),
 	 (1285,1638535,'15','Lampung','Lampung',101),
 	 (1286,1641897,'14','East Kalimantan','East Kalimantan',101),
-	 (1287,1641898,'13','Central Kalimantan','Central Kalimantan',101);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1287,1641898,'13','Central Kalimantan','Central Kalimantan',101),
 	 (1288,1641899,'12','South Kalimantan','South Kalimantan',101),
 	 (1289,1641900,'11','West Kalimantan','West Kalimantan',101),
 	 (1290,1642668,'08','East Java','East Java',101),
@@ -1427,8 +1299,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1294,1642907,'04','Jakarta','Jakarta',101),
 	 (1295,1643012,'36','Papua','Papua',101),
 	 (1296,1649147,'03','Bengkulu','Bengkulu',101),
-	 (1297,1650535,'02','Bali','Bali',101);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1297,1650535,'02','Bali','Bali',101),
 	 (1298,1923045,'33','Banten','Banten',101),
 	 (1299,1923046,'34','Gorontalo','Gorontalo',101),
 	 (1300,1923047,'35','Bangka–Belitung Islands','Bangka-Belitung Islands',101),
@@ -1438,8 +1309,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1304,1996551,'40','Riau Islands','Riau Islands',101),
 	 (1305,8604684,'42','North Kalimantan','North Kalimantan',101),
 	 (1306,12503510,'PD','Southwest Papua','Southwest Papua',101),
-	 (1307,12503511,'PT','Central Papua','Central Papua',101);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1307,12503511,'PT','Central Papua','Central Papua',101),
 	 (1308,12503512,'PE','Highland Papua','Highland Papua',101),
 	 (1309,12503513,'PS','South Papua','South Papua',101),
 	 (1310,7521313,'C','Connacht','Connacht',102),
@@ -1449,8 +1319,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1314,293198,'06','Jerusalem','Jerusalem',103),
 	 (1315,293396,'05','Tel Aviv','Tel Aviv',103),
 	 (1316,294800,'04','Haifa','Haifa',103),
-	 (1317,294824,'03','Northern District','Northern District',103);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1317,294824,'03','Northern District','Northern District',103),
 	 (1318,294904,'02','Central District','Central District',103),
 	 (1319,294952,'01','Southern District','Southern District',103),
 	 (1320,11821181,'WE','Judea and Samaria Area','Judea and Samaria Area',103),
@@ -1460,8 +1329,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1324,9782167,'9782167','Braddan','Braddan',104),
 	 (1325,9782168,'9782168','Bride','Bride',104),
 	 (1326,9782169,'9782169','Castletown','Castletown',104),
-	 (1327,9782170,'9782170','Douglas','Douglas',104);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1327,9782170,'9782170','Douglas','Douglas',104),
 	 (1328,9782171,'9782171','German','German',104),
 	 (1329,9782172,'9782172','Jurby','Jurby',104),
 	 (1330,9782173,'9782173','Laxey','Laxey',104),
@@ -1471,8 +1339,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1334,9782183,'9782183','Marown','Marown',104),
 	 (1335,9782184,'9782184','Maughold','Maughold',104),
 	 (1336,9782185,'9782185','Michael','Michael',104),
-	 (1337,9782186,'9782186','Onchan','Onchan',104);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1337,9782186,'9782186','Onchan','Onchan',104),
 	 (1338,9782187,'9782187','Patrick','Patrick',104),
 	 (1339,9782188,'9782188','Peel','Peel',104),
 	 (1340,9782189,'9782189','Port Erin','Port Erin',104),
@@ -1482,8 +1349,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1344,9782193,'9782193','Santon','Santon',104),
 	 (1345,1252881,'28','West Bengal','West Bengal',105),
 	 (1346,1253626,'36','Uttar Pradesh','Uttar Pradesh',105),
-	 (1347,1254169,'26','Tripura','Tripura',105);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1347,1254169,'26','Tripura','Tripura',105),
 	 (1348,1254788,'40','Telangana','Telangana',105),
 	 (1349,1255053,'25','Tamil Nadu','Tamil Nadu',105),
 	 (1350,1256312,'29','Sikkim','Sikkim',105),
@@ -1493,8 +1359,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1354,1261029,'21','Odisha','Odisha',105),
 	 (1355,1262271,'20','Nagaland','Nagaland',105),
 	 (1356,1262963,'31','Mizoram','Mizoram',105),
-	 (1357,1263207,'18','Meghalaya','Meghalaya',105);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1357,1263207,'18','Meghalaya','Meghalaya',105),
 	 (1358,1263706,'17','Manipur','Manipur',105),
 	 (1359,1264418,'16','Maharashtra','Maharashtra',105),
 	 (1360,1264542,'35','Madhya Pradesh','Madhya Pradesh',105),
@@ -1504,8 +1369,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1364,1269320,'12','Jammu and Kashmir','Jammu and Kashmir',105),
 	 (1365,1270101,'11','Himachal Pradesh','Himachal Pradesh',105),
 	 (1366,1270260,'10','Haryana','Haryana',105),
-	 (1367,1270770,'09','Gujarat','Gujarat',105);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1367,1270770,'09','Gujarat','Gujarat',105),
 	 (1368,1271157,'33','Goa','Goa',105),
 	 (1369,1273293,'07','Delhi','Delhi',105),
 	 (1370,1274744,'05','Chandigarh','Chandigarh',105),
@@ -1515,8 +1379,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1374,1278629,'02','Andhra Pradesh','Andhra Pradesh',105),
 	 (1375,1278647,'01','Andaman and Nicobar','Andaman and Nicobar',105),
 	 (1376,1444364,'37','Chhattisgarh','Chhattisgarh',105),
-	 (1377,1444365,'38','Jharkhand','Jharkhand',105);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1377,1444365,'38','Jharkhand','Jharkhand',105),
 	 (1378,1444366,'39','Uttarakhand','Uttarakhand',105),
 	 (1379,12096464,'41','Ladakh','Ladakh',105),
 	 (1380,12165662,'52','Dadra and Nagar Haveli and Daman and Diu','Dadra and Nagar Haveli and Daman and Diu',105),
@@ -1526,8 +1389,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1384,92877,'15','Nineveh','Nineveh',107),
 	 (1385,93540,'14','Maysan','Maysan',107),
 	 (1386,94823,'12','Karbala','Karbala',107),
-	 (1387,95445,'11','Erbil','Erbil',107);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1387,95445,'11','Erbil','Erbil',107),
 	 (1388,96965,'10','Diyala','Diyala',107),
 	 (1389,97019,'09','Dhi Qar','Dhi Qar',107),
 	 (1390,97270,'08','Duhok','Duhok',107),
@@ -1537,8 +1399,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1394,98465,'05','Sulaymaniyah','Sulaymaniyah',107),
 	 (1395,98862,'17','Najaf','Najaf',107),
 	 (1396,99022,'04','Al-Qadisiyah','Al-Qadisiyah',107),
-	 (1397,99032,'03','Muthanna','Muthanna',107);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1397,99032,'03','Muthanna','Muthanna',107),
 	 (1398,99592,'01','Anbar','Anbar',107),
 	 (1399,12218240,'19','Halabja','Halabja',107),
 	 (1400,110791,'26','Tehran','Tehran',108),
@@ -1548,8 +1409,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1404,124544,'35','Māzandarān','Mazandaran',108),
 	 (1405,124763,'34','Markazi','Markazi',108),
 	 (1406,125605,'23','Lorestan Province','Lorestan Province',108),
-	 (1407,126584,'16','Kurdistan Province','Kurdistan Province',108);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1407,126584,'16','Kurdistan Province','Kurdistan Province',108),
 	 (1408,126878,'05','Kohgiluyeh and Boyer-Ahmad','Kohgiluyeh and Boyer-Ahmad',108),
 	 (1409,127082,'15','Khuzestan','Khuzestan',108),
 	 (1410,128222,'13','Kermanshah Province','Kermanshah Province',108),
@@ -1559,8 +1419,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1414,132142,'09','Hamadan Province','Hamadan Province',108),
 	 (1415,133349,'08','Gilan Province','Gilan Province',108),
 	 (1416,134766,'07','Fars','Fars',108),
-	 (1417,139677,'03','Chaharmahal and Bakhtiari','Chaharmahal and Bakhtiari',108);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1417,139677,'03','Chaharmahal and Bakhtiari','Chaharmahal and Bakhtiari',108),
 	 (1418,139816,'22','Bushehr','Bushehr',108),
 	 (1419,142549,'33','East Azerbaijan','East Azerbaijan',108),
 	 (1420,142550,'01','West Azerbaijan','West Azerbaijan',108),
@@ -1570,8 +1429,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1424,443793,'38','Qazvin Province','Qazvin Province',108),
 	 (1425,443794,'39','Qom Province','Qom Province',108),
 	 (1426,1159456,'04','Sistan and Baluchestan','Sistan and Baluchestan',108),
-	 (1427,6201374,'41','South Khorasan Province','South Khorasan Province',108);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1427,6201374,'41','South Khorasan Province','South Khorasan Province',108),
 	 (1428,6201375,'42','Razavi Khorasan','Razavi Khorasan',108),
 	 (1429,6201376,'43','North Khorasan','North Khorasan',108),
 	 (1430,7648907,'44','Alborz Province','Alborz Province',108),
@@ -1581,8 +1439,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1434,3337406,'42','South','South',109),
 	 (1435,3426182,'39','Capital Region','Capital Region',109),
 	 (1436,3426183,'43','Southern Peninsula','Southern Peninsula',109),
-	 (1437,3426184,'45','West','West',109);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1437,3426184,'45','West','West',109),
 	 (1438,3426185,'44','Westfjords','Westfjords',109),
 	 (1439,2523119,'15','Sicily','Sicily',110),
 	 (1440,2523228,'14','Sardinia','Sardinia',110),
@@ -1592,8 +1449,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1444,3165048,'18','Umbria','Umbria',110),
 	 (1445,3165244,'17','Trentino-Alto Adige','Trentino-Alto Adige',110),
 	 (1446,3165361,'16','Tuscany','Tuscany',110),
-	 (1447,3169778,'13','Apulia','Apulia',110);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1447,3169778,'13','Apulia','Apulia',110),
 	 (1448,3170831,'12','Piedmont','Piedmont',110),
 	 (1449,3173222,'11','Molise','Molise',110),
 	 (1450,3174004,'10','The Marches','The Marches',110),
@@ -1603,8 +1459,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1454,3176525,'06','Friuli Venezia Giulia','Friuli Venezia Giulia',110),
 	 (1455,3177401,'05','Emilia-Romagna','Emilia-Romagna',110),
 	 (1456,3181042,'04','Campania','Campania',110),
-	 (1457,3182306,'02','Basilicate','Basilicate',110);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1457,3182306,'02','Basilicate','Basilicate',110),
 	 (1458,3183560,'01','Abruzzo','Abruzzo',110),
 	 (1459,3237072,'3237072','St Clement','St Clement',111),
 	 (1460,3237073,'3237073','St Saviour','St Saviour',111),
@@ -1614,8 +1469,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1464,3237214,'3237214','St Lawrence','St Lawrence',111),
 	 (1465,3237221,'3237221','St Peter','St Peter',111),
 	 (1466,3237229,'3237229','St Ouen','St Ouen',111),
-	 (1467,3237497,'3237497','St John','St John',111);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1467,3237497,'3237497','St John','St John',111),
 	 (1468,3237530,'3237530','Trinity','Trinity',111),
 	 (1469,3237716,'3237716','St Martîn','St Martin',111),
 	 (1470,3237864,'3237864','St Helier','St Helier',111),
@@ -1625,8 +1479,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1474,3488693,'13','Saint Mary Parish','Saint Mary Parish',112),
 	 (1475,3488700,'12','Saint James Parish','Saint James Parish',112),
 	 (1476,3488708,'11','St. Elizabeth','St. Elizabeth',112),
-	 (1477,3488711,'10','Saint Catherine Parish','Saint Catherine Parish',112);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1477,3488711,'10','Saint Catherine Parish','Saint Catherine Parish',112),
 	 (1478,3488715,'09','Saint Ann Parish','Saint Ann Parish',112),
 	 (1479,3488716,'08','Saint Andrew Parish','Saint Andrew Parish',112),
 	 (1480,3488997,'07','Portland Parish','Portland Parish',112),
@@ -1636,8 +1489,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1484,3490952,'01','Clarendon','Clarendon',112),
 	 (1485,248380,'19','Ma’an','Ma''an',113),
 	 (1486,248944,'18','Irbid','Irbid',113),
-	 (1487,250092,'17','Zarqa','Zarqa',113);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1487,250092,'17','Zarqa','Zarqa',113),
 	 (1488,250199,'12','Tafielah','Tafielah',113),
 	 (1489,250439,'16','Amman','Amman',113),
 	 (1490,250583,'15','Mafraq','Mafraq',113),
@@ -1647,8 +1499,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1494,443121,'22','Jerash','Jerash',113),
 	 (1495,443122,'21','Aqaba','Aqaba',113),
 	 (1496,443123,'23','Madaba','Madaba',113),
-	 (1497,1848649,'46','Yamanashi','Yamanashi',114);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1497,1848649,'46','Yamanashi','Yamanashi',114),
 	 (1498,1848681,'45','Yamaguchi','Yamaguchi',114),
 	 (1499,1848938,'43','Wakayama','Wakayama',114),
 	 (1500,1849872,'42','Toyama','Toyama',114),
@@ -1658,8 +1509,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1504,1850310,'38','Tochigi','Tochigi',114),
 	 (1505,1851715,'37','Shizuoka','Shizuoka',114),
 	 (1506,1852442,'36','Shimane','Shimane',114),
-	 (1507,1852553,'35','Shiga','Shiga',114);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1507,1852553,'35','Shiga','Shiga',114),
 	 (1508,1853226,'34','Saitama','Saitama',114),
 	 (1509,1853299,'33','Saga','Saga',114),
 	 (1510,1853904,'32','Osaka','Osaka',114),
@@ -1669,8 +1519,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1514,1855429,'29','Niigata','Niigata',114),
 	 (1515,1855608,'28','Nara','Nara',114),
 	 (1516,1856156,'27','Nagasaki','Nagasaki',114),
-	 (1517,1856210,'26','Nagano','Nagano',114);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1517,1856210,'26','Nagano','Nagano',114),
 	 (1518,1856710,'25','Miyazaki','Miyazaki',114),
 	 (1519,1857352,'23','Mie','Mie',114),
 	 (1520,1857907,'22','Kyoto','Kyoto',114),
@@ -1680,8 +1529,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1524,1860825,'18','Kagoshima','Kagoshima',114),
 	 (1525,1860834,'17','Kagawa','Kagawa',114),
 	 (1526,1861387,'15','Ishikawa','Ishikawa',114),
-	 (1527,1862047,'13','Hyōgo','Hyogo',114);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1527,1862047,'13','Hyōgo','Hyogo',114),
 	 (1528,1862413,'11','Hiroshima','Hiroshima',114),
 	 (1529,1863501,'10','Gunma','Gunma',114),
 	 (1530,1863640,'09','Gifu','Gifu',114),
@@ -1691,8 +1539,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1534,1865694,'01','Aichi','Aichi',114),
 	 (1535,2110554,'44','Yamagata','Yamagata',114),
 	 (1536,2111888,'24','Miyagi','Miyagi',114),
-	 (1537,2112518,'16','Iwate','Iwate',114);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1537,2112518,'16','Iwate','Iwate',114),
 	 (1538,2112669,'14','Ibaraki','Ibaraki',114),
 	 (1539,2112922,'08','Fukushima','Fukushima',114),
 	 (1540,2113014,'04','Chiba','Chiba',114),
@@ -1702,8 +1549,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1544,178145,'55','West Pokot County','West Pokot County',115),
 	 (1545,178440,'54','Wajir County','Wajir County',115),
 	 (1546,178837,'52','Uasin Gishu County','Uasin Gishu County',115),
-	 (1547,178914,'51','Turkana County','Turkana County',115);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1547,178914,'51','Turkana County','Turkana County',115),
 	 (1548,179068,'50','Trans Nzoia','Trans Nzoia',115),
 	 (1549,179380,'49','Tharaka - Nithi','Tharaka - Nithi',115),
 	 (1550,179585,'48','Tana River County','Tana River County',115),
@@ -1713,8 +1559,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1554,185578,'38','Murang''A','Murang''A',115),
 	 (1555,186298,'37','Mombasa County','Mombasa County',115),
 	 (1556,186824,'35','Meru County','Meru County',115),
-	 (1557,187583,'34','Marsabit County','Marsabit County',115);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1557,187583,'34','Marsabit County','Marsabit County',115),
 	 (1558,187895,'33','Mandera County','Mandera County',115),
 	 (1559,189794,'29','Laikipia','Laikipia',115),
 	 (1560,190106,'28','Kwale County','Kwale County',115),
@@ -1724,8 +1569,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1564,191420,'24','Kirinyaga County','Kirinyaga County',115),
 	 (1565,192064,'23','Kilifi County','Kilifi County',115),
 	 (1566,192709,'22','Kiambu County','Kiambu County',115),
-	 (1567,192898,'21','Kericho County','Kericho County',115);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1567,192898,'21','Kericho County','Kericho County',115),
 	 (1568,195271,'20','Kakamega County','Kakamega County',115),
 	 (1569,196228,'18','Isiolo County','Isiolo County',115),
 	 (1570,197744,'16','Garissa County','Garissa County',115),
@@ -1735,8 +1579,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1574,200573,'10','Baringo','Baringo',115),
 	 (1575,7603036,'43','Nyandarua County','Nyandarua County',115),
 	 (1576,7667638,'53','Vihiga County','Vihiga County',115),
-	 (1577,7667643,'30','Lamu','Lamu',115);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1577,7667643,'30','Lamu','Lamu',115),
 	 (1578,7667644,'31','Machakos County','Machakos County',115),
 	 (1579,7667645,'32','Makueni County','Makueni County',115),
 	 (1580,7667646,'14','Elegeyo-Marakwet','Marakwet District',115),
@@ -1746,8 +1589,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1584,7667665,'17','Homa Bay County','Homa Bay County',115),
 	 (1585,7667666,'11','Bomet County','Bomet County',115),
 	 (1586,7667678,'36','Migori County','Migori County',115),
-	 (1587,7668902,'39','Nakuru County','Nakuru County',115);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1587,7668902,'39','Nakuru County','Nakuru County',115),
 	 (1588,7668904,'41','Narok County','Narok County',115),
 	 (1589,7806857,'42','Nyamira county','Nyamira county',115),
 	 (1590,8051212,'40','Nandi','Nandi',115),
@@ -1757,8 +1599,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1594,1527590,'04','Naryn Region','Naryn Region',116),
 	 (1595,1528260,'07','Issyk-Kul','Issyk-Kul',116),
 	 (1596,1528334,'01','Bishkek','Bishkek',116),
-	 (1597,1529778,'03','Jalal-Abad Region','Jalal-Abad Region',116);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1597,1529778,'03','Jalal-Abad Region','Jalal-Abad Region',116),
 	 (1598,1538652,'02','Chuy Region','Chuy Region',116),
 	 (1599,10300944,'10','Osh City','Osh City',116),
 	 (1600,1821301,'12','Pursat','Pursat',117),
@@ -1768,8 +1609,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1604,1822028,'17','Stung Treng','Stung Treng',117),
 	 (1605,1822210,'27','Ŏtâr Méanchey','Otar Meanchey',117),
 	 (1606,1822213,'24','Siem Reap','Siem Reap',117),
-	 (1607,1822449,'23','Ratanakiri','Ratanakiri',117);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1607,1822449,'23','Ratanakiri','Ratanakiri',117),
 	 (1608,1822609,'14','Prey Veng','Prey Veng',117),
 	 (1609,1822676,'13','Preah Vihear','Preah Vihear',117),
 	 (1610,1830103,'22','Phnom Penh','Phnom Penh',117),
@@ -1779,8 +1619,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1614,1830937,'26','Kep','Kep',117),
 	 (1615,1831037,'08','Koh Kong','Koh Kong',117),
 	 (1616,1831095,'07','Kandal','Kandal',117),
-	 (1617,1831111,'21','Kampot','Kampot',117);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1617,1831111,'21','Kampot','Kampot',117),
 	 (1618,1831124,'05','Kampong Thom','Kampong Thom',117),
 	 (1619,1831132,'04','Kampong Speu Province','Kampong Speu Province',117),
 	 (1620,1831166,'03','Kampong Chhnang','Kampong Chhnang',117),
@@ -1790,8 +1629,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1624,7647525,'31','Tboung Khmum','Tboung Khmum',117),
 	 (1625,2110215,'01','Gilbert Islands','Gilbert Islands',118),
 	 (1626,4030940,'02','Line Islands','Line Islands',118),
-	 (1627,7521379,'03','Phoenix Islands','Phoenix Islands',118);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1627,7521379,'03','Phoenix Islands','Phoenix Islands',118),
 	 (1628,921780,'03','Mohéli','Moheli',119),
 	 (1629,921882,'02','Grande Comore','Grande Comore',119),
 	 (1630,922001,'01','Anjouan','Anjouan',119),
@@ -1801,8 +1639,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1634,3575168,'11','Saint Peter Basseterre','Saint Peter Basseterre',120),
 	 (1635,3575171,'10','Saint Paul Charlestown','Saint Paul Charlestown',120),
 	 (1636,3575172,'09','Saint Paul Capesterre','Saint Paul Capesterre',120),
-	 (1637,3575173,'08','Saint Mary Cayon','Saint Mary Cayon',120);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1637,3575173,'08','Saint Mary Cayon','Saint Mary Cayon',120),
 	 (1638,3575175,'07','Saint John Figtree','Saint John Figtree',120),
 	 (1639,3575176,'06','Saint John Capesterre','Saint John Capesterre',120),
 	 (1640,3575177,'05','Saint James Windwa','Saint James Windwa',120),
@@ -1812,8 +1649,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1644,3575476,'01','Christ Church Nichola Town','Christ Church Nichola Town',120),
 	 (1645,1871856,'12','Pyongyang','Pyongyang',121),
 	 (1646,1871952,'15','South Pyongan','South Pyongan',121),
-	 (1647,1871954,'11','P''yŏngan-bukto','P''yongan-bukto',121);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1647,1871954,'11','P''yŏngan-bukto','P''yongan-bukto',121),
 	 (1648,1876101,'09','Kangwŏn-do','Kangwon-do',121),
 	 (1649,1876884,'06','South Hwanghae','South Hwanghae',121),
 	 (1650,1876888,'07','North Hwanghae','North Hwanghae',121),
@@ -1823,8 +1659,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1653,2044245,'17','North Hamgyong','North Hamgyong',121),
 	 (1654,2045265,'01','Chagang','Chagang',121),
 	 (1655,2054927,'18','Rason','Rason',121),
-	 (1656,12902702,'14','Nampo','Nampo',121);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1656,12902702,'14','Nampo','Nampo',121),
 	 (1657,12902703,'19','Kaesong','Kaesong',121),
 	 (1658,1833742,'21','Ulsan','Ulsan',122),
 	 (1659,1835224,'19','Daejeon','Daejeon',122),
@@ -1834,8 +1669,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1663,1841597,'14','Gyeongsangbuk-do','Gyeongsangbuk-do',122),
 	 (1664,1841610,'13','Gyeonggi-do','Gyeonggi-do',122),
 	 (1665,1841808,'18','Gwangju','Gwangju',122),
-	 (1666,1843125,'06','Gangwon-do','Gangwon-do',122);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1666,1843125,'06','Gangwon-do','Gangwon-do',122),
 	 (1667,1843561,'12','Incheon','Incheon',122),
 	 (1668,1845105,'17','Chungcheongnam-do','Chungcheongnam-do',122),
 	 (1669,1845106,'05','North Chungcheong','North Chungcheong',122),
@@ -1845,8 +1679,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1673,1902028,'20','Gyeongsangnam-do','Gyeongsangnam-do',122),
 	 (1674,8394437,'22','Sejong-si','Sejong-si',122),
 	 (1675,285628,'08','Hawalli','Hawalli',124),
-	 (1676,285788,'02','Al Asimah','Al Asimah',124);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1676,285788,'02','Al Asimah','Al Asimah',124),
 	 (1677,285798,'05','Al Jahra Governorate','Al Jahra Governorate',124),
 	 (1678,285816,'07','Al Farwaniyah','Al Farwaniyah',124),
 	 (1679,285841,'04','Al Aḩmadī','Al Ahmadi',124),
@@ -1856,8 +1689,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1683,10375969,'10375969','Bodden Town','Bodden Town',125),
 	 (1684,10375970,'10375970','North Side','North Side',125),
 	 (1685,10375971,'10375971','East End','East End',125),
-	 (1686,10375972,'10375972','Sister Island','Sister Island',125);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1686,10375972,'10375972','Sister Island','Sister Island',125),
 	 (1687,607847,'07','West Kazakhstan','West Kazakhstan',126),
 	 (1688,608879,'09','Mangystau','Mangystau',126),
 	 (1689,609862,'06','Atyrau Oblisi','Atyrau Oblisi',126),
@@ -1867,8 +1699,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1693,1519367,'16','North Kazakhstan','North Kazakhstan',126),
 	 (1694,1520239,'11','Pavlodar Region','Pavlodar Region',126),
 	 (1695,1521406,'14','Kyzylorda','Kyzylorda',126),
-	 (1696,1521671,'13','Kostanay','Kostanay',126);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1696,1521671,'13','Kostanay','Kostanay',126),
 	 (1697,1523401,'12','Karaganda','Karaganda',126),
 	 (1698,1524444,'17','Zhambyl','Zhambyl',126),
 	 (1699,1524787,'10','Turkistan','Turkistan',126),
@@ -1878,8 +1709,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1703,1538316,'08','Baikonur','Baikonur',126),
 	 (1704,1538317,'05','Astana','Astana',126),
 	 (1705,12510143,'12510143','Abai Region','Abai Region',126),
-	 (1706,12510144,'12510144','Zhetysu Region','Zhetysu Region',126);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1706,12510144,'12510144','Zhetysu Region','Zhetysu Region',126),
 	 (1707,12510145,'12510145','Ulytau Region','Ulytau Region',126),
 	 (1708,1652077,'14','Xiangkhoang','Xiangkhoang',127),
 	 (1709,1652210,'13','Xiagnabouli','Xiagnabouli',127),
@@ -1889,8 +1719,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1713,1653893,'18','Phôngsali','Phongsali',127),
 	 (1714,1654491,'07','Oudômxai','Oudomxai',127),
 	 (1715,1655558,'17','Luang Prabang Province','Luang Prabang Province',127),
-	 (1716,1655561,'16','Loungnamtha','Loungnamtha',127);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1716,1655561,'16','Loungnamtha','Loungnamtha',127),
 	 (1717,1656538,'15','Khammouane Province','Khammouane Province',127),
 	 (1718,1657114,'03','Houaphan','Houaphan',127),
 	 (1719,1657818,'02','Champasak Province','Champasak Province',127),
@@ -1900,8 +1729,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1723,1904617,'23','Bolikhamsai','Bolikhamsai',127),
 	 (1724,1904618,'24','Vientiane Prefecture','Vientiane Prefecture',127),
 	 (1725,11395958,'28','Xaisomboun','Xaisomboun',127),
-	 (1726,273607,'05','Mount Lebanon','Mount Lebanon',128);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1726,273607,'05','Mount Lebanon','Mount Lebanon',128),
 	 (1727,276780,'04','Beirut','Beirut',128),
 	 (1728,278297,'09','North Lebanon','North Lebanon',128),
 	 (1729,279894,'06','South Governorate','South Governorate',128),
@@ -1911,8 +1739,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1733,6201371,'11','Baalbek-Hermel Governorate','Baalbek-Hermel Governorate',128),
 	 (1734,3576413,'10','Vieux-Fort','Vieux-Fort',129),
 	 (1735,3576441,'09','Soufrière','Soufriere',129),
-	 (1736,3576567,'08','Micoud','Micoud',129);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1736,3576567,'08','Micoud','Micoud',129),
 	 (1737,3576662,'07','Laborie','Laborie',129),
 	 (1738,3576685,'06','Gros-Islet','Gros-Islet',129),
 	 (1739,3576764,'05','Dennery','Dennery',129),
@@ -1922,8 +1749,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1743,11351387,'12','Canaries','Canaries',129),
 	 (1744,3042031,'11','Vaduz','Vaduz',130),
 	 (1745,3042034,'10','Triesenberg','Triesenberg',130),
-	 (1746,3042036,'09','Triesen','Triesen',130);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1746,3042036,'09','Triesen','Triesen',130),
 	 (1747,3042038,'08','Schellenberg','Schellenberg',130),
 	 (1748,3042042,'07','Schaan','Schaan',130),
 	 (1749,3042047,'06','Ruggell','Ruggell',130),
@@ -1933,19 +1759,18 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1753,3042069,'02','Eschen','Eschen',130),
 	 (1754,3042074,'01','Balzers','Balzers',130),
 	 (3321,1152631,'63','Krabi','Krabi',219),
-	 (1755,1223421,'36','Western Province','Western Province',131);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1755,1223421,'36','Western Province','Western Province',131),
 	 (1756,1225265,'35','Uva Province','Uva Province',131),
 	 (1757,1227618,'34','Southern Province','Southern Province',131),
 	 (1758,1228435,'33','Sabaragamuwa Province','Sabaragamuwa Province',131),
 	 (1759,1232860,'32','North Western Province','North Western Province',131),
 	 (1760,1232870,'30','North Central Province','North Central Province',131),
+	 (1859,2210245,'77','Tripoli','Tripoli',137),
 	 (1761,1249296,'29','Central Province','Central Province',131),
 	 (1762,7671049,'38','Northern Province','Northern Province',131),
 	 (1763,8133521,'37','Eastern Province','Eastern Province',131),
 	 (1764,2273898,'10','Sinoe County','Sinoe County',132),
-	 (1765,2274688,'09','Nimba','Nimba',132);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1765,2274688,'09','Nimba','Nimba',132),
 	 (1766,2274890,'14','Montserrado County','Montserrado County',132),
 	 (1767,2275099,'13','Maryland County','Maryland County',132),
 	 (1768,2275344,'20','Lofa County','Lofa County',132),
@@ -1955,8 +1780,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1772,2278292,'01','Bong County','Bong County',132),
 	 (1773,2278324,'15','Bomi County','Bomi County',132),
 	 (1774,2588490,'16','Grand Kru County','Grand Kru County',132),
-	 (1775,2588491,'17','Margibi County','Margibi County',132);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1775,2588491,'17','Margibi County','Margibi County',132),
 	 (1776,2588492,'18','River Cess County','River Cess County',132),
 	 (1777,2593119,'21','Gbarpolu County','Gbarpolu County',132),
 	 (1778,2593120,'22','River Gee County','River Gee County',132),
@@ -1966,8 +1790,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1782,932418,'16','Mokhotlong District','Mokhotlong District',133),
 	 (1783,932439,'15','Mohale''s Hoek District','Mohale''s Hoek District',133),
 	 (1784,932506,'14','Maseru District','Maseru District',133),
-	 (1785,932615,'13','Mafeteng District','Mafeteng District',133);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1785,932615,'13','Mafeteng District','Mafeteng District',133),
 	 (1786,932700,'12','Leribe','Leribe',133),
 	 (1787,932888,'11','Butha-Buthe','Butha-Buthe',133),
 	 (1788,932932,'10','Berea','Berea',133),
@@ -1977,8 +1800,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1792,864479,'59','Marijampolė County','Marijampole County',134),
 	 (1793,864480,'60','Panevėžys','Panevezys',134),
 	 (1794,864481,'61','Siauliai','Siauliai',134),
-	 (1795,864482,'62','Tauragė County','Taurage County',134);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1795,864482,'62','Tauragė County','Taurage County',134),
 	 (1796,864483,'63','Telsiai','Telsiai',134),
 	 (1797,864484,'64','Utena','Utena',134),
 	 (1798,864485,'65','Vilnius','Vilnius',134),
@@ -1988,8 +1810,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1802,2960161,'RD','Redange','Redange',135),
 	 (1803,2960275,'ME','Mersch','Mersch',135),
 	 (1804,2960315,'LU','Luxembourg','Luxembourg',135),
-	 (1805,2960514,'GR','Grevenmacher','Grevenmacher',135);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1805,2960514,'GR','Grevenmacher','Grevenmacher',135),
 	 (1806,2960599,'ES','Esch-sur-Alzette','Esch-sur-Alzette',135),
 	 (1807,2960629,'EC','Echternach','Echternach',135),
 	 (1808,2960656,'DI','Diekirch','Diekirch',135),
@@ -1999,8 +1820,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1812,454311,'32','Ventspils','Ventspils',136),
 	 (1813,454564,'31','Valmiera','Valmiera',136),
 	 (1814,454571,'30','Valka','Valka',136),
-	 (1815,454771,'29','Tukums Municipality','Tukums Municipality',136);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1815,454771,'29','Tukums Municipality','Tukums Municipality',136),
 	 (1816,454968,'28','Talsu novads','Talsu novads',136),
 	 (1817,455888,'27','Saldus Rajons','Saldus Rajons',136),
 	 (1818,456173,'25','Riga','Riga',136),
@@ -2010,8 +1830,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1822,457061,'21','Ogre','Ogre',136),
 	 (1823,457712,'20','Madonas novads','Madonas novads',136),
 	 (1824,457773,'19','Ludza Municipality','Ludza Municipality',136),
-	 (1825,457889,'18','Limbaži Municipality','Limbazi Municipality',136);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1825,457889,'18','Limbaži Municipality','Limbazi Municipality',136),
 	 (1826,457955,'16','Liepaja','Liepaja',136),
 	 (1827,458459,'15','Kuldīga Municipality','Kuldiga Municipality',136),
 	 (1828,458621,'14','Krāslava Municipality','Kraslava Municipality',136),
@@ -2021,8 +1840,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1832,459282,'10','Jēkabpils Municipality','Jekabpils Municipality',136),
 	 (1833,459664,'09','Gulbene Municipality','Gulbene Municipality',136),
 	 (1834,460311,'08','Dobele Municipality','Dobele Municipality',136),
-	 (1835,460414,'06','Daugavpils','Daugavpils',136);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1835,460414,'06','Daugavpils','Daugavpils',136),
 	 (1836,460569,'05','Cēsis Municipality','Cesis Municipality',136),
 	 (1837,461112,'04','Bauska Municipality','Bauska Municipality',136),
 	 (1838,461160,'03','Balvi Municipality','Balvi Municipality',136),
@@ -2032,8 +1850,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1842,7628320,'A2','Olaine','Olaine',136),
 	 (1843,7628322,'80','Ķekava','Kekava',136),
 	 (1844,7628323,'C3','Salaspils Municipality','Salaspils Municipality',136),
-	 (1845,7628327,'34','Ādaži','Adazi',136);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1845,7628327,'34','Ādaži','Adazi',136),
 	 (1846,7628341,'90','Līvāni','Livani',136),
 	 (1847,7628342,'E1','Varakļāni Municipality','Varaklani Municipality',136),
 	 (1848,7628359,'B5','Ropaži Municipality','Ropazi Municipality',136),
@@ -2043,19 +1860,16 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1852,12276857,'DN','South Kurzeme Municipality','South Kurzeme Municipality',136),
 	 (1853,12276858,'AN','Augšdaugava Municipality','Augsdaugava Municipality',136),
 	 (1854,87204,'70','Darnah','Darnah',137),
-	 (1855,88318,'69','Banghazi','Banghazi',137);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1855,88318,'69','Banghazi','Banghazi',137),
 	 (1856,88904,'66','Al Marj','Al Marj',137),
 	 (1857,88932,'65','Al Kufrah','Al Kufrah',137),
 	 (1858,443289,'63','Al Jabal al Akhdar','Al Jabal al Akhdar',137),
-	 (1859,2210245,'77','Tripoli','Tripoli',137),
 	 (1860,2210553,'76','Surt','Surt',137),
 	 (1861,2212774,'75','Sabha District','Sabha District',137),
 	 (1862,2214432,'74','Nalut','Nalut',137),
 	 (1863,2214602,'73','Murzuq District','Murzuq District',137),
 	 (1864,2214845,'72','Misratah','Misratah',137),
-	 (1865,2217350,'71','Ghat','Ghat',137);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1865,2217350,'71','Ghat','Ghat',137),
 	 (1866,2218972,'68','Az Zawiyah','Az Zawiyah',137),
 	 (1867,2219413,'78','Wadi ash Shati''','Wadi ash Shati''',137),
 	 (1868,2219944,'64','Al Jufrah','Al Jufrah',137),
@@ -2065,8 +1879,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1872,7602690,'81','Al Jafarah','Al Jafarah',137),
 	 (1873,7602691,'82','Al Marqab','Al Marqab',137),
 	 (1874,7602692,'83','Al Wahat','Al Wahat',137),
-	 (1875,7602693,'84','Wadi al Hayat','Wadi al Hayat',137);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1875,7602693,'84','Wadi al Hayat','Wadi al Hayat',137),
 	 (1876,11281874,'01','Tanger-Tetouan-Al Hoceima','Tanger-Tetouan-Al Hoceima',138),
 	 (1877,11281875,'02','Oriental','Oriental',138),
 	 (1878,11281876,'03','Fes-Meknes','Fes-Meknes',138),
@@ -2076,8 +1889,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1882,11281880,'07','Marrakesh-Safi','Marrakesh-Safi',138),
 	 (1883,11281881,'08','Drâa-Tafilalet','Draa-Tafilalet',138),
 	 (1884,11281882,'09','Souss-Massa','Souss-Massa',138),
-	 (1885,11281884,'10','Guelmim-Oued Noun','Guelmim-Oued Noun',138);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1885,11281884,'10','Guelmim-Oued Noun','Guelmim-Oued Noun',138),
 	 (1886,11281885,'11','Laayoune-Sakia El Hamra','Laayoune-Sakia El Hamra',138),
 	 (1887,11281886,'12','Dakhla-Oued Ed-Dahab','Dakhla-Oued Ed-Dahab',138),
 	 (1888,3319178,'00','Municipality of Monaco','Municipality of Monaco',139),
@@ -2087,8 +1899,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1892,617264,'90','Taraclia','Taraclia',140),
 	 (1893,617283,'88','Stefan-Voda','Stefan-Voda',140),
 	 (1894,617301,'89','Strășeni','Straseni',140),
-	 (1895,617366,'87','Soroca District','Soroca District',140);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1895,617366,'87','Soroca District','Soroca District',140),
 	 (1896,617483,'84','Rîşcani','Riscani',140),
 	 (1897,617501,'83','Rezina','Rezina',140),
 	 (1898,617639,'82','Orhei','Orhei',140),
@@ -2098,8 +1909,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1902,617903,'79','Leova','Leova',140),
 	 (1903,617913,'85','Sîngerei','Singerei',140),
 	 (1904,617962,'69','Criuleni','Criuleni',140),
-	 (1905,617991,'78','Ialoveni','Ialoveni',140);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1905,617991,'78','Ialoveni','Ialoveni',140),
 	 (1906,618069,'57','Chișinău Municipality','Chisinau Municipality',140),
 	 (1907,618119,'67','Căuşeni','Causeni',140),
 	 (1908,618142,'65','Cantemir','Cantemir',140),
@@ -2109,8 +1919,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1912,618331,'75','Floreşti','Floresti',140),
 	 (1913,618345,'74','Fălești','Falesti',140),
 	 (1914,618363,'72','Dubăsari District','Dubasari District',140),
-	 (1915,618369,'71','Drochia','Drochia',140);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1915,618369,'71','Drochia','Drochia',140),
 	 (1916,618381,'70','Donduşeni','Donduseni',140),
 	 (1917,618430,'68','Cimişlia','Cimislia',140),
 	 (1918,618511,'63','Briceni','Briceni',140),
@@ -2120,8 +1929,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1922,858889,'58','Transnistria','Transnistria',140),
 	 (1923,858895,'51','Gagauzia','Gagauzia',140),
 	 (1924,861487,'62','Bender Municipality','Bender Municipality',140),
-	 (1925,873909,'60','Bălţi','Balti',140);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1925,873909,'60','Bălţi','Balti',140),
 	 (1926,786233,'17','Rožaje Municipality','Rozaje Municipality',141),
 	 (1927,3186995,'21','Opština Žabljak','Opstina Zabljak',141),
 	 (1928,3188514,'20','Ulcinj','Ulcinj',141),
@@ -2131,8 +1939,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1932,3193129,'15','Opština Plužine','Opstina Pluzine',141),
 	 (1933,3193160,'14','Pljevlja','Pljevlja',141),
 	 (1934,3193227,'13','Opština Plav','Opstina Plav',141),
-	 (1935,3194493,'12','Opština Nikšić','Opstina Niksic',141);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1935,3194493,'12','Opština Nikšić','Opstina Niksic',141),
 	 (1936,3194925,'11','Mojkovac','Mojkovac',141),
 	 (1937,3197537,'10','Kotor','Kotor',141),
 	 (1938,3197895,'09','Opština Kolašin','Opstina Kolasin',141),
@@ -2142,8 +1949,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1942,3202640,'06','Cetinje','Cetinje',141),
 	 (1943,3203104,'05','Budva','Budva',141),
 	 (1944,3204173,'04','Bijelo Polje','Bijelo Polje',141),
-	 (1945,3204508,'02','Bar','Bar',141);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1945,3204508,'02','Bar','Bar',141),
 	 (1946,3343959,'01','Andrijevica','Andrijevica',141),
 	 (1947,11497642,'22','Gusinje Municipality','Gusinje Municipality',141),
 	 (1948,11497643,'23','Petnjica Municipality','Petnjica Municipality',141),
@@ -2153,8 +1959,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1952,7670846,'72','Sava','Sava',143),
 	 (1953,7670847,'42','Sofia','Sofia',143),
 	 (1954,7670848,'32','Analanjirofo','Analanjirofo',143),
-	 (1955,7670849,'41','Boeny','Boeny',143);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1955,7670849,'41','Boeny','Boeny',143),
 	 (1956,7670850,'43','Betsiboka','Betsiboka',143),
 	 (1957,7670851,'33','Alaotra Mangoro','Alaotra Mangoro',143),
 	 (1958,7670852,'44','Melaky','Melaky',143),
@@ -2164,8 +1969,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1962,7670856,'11','Analamanga','Analamanga',143),
 	 (1963,7670857,'31','Atsinanana','Atsinanana',143),
 	 (1964,7670902,'54','Menabe','Menabe',143),
-	 (1965,7670904,'22','Amoron''i Mania','Amoron''i Mania',143);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1965,7670904,'22','Amoron''i Mania','Amoron''i Mania',143),
 	 (1966,7670905,'21','Upper Matsiatra','Upper Matsiatra',143),
 	 (1967,7670907,'24','Ihorombe','Ihorombe',143),
 	 (1968,7670908,'25','Atsimo-Atsinanana','Atsimo-Atsinanana',143),
@@ -2175,8 +1979,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1972,12494965,'26','Fitovinany Region','Fitovinany Region',143),
 	 (1973,12494968,'27','Vatovavy Region','Vatovavy Region',143),
 	 (1974,7303491,'007','Ailinginae Atoll','Ailinginae Atoll',144),
-	 (1975,7303492,'010','Ailinglaplap Atoll','Ailinglaplap Atoll',144);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1975,7303492,'010','Ailinglaplap Atoll','Ailinglaplap Atoll',144),
 	 (1976,7303493,'030','Ailuk Atoll','Ailuk Atoll',144),
 	 (1977,7303494,'040','Arno Atoll','Arno Atoll',144),
 	 (1978,7303495,'050','Aur Atoll','Aur Atoll',144),
@@ -2186,8 +1989,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (1982,7303499,'090','Enewetak Atoll','Enewetak Atoll',144),
 	 (1983,7303500,'100','Erikub Atoll','Erikub Atoll',144),
 	 (1984,7303501,'120','Jaluit Atoll','Jaluit Atoll',144),
-	 (1985,7303502,'150','Kwajalein Atoll','Kwajalein Atoll',144);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (1985,7303502,'150','Kwajalein Atoll','Kwajalein Atoll',144),
 	 (1986,7303503,'160','Lae Atoll','Lae Atoll',144),
 	 (1987,7303504,'180','Likiep Atoll','Likiep Atoll',144),
 	 (1988,7303505,'190','Majuro Atoll','Majuro Atoll',144),
@@ -2208,8 +2010,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2002,7303519,'110','Jabat Island','Jabat Island',144),
 	 (2003,7303520,'130','Jemo Island','Jemo Island',144),
 	 (2004,7303521,'140','Kili Island','Kili Island',144),
-	 (2005,7303522,'170','Lib Island','Lib Island',144);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2005,7303522,'170','Lib Island','Lib Island',144),
 	 (2006,7303523,'310','Mejit Island','Mejit Island',144),
 	 (2007,784732,'E9','Valandovo','Valandovo',145),
 	 (2008,786339,'86','Resen','Resen',145),
@@ -2219,8 +2020,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2012,862946,'11','Bosilovo','Bosilovo',145),
 	 (2013,862947,'A9','Vasilevo','Vasilevo',145),
 	 (2014,862949,'E5','Dojran','Dojran',145),
-	 (2015,862950,'08','Bogdanci','Bogdanci',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2015,862950,'08','Bogdanci','Bogdanci',145),
 	 (2016,862953,'47','Konche','Konche',145),
 	 (2017,862956,'62','Makedonska Kamenica','Makedonska Kamenica',145),
 	 (2018,862958,'C6','Zrnovci','Zrnovci',145),
@@ -2230,8 +2030,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2022,862974,'35','Gradsko','Gradsko',145),
 	 (2023,862975,'60','Lozovo','Lozovo',145),
 	 (2024,862977,'19','Češinovo-Obleševo','Cesinovo-Oblesevo',145),
-	 (2025,863468,'E1','Novaci','Novaci',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2025,863468,'E1','Novaci','Novaci',145),
 	 (2026,863485,'04','Berovo','Berovo',145),
 	 (2027,863486,'06','Bitola','Bitola',145),
 	 (2028,863488,'D9','Mogila','Mogila',145),
@@ -2241,8 +2040,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2032,863838,'C9','Chashka','Chashka',145),
 	 (2033,863841,'18','Centar Zhupa','Centar Zhupa',145),
 	 (2034,863842,'20','Chucher Sandevo','Chucher Sandevo',145),
-	 (2035,863843,'D2','Debar','Debar',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2035,863843,'D2','Debar','Debar',145),
 	 (2036,863844,'22','Delchevo','Delchevo',145),
 	 (2037,863846,'D3','Demir Hisar','Demir Hisar',145),
 	 (2038,863849,'28','Dolneni','Dolneni',145),
@@ -2252,8 +2050,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2042,863858,'D5','Jegunovce','Jegunovce',145),
 	 (2043,863861,'D6','Kavadarci','Kavadarci',145),
 	 (2044,863862,'43','Kichevo','Kichevo',145),
-	 (2045,863865,'46','Kochani','Kochani',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2045,863865,'46','Kochani','Kochani',145),
 	 (2046,863869,'52','Kriva Palanka','Kriva Palanka',145),
 	 (2047,863870,'53','Krivogashtani','Krivogashtani',145),
 	 (2048,863871,'54','Krushevo','Krushevo',145),
@@ -2263,8 +2060,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2052,863881,'69','Negotino','Negotino',145),
 	 (2053,863883,'E2','Ohrid','Ohrid',145),
 	 (2054,863886,'79','Petrovec','Petrovec',145),
-	 (2055,863887,'80','Plasnica','Plasnica',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2055,863887,'80','Plasnica','Plasnica',145),
 	 (2056,863888,'E3','Prilep','Prilep',145),
 	 (2057,863889,'83','Probishtip','Probishtip',145),
 	 (2058,863890,'84','Radovish','Radovish',145),
@@ -2274,8 +2070,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2062,863899,'97','Staro Nagorichane','Staro Nagorichane',145),
 	 (2063,863900,'98','Shtip','Shtip',145),
 	 (2064,863901,'E6','Struga','Struga',145),
-	 (2065,863902,'E7','Strumica','Strumica',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2065,863902,'E7','Strumica','Strumica',145),
 	 (2066,863903,'A2','Studenichani','Studenichani',145),
 	 (2067,863905,'A4','Sveti Nikole','Sveti Nikole',145),
 	 (2068,863906,'A5','Tearce','Tearce',145),
@@ -2285,8 +2080,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2072,863912,'B4','Vinica','Vinica',145),
 	 (2073,863914,'B7','Vrapchishte','Vrapchishte',145),
 	 (2074,863918,'C2','Zelenikovo','Zelenikovo',145),
-	 (2075,863919,'C3','Zhelino','Zhelino',145);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2075,863919,'C3','Zhelino','Zhelino',145),
 	 (2076,7056271,'F5','Debarca','Debarca',145),
 	 (2077,11398357,'F6','Grad Skopje','Grad Skopje',145),
 	 (2078,2449066,'08','Tombouctou','Tombouctou',146),
@@ -2296,8 +2090,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2082,2454532,'07','Koulikoro','Koulikoro',146),
 	 (2083,2455517,'03','Kayes','Kayes',146),
 	 (2084,2457161,'09','Gao','Gao',146),
-	 (2085,2460594,'01','Bamako','Bamako',146);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2085,2460594,'01','Bamako','Bamako',146),
 	 (2086,2597449,'10','Kidal','Kidal',146),
 	 (2087,12070575,'12070575','Taoudénit','Taoudenit',146),
 	 (2088,12070577,'12070577','Ménaka','Menaka',146),
@@ -2307,8 +2100,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2092,1298822,'17','Yangon','Yangon',147),
 	 (2093,1298852,'01','Rakhine','Rakhine',147),
 	 (2094,1300463,'16','Bago Region','Bago Region',147),
-	 (2095,1308528,'13','Mon','Mon',147);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2095,1308528,'13','Mon','Mon',147),
 	 (2096,1311871,'08','Mandalay Region','Mandalay Region',147),
 	 (2097,1312604,'15','Magway','Magway',147),
 	 (2098,1319539,'06','Kayah State','Kayah State',147),
@@ -2318,8 +2110,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2102,1327132,'02','Chin State','Chin State',147),
 	 (2103,8239588,'18','Nay Pyi Taw','Nay Pyi Taw',147),
 	 (2104,1514967,'19','Uvs Province','Uvs Province',148),
-	 (2105,1515696,'12','Hovd','Hovd',148);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2105,1515696,'12','Hovd','Hovd',148),
 	 (2106,1515917,'10','Govi-Altai Province','Govi-Altai Province',148),
 	 (2107,1516012,'09','Dzabkhan','Dzabkhan',148),
 	 (2108,1516278,'03','Bayan-Ölgii Province','Bayan-OElgii Province',148),
@@ -2329,8 +2120,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2112,2029155,'17','Sühbaatar','Suhbaatar',148),
 	 (2113,2029432,'16','Selenge Province','Selenge Province',148),
 	 (2114,2029546,'15','Övörhangay','OEvoerhangay',148),
-	 (2115,2029669,'14','Ömnögovĭ','OEmnoegovi',148);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2115,2029669,'14','Ömnögovĭ','OEmnoegovi',148),
 	 (2116,2030469,'13','Khövsgöl Province','Khoevsgoel Province',148),
 	 (2117,2030783,'11','Hentiy','Hentiy',148),
 	 (2118,2031740,'08','Middle Govĭ','Middle Govi',148),
@@ -2340,8 +2130,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2122,2032855,'01','Arkhangai Province','Arkhangai Province',148),
 	 (2123,2055111,'23','Darhan Uul','Darhan Uul',148),
 	 (2124,2055112,'24','Govĭ-Sumber','Govi-Sumber',148),
-	 (2125,2055113,'25','Orhon','Orhon',148);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2125,2055113,'25','Orhon','Orhon',148),
 	 (2126,11875154,'11875154','Nossa Senhora de Fátima','Nossa Senhora de Fatima',149),
 	 (2127,11875155,'11875155','Santo António','Santo Antonio',149),
 	 (2128,11875156,'11875156','São Lázaro','Sao Lazaro',149),
@@ -2351,8 +2140,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2132,11875160,'11875160','Cotai','Cotai',149),
 	 (2133,11875161,'11875161','Saint Francis Xavier','Saint Francis Xavier',149),
 	 (2134,4041530,'100','Rota','Rota',150),
-	 (2135,4041552,'110','Saipan','Saipan',150);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2135,4041552,'110','Saipan','Saipan',150),
 	 (2136,4041650,'120','Tinian','Tinian',150),
 	 (2137,7733156,'085','Northern Islands','Northern Islands',150),
 	 (2138,6690603,'MQ','Martinique','Martinique',151),
@@ -2362,8 +2150,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2142,2378903,'12','Inchiri','Inchiri',152),
 	 (2143,2379024,'02','Hodh El Gharbi','Hodh El Gharbi',152),
 	 (2144,2379025,'01','Hodh Ech Chargi','Hodh Ech Chargi',152),
-	 (2145,2379216,'10','Guidimaka','Guidimaka',152);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2145,2379216,'10','Guidimaka','Guidimaka',152),
 	 (2146,2379384,'04','Gorgol','Gorgol',152),
 	 (2147,2380426,'08','Dakhlet Nouadhibou','Dakhlet Nouadhibou',152),
 	 (2148,2380635,'05','Brakna','Brakna',152),
@@ -2373,8 +2160,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2152,11496392,'14','Nouakchott North','Nouakchott North',152),
 	 (2153,11496393,'15','Nouakchott South','Nouakchott South',152),
 	 (2154,3578039,'03','Saint Peter','Saint Peter',153),
-	 (2155,3578044,'02','Saint Georges','Saint Georges',153);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2155,3578044,'02','Saint Georges','Saint Georges',153),
 	 (2156,3578045,'01','Saint Anthony','Saint Anthony',153),
 	 (2157,8299700,'01','Attard','Attard',154),
 	 (2158,8299701,'02','Balzan','Balzan',154),
@@ -2384,8 +2170,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2162,8299705,'06','Bormla','Bormla',154),
 	 (2163,8299706,'07','Dingli','Dingli',154),
 	 (2164,8299707,'08','Il-Fgura','Il-Fgura',154),
-	 (2165,8299708,'09','Floriana','Floriana',154);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2165,8299708,'09','Floriana','Floriana',154),
 	 (2166,8299709,'10','Il-Fontana','Il-Fontana',154),
 	 (2167,8299710,'11','Ghajnsielem','Ghajnsielem',154),
 	 (2168,8299711,'12','L-Għarb','L-Gharb',154),
@@ -2395,8 +2180,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2172,8299715,'16','Il-Gudja','Il-Gudja',154),
 	 (2173,8299716,'17','Il-Gżira','Il-Gzira',154),
 	 (2174,8299717,'18','Il-Ħamrun','Il-Hamrun',154),
-	 (2175,8299718,'19','L-Iklin','L-Iklin',154);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2175,8299718,'19','L-Iklin','L-Iklin',154),
 	 (2176,8299719,'20','L-Imdina','L-Imdina',154),
 	 (2177,8299720,'21','L-Imġarr','L-Imgarr',154),
 	 (2178,8299721,'22','L-Imqabba','L-Imqabba',154),
@@ -2406,8 +2190,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2182,8299725,'26','Il-Kalkara','Il-Kalkara',154),
 	 (2183,8299726,'27','Ta’ Kerċem','Ta'' Kercem',154),
 	 (2184,8299727,'28','Kirkop','Kirkop',154),
-	 (2185,8299728,'29','Lija','Lija',154);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2185,8299728,'29','Lija','Lija',154),
 	 (2186,8299729,'30','Luqa','Luqa',154),
 	 (2187,8299730,'31','Il-Marsa','Il-Marsa',154),
 	 (2188,8299731,'32','Marsaskala','Marsaskala',154),
@@ -2417,8 +2200,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2192,8299735,'36','Il-Munxar','Il-Munxar',154),
 	 (2193,8299736,'37','In-Nadur','In-Nadur',154),
 	 (2194,8299737,'38','In-Naxxar','In-Naxxar',154),
-	 (2195,8299738,'39','Paola','Paola',154);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2195,8299738,'39','Paola','Paola',154),
 	 (2196,8299739,'40','Pembroke','Pembroke',154),
 	 (2197,8299740,'41','Tal-Pietà','Tal-Pieta',154),
 	 (2198,8299741,'42','Il-Qala','Il-Qala',154),
@@ -2428,8 +2210,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2202,8299745,'46','Victoria','Victoria',154),
 	 (2203,8299746,'47','Safi','Safi',154),
 	 (2204,8299747,'48','Saint John','Saint John',154),
-	 (2205,8299748,'49','Saint Julian','Saint Julian',154);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2205,8299748,'49','Saint Julian','Saint Julian',154),
 	 (2206,8299749,'50','Saint Lawrence','Saint Lawrence',154),
 	 (2207,8299750,'51','Saint Lucia','Saint Lucia',154),
 	 (2208,8299751,'52','Saint Paul’s Bay','Saint Paul''s Bay',154),
@@ -2439,8 +2220,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2212,8299755,'56','Tas-Sliema','Tas-Sliema',154),
 	 (2213,8299756,'57','Is-Swieqi','Is-Swieqi',154),
 	 (2214,8299757,'58','Tarxien','Tarxien',154),
-	 (2215,8299758,'59','Ta’ Xbiex','Ta'' Xbiex',154);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2215,8299758,'59','Ta’ Xbiex','Ta'' Xbiex',154),
 	 (2216,8299759,'61','Ix-Xagħra','Ix-Xaghra',154),
 	 (2217,8299760,'62','Ix-Xewkija','Ix-Xewkija',154),
 	 (2218,8299761,'63','Ix-Xgħajra','Ix-Xghajra',154),
@@ -2450,8 +2230,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2222,8299765,'67','Iż-Żejtun','Iz-Zejtun',154),
 	 (2223,8299766,'68','Iż-Żurrieq','Iz-Zurrieq',154),
 	 (2224,8334638,'60','Valletta','Valletta',154),
-	 (2225,448254,'21','Agalega Islands','Agalega Islands',155);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2225,448254,'21','Agalega Islands','Agalega Islands',155),
 	 (2226,934017,'20','Savanne','Savanne',155),
 	 (2227,934090,'19','Rivière du Rempart','Riviere du Rempart',155),
 	 (2228,934153,'18','Port Louis','Port Louis',155),
@@ -2461,8 +2240,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2232,934466,'14','Grand Port','Grand Port',155),
 	 (2233,934522,'13','Flacq','Flacq',155),
 	 (2234,934718,'12','Black River','Black River',155),
-	 (2235,1106583,'22','Cargados Carajos','Cargados Carajos',155);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2235,1106583,'22','Cargados Carajos','Cargados Carajos',155),
 	 (2236,1547449,'23','Rodrigues','Rodrigues',155),
 	 (2237,1281843,'47','Vaavu Atholhu','Vaavu Atholhu',156),
 	 (2238,1281881,'46','Thaa Atholhu','Thaa Atholhu',156),
@@ -2472,8 +2250,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2242,1281937,'43','Noonu Atoll','Noonu Atoll',156),
 	 (2243,1281945,'42','Gnyaviyani Atoll','Gnyaviyani Atoll',156),
 	 (2244,1281985,'41','Meemu Atholhu','Meemu Atholhu',156),
-	 (2245,1282096,'39','Faadhippolhu Atoll','Faadhippolhu Atoll',156);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2245,1282096,'39','Faadhippolhu Atoll','Faadhippolhu Atoll',156),
 	 (2246,1282101,'05','Laamu','Laamu',156),
 	 (2247,1282208,'38','Kaafu Atoll','Kaafu Atoll',156),
 	 (2248,1282293,'37','Haa Dhaalu Atholhu','Haa Dhaalu Atholhu',156),
@@ -2483,8 +2260,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2252,1282393,'33','Faafu Atholhu','Faafu Atholhu',156),
 	 (2253,1282447,'32','Dhaalu Atholhu','Dhaalu Atholhu',156),
 	 (2254,1282478,'31','Baa Atholhu','Baa Atholhu',156),
-	 (2255,1282497,'30','Northern Ari Atoll','Northern Ari Atoll',156);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2255,1282497,'30','Northern Ari Atoll','Northern Ari Atoll',156),
 	 (2256,1337624,'40','Male','Male',156),
 	 (2257,10346475,'10346475','Southern Ari Atoll','Southern Ari Atoll',156),
 	 (2258,923817,'S','Southern Region','Southern Region',157),
@@ -2494,8 +2270,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2262,3514780,'30','Veracruz','Veracruz',158),
 	 (2263,3515359,'29','Tlaxcala','Tlaxcala',158),
 	 (2264,3516391,'28','Tamaulipas','Tamaulipas',158),
-	 (2265,3516458,'27','Tabasco','Tabasco',158);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2265,3516458,'27','Tabasco','Tabasco',158),
 	 (2266,3520887,'23','Quintana Roo','Quintana Roo',158),
 	 (2267,3520914,'22','Querétaro','Queretaro',158),
 	 (2268,3521082,'21','Puebla','Puebla',158),
@@ -2505,8 +2280,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2272,3523272,'15','México','Mexico',158),
 	 (2273,3527115,'13','Hidalgo','Hidalgo',158),
 	 (2274,3527213,'12','Guerrero','Guerrero',158),
-	 (2275,3527646,'09','Mexico City','Mexico City',158);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2275,3527646,'09','Mexico City','Mexico City',158),
 	 (2276,3531011,'05','Chiapas','Chiapas',158),
 	 (2277,3531730,'04','Campeche','Campeche',158),
 	 (2278,3979840,'32','Zacatecas','Zacatecas',158),
@@ -2516,8 +2290,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2282,3995012,'18','Nayarit','Nayarit',158),
 	 (2283,3995955,'16','Michoacán','Michoacan',158),
 	 (2284,4004156,'14','Jalisco','Jalisco',158),
-	 (2285,4005267,'11','Guanajuato','Guanajuato',158);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2285,4005267,'11','Guanajuato','Guanajuato',158),
 	 (2286,4011741,'10','Durango','Durango',158),
 	 (2287,4013513,'08','Colima','Colima',158),
 	 (2288,4013674,'07','Coahuila','Coahuila',158),
@@ -2527,8 +2300,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2292,4019231,'01','Aguascalientes','Aguascalientes',158),
 	 (2293,1733035,'04','Melaka','Melaka',159),
 	 (2294,1733036,'13','Terengganu','Terengganu',159),
-	 (2295,1733037,'12','Selangor','Selangor',159);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2295,1733037,'12','Selangor','Selangor',159),
 	 (2296,1733038,'11','Sarawak','Sarawak',159),
 	 (2297,1733039,'16','Sabah','Sabah',159),
 	 (2298,1733040,'08','Perlis','Perlis',159),
@@ -2538,8 +2310,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2302,1733044,'03','Kelantan','Kelantan',159),
 	 (2303,1733046,'14','Kuala Lumpur','Kuala Lumpur',159),
 	 (2304,1733047,'09','Penang','Penang',159),
-	 (2305,1733048,'02','Kedah','Kedah',159);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2305,1733048,'02','Kedah','Kedah',159),
 	 (2306,1733049,'01','Johor','Johor',159),
 	 (2307,1734240,'15','Labuan','Labuan',159),
 	 (2308,1996552,'17','Putrajaya','Putrajaya',159),
@@ -2549,8 +2320,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2312,1030006,'07','Niassa Province','Niassa Province',160),
 	 (2313,1033354,'06','Nampula','Nampula',160),
 	 (2314,1040649,'04','Maputo Province','Maputo Province',160),
-	 (2315,1040947,'10','Manica','Manica',160);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2315,1040947,'10','Manica','Manica',160),
 	 (2316,1045110,'03','Inhambane Province','Inhambane Province',160),
 	 (2317,1046058,'02','Gaza Province','Gaza Province',160),
 	 (2318,1051823,'01','Cabo Delgado Province','Cabo Delgado Province',160),
@@ -2560,8 +2330,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2322,3371199,'29','Erongo Region','Erongo Region',161),
 	 (2323,3371200,'30','Hardap Region','Hardap Region',161),
 	 (2324,3371201,'31','Karas Region','Karas Region',161),
-	 (2325,3371202,'32','Kunene Region','Kunene Region',161);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2325,3371202,'32','Kunene Region','Kunene Region',161),
 	 (2326,3371203,'33','Ohangwena Region','Ohangwena Region',161),
 	 (2327,3371205,'35','Omaheke Region','Omaheke Region',161),
 	 (2328,3371206,'36','Omusati Region','Omusati Region',161),
@@ -2571,8 +2340,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2332,8693188,'40','Kavango East','Kavango East',161),
 	 (2333,8693189,'41','Kavango West','Kavango West',161),
 	 (2334,2140464,'02','South Province','South Province',162),
-	 (2335,2140685,'01','North Province','North Province',162);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2335,2140685,'01','North Province','North Province',162),
 	 (2336,7521415,'03','Loyalty Islands','Loyalty Islands',162),
 	 (2337,2437797,'07','Zinder Region','Zinder Region',163),
 	 (2338,2439374,'06','Tahoua Region','Tahoua Region',163),
@@ -2582,8 +2350,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2342,2448083,'01','Agadez','Agadez',163),
 	 (2343,2595293,'09','Tillabéri Region','Tillaberi Region',163),
 	 (2344,2595294,'08','Niamey','Niamey',163),
-	 (2345,2322907,'51','Sokoto','Sokoto',165);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2345,2322907,'51','Sokoto','Sokoto',165),
 	 (2346,2324433,'50','Rivers State','Rivers State',165),
 	 (2347,2324828,'49','Plateau State','Plateau State',165),
 	 (2348,2325190,'32','Oyo State','Oyo State',165),
@@ -2593,8 +2360,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2352,2332453,'05','Lagos','Lagos',165),
 	 (2353,2332785,'30','Kwara State','Kwara State',165),
 	 (2354,2334797,'24','Katsina State','Katsina State',165),
-	 (2355,2335196,'29','Kano State','Kano State',165);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2355,2335196,'29','Kano State','Kano State',165),
 	 (2356,2335722,'23','Kaduna State','Kaduna State',165),
 	 (2357,2337542,'28','Imo State','Imo State',165),
 	 (2358,2345891,'22','Cross River State','Cross River State',165),
@@ -2604,8 +2370,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2362,2349961,'25','Anambra','Anambra',165),
 	 (2363,2350813,'21','Akwa Ibom State','Akwa Ibom State',165),
 	 (2364,2352776,'11','FCT','FCT',165),
-	 (2365,2565340,'45','Abia State','Abia State',165);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2365,2565340,'45','Abia State','Abia State',165),
 	 (2366,2565341,'36','Delta','Delta',165),
 	 (2367,2565342,'35','Adamawa','Adamawa',165),
 	 (2368,2565343,'37','Edo State','Edo State',165),
@@ -2615,8 +2380,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2372,2595345,'53','Ebonyi State','Ebonyi State',165),
 	 (2373,2595346,'54','Ekiti State','Ekiti State',165),
 	 (2374,2595347,'55','Gombe State','Gombe State',165),
-	 (2375,2595348,'56','Nasarawa State','Nasarawa State',165);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2375,2595348,'56','Nasarawa State','Nasarawa State',165),
 	 (2376,2595349,'57','Zamfara State','Zamfara State',165),
 	 (2377,2597363,'40','Kebbi','Kebbi',165),
 	 (2378,2597364,'41','Kogi State','Kogi State',165),
@@ -2625,9 +2389,9 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2381,2597367,'44','Yobe State','Yobe State',165),
 	 (2382,3617051,'15','Rivas Department','Rivas Department',166),
 	 (2383,3617056,'14','Río San Juan Department','Rio San Juan Department',166),
+	 (2482,3712162,'03','Coclé','Cocle',174),
 	 (2384,3617458,'13','Nueva Segovia Department','Nueva Segovia Department',166),
-	 (2385,3617707,'12','Matagalpa Department','Matagalpa Department',166);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2385,3617707,'12','Matagalpa Department','Matagalpa Department',166),
 	 (2386,3617722,'11','Masaya Department','Masaya Department',166),
 	 (2387,3617762,'10','Managua Department','Managua Department',166),
 	 (2388,3617796,'09','Madriz Department','Madriz Department',166),
@@ -2637,8 +2401,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2392,3619193,'05','Estelí Department','Esteli Department',166),
 	 (2393,3620368,'04','Chontales Department','Chontales Department',166),
 	 (2394,3620380,'03','Chinandega Department','Chinandega Department',166),
-	 (2395,3620481,'02','Carazo Department','Carazo Department',166);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2395,3620481,'02','Carazo Department','Carazo Department',166),
 	 (2396,3620673,'01','Boaco Department','Boaco Department',166),
 	 (2397,3830307,'17','North Caribbean Coast','North Caribbean Coast',166),
 	 (2398,3830308,'18','South Caribbean Coast','South Caribbean Coast',166),
@@ -2648,8 +2411,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2402,2748838,'15','Overijssel','Overijssel',167),
 	 (2403,2749879,'07','North Holland','North Holland',167),
 	 (2404,2749990,'06','North Brabant','North Brabant',167),
-	 (2405,2751596,'05','Limburg','Limburg',167);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2405,2751596,'05','Limburg','Limburg',167),
 	 (2406,2755249,'04','Groningen','Groningen',167),
 	 (2407,2755634,'03','Gelderland','Gelderland',167),
 	 (2408,2755812,'02','Friesland','Friesland',167),
@@ -2659,8 +2421,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2412,3132015,'20','Vestfold','Vestfold',168),
 	 (2413,3133897,'18','Troms','Troms',168),
 	 (2414,3134723,'17','Telemark','Telemark',168),
-	 (2415,3141558,'14','Rogaland','Rogaland',168);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2415,3141558,'14','Rogaland','Rogaland',168),
 	 (2416,3143188,'13','Østfold','Ostfold',168),
 	 (2417,3143242,'12','Oslo','Oslo',168),
 	 (2418,3144301,'09','Nordland','Nordland',168),
@@ -2670,8 +2431,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2422,11862827,'21','Trøndelag','Trondelag',168),
 	 (2423,12110596,'42','Agder','Agder',168),
 	 (2424,12110598,'34','Innlandet','Innlandet',168),
-	 (2425,12110600,'46','Vestland','Vestland',168);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2425,12110600,'46','Vestland','Vestland',168),
 	 (2426,12095447,'1','Koshi','Koshi',169),
 	 (2427,12095448,'2','Madhesh','Madhesh',169),
 	 (2428,12095449,'3','Bagmati Province','Bagmati Province',169),
@@ -2681,8 +2441,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2432,12095453,'7','Sudurpashchim Pradesh','Sudurpashchim Pradesh',169),
 	 (2433,2110418,'14','Yaren District','Yaren District',170),
 	 (2434,2110420,'13','Uaboe District','Uaboe District',170),
-	 (2435,2110423,'12','Nibok District','Nibok District',170);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2435,2110423,'12','Nibok District','Nibok District',170),
 	 (2436,2110431,'11','Meneng District','Meneng District',170),
 	 (2437,2110432,'10','Ijuw District','Ijuw District',170),
 	 (2438,2110435,'09','Ewa District','Ewa District',170),
@@ -2692,8 +2451,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2442,2110442,'05','Baiti District','Baiti District',170),
 	 (2443,2110445,'04','Anibare District','Anibare District',170),
 	 (2444,2110448,'03','Anetan District','Anetan District',170),
-	 (2445,2110449,'02','Anabar District','Anabar District',170);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2445,2110449,'02','Anabar District','Anabar District',170),
 	 (2446,2110451,'01','Aiwo District','Aiwo District',170),
 	 (2447,2179538,'G2','Wellington Region','Wellington Region',172),
 	 (2448,2179671,'F3','Manawatu-Wanganui','Manawatu-Wanganui',172),
@@ -2703,8 +2461,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2452,2182501,'F8','Southland','Southland',172),
 	 (2453,2182560,'E8','Bay of Plenty','Bay of Plenty',172),
 	 (2454,2185978,'F6','Northland','Northland',172),
-	 (2455,2187304,'F4','Marlborough','Marlborough',172);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2455,2187304,'F4','Marlborough','Marlborough',172),
 	 (2456,2190146,'F2','Hawke''s Bay Region','Hawke''s Bay Region',172),
 	 (2457,2190767,'F1','Gisborne','Gisborne',172),
 	 (2458,2192628,'E9','Canterbury','Canterbury',172),
@@ -2714,8 +2471,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2462,6612109,'F7','Otago','Otago',172),
 	 (2463,6612113,'G3','West Coast','West Coast',172),
 	 (2464,411735,'01','Ad Dakhiliyah','Ad Dakhiliyah',173),
-	 (2465,411736,'02','Al Batinah South','Al Batinah South',173);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2465,411736,'02','Al Batinah South','Al Batinah South',173),
 	 (2466,411737,'03','Al Wusta Governorate','Al Wusta Governorate',173),
 	 (2467,411738,'04','Southeastern Governorate','Southeastern Governorate',173),
 	 (2468,411739,'09','Ad Dhahirah','Ad Dhahirah',173),
@@ -2725,19 +2481,16 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2472,7110710,'10','Al Buraimi','Al Buraimi',173),
 	 (2473,8394433,'12','Northeastern Governorate','Northeastern Governorate',173),
 	 (2474,8394434,'11','Al Batinah North','Al Batinah North',173),
-	 (2475,3700159,'10','Veraguas Province','Veraguas Province',174);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2475,3700159,'10','Veraguas Province','Veraguas Province',174),
 	 (2476,3701537,'09','Guna Yala','Guna Yala',174),
 	 (2477,3703433,'08','Panamá','Panama',174),
 	 (2478,3704961,'07','Los Santos Province','Los Santos Province',174),
 	 (2479,3708710,'06','Herrera Province','Herrera Province',174),
 	 (2480,3711671,'05','Darién','Darien',174),
 	 (2481,3712073,'04','Colón','Colon',174),
-	 (2482,3712162,'03','Coclé','Cocle',174),
 	 (2483,3712410,'02','Chiriquí Province','Chiriqui Province',174),
 	 (2484,3713954,'01','Bocas del Toro Province','Bocas del Toro Province',174),
-	 (2485,7303686,'11','Embera','Embera',174);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2485,7303686,'11','Embera','Embera',174),
 	 (2486,7303688,'12','Ngöbe-Buglé Comarca','Ngoebe-Bugle Comarca',174),
 	 (2487,11353126,'13','Panamá Oeste Province','Panama Oeste Province',174),
 	 (2488,12508964,'NT','Naso Tjër Di','Naso Tjer Di',174),
@@ -2747,8 +2500,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2492,3693525,'20','Piura','Piura',175),
 	 (2493,3695238,'16','Loreto','Loreto',175),
 	 (2494,3695753,'14','Lambayeque','Lambayeque',175),
-	 (2495,3695781,'13','La Libertad','La Libertad',175);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2495,3695781,'13','La Libertad','La Libertad',175),
 	 (2496,3696416,'10','Huánuco Department','Huanuco Department',175),
 	 (2497,3699087,'06','Cajamarca Department','Cajamarca Department',175),
 	 (2498,3699674,'02','Ancash','Ancash',175),
@@ -2758,8 +2510,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2502,3932834,'19','Pasco','Pasco',175),
 	 (2503,3934607,'18','Moquegua Department','Moquegua Department',175),
 	 (2504,3935619,'17','Madre de Dios','Madre de Dios',175),
-	 (2505,3936451,'LMA','Lima Province','Lima Province',175);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2505,3936451,'LMA','Lima Province','Lima Province',175),
 	 (2506,3936452,'15','Lima region','Lima region',175),
 	 (2507,3937485,'12','Junin','Junin',175),
 	 (2508,3938526,'11','Ica','Ica',175),
@@ -2769,8 +2520,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2512,3947018,'05','Ayacucho','Ayacucho',175),
 	 (2513,3947319,'04','Arequipa','Arequipa',175),
 	 (2514,3947421,'03','Apurímac Department','Apurimac Department',175),
-	 (2515,4019991,'04','Marquesas Islands','Marquesas Islands',176);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2515,4019991,'04','Marquesas Islands','Marquesas Islands',176),
 	 (2516,4030621,'03','Tuamotu-Gambier Islands','Tuamotu-Gambier Islands',176),
 	 (2517,4034364,'02','Leeward Islands','Leeward Islands',176),
 	 (2518,4034365,'01','Îles du Vent','Iles du Vent',176),
@@ -2780,8 +2530,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2522,2083551,'16','Western Highlands Province','Western Highlands Province',177),
 	 (2523,2086331,'05','Southern Highlands Province','Southern Highlands Province',177),
 	 (2524,2087246,'18','Sandaun Province','Sandaun Province',177),
-	 (2525,2089470,'07','Bougainville','Bougainville',177);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2525,2089470,'07','Bougainville','Bougainville',177),
 	 (2526,2089478,'04','Oro Province','Oro Province',177),
 	 (2527,2089693,'15','New Ireland','New Ireland',177),
 	 (2528,2089856,'20','National Capital','National Capital',177),
@@ -2791,8 +2540,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2532,2096633,'02','Gulf Province','Gulf Province',177),
 	 (2533,2097655,'19','Enga Province','Enga Province',177),
 	 (2534,2097846,'11','East Sepik Province','East Sepik Province',177),
-	 (2535,2097853,'10','East New Britain Province','East New Britain Province',177);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2535,2097853,'10','East New Britain Province','East New Britain Province',177),
 	 (2536,2097855,'09','Eastern Highlands Province','Eastern Highlands Province',177),
 	 (2537,2098593,'08','Chimbu Province','Chimbu Province',177),
 	 (2538,2132895,'03','Milne Bay Province','Milne Bay Province',177),
@@ -2802,8 +2550,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2542,7115989,'14','Autonomous Region in Muslim Mindanao','Autonomous Region in Muslim Mindanao',178),
 	 (2543,7521295,'10','Northern Mindanao','Northern Mindanao',178),
 	 (2544,7521296,'41','Mimaropa','Mimaropa',178),
-	 (2545,7521297,'02','Cagayan Valley','Cagayan Valley',178);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2545,7521297,'02','Cagayan Valley','Cagayan Valley',178),
 	 (2546,7521298,'12','Soccsksargen','Soccsksargen',178),
 	 (2547,7521299,'13','Caraga','Caraga',178),
 	 (2548,7521300,'15','Cordillera','Cordillera',178),
@@ -2813,8 +2560,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2552,7521305,'03','Central Luzon','Central Luzon',178),
 	 (2553,7521306,'07','Central Visayas','Central Visayas',178),
 	 (2554,7521307,'08','Eastern Visayas','Eastern Visayas',178),
-	 (2555,7521308,'09','Zamboanga Peninsula','Zamboanga Peninsula',178);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2555,7521308,'09','Zamboanga Peninsula','Zamboanga Peninsula',178),
 	 (2556,7521309,'11','Davao Region','Davao Region',178),
 	 (2557,7521310,'05','Bicol Region','Bicol Region',178),
 	 (2558,7521311,'NCR','National Capital Region','National Capital Region',178),
@@ -2824,8 +2570,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2562,1168873,'03','Khyber Pakhtunkhwa','Khyber Pakhtunkhwa',179),
 	 (2563,1168878,'07','Gilgit-Baltistan','Gilgit-Baltistan',179),
 	 (2564,1183606,'02','Balochistan','Balochistan',179),
-	 (2565,1184196,'06','Azad Kashmir','Azad Kashmir',179);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2565,1184196,'06','Azad Kashmir','Azad Kashmir',179),
 	 (2566,858785,'75','Lublin','Lublin',180),
 	 (2567,858786,'77','Lesser Poland','Lesser Poland',180),
 	 (2568,858787,'78','Mazovia','Mazovia',180),
@@ -2835,8 +2580,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2572,858791,'85','Warmia-Masuria','Warmia-Masuria',180),
 	 (2573,3337492,'72','Lower Silesia','Lower Silesia',180),
 	 (2574,3337493,'74','Łódź Voivodeship','Lodz Voivodeship',180),
-	 (2575,3337494,'76','Lubusz','Lubusz',180);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2575,3337494,'76','Lubusz','Lubusz',180),
 	 (2576,3337495,'79','Opole Voivodeship','Opole Voivodeship',180),
 	 (2577,3337496,'82','Pomerania','Pomerania',180),
 	 (2578,3337497,'83','Silesia','Silesia',180),
@@ -2846,8 +2590,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2582,3424935,'97502','Saint-Pierre','Saint-Pierre',181),
 	 (2583,3424938,'97501','Miquelon-Langlade','Miquelon-Langlade',181),
 	 (2584,4562487,'001','Adjuntas','Adjuntas',183),
-	 (2585,4562503,'003','Aguada','Aguada',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2585,4562503,'003','Aguada','Aguada',183),
 	 (2586,4562512,'005','Aguadilla','Aguadilla',183),
 	 (2587,4562516,'007','Aguas Buenas','Aguas Buenas',183),
 	 (2588,4562531,'009','Aibonito','Aibonito',183),
@@ -2857,8 +2600,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2592,4562771,'017','Barceloneta','Barceloneta',183),
 	 (2593,4562779,'019','Barranquitas','Barranquitas',183),
 	 (2594,4562837,'021','Bayamón','Bayamon',183),
-	 (2595,4562997,'023','Cabo Rojo','Cabo Rojo',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2595,4562997,'023','Cabo Rojo','Cabo Rojo',183),
 	 (2596,4563011,'025','Caguas','Caguas',183),
 	 (2597,4563065,'027','Camuy','Camuy',183),
 	 (2598,4563169,'029','Canóvanas','Canovanas',183),
@@ -2868,8 +2610,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2602,4563380,'037','Ceiba','Ceiba',183),
 	 (2603,4563774,'039','Ciales','Ciales',183),
 	 (2604,4563778,'041','Cidra','Cidra',183),
-	 (2605,4563812,'043','Coamo','Coamo',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2605,4563812,'043','Coamo','Coamo',183),
 	 (2606,4563921,'045','Comerío','Comerio',183),
 	 (2607,4564004,'047','Corozal','Corozal',183),
 	 (2608,4564071,'049','Culebra','Culebra',183),
@@ -2879,8 +2620,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2612,4565091,'055','Guánica','Guanica',183),
 	 (2613,4565107,'057','Guayama','Guayama',183),
 	 (2614,4565112,'059','Guayanilla','Guayanilla',183),
-	 (2615,4565120,'061','Guaynabo','Guaynabo',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2615,4565120,'061','Guaynabo','Guaynabo',183),
 	 (2616,4565126,'063','Gurabo','Gurabo',183),
 	 (2617,4565348,'065','Hatillo','Hatillo',183),
 	 (2618,4565381,'067','Hormigueros','Hormigueros',183),
@@ -2890,8 +2630,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2622,4565713,'075','Juana Díaz','Juana Diaz',183),
 	 (2623,4565720,'077','Juncos','Juncos',183),
 	 (2624,4565900,'079','Lajas','Lajas',183),
-	 (2625,4565910,'081','Lares','Lares',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2625,4565910,'081','Lares','Lares',183),
 	 (2626,4565961,'083','Las Marías','Las Marias',183),
 	 (2627,4565981,'085','Las Piedras','Las Piedras',183),
 	 (2628,4566025,'087','Loíza','Loiza',183),
@@ -2901,8 +2640,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2632,4566209,'095','Maunabo','Maunabo',183),
 	 (2633,4566217,'097','Mayagüez','Mayagueez',183),
 	 (2634,4566272,'099','Moca','Moca',183),
-	 (2635,4566334,'101','Morovis','Morovis',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2635,4566334,'101','Morovis','Morovis',183),
 	 (2636,4566397,'103','Naguabo','Naguabo',183),
 	 (2637,4566403,'105','Naranjito','Naranjito',183),
 	 (2638,4566456,'107','Orocovis','Orocovis',183),
@@ -2912,8 +2650,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2642,4567727,'117','Rincón','Rincon',183),
 	 (2643,4567734,'115','Quebradillas','Quebradillas',183),
 	 (2644,4567823,'119','Río Grande','Rio Grande',183),
-	 (2645,4568015,'121','Sabana Grande','Sabana Grande',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2645,4568015,'121','Sabana Grande','Sabana Grande',183),
 	 (2646,4568043,'123','Salinas','Salinas',183),
 	 (2647,4568105,'125','San Germán','San German',183),
 	 (2648,4568138,'127','San Juan','San Juan',183),
@@ -2923,8 +2660,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2652,4568404,'135','Toa Alta','Toa Alta',183),
 	 (2653,4568408,'137','Toa Baja','Toa Baja',183),
 	 (2654,4568452,'139','Trujillo Alto','Trujillo Alto',183),
-	 (2655,4568491,'141','Utuado','Utuado',183);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2655,4568491,'141','Utuado','Utuado',183),
 	 (2656,4568529,'143','Vega Alta','Vega Alta',183),
 	 (2657,4568534,'145','Vega Baja','Vega Baja',183),
 	 (2658,4568684,'149','Villalba','Villalba',183),
@@ -2934,8 +2670,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2662,281132,'GZ','Gaza Strip','Gaza Strip',184),
 	 (2663,285153,'WE','West Bank','West Bank',184),
 	 (2664,2262961,'19','Setúbal','Setubal',185),
-	 (2665,2263478,'18','Santarém','Santarem',185);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2665,2263478,'18','Santarém','Santarem',185),
 	 (2666,2264507,'16','Portalegre','Portalegre',185),
 	 (2667,2267056,'14','Lisbon','Lisbon',185),
 	 (2668,2267094,'13','Leiria','Leiria',185),
@@ -2945,8 +2680,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2672,2270984,'03','Beja','Beja',185),
 	 (2673,2593105,'10','Madeira','Madeira',185),
 	 (2674,2732264,'22','Viseu','Viseu',185),
-	 (2675,2732437,'21','Vila Real','Vila Real',185);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2675,2732437,'21','Vila Real','Vila Real',185),
 	 (2676,2732772,'20','Viana do Castelo','Viana do Castelo',185),
 	 (2677,2735941,'17','Porto','Porto',185),
 	 (2678,2738782,'11','Guarda','Guarda',185),
@@ -2956,8 +2690,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2682,2742610,'02','Aveiro','Aveiro',185),
 	 (2683,3411865,'23','Azores','Azores',185),
 	 (2684,1559532,'11','Ngatpang','Ngatpang',186),
-	 (2685,1559630,'16','Sonsorol','Sonsorol',186);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2685,1559630,'16','Sonsorol','Sonsorol',186),
 	 (2686,1559774,'05','Kayangel','Kayangel',186),
 	 (2687,1559776,'04','Hatohobei','Hatohobei',186),
 	 (2688,1559964,'01','Aimeliik','Aimeliik',186),
@@ -2967,8 +2700,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2692,4037930,'07','Melekeok','Melekeok',186),
 	 (2693,4037962,'08','Ngaraard','Ngaraard',186),
 	 (2694,4037976,'12','Ngchesar','Ngchesar',186),
-	 (2695,4038037,'09','Ngarchelong','Ngarchelong',186);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2695,4038037,'09','Ngarchelong','Ngarchelong',186),
 	 (2696,4038043,'10','Ngardmau','Ngardmau',186),
 	 (2697,4038068,'13','Ngeremlengui','Ngeremlengui',186),
 	 (2698,4038179,'14','Ngiwal','Ngiwal',186),
@@ -2978,8 +2710,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2702,3437599,'15','Paraguarí','Paraguari',187),
 	 (2703,3437677,'13','Ñeembucú Department','Neembucu Department',187),
 	 (2704,3437727,'12','Misiones Department','Misiones Department',187),
-	 (2705,3437923,'11','Itapúa','Itapua',187);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2705,3437923,'11','Itapúa','Itapua',187),
 	 (2706,3438049,'10','Guairá','Guaira',187),
 	 (2707,3438827,'08','Cordillera Department','Cordillera Department',187),
 	 (2708,3438833,'07','Concepción','Concepcion',187),
@@ -2989,8 +2720,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2712,3439312,'04','Caaguazú Department','Caaguazu Department',187),
 	 (2713,3439433,'02','Amambay Department','Amambay Department',187),
 	 (2714,3439440,'01','Alto Paraná Department','Alto Parana Department',187),
-	 (2715,3439441,'23','Alto Paraguay','Alto Paraguay',187);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2715,3439441,'23','Alto Paraguay','Alto Paraguay',187),
 	 (2716,3474570,'22','Asuncion','Asuncion',187),
 	 (2717,3867442,'24','Boquerón Department','Boqueron Department',187),
 	 (2718,389462,'08','Madinat ash Shamal','Madinat ash Shamal',188),
@@ -3000,8 +2730,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2722,389470,'01','Baladiyat ad Dawhah','Baladiyat ad Dawhah',188),
 	 (2723,389472,'10','Al Wakrah','Al Wakrah',188),
 	 (2724,8030540,'13','Al Daayen','Al Daayen',188),
-	 (2725,11777514,'14','Al-Shahaniya','Al-Shahaniya',188);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2725,11777514,'14','Al-Shahaniya','Al-Shahaniya',188),
 	 (2726,6690283,'RE','Reunion','Reunion',189),
 	 (2727,662447,'40','Vrancea','Vrancea',190),
 	 (2728,662892,'39','Vâlcea County','Valcea County',190),
@@ -3011,8 +2740,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2732,665283,'35','Teleorman County','Teleorman County',190),
 	 (2733,665849,'34','Suceava','Suceava',190),
 	 (2734,667267,'33','Sibiu County','Sibiu County',190),
-	 (2735,667869,'32','Satu Mare County','Satu Mare County',190);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2735,667869,'32','Satu Mare County','Satu Mare County',190),
 	 (2736,668248,'31','Sălaj County','Salaj County',190),
 	 (2737,669737,'30','Prahova','Prahova',190),
 	 (2738,671857,'29','Olt','Olt',190),
@@ -3022,8 +2750,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2742,673887,'25','Maramureş','Maramures',190),
 	 (2743,675809,'23','Iași County','Iasi County',190),
 	 (2744,675848,'22','Ialomița County','Ialomita County',190),
-	 (2745,675917,'21','Hunedoara County','Hunedoara County',190);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2745,675917,'21','Hunedoara County','Hunedoara County',190),
 	 (2746,676309,'20','Harghita County','Harghita County',190),
 	 (2747,676898,'19','Gorj County','Gorj County',190),
 	 (2748,677104,'42','Giurgiu County','Giurgiu County',190),
@@ -3033,8 +2760,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2752,680428,'15','Covasna County','Covasna County',190),
 	 (2753,680962,'14','Constanța County','Constanta County',190),
 	 (2754,681291,'13','Cluj County','Cluj County',190),
-	 (2755,682714,'12','Caraș-Severin County','Caras-Severin County',190);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2755,682714,'12','Caraș-Severin County','Caras-Severin County',190),
 	 (2756,683016,'41','Călărași County','Calarasi County',190),
 	 (2757,683121,'11','Buzău County','Buzau County',190),
 	 (2758,683504,'10','Bucharest','Bucharest',190),
@@ -3044,8 +2770,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2762,684647,'06','Bistrița-Năsăud County','Bistrita-Nasaud County',190),
 	 (2763,684878,'05','Bihor County','Bihor County',190),
 	 (2764,685947,'04','Bacău County','Bacau County',190),
-	 (2765,686192,'03','Arges','Arges',190);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2765,686192,'03','Arges','Arges',190),
 	 (2766,686253,'02','Arad County','Arad County',190),
 	 (2767,686581,'01','Alba County','Alba County',190),
 	 (2768,865518,'43','Ilfov','Ilfov',190),
@@ -3055,8 +2780,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2772,472039,'86','Voronezh Oblast','Voronezh Oblast',192),
 	 (2773,472454,'85','Vologda Oblast','Vologda Oblast',192),
 	 (2774,472755,'84','Volgograd Oblast','Volgograd Oblast',192),
-	 (2775,479119,'81','Ulyanovsk','Ulyanovsk',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2775,479119,'81','Ulyanovsk','Ulyanovsk',192),
 	 (2776,479613,'80','Udmurtiya Republic','Udmurtiya Republic',192),
 	 (2777,480041,'77','Tver Oblast','Tver Oblast',192),
 	 (2778,480508,'76','Tula Oblast','Tula Oblast',192),
@@ -3066,8 +2790,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2782,491684,'69','Smolensk Oblast','Smolensk Oblast',192),
 	 (2783,498671,'67','Saratov Oblast','Saratov Oblast',192),
 	 (2784,499068,'65','Samara Oblast','Samara Oblast',192),
-	 (2785,500059,'62','Ryazan Oblast','Ryazan Oblast',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2785,500059,'62','Ryazan Oblast','Ryazan Oblast',192),
 	 (2786,501165,'61','Rostov','Rostov',192),
 	 (2787,504338,'60','Pskov Oblast','Pskov Oblast',192),
 	 (2788,511180,'90','Perm Krai','Perm Krai',192),
@@ -3077,8 +2800,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2792,519324,'52','Novgorod Oblast','Novgorod Oblast',192),
 	 (2793,519969,'68','North Ossetia–Alania','North Ossetia-Alania',192),
 	 (2794,522652,'50','Nenets','Nenets',192),
-	 (2795,524304,'49','Murmansk','Murmansk',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2795,524304,'49','Murmansk','Murmansk',192),
 	 (2796,524894,'48','Moscow','Moscow',192),
 	 (2797,524925,'47','Moscow Oblast','Moscow Oblast',192),
 	 (2798,525369,'46','Mordoviya Republic','Mordoviya Republic',192),
@@ -3088,8 +2810,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2802,536203,'66','St.-Petersburg','St.-Petersburg',192),
 	 (2803,538555,'41','Kursk Oblast','Kursk Oblast',192),
 	 (2804,542415,'38','Krasnodar Krai','Krasnodar Krai',192),
-	 (2805,543871,'37','Kostroma Oblast','Kostroma Oblast',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2805,543871,'37','Kostroma Oblast','Kostroma Oblast',192),
 	 (2806,545854,'34','Komi','Komi',192),
 	 (2807,548389,'33','Kirov Oblast','Kirov Oblast',192),
 	 (2808,552548,'28','Karelia','Karelia',192),
@@ -3099,8 +2820,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2812,554230,'23','Kaliningrad Oblast','Kaliningrad Oblast',192),
 	 (2813,554667,'22','Kabardino-Balkariya Republic','Kabardino-Balkariya Republic',192),
 	 (2814,555235,'21','Ivanovo Oblast','Ivanovo Oblast',192),
-	 (2815,556349,'19','Ingushetiya Republic','Ingushetiya Republic',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2815,556349,'19','Ingushetiya Republic','Ingushetiya Republic',192),
 	 (2816,559838,'51','Nizhny Novgorod Oblast','Nizhny Novgorod Oblast',192),
 	 (2817,567293,'17','Dagestan','Dagestan',192),
 	 (2818,567395,'16','Chuvash Republic','Chuvash Republic',192),
@@ -3110,8 +2830,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2822,578853,'08','Bashkortostan Republic','Bashkortostan Republic',192),
 	 (2823,580491,'07','Astrakhan Oblast','Astrakhan Oblast',192),
 	 (2824,581043,'06','Arkhangelskaya','Arkhangelskaya',192),
-	 (2825,584222,'01','Adygeya Republic','Adygeya Republic',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2825,584222,'01','Adygeya Republic','Adygeya Republic',192),
 	 (2826,826294,'83','Vladimir Oblast','Vladimir Oblast',192),
 	 (2827,1486462,'87','Yamalo-Nenets','Yamalo-Nenets',192),
 	 (2828,1488747,'78','Tyumen Oblast','Tyumen Oblast',192),
@@ -3121,8 +2840,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2832,1496152,'54','Omsk Oblast','Omsk Oblast',192),
 	 (2833,1496745,'53','Novosibirsk Oblast','Novosibirsk Oblast',192),
 	 (2834,1501312,'40','Kurgan Oblast','Kurgan Oblast',192),
-	 (2835,1502020,'91','Krasnoyarsk Krai','Krasnoyarsk Krai',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2835,1502020,'91','Krasnoyarsk Krai','Krasnoyarsk Krai',192),
 	 (2836,1503773,'32','Khanty-Mansia','Khanty-Mansia',192),
 	 (2837,1503834,'31','Khakasiya Republic','Khakasiya Republic',192),
 	 (2838,1503900,'29','Kuzbass','Kuzbass',192),
@@ -3132,8 +2850,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2842,2013162,'63','Sakha','Sakha',192),
 	 (2843,2017623,'59','Primorye','Primorye',192),
 	 (2844,2022888,'30','Khabarovsk','Khabarovsk',192),
-	 (2845,2023468,'20','Irkutsk Oblast','Irkutsk Oblast',192);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2845,2023468,'20','Irkutsk Oblast','Irkutsk Oblast',192),
 	 (2846,2026639,'89','Jewish Autonomous Oblast','Jewish Autonomous Oblast',192),
 	 (2847,2027748,'05','Amur Oblast','Amur Oblast',192),
 	 (2848,2050915,'11','Buryatiya Republic','Buryatiya Republic',192),
@@ -3143,8 +2860,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2852,2126099,'15','Chukotka','Chukotka',192),
 	 (2853,7779061,'93','Zabaykalskiy (Transbaikal) Kray','Zabaykalskiy (Transbaikal) Kray',192),
 	 (2854,6413337,'11','Eastern Province','Eastern Province',193),
-	 (2855,6413338,'12','Kigali','Kigali',193);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2855,6413338,'12','Kigali','Kigali',193),
 	 (2856,6413339,'13','Northern Province','Northern Province',193),
 	 (2857,6413340,'14','Western Province','Western Province',193),
 	 (2858,6413341,'15','Southern Province','Southern Province',193),
@@ -3154,8 +2870,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2862,105298,'17','Jazan Region','Jazan Region',194),
 	 (2863,106280,'13','Ha''il Region','Ha''il Region',194),
 	 (2864,108179,'11','''Asir Region','''Asir Region',194),
-	 (2865,108241,'06','Eastern Province','Eastern Province',194);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2865,108241,'06','Eastern Province','Eastern Province',194),
 	 (2866,108411,'10','Riyadh Region','Riyadh Region',194),
 	 (2867,108933,'08','Al-Qassim Region','Al-Qassim Region',194),
 	 (2868,109224,'05','Medina Region','Medina Region',194),
@@ -3165,8 +2880,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2872,2101556,'11','Western Province','Western Province',195),
 	 (2873,2106552,'03','Malaita Province','Malaita Province',195),
 	 (2874,2108262,'07','Isabel Province','Isabel Province',195),
-	 (2875,2108831,'06','Guadalcanal Province','Guadalcanal Province',195);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2875,2108831,'06','Guadalcanal Province','Guadalcanal Province',195),
 	 (2876,2109495,'10','Central Province','Central Province',195),
 	 (2877,2178472,'09','Temotu Province','Temotu Province',195),
 	 (2878,2178730,'08','Makira-Ulawa Province','Makira-Ulawa Province',195),
@@ -3176,8 +2890,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2882,241151,'23','Takamaka','Takamaka',196),
 	 (2883,241181,'22','Saint Louis','Saint Louis',196),
 	 (2884,241215,'27','Port Glaud','Port Glaud',196),
-	 (2885,241221,'20','Pointe La Rue','Pointe La Rue',196);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2885,241221,'20','Pointe La Rue','Pointe La Rue',196),
 	 (2886,241224,'19','Plaisance','Plaisance',196),
 	 (2887,241251,'18','Mont Fleuri','Mont Fleuri',196),
 	 (2888,241252,'17','Mont Buxton','Mont Buxton',196),
@@ -3187,8 +2900,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2892,241331,'14','Grand Anse Praslin','Grand Anse Praslin',196),
 	 (2893,241336,'12','Glacis','Glacis',196),
 	 (2894,241396,'11','Cascade','Cascade',196),
-	 (2895,241424,'10','Bel Ombre','Bel Ombre',196);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2895,241424,'10','Bel Ombre','Bel Ombre',196),
 	 (2896,241426,'09','Bel Air','Bel Air',196),
 	 (2897,241428,'08','Beau Vallon','Beau Vallon',196),
 	 (2898,241438,'07','Baie Sainte Anne','Baie Sainte Anne',196),
@@ -3198,8 +2910,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2902,241449,'02','Anse Boileau','Anse Boileau',196),
 	 (2903,241450,'01','Anse-aux-Pins','Anse-aux-Pins',196),
 	 (2904,448408,'29','Les Mamelles','Les Mamelles',196),
-	 (2905,448409,'30','Roche Caiman','Roche Caiman',196);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2905,448409,'30','Roche Caiman','Roche Caiman',196),
 	 (2906,448410,'28','Au Cap','Au Cap',196),
 	 (2907,11876017,'11876017','Outer Islands','Outer Islands',196),
 	 (2908,12200079,'12200079','Ile Perseverance I','Ile Perseverance I',196),
@@ -3209,8 +2920,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2912,408646,'36','Red Sea','Red Sea',197),
 	 (2913,408648,'38','Al Jazirah','Al Jazirah',197),
 	 (2914,408649,'39','Al Qaḑārif','Al Qadarif',197),
-	 (2915,408653,'41','White Nile','White Nile',197);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2915,408653,'41','White Nile','White Nile',197),
 	 (2916,408654,'42','Blue Nile','Blue Nile',197),
 	 (2917,408658,'47','Western Darfur','Western Darfur',197),
 	 (2918,408659,'62','West Kordofan','West Kordofan',197),
@@ -3220,8 +2930,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2922,408664,'53','River Nile','River Nile',197),
 	 (2923,408666,'55','Northern Darfur','Northern Darfur',197),
 	 (2924,408667,'56','North Kordofan','North Kordofan',197),
-	 (2925,408669,'58','Sennar','Sennar',197);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2925,408669,'58','Sennar','Sennar',197),
 	 (2926,8394435,'60','Eastern Darfur','Eastern Darfur',197),
 	 (2927,8394436,'61','Central Darfur','Central Darfur',197),
 	 (2928,604010,'14','Norrbotten','Norrbotten',199),
@@ -3231,8 +2940,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2932,2664870,'22','Värmland','Vaermland',199),
 	 (2933,2666218,'21','Uppsala','Uppsala',199),
 	 (2934,2673722,'26','Stockholm','Stockholm',199),
-	 (2935,2676207,'18','Södermanland','Soedermanland',199);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2935,2676207,'18','Södermanland','Soedermanland',199),
 	 (2936,2685867,'16','Östergötland','OEstergoetland',199),
 	 (2937,2686655,'15','Örebro','OErebro',199),
 	 (2938,2699050,'12','Kronoberg','Kronoberg',199),
@@ -3242,8 +2950,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2942,2703330,'07','Jämtland','Jaemtland',199),
 	 (2943,2708794,'06','Halland','Halland',199),
 	 (2944,2711508,'05','Gotland','Gotland',199),
-	 (2945,2712411,'03','Gävleborg','Gaevleborg',199);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2945,2712411,'03','Gävleborg','Gaevleborg',199),
 	 (2946,2721357,'02','Blekinge','Blekinge',199),
 	 (2947,3337385,'27','Skåne','Skane',199),
 	 (2948,3337386,'28','Västra Götaland','Vaestra Goetaland',199),
@@ -3253,8 +2960,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2952,3186843,'N5','Municipality of Žalec','Municipality of Zalec',202),
 	 (2953,3186905,'E7','Municipality of Zagorje ob Savi','Municipality of Zagorje ob Savi',202),
 	 (2954,3187213,'E5','Municipality of Vrhnika','Municipality of Vrhnika',202),
-	 (2955,3188687,'D5','Municipality of Tržič','Municipality of Trzic',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2955,3188687,'D5','Municipality of Tržič','Municipality of Trzic',202),
 	 (2956,3188885,'D4','Trebnje','Trebnje',202),
 	 (2957,3188914,'D3','Municipality of Trbovlje','Municipality of Trbovlje',202),
 	 (2958,3189037,'D2','Municipality of Tolmin','Municipality of Tolmin',202),
@@ -3264,8 +2970,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2962,3190533,'L8','Municipality of Slovenska Bistrica','Municipality of Slovenska Bistrica',202),
 	 (2963,3190535,'C2','Urban Municipality of Slovenj Gradec','Urban Municipality of Slovenj Gradec',202),
 	 (2964,3190716,'B9','Škofja Loka','Skofja Loka',202),
-	 (2965,3190944,'B7','Municipality of Sežana','Municipality of Sezana',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2965,3190944,'B7','Municipality of Sežana','Municipality of Sezana',202),
 	 (2966,3190949,'B6','Municipality of Sevnica','Municipality of Sevnica',202),
 	 (2967,3191028,'L7','Sentjur','Sentjur',202),
 	 (2968,3191679,'L1','Municipality of Ribnica','Municipality of Ribnica',202),
@@ -3275,8 +2980,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2972,3192672,'94','Municipality of Postojna','Municipality of Postojna',202),
 	 (2973,3193340,'J9','Municipality of Piran','Municipality of Piran',202),
 	 (2974,3193964,'87','Municipality of Ormož','Municipality of Ormoz',202),
-	 (2975,3194350,'J7','Urban Municipality of Novo Mesto','Urban Municipality of Novo Mesto',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2975,3194350,'J7','Urban Municipality of Novo Mesto','Urban Municipality of Novo Mesto',202),
 	 (2976,3194451,'84','Urban Municipality of Nova Gorica','Urban Municipality of Nova Gorica',202),
 	 (2977,3194647,'80','Urban Municipality of Murska Sobota','Urban Municipality of Murska Sobota',202),
 	 (2978,3194791,'79','Municipality of Mozirje','Municipality of Mozirje',202),
@@ -3286,8 +2990,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (2982,3196306,'I6','Ljutomer','Ljutomer',202),
 	 (2983,3196424,'I5','Municipality of Litija','Municipality of Litija',202),
 	 (2984,3196684,'I3','Municipality of Lenart','Municipality of Lenart',202),
-	 (2985,3196759,'57','Municipality of Laško','Municipality of Lasko',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (2985,3196759,'57','Municipality of Laško','Municipality of Lasko',202),
 	 (2986,3197146,'54','Urban Municipality of Krško','Urban Municipality of Krsko',202),
 	 (2987,3197377,'52','Urban Municipality of Kranj','Urban Municipality of Kranj',202),
 	 (2988,3197752,'50','Urban Municipality of Koper','Urban Municipality of Koper',202),
@@ -3308,8 +3011,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3002,3202780,'11','Urban Municipality of Celje','Urban Municipality of Celje',202),
 	 (3003,3203411,'08','Municipality of Brežice','Municipality of Brezice',202),
 	 (3004,3204853,'01','Municipality of Ajdovščina','Municipality of Ajdovscina',202),
-	 (3005,3239050,'35','Municipality of Hrpelje–Kozina','Municipality of Hrpelje-Kozina',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3005,3239050,'35','Municipality of Hrpelje–Kozina','Municipality of Hrpelje-Kozina',202),
 	 (3006,3239051,'19','Municipality of Divača','Municipality of Divaca',202),
 	 (3007,3239054,'91','Pivka','Pivka',202),
 	 (3008,3239056,'I7','Municipality of Loška Dolina','Municipality of Loska Dolina',202),
@@ -3319,8 +3021,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3012,3239066,'C1','Municipality of Škofljica','Municipality of Skofljica',202),
 	 (3013,3239069,'37','Municipality of Ig','Municipality of Ig',202),
 	 (3014,3239071,'09','Municipality of Brezovica','Municipality of Brezovica',202),
-	 (3015,3239073,'05','Municipality of Borovnica','Municipality of Borovnica',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3015,3239073,'05','Municipality of Borovnica','Municipality of Borovnica',202),
 	 (3016,3239075,'E1','Municipality of Vipava','Municipality of Vipava',202),
 	 (3017,3239078,'49','Municipality of Komen','Municipality of Komen',202),
 	 (3018,3239080,'J5','Municipality of Miren–Kostanjevica','Municipality of Miren-Kostanjevica',202),
@@ -3330,8 +3031,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3022,3239091,'14','Municipality of Cerkno','Municipality of Cerkno',202),
 	 (3023,3239093,'F1','Municipality of Železniki','Municipality of Zelezniki',202),
 	 (3024,3239095,'27','Municipality of Gorenja Vas–Poljane','Municipality of Gorenja Vas-Poljane',202),
-	 (3025,3239096,'G4','Municipality of Dobrova–Polhov Gradec','Municipality of Dobrova-Polhov Gradec',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3025,3239096,'G4','Municipality of Dobrova–Polhov Gradec','Municipality of Dobrova-Polhov Gradec',202),
 	 (3026,3239098,'46','Municipality of Kobarid','Municipality of Kobarid',202),
 	 (3027,3239100,'06','Municipality of Bovec','Municipality of Bovec',202),
 	 (3028,3239101,'04','Municipality of Bohinj','Municipality of Bohinj',202),
@@ -3341,8 +3041,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3032,3239107,'K5','Municipality of Preddvor','Municipality of Preddvor',202),
 	 (3033,3239110,'12','Municipality of Cerklje na Gorenjskem','Municipality of Cerklje na Gorenjskem',202),
 	 (3034,3239111,'B2','Municipality of Šenčur','Municipality of Sencur',202),
-	 (3035,3239112,'E3','Municipality of Vodice','Municipality of Vodice',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3035,3239112,'E3','Municipality of Vodice','Municipality of Vodice',202),
 	 (3036,3239113,'71','Municipality of Medvode','Municipality of Medvode',202),
 	 (3037,3239114,'72','Municipality of Mengeš','Municipality of Menges',202),
 	 (3038,3239115,'22','Dol pri Ljubljani','Dol pri Ljubljani',202),
@@ -3352,8 +3051,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3042,3239175,'K8','Municipality of Ravne na Koroškem','Municipality of Ravne na Koroskem',202),
 	 (3043,3239177,'74','Municipality of Mežica','Municipality of Mezica',202),
 	 (3044,3239179,'81','Municipality of Muta','Municipality of Muta',202),
-	 (3045,3239180,'E6','Municipality of Vuzenica','Municipality of Vuzenica',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3045,3239180,'E6','Municipality of Vuzenica','Municipality of Vuzenica',202),
 	 (3046,3239181,'16','Municipality of Črna na Koroškem','Municipality of Crna na Koroskem',202),
 	 (3047,3239184,'62','Municipality of Ljubno','Municipality of Ljubno',202),
 	 (3048,3239185,'C7','Municipality of Šoštanj','Municipality of Sostanj',202),
@@ -3363,8 +3061,8 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3052,3239191,'39','Municipality of Ivančna Gorica','Municipality of Ivancna Gorica',202),
 	 (3053,3239193,'20','Municipality of Dobrepolje','Municipality of Dobrepolje',202),
 	 (3054,3239195,'B1','Municipality of Semič','Municipality of Semic',202),
-	 (3055,3239197,'B4','Municipality of Šentjernej','Municipality of Sentjernej',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3434,6201192,'39','Manouba','Manouba',224),
+	 (3055,3239197,'B4','Municipality of Šentjernej','Municipality of Sentjernej',202),
 	 (3056,3239199,'B8','Municipality of Škocjan','Municipality of Skocjan',202),
 	 (3057,3239200,'C9','Municipality of Štore','Municipality of Store',202),
 	 (3058,3239202,'N3','Municipality of Vojnik','Municipality of Vojnik',202),
@@ -3374,8 +3072,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3062,3239211,'L3','Municipality of Ruše','Municipality of Ruse',202),
 	 (3063,3239213,'55','Municipality of Kungota','Municipality of Kungota',202),
 	 (3064,3239214,'B3','Municipality of Šentilj','Municipality of Sentilj',202),
-	 (3065,3239215,'89','Pesnica','Pesnica',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3065,3239215,'89','Pesnica','Pesnica',202),
 	 (3066,3239216,'26','Municipality of Duplek','Municipality of Duplek',202),
 	 (3067,3239224,'98','Municipality of Rače–Fram','Municipality of Race-Fram',202),
 	 (3068,3239226,'C8','Municipality of Starše','Municipality of Starse',202),
@@ -3385,8 +3082,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3072,3239234,'A7','Municipality of Rogaška Slatina','Municipality of Rogaska Slatina',202),
 	 (3073,3239237,'A8','Municipality of Rogatec','Municipality of Rogatec',202),
 	 (3074,3239241,'92','Municipality of Podčetrtek','Municipality of Podcetrtek',202),
-	 (3075,3239243,'51','Municipality of Kozje','Municipality of Kozje',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3075,3239243,'51','Municipality of Kozje','Municipality of Kozje',202),
 	 (3076,3239245,'28','Municipality of Gorišnica','Municipality of Gorisnica',202),
 	 (3077,3239247,'E9','Municipality of Zavrč','Municipality of Zavrc',202),
 	 (3078,3239248,'24','Municipality of Dornava','Municipality of Dornava',202),
@@ -3396,8 +3092,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3082,3239268,'97','Municipality of Puconci','Municipality of Puconci',202),
 	 (3083,3239270,'A6','Municipality of Rogašovci','Municipality of Rogasovci',202),
 	 (3084,3239272,'I2','Municipality of Kuzma','Municipality of Kuzma',202),
-	 (3085,3239275,'31','Municipality of Gornji Petrovci','Municipality of Gornji Petrovci',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3085,3239275,'31','Municipality of Gornji Petrovci','Municipality of Gornji Petrovci',202),
 	 (3086,3239279,'78','Municipality of Moravske Toplice','Municipality of Moravske Toplice',202),
 	 (3087,3239280,'47','Municipality of Kobilje','Municipality of Kobilje',202),
 	 (3088,3239282,'02','Municipality of Beltinci','Municipality of Beltinci',202),
@@ -3407,8 +3102,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3092,3239294,'83','Municipality of Nazarje','Municipality of Nazarje',202),
 	 (3093,3239318,'61','Ljubljana','Ljubljana',202),
 	 (3094,3344893,'N7','Municipality of Žirovnica','Municipality of Zirovnica',202),
-	 (3095,3344894,'H5','Municipality of Jezersko','Municipality of Jezersko',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3095,3344894,'H5','Municipality of Jezersko','Municipality of Jezersko',202),
 	 (3096,3344895,'M2','Municipality of Solčava','Municipality of Solcava',202),
 	 (3097,3344896,'H8','Komenda','Komenda',202),
 	 (3098,3344897,'H3','Municipality of Horjul','Municipality of Horjul',202),
@@ -3418,8 +3112,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3102,3344901,'M8','Municipality of Trzin','Municipality of Trzin',202),
 	 (3103,3344902,'K6','Municipality of Prevalje','Municipality of Prevalje',202),
 	 (3104,3344903,'N4','Municipality of Vransko','Municipality of Vransko',202),
-	 (3105,3344904,'M5','Municipality of Tabor','Municipality of Tabor',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3105,3344904,'M5','Municipality of Tabor','Municipality of Tabor',202),
 	 (3106,3344905,'F7','Municipality of Braslovče','Municipality of Braslovce',202),
 	 (3107,3344906,'K3','Municipality of Polzela','Municipality of Polzela',202),
 	 (3108,3344907,'K4','Prebold','Prebold',202),
@@ -3429,8 +3122,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3112,3344911,'J6','Municipality of Mirna Peč','Municipality of Mirna Pec',202),
 	 (3113,3344912,'F5','Municipality of Bistrica ob Sotli','Municipality of Bistrica ob Sotli',202),
 	 (3114,3344913,'G2','Municipality of Dobje','Municipality of Dobje',202),
-	 (3115,3344914,'G3','Dobrna','Dobrna',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3115,3344914,'G3','Dobrna','Dobrna',202),
 	 (3116,3344915,'J8','Municipality of Oplotnica','Municipality of Oplotnica',202),
 	 (3117,3344916,'K2','Municipality of Podvelka','Municipality of Podvelka',202),
 	 (3118,3344917,'L2','Municipality of Ribnica na Pohorju','Municipality of Ribnica na Pohorju',202),
@@ -3440,8 +3132,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3122,3344921,'J4','Municipality of Miklavž na Dravskem Polju','Municipality of Miklavz na Dravskem Polju',202),
 	 (3123,3344922,'G9','Hajdina','Hajdina',202),
 	 (3124,3344923,'N6','Municipality of Žetale','Municipality of Zetale',202),
-	 (3125,3344924,'K1','Municipality of Podlehnik','Municipality of Podlehnik',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3125,3344924,'K1','Municipality of Podlehnik','Municipality of Podlehnik',202),
 	 (3126,3344925,'J3','Municipality of Markovci','Municipality of Markovci',202),
 	 (3127,3344926,'G1','Destrnik','Destrnik',202),
 	 (3128,3344927,'M7','Municipality of Trnovska Vas','Municipality of Trnovska Vas',202),
@@ -3451,8 +3142,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3132,3344931,'M3','Municipality of Sveta Ana','Municipality of Sveta Ana',202),
 	 (3133,3344932,'I1','Municipality of Križevci','Municipality of Krizevci',202),
 	 (3134,3344933,'N1','Municipality of Veržej','Municipality of Verzej',202),
-	 (3135,3344934,'M9','Municipality of Velika Polana','Municipality of Velika Polana',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3135,3344934,'M9','Municipality of Velika Polana','Municipality of Velika Polana',202),
 	 (3136,3344935,'I4','Municipality of Lendava','Municipality of Lendava',202),
 	 (3137,3344936,'G5','Municipality of Dobrovnik','Municipality of Dobrovnik',202),
 	 (3138,3344937,'M6','Municipality of Tišina','Municipality of Tisina',202),
@@ -3462,8 +3152,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3142,3344941,'K9','Municipality of Razkrižje','Municipality of Razkrizje',202),
 	 (3143,3344942,'L9','Municipality of Šmartno pri Litiji','Municipality of Smartno pri Litiji',202),
 	 (3144,3344943,'L4','Municipality of Šalovci','Municipality of Salovci',202),
-	 (3145,8133579,'N9','Municipality of Apače','Municipality of Apace',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3145,8133579,'N9','Municipality of Apače','Municipality of Apace',202),
 	 (3146,8133580,'O1','Municipality of Cirkulane','Municipality of Cirkulane',202),
 	 (3147,8133581,'O3','Municipality of Kostanjevica na Krki','Municipality of Kostanjevica na Krki',202),
 	 (3148,8133582,'O4','Log–Dragomer','Log-Dragomer',202),
@@ -3473,8 +3162,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3152,8133586,'O9','Municipality of Rečica ob Savinji','Municipality of Recica ob Savinji',202),
 	 (3153,8133587,'P1','Municipality of Renče–Vogrsko','Municipality of Rence-Vogrsko',202),
 	 (3154,8133588,'P4','Municipality of Središče ob Dravi','Municipality of Sredisce ob Dravi',202),
-	 (3155,8133589,'P5','Municipality of Straža','Municipality of Straza',202);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3155,8133589,'P5','Municipality of Straža','Municipality of Straza',202),
 	 (3156,8133590,'P6','Municipality of Sveta Trojica v Slovenskih Goricah','Municipality of Sveta Trojica v Slovenskih Goricah',202),
 	 (3157,8133591,'P8','Municipality of Sveti Tomaž','Municipality of Sveti Tomaz',202),
 	 (3158,8133592,'P2','Municipality of Šentrupert','Municipality of Sentrupert',202),
@@ -3484,8 +3172,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3162,11288217,'P9','Municipality of Ankaran','Municipality of Ankaran',202),
 	 (3163,11288255,'O6','Municipality of Mirna','Municipality of Mirna',202),
 	 (3164,3041964,'22','Jan Mayen','Jan Mayen',203),
-	 (3165,7521757,'21','Svalbard','Svalbard',203);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3165,7521757,'21','Svalbard','Svalbard',203),
 	 (3166,865084,'03','Košice Region','Kosice Region',204),
 	 (3167,865085,'05','Prešov Region','Presov Region',204),
 	 (3168,3056506,'08','Žilina Region','Zilina Region',204),
@@ -3495,8 +3182,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3172,3343957,'06','Trenčín Region','Trencin Region',204),
 	 (3173,3343958,'07','Trnava Region','Trnava Region',204),
 	 (3174,2403068,'04','Western Area','Western Area',205),
-	 (3175,2403745,'03','Southern Province','Southern Province',205);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3175,2403745,'03','Southern Province','Southern Province',205),
 	 (3176,2404798,'02','Northern Province','Northern Province',205),
 	 (3177,2409543,'01','Eastern Province','Eastern Province',205),
 	 (3178,11919533,'05','North West','North West',205),
@@ -3506,8 +3192,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3182,3345303,'01','Acquaviva','Acquaviva',206),
 	 (3183,3345304,'06','Borgo Maggiore','Borgo Maggiore',206),
 	 (3184,3345305,'03','Domagnano','Domagnano',206),
-	 (3185,3345306,'04','Faetano','Faetano',206);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3185,3345306,'04','Faetano','Faetano',206),
 	 (3186,3345307,'05','Fiorentino','Fiorentino',206),
 	 (3187,3345308,'08','Montegiardino','Montegiardino',206),
 	 (3188,2243939,'12','Ziguinchor','Ziguinchor',207),
@@ -3517,8 +3202,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3192,2248753,'15','Matam','Matam',207),
 	 (3193,2249221,'13','Louga','Louga',207),
 	 (3194,2249781,'11','Kolda','Kolda',207),
-	 (3195,2250804,'10','Kaolack','Kaolack',207);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3195,2250804,'10','Kaolack','Kaolack',207),
 	 (3196,2251910,'09','Fatick','Fatick',207),
 	 (3197,2252308,'03','Diourbel Region','Diourbel Region',207),
 	 (3198,2253350,'01','Dakar','Dakar',207),
@@ -3528,8 +3212,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3202,50360,'20','Woqooyi Galbeed','Woqooyi Galbeed',208),
 	 (3203,51230,'19','Togdheer','Togdheer',208),
 	 (3204,51966,'14','Lower Shabeelle','Lower Shabeelle',208),
-	 (3205,51967,'13','Middle Shabele','Middle Shabele',208);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3205,51967,'13','Middle Shabele','Middle Shabele',208),
 	 (3206,52187,'12','Sanaag','Sanaag',208),
 	 (3207,53477,'18','Nugaal','Nugaal',208),
 	 (3208,53707,'10','Mudug','Mudug',208),
@@ -3539,8 +3222,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3212,58802,'06','Gedo','Gedo',208),
 	 (3213,59362,'05','Galguduud','Galguduud',208),
 	 (3214,64538,'04','Bay','Bay',208),
-	 (3215,64661,'03','Bari','Bari',208);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3215,64661,'03','Bari','Bari',208),
 	 (3216,64833,'02','Banaadir','Banaadir',208),
 	 (3217,64982,'01','Bakool','Bakool',208),
 	 (3218,6268943,'21','Awdal','Awdal',208),
@@ -3550,8 +3232,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3222,3383110,'17','Saramacca District','Saramacca District',209),
 	 (3223,3383329,'16','Paramaribo District','Paramaribo District',209),
 	 (3224,3383337,'15','Para District','Para District',209),
-	 (3225,3383438,'14','Nickerie District','Nickerie District',209);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3225,3383438,'14','Nickerie District','Nickerie District',209),
 	 (3226,3383560,'13','Marowijne District','Marowijne District',209),
 	 (3227,3384397,'12','Coronie District','Coronie District',209),
 	 (3228,3384418,'11','Commewijne District','Commewijne District',209),
@@ -3561,8 +3242,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3232,408650,'06','Unity','Unity',198),
 	 (3233,408655,'01','Central Equatoria','Central Equatoria',198),
 	 (3234,408656,'10','Western Equatoria','Western Equatoria',198),
-	 (3235,408657,'09','Western Bahr al Ghazal','Western Bahr al Ghazal',198);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3235,408657,'09','Western Bahr al Ghazal','Western Bahr al Ghazal',198),
 	 (3236,408662,'03','Jonglei','Jonglei',198),
 	 (3237,408665,'05','Northern Bahr al Ghazal','Northern Bahr al Ghazal',198),
 	 (3238,408668,'02','Eastern Equatoria','Eastern Equatoria',198),
@@ -3572,8 +3252,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3242,3582882,'14','Usulutan','Usulutan',211),
 	 (3243,3583101,'13','Sonsonate Department','Sonsonate Department',211),
 	 (3244,3583176,'12','San Vicente Department','San Vicente Department',211),
-	 (3245,3583332,'11','Santa Ana Department','Santa Ana Department',211);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3245,3583332,'11','Santa Ana Department','Santa Ana Department',211),
 	 (3246,3583360,'10','San Salvador Department','San Salvador Department',211),
 	 (3247,3583462,'09','San Miguel Department','San Miguel Department',211),
 	 (3248,3584317,'08','Morazan','Morazan',211),
@@ -3583,8 +3262,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3252,3586831,'04','Cuscatlan','Cuscatlan',211),
 	 (3253,3587090,'03','Chalatenango Department','Chalatenango Department',211),
 	 (3254,3587217,'02','Cabanas','Cabanas',211),
-	 (3255,3587425,'01','Ahuachapan','Ahuachapan',211);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3255,3587425,'01','Ahuachapan','Ahuachapan',211),
 	 (3256,163342,'14','Tartus','Tartus',213),
 	 (3257,167541,'13','Damascus Governorate','Damascus Governorate',213),
 	 (3258,169387,'12','Idlib','Idlib',213),
@@ -3594,8 +3272,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3262,170652,'08','Rif-dimashq','Rif-dimashq',213),
 	 (3263,170792,'07','Deir ez-Zor','Deir ez-Zor',213),
 	 (3264,170903,'06','Daraa','Daraa',213),
-	 (3265,172410,'05','Suwayda','Suwayda',213);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3265,172410,'05','Suwayda','Suwayda',213),
 	 (3266,172957,'04','Raqqa','Raqqa',213),
 	 (3267,173336,'03','Quneitra','Quneitra',213),
 	 (3268,173578,'02','Latakia','Latakia',213),
@@ -3605,8 +3282,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3272,935042,'02','Lubombo Region','Lubombo Region',214),
 	 (3273,935085,'01','Hhohho Region','Hhohho Region',214),
 	 (3274,242048,'13','Salamat','Salamat',216),
-	 (3275,242246,'12','Ouadaï','Ouadai',216);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3275,242246,'12','Ouadaï','Ouadai',216),
 	 (3276,244877,'02','Wadi Fira','Wadi Fira',216),
 	 (3277,2425287,'14','Tandjilé','Tandjile',216),
 	 (3278,2427315,'17','Moyen-Chari','Moyen-Chari',216),
@@ -3616,8 +3292,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3283,2430873,'06','Kanem','Kanem',216),
 	 (3284,2431555,'05','Guéra','Guera',216),
 	 (3285,2434478,'15','Chari-Baguirmi','Chari-Baguirmi',216),
-	 (3286,2435899,'01','Batha','Batha',216);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3286,2435899,'01','Batha','Batha',216),
 	 (3287,7602866,'23','Borkou','Borkou',216),
 	 (3288,7603251,'18','Hadjer-Lamis','Hadjer-Lamis',216),
 	 (3289,7603252,'19','Mandoul','Mandoul',216),
@@ -3627,8 +3302,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3293,7603257,'25','Sila','Sila',216),
 	 (3294,7603258,'26','Tibesti','Tibesti',216),
 	 (3295,8604857,'28','Ennedi-Ouest','Ennedi-Ouest',216),
-	 (3296,8604858,'27','Ennedi-Est','Ennedi-Est',216);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3296,8604858,'27','Ennedi-Est','Ennedi-Est',216),
 	 (3297,936339,'02','Crozet','Crozet',217),
 	 (3298,1546558,'03','Kerguelen','Kerguelen',217),
 	 (3299,1547221,'01','Saint-Paul-et-Amsterdam','Saint-Paul-et-Amsterdam',217),
@@ -3638,8 +3312,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3303,2364370,'25','Plateaux','Plateaux',218),
 	 (3304,2365173,'24','Maritime','Maritime',218),
 	 (3305,2367237,'22','Centrale','Centrale',218),
-	 (3306,2597439,'23','Kara','Kara',218);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3306,2597439,'23','Kara','Kara',218),
 	 (3307,1149965,'15','Uthai Thani','Uthai Thani',219),
 	 (3308,1150006,'65','Trang','Trang',219),
 	 (3309,1150489,'08','Tak','Tak',219),
@@ -3649,8 +3322,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3313,1150964,'59','Ranong province','Ranong province',219),
 	 (3314,1151073,'57','Prachuap Khiri Khan','Prachuap Khiri Khan',219),
 	 (3315,1151253,'62','Phuket','Phuket',219),
-	 (3316,1151416,'56','Phetchaburi','Phetchaburi',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3316,1151416,'56','Phetchaburi','Phetchaburi',219),
 	 (3317,1151462,'61','Phang Nga','Phang Nga',219),
 	 (3318,1152221,'01','Mae Hong Son','Mae Hong Son',219),
 	 (3322,1153080,'50','Kanchanaburi','Kanchanaburi',219),
@@ -3660,8 +3332,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3326,1153670,'02','Chiang Mai','Chiang Mai',219),
 	 (3327,1604767,'72','Yasothon','Yasothon',219),
 	 (3328,1604869,'70','Yala','Yala',219),
-	 (3329,1605214,'10','Uttaradit','Uttaradit',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3329,1605214,'10','Uttaradit','Uttaradit',219),
 	 (3330,1605277,'49','Trat','Trat',219),
 	 (3331,1606029,'29','Surin','Surin',219),
 	 (3332,1606032,'51','Suphan Buri','Suphan Buri',219),
@@ -3671,8 +3342,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3336,1606375,'67','Satun','Satun',219),
 	 (3337,1606417,'37','Saraburi','Saraburi',219),
 	 (3338,1606585,'54','Samut Songkhram','Samut Songkhram',219),
-	 (3339,1606587,'55','Samut Sakhon','Samut Sakhon',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3339,1606587,'55','Samut Sakhon','Samut Sakhon',219),
 	 (3340,1606589,'42','Samut Prakan','Samut Prakan',219),
 	 (3341,1606789,'20','Sakon Nakhon','Sakon Nakhon',219),
 	 (3342,1607000,'25','Roi Et','Roi Et',219),
@@ -3682,8 +3352,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3346,1607707,'12','Phitsanulok','Phitsanulok',219),
 	 (3347,1607724,'13','Phichit','Phichit',219),
 	 (3348,1607736,'14','Phetchabun','Phetchabun',219),
-	 (3349,1607758,'41','Phayao','Phayao',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3349,1607758,'41','Phayao','Phayao',219),
 	 (3350,1607778,'66','Phatthalung','Phatthalung',219),
 	 (3351,1607976,'69','Pattani','Pattani',219),
 	 (3352,1607982,'39','Pathum Thani','Pathum Thani',219),
@@ -3693,8 +3362,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3356,1608451,'04','Nan','Nan',219),
 	 (3357,1608525,'64','Nakhon Si Thammarat','Nakhon Si Thammarat',219),
 	 (3358,1608526,'16','Nakhon Sawan','Nakhon Sawan',219),
-	 (3359,1608528,'27','Nakhon Ratchasima','Nakhon Ratchasima',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3359,1608528,'27','Nakhon Ratchasima','Nakhon Ratchasima',219),
 	 (3360,1608530,'73','Nakhon Phanom','Nakhon Phanom',219),
 	 (3361,1608533,'53','Nakhon Pathom','Nakhon Pathom',219),
 	 (3362,1608538,'43','Nakhon Nayok','Nakhon Nayok',219),
@@ -3704,8 +3372,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3366,1609070,'18','Loei','Loei',219),
 	 (3367,1609348,'40','Bangkok','Bangkok',219),
 	 (3368,1609775,'22','Khon Kaen','Khon Kaen',219),
-	 (3369,1610468,'23','Kalasin','Kalasin',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3369,1610468,'23','Kalasin','Kalasin',219),
 	 (3370,1611108,'46','Chon Buri','Chon Buri',219),
 	 (3371,1611268,'48','Chanthaburi','Chanthaburi',219),
 	 (3372,1611406,'26','Chaiyaphum','Chaiyaphum',219),
@@ -3715,8 +3382,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3376,1621034,'35','Ang Thong','Ang Thong',219),
 	 (3377,1906686,'76','Udon Thani','Udon Thani',219),
 	 (3378,1906687,'74','Prachin Buri','Prachin Buri',219),
-	 (3379,1906688,'75','Ubon Ratchathani','Ubon Ratchathani',219);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3379,1906688,'75','Ubon Ratchathani','Ubon Ratchathani',219),
 	 (3380,1906689,'77','Amnat Charoen','Amnat Charoen',219),
 	 (3381,1906690,'79','Nong Bua Lamphu','Nong Bua Lamphu',219),
 	 (3382,1906691,'80','Sa Kaeo','Sa Kaeo',219),
@@ -3726,8 +3392,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3386,1347488,'02','Khatlon Province','Khatlon Province',220),
 	 (3387,6452615,'RR','Republican Subordination','Republican Subordination',220),
 	 (3388,7280679,'04','Dushanbe','Dushanbe',220),
-	 (3389,4031091,'N','Nukunonu','Nukunonu',221);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3389,4031091,'N','Nukunonu','Nukunonu',221),
 	 (3390,4031112,'F','Fakaofo','Fakaofo',221),
 	 (3391,4031116,'A','Atafu','Atafu',221),
 	 (3392,1622470,'VI','Viqueque','Viqueque',222),
@@ -3737,8 +3402,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3396,1638294,'LA','Lautém','Lautem',222),
 	 (3397,1639462,'CO','Cova Lima','Cova Lima',222),
 	 (3398,1644865,'ER','Ermera','Ermera',222),
-	 (3399,1645456,'DI','Dili Municipality','Dili Municipality',222);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3399,1645456,'DI','Dili Municipality','Dili Municipality',222),
 	 (3400,1648513,'BO','Bobonaro','Bobonaro',222),
 	 (3401,1649538,'BA','Baucau','Baucau',222),
 	 (3402,1651539,'OE','Oecusse','Oecusse',222),
@@ -3748,8 +3412,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3406,162181,'01','Ahal','Ahal',223),
 	 (3407,162182,'S','Ashgabat','Ashgabat',223),
 	 (3408,601465,'03','Dasoguz','Dasoguz',223),
-	 (3409,1218666,'05','Mary','Mary',223);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3409,1218666,'05','Mary','Mary',223),
 	 (3410,1219651,'04','Lebap','Lebap',223),
 	 (3411,2464038,'37','Zaghouan Governorate','Zaghouan Governorate',224),
 	 (3412,2464464,'36','Tunis Governorate','Tunis Governorate',224),
@@ -3759,8 +3422,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3416,2465027,'22','Siliana Governorate','Siliana Governorate',224),
 	 (3417,2465837,'33','Sidi Bouzid Governorate','Sidi Bouzid Governorate',224),
 	 (3418,2467450,'32','Sfax Governorate','Sfax Governorate',224),
-	 (3419,2468014,'31','Kebili Governorate','Kebili Governorate',224);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3419,2468014,'31','Kebili Governorate','Kebili Governorate',224),
 	 (3420,2468351,'30','Gafsa','Gafsa',224),
 	 (3421,2468365,'29','Gabès Governorate','Gabes Governorate',224),
 	 (3422,2468576,'19','Nabeul Governorate','Nabeul Governorate',224),
@@ -3770,19 +3432,16 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3426,2472699,'18','Bizerte Governorate','Bizerte Governorate',224),
 	 (3427,2472770,'17','Béja Governorate','Beja Governorate',224),
 	 (3428,2473245,'38','Ariana Governorate','Ariana Governorate',224),
-	 (3429,2473451,'03','Kairouan','Kairouan',224);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3429,2473451,'03','Kairouan','Kairouan',224),
 	 (3430,2473460,'02','Kasserine Governorate','Kasserine Governorate',224),
 	 (3431,2473495,'16','Monastir Governorate','Monastir Governorate',224),
 	 (3432,2473574,'15','Mahdia Governorate','Mahdia Governorate',224),
 	 (3433,2473637,'14','Kef Governorate','Kef Governorate',224),
-	 (3434,6201192,'39','Manouba','Manouba',224),
 	 (3435,4032231,'03','Vavau','Vavau',225),
 	 (3436,4032279,'02','Tongatapu','Tongatapu',225),
 	 (3437,4032637,'01','Haapai','Haapai',225),
 	 (3438,7668021,'EU','ʻEua','''Eua',225),
-	 (3439,7668055,'NI','Niuas','Niuas',225);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3439,7668055,'NI','Niuas','Niuas',225),
 	 (3440,296560,'66','Yozgat','Yozgat',226),
 	 (3442,298298,'64','Uşak','Usak',226),
 	 (3443,298332,'63','Şanlıurfa','Sanliurfa',226),
@@ -3792,8 +3451,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3447,303826,'73','Niğde Province','Nigde Province',226),
 	 (3448,303830,'50','Nevşehir Province','Nevsehir Province',226),
 	 (3449,304041,'49','Muş','Mus',226),
-	 (3450,304183,'48','Muğla','Mugla',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3450,304183,'48','Muğla','Mugla',226),
 	 (3451,304794,'72','Mardin','Mardin',226),
 	 (3452,304825,'45','Manisa','Manisa',226),
 	 (3453,304919,'44','Malatya','Malatya',226),
@@ -3803,8 +3461,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3457,308463,'38','Kayseri','Kayseri',226),
 	 (3458,310858,'46','Kahramanmaraş','Kahramanmaras',226),
 	 (3459,311044,'35','İzmir Province','Izmir Province',226),
-	 (3460,311071,'33','Isparta','Isparta',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3460,311071,'33','Isparta','Isparta',226),
 	 (3461,311728,'32','Mersin','Mersin',226),
 	 (3462,312394,'31','Hatay','Hatay',226),
 	 (3463,312888,'70','Hakkâri','Hakkari',226),
@@ -3814,8 +3471,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3467,315372,'24','Erzincan','Erzincan',226),
 	 (3468,315807,'23','Elazığ','Elazig',226),
 	 (3469,316540,'21','Diyarbakır Province','Diyarbakir Province',226),
-	 (3470,317106,'20','Denizli','Denizli',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3470,317106,'20','Denizli','Denizli',226),
 	 (3471,320390,'15','Burdur','Burdur',226),
 	 (3472,321022,'13','Bitlis','Bitlis',226),
 	 (3473,321079,'12','Bingöl','Bingoel',226),
@@ -3825,8 +3481,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3477,323776,'07','Antalya','Antalya',226),
 	 (3478,323784,'68','Ankara','Ankara',226),
 	 (3479,325163,'04','Ağrı','Agri',226),
-	 (3480,325302,'03','Afyonkarahisar Province','Afyonkarahisar Province',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3480,325302,'03','Afyonkarahisar Province','Afyonkarahisar Province',226),
 	 (3481,325329,'02','Adıyaman Province','Adiyaman Province',226),
 	 (3482,325361,'81','Adana','Adana',226),
 	 (3483,443183,'91','Osmaniye','Osmaniye',226),
@@ -3836,8 +3491,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3487,443187,'78','Karaman','Karaman',226),
 	 (3488,443188,'79','Kırıkkale','Kirikkale',226),
 	 (3489,443189,'80','Şırnak','Sirnak',226),
-	 (3490,443213,'90','Kilis','Kilis',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3490,443213,'90','Kilis','Kilis',226),
 	 (3491,737021,'85','Zonguldak Province','Zonguldak Province',226),
 	 (3492,738647,'61','Trabzon','Trabzon',226),
 	 (3493,738742,'60','Tokat Province','Tokat Province',226),
@@ -3847,8 +3501,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3497,740352,'54','Sakarya','Sakarya',226),
 	 (3498,740481,'53','Rize Province','Rize Province',226),
 	 (3499,741098,'52','Ordu','Ordu',226),
-	 (3500,742865,'41','Kocaeli','Kocaeli',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3500,742865,'41','Kocaeli','Kocaeli',226),
 	 (3501,743165,'39','Kırklareli','Kirklareli',226),
 	 (3502,743881,'37','Kastamonu','Kastamonu',226),
 	 (3503,743942,'84','Kars Province','Kars Province',226),
@@ -3858,8 +3511,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3507,747711,'22','Edirne','Edirne',226),
 	 (3508,748877,'19','Çorum','Corum',226),
 	 (3509,749747,'82','Çankırı','Cankiri',226),
-	 (3510,749778,'17','Canakkale','Canakkale',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3510,749778,'17','Canakkale','Canakkale',226),
 	 (3511,750268,'16','Bursa Province','Bursa Province',226),
 	 (3512,750510,'14','Bolu','Bolu',226),
 	 (3513,751816,'08','Artvin','Artvin',226),
@@ -3869,8 +3521,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3517,862469,'92','Yalova','Yalova',226),
 	 (3518,862470,'86','Ardahan','Ardahan',226),
 	 (3519,862471,'77','Bayburt Province','Bayburt Province',226),
-	 (3520,865521,'93','Düzce','Duzce',226);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3520,865521,'93','Düzce','Duzce',226),
 	 (3521,3573606,'11','Tobago','Tobago',227),
 	 (3522,3573739,'10','San Fernando','San Fernando',227),
 	 (3523,3573891,'05','Port of Spain','Port of Spain',227),
@@ -3880,8 +3531,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3527,7521938,'CTT','Couva-Tabaquite-Talparo','Couva-Tabaquite-Talparo',227),
 	 (3528,7521939,'DMN','Diego Martin Regional Corporation','Diego Martin Regional Corporation',227),
 	 (3529,7521941,'PED','Penal/Debe','Penal/Debe',227),
-	 (3530,7521942,'PRT','Princes Town','Princes Town',227);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3530,7521942,'PRT','Princes Town','Princes Town',227),
 	 (3531,7521943,'PTF','Point Fortin','Point Fortin',227),
 	 (3532,7521944,'SGE','Sangre Grande Regional Corporation','Sangre Grande Regional Corporation',227),
 	 (3533,7521945,'SIP','Siparia Regional Corporation','Siparia Regional Corporation',227),
@@ -3891,8 +3541,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3537,2110345,'NMA','Nanumea','Nanumea',228),
 	 (3538,2110384,'FUN','Funafuti','Funafuti',228),
 	 (3539,7601979,'NIT','Niutao','Niutao',228),
-	 (3540,7601980,'NMG','Nanumanga','Nanumanga',228);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3540,7601980,'NMG','Nanumanga','Nanumanga',228),
 	 (3541,7601981,'VAI','Vaitupu','Vaitupu',228),
 	 (3542,7601982,'NKF','Nukufetau','Nukufetau',228),
 	 (3543,7601983,'NKL','Nukulaelae','Nukulaelae',228),
@@ -3902,8 +3551,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3547,7280291,'04','Taiwan','Taiwan',229),
 	 (3548,148679,'19','Kagera','Kagera',230),
 	 (3549,148724,'25','Zanzibar Urban/West','Zanzibar Urban/West',230),
-	 (3550,148725,'22','Zanzibar North','Zanzibar North',230);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3550,148725,'22','Zanzibar North','Zanzibar North',230),
 	 (3551,148728,'21','Zanzibar Central/South','Zanzibar Central/South',230),
 	 (3552,149595,'18','Tanga','Tanga',230),
 	 (3553,149653,'17','Tabora','Tabora',230),
@@ -3913,8 +3561,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3557,150602,'02','Pwani','Pwani',230),
 	 (3558,150732,'20','Pemba South','Pemba South',230),
 	 (3559,150733,'13','Pemba North','Pemba North',230),
-	 (3560,152219,'12','Mwanza','Mwanza',230);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3560,152219,'12','Mwanza','Mwanza',230),
 	 (3561,153214,'10','Morogoro','Morogoro',230),
 	 (3562,154375,'09','Mbeya','Mbeya',230),
 	 (3563,154775,'08','Mara','Mara',230),
@@ -3924,8 +3571,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3567,159067,'04','Iringa','Iringa',230),
 	 (3568,160192,'03','Dodoma','Dodoma',230),
 	 (3569,160260,'23','Dar es Salaam Region','Dar es Salaam Region',230),
-	 (3570,161322,'26','Arusha','Arusha',230);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3570,161322,'26','Arusha','Arusha',230),
 	 (3571,435764,'27','Manyara','Manyara',230),
 	 (3572,877416,'14','Ruvuma','Ruvuma',230),
 	 (3573,877744,'11','Mtwara','Mtwara',230),
@@ -3935,8 +3581,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3577,8469241,'30','Njombe','Njombe',230),
 	 (3578,11124984,'32','Songwe','Songwe',230),
 	 (3579,686966,'27','Zhytomyr Oblast','Zhytomyr Oblast',231),
-	 (3580,687699,'26','Zaporizhzhia','Zaporizhzhia',231);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3580,687699,'26','Zaporizhzhia','Zaporizhzhia',231),
 	 (3581,687869,'25','Zakarpattia','Zakarpattia',231),
 	 (3582,689064,'24','Volyn','Volyn',231),
 	 (3583,689559,'23','Vinnytsia','Vinnytsia',231),
@@ -3946,8 +3591,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3587,695592,'19','Rivne Oblast','Rivne Oblast',231),
 	 (3588,696634,'18','Poltava','Poltava',231),
 	 (3589,698738,'17','Odesa','Odesa',231),
-	 (3590,700567,'16','Mykolaiv','Mykolaiv',231);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3590,700567,'16','Mykolaiv','Mykolaiv',231),
 	 (3591,702549,'15','Lviv','Lviv',231),
 	 (3592,702657,'14','Luhansk','Luhansk',231),
 	 (3593,703446,'13','Kyiv Oblast','Kyiv Oblast',231),
@@ -3957,8 +3601,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3597,706370,'09','Khmelnytskyi','Khmelnytskyi',231),
 	 (3598,706442,'08','Kherson','Kherson',231),
 	 (3599,706482,'07','Kharkiv','Kharkiv',231),
-	 (3600,707470,'06','Ivano-Frankivsk','Ivano-Frankivsk',231);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3600,707470,'06','Ivano-Frankivsk','Ivano-Frankivsk',231),
 	 (3601,709716,'05','Donetsk','Donetsk',231),
 	 (3602,709929,'04','Dnipropetrovsk','Dnipropetrovsk',231),
 	 (3603,710720,'03','Chernivtsi','Chernivtsi',231),
@@ -3968,8 +3611,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3607,8260673,'E','Eastern Region','Eastern Region',232),
 	 (3608,8260674,'N','Northern Region','Northern Region',232),
 	 (3609,8260675,'W','Western Region','Western Region',232),
-	 (3610,4041685,'450','Wake Island','Wake Island',233);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3610,4041685,'450','Wake Island','Wake Island',233),
 	 (3611,4743755,'350','Navassa Island','Navassa Island',233),
 	 (3612,5854907,'050','Baker Island','Baker Island',233),
 	 (3613,5854922,'100','Howland Island','Howland Island',233),
@@ -3979,8 +3621,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3617,5854943,'300','Midway Islands','Midway Islands',233),
 	 (3618,5854952,'400','Palmyra Atoll','Palmyra Atoll',233),
 	 (3619,4099753,'AR','Arkansas','Arkansas',234),
-	 (3620,4138106,'DC','District of Columbia','District of Columbia',234);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3620,4138106,'DC','District of Columbia','District of Columbia',234),
 	 (3621,4142224,'DE','Delaware','Delaware',234),
 	 (3622,4155751,'FL','Florida','Florida',234),
 	 (3623,4197000,'GA','Georgia','Georgia',234),
@@ -3990,8 +3631,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3627,4398678,'MO','Missouri','Missouri',234),
 	 (3628,4436296,'MS','Mississippi','Mississippi',234),
 	 (3629,4482348,'NC','North Carolina','North Carolina',234),
-	 (3630,4544379,'OK','Oklahoma','Oklahoma',234);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3630,4544379,'OK','Oklahoma','Oklahoma',234),
 	 (3631,4597040,'SC','South Carolina','South Carolina',234),
 	 (3632,4662168,'TN','Tennessee','Tennessee',234),
 	 (3633,4736286,'TX','Texas','Texas',234),
@@ -4001,8 +3641,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3637,4862182,'IA','Iowa','Iowa',234),
 	 (3638,4896861,'IL','Illinois','Illinois',234),
 	 (3639,4921868,'IN','Indiana','Indiana',234),
-	 (3640,4971068,'ME','Maine','Maine',234);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3640,4971068,'ME','Maine','Maine',234),
 	 (3641,5001836,'MI','Michigan','Michigan',234),
 	 (3642,5037779,'MN','Minnesota','Minnesota',234),
 	 (3643,5073708,'NE','Nebraska','Nebraska',234),
@@ -4012,8 +3651,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3647,5165418,'OH','Ohio','Ohio',234),
 	 (3648,5224323,'RI','Rhode Island','Rhode Island',234),
 	 (3649,5242283,'VT','Vermont','Vermont',234),
-	 (3650,5279468,'WI','Wisconsin','Wisconsin',234);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3650,5279468,'WI','Wisconsin','Wisconsin',234),
 	 (3651,5332921,'CA','California','California',234),
 	 (3652,5417618,'CO','Colorado','Colorado',234),
 	 (3653,5481136,'NM','New Mexico','New Mexico',234),
@@ -4023,8 +3661,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3657,5596512,'ID','Idaho','Idaho',234),
 	 (3658,5667009,'MT','Montana','Montana',234),
 	 (3659,5690763,'ND','North Dakota','North Dakota',234),
-	 (3660,5744337,'OR','Oregon','Oregon',234);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3660,5744337,'OR','Oregon','Oregon',234),
 	 (3661,5769223,'SD','South Dakota','South Dakota',234),
 	 (3662,5815135,'WA','Washington','Washington',234),
 	 (3663,5843591,'WY','Wyoming','Wyoming',234),
@@ -4034,8 +3671,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3667,6254926,'MA','Massachusetts','Massachusetts',234),
 	 (3668,6254927,'PA','Pennsylvania','Pennsylvania',234),
 	 (3669,6254928,'VA','Virginia','Virginia',234),
-	 (3670,3439780,'19','Treinta y Tres Department','Treinta y Tres Department',235);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3670,3439780,'19','Treinta y Tres Department','Treinta y Tres Department',235),
 	 (3671,3440033,'18','Tacuarembó Department','Tacuarembo Department',235),
 	 (3672,3440054,'17','Soriano','Soriano',235),
 	 (3673,3440645,'16','San José Department','San Jose Department',235),
@@ -4045,8 +3681,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3677,3440789,'12','Río Negro Department','Rio Negro Department',235),
 	 (3678,3441242,'11','Paysandú Department','Paysandu Department',235),
 	 (3679,3441572,'10','Montevideo Department','Montevideo Department',235),
-	 (3680,3441890,'09','Maldonado','Maldonado',235);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3680,3441890,'09','Maldonado','Maldonado',235),
 	 (3681,3442007,'08','Lavalleja','Lavalleja',235),
 	 (3682,3442584,'07','Florida','Florida',235),
 	 (3683,3442587,'06','Flores Department','Flores Department',235),
@@ -4056,8 +3691,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3687,3443411,'02','Canelones','Canelones',235),
 	 (3688,3443756,'01','Artigas','Artigas',235),
 	 (3689,453752,'09','Karakalpakstan','Karakalpakstan',236),
-	 (3690,1114926,'12','Surxondaryo Region','Surxondaryo Region',236);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3690,1114926,'12','Surxondaryo Region','Surxondaryo Region',236),
 	 (3691,1114927,'10','Samarqand Region','Samarqand Region',236),
 	 (3692,1114928,'08','Qashqadaryo','Qashqadaryo',236),
 	 (3693,1114929,'02','Bukhara','Bukhara',236),
@@ -4067,8 +3701,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3697,1484841,'07','Navoiy Region','Navoiy Region',236),
 	 (3698,1484842,'06','Namangan','Namangan',236),
 	 (3699,1484843,'05','Xorazm Region','Xorazm Region',236),
-	 (3700,1484844,'15','Jizzakh Region','Jizzakh Region',236);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3700,1484844,'15','Jizzakh Region','Jizzakh Region',236),
 	 (3701,1484845,'03','Fergana','Fergana',236),
 	 (3702,1484846,'01','Andijan Region','Andijan Region',236),
 	 (3703,3577818,'05','Saint Patrick Parish','Saint Patrick Parish',238),
@@ -4078,8 +3711,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3707,3577892,'06','Grenadines Parish','Grenadines Parish',238),
 	 (3708,3577934,'01','Charlotte Parish','Charlotte Parish',238),
 	 (3709,3625035,'23','Zulia','Zulia',239),
-	 (3710,3625210,'22','Yaracuy','Yaracuy',239);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3710,3625210,'22','Yaracuy','Yaracuy',239),
 	 (3711,3625974,'21','Trujillo','Trujillo',239),
 	 (3712,3626553,'20','Táchira','Tachira',239),
 	 (3713,3626655,'19','Sucre','Sucre',239),
@@ -4089,8 +3721,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3717,3632191,'15','Miranda','Miranda',239),
 	 (3718,3632306,'14','Mérida','Merida',239),
 	 (3719,3636539,'13','Lara','Lara',239),
-	 (3720,3640017,'12','Guárico','Guarico',239);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3720,3640017,'12','Guárico','Guarico',239),
 	 (3721,3640846,'24','Dependencias Federales','Dependencias Federales',239),
 	 (3722,3640847,'25','Distrito Federal','Distrito Federal',239),
 	 (3723,3640873,'11','Falcón','Falcon',239),
@@ -4100,8 +3731,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3727,3648106,'06','Bolívar','Bolivar',239),
 	 (3728,3648544,'05','Barinas','Barinas',239),
 	 (3729,3649110,'04','Aragua','Aragua',239),
-	 (3730,3649151,'03','Apure','Apure',239);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3730,3649151,'03','Apure','Apure',239),
 	 (3731,3649198,'02','Anzoátegui','Anzoategui',239),
 	 (3732,3649302,'01','Amazonas','Amazonas',239),
 	 (3733,3830309,'26','Vargas','Vargas',239),
@@ -4111,8 +3741,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3737,1559969,'40','Nghệ An Province','Nghe An Province',242),
 	 (3738,1565033,'46','Thừa Thiên Huế Province','Thua Thien Hue Province',242),
 	 (3739,1566165,'38','Thanh Hóa Province','Thanh Hoa Province',242),
-	 (3740,1567643,'14','Sơn La Province','Son La Province',242);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3740,1567643,'14','Sơn La Province','Son La Province',242),
 	 (3741,1568758,'22','Quảng Ninh','Quang Ninh',242),
 	 (3742,1576632,'20','Lạng Sơn Province','Lang Son Province',242),
 	 (3743,1577954,'12','Lai Châu Province','Lai Chau Province',242),
@@ -4122,8 +3751,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3747,1905099,'11','Điện Biên Province','GJien Bien Province',242),
 	 (3748,13494334,'15','Lao Cai','Lao Cai',242),
 	 (3749,13494335,'19','Thai Nguyen','Thai Nguyen',242),
-	 (3750,13494344,'24','Bac Ninh','Bac Ninh',242);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3750,13494344,'24','Bac Ninh','Bac Ninh',242),
 	 (3751,13494345,'25','Phu Tho','Phu Tho',242),
 	 (3752,13494346,'31','Hai Phong','Hai Phong',242),
 	 (3753,13494347,'33','Hưng Yên Province','Hung Yen Province',242),
@@ -4133,8 +3761,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3757,13494352,'51','Quang Ngai','Quang Ngai',242),
 	 (3758,13494353,'52','Gia Lai','Gia Lai',242),
 	 (3759,13494354,'56','Khanh Hoa','Khanh Hoa',242),
-	 (3760,13494355,'66','Dak Lak','Dak Lak',242);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3760,13494355,'66','Dak Lak','Dak Lak',242),
 	 (3761,13494356,'68','Lam Dong','Lam Dong',242),
 	 (3762,13494357,'75','Dong Nai','Dong Nai',242),
 	 (3763,13494358,'79','Ho Chi Minh City (HCMC)','Ho Chi Minh City (HCMC)',242),
@@ -4144,8 +3771,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3767,13494362,'91','An Giang','An Giang',242),
 	 (3768,13494363,'92','Can Tho City','Can Tho City',242),
 	 (3769,13494364,'96','Ca Mau','Ca Mau',242),
-	 (3770,13494365,'08','Tuyen Quang','Tuyen Quang',242);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3770,13494365,'08','Tuyen Quang','Tuyen Quang',242),
 	 (3771,2134739,'15','Tafea','Tafea',243),
 	 (3772,2134898,'13','Sanma','Sanma',243),
 	 (3773,2137421,'07','Torba','Torba',243),
@@ -4155,8 +3781,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3777,4034759,'98613','Uvea','Uvea',244),
 	 (3778,4034776,'98612','Sigave','Sigave',244),
 	 (3779,4034884,'98611','Alo','Alo',244),
-	 (3780,4034910,'11','Vaisigano','Vaisigano',245);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3780,4034910,'11','Vaisigano','Vaisigano',245),
 	 (3781,4034943,'06','Va''a-o-Fonoti','Va''a-o-Fonoti',245),
 	 (3782,4034977,'10','Tuamasaga','Tuamasaga',245),
 	 (3783,4035046,'09','Satupa''itea','Satupa''itea',245),
@@ -4166,8 +3791,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3787,4035383,'04','Fa''asaleleaga','Fa''asaleleaga',245),
 	 (3788,4035402,'03','Atua','Atua',245),
 	 (3789,4035425,'02','Aiga-i-le-Tai','Aiga-i-le-Tai',245),
-	 (3790,4035434,'01','A''ana','A''ana',245);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3790,4035434,'01','A''ana','A''ana',245),
 	 (3791,10096138,'10096138','Ferizaj','Ferizaj',123),
 	 (3792,10096859,'10096859','Gjakova','Gjakova',123),
 	 (3793,10097357,'10097357','Gjilan','Gjilan',123),
@@ -4177,8 +3801,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3797,10097361,'10097361','Prizren','Prizren',123),
 	 (3798,70222,'25','Ta‘izz','Ta''izz',246),
 	 (3799,70935,'05','Shabwah','Shabwah',246),
-	 (3800,71132,'16','Sanaa Governorate','Sanaa Governorate',246);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3800,71132,'16','Sanaa Governorate','Sanaa Governorate',246),
 	 (3801,71333,'15','Şa‘dah','Sa''dah',246),
 	 (3802,71532,'27','Raymah','Raymah',246),
 	 (3803,72966,'14','Ma’rib','Ma''rib',246),
@@ -4188,8 +3811,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3807,76183,'11','Dhamār','Dhamar',246),
 	 (3808,78985,'03','Al Mahrah Governorate','Al Mahrah Governorate',246),
 	 (3809,79416,'08','Al Hudaydah','Al Hudaydah',246),
-	 (3810,79838,'20','Al Bayda','Al Bayda',246);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3810,79838,'20','Al Bayda','Al Bayda',246),
 	 (3811,80412,'02','Aden','Aden',246),
 	 (3812,80425,'01','Abyan Governorate','Abyan Governorate',246),
 	 (3813,6201193,'18','Aḑ Ḑāli‘','Ad Dali''',246),
@@ -4199,8 +3821,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3817,6201197,'24','Laḩij','Lahij',246),
 	 (3818,6940571,'26','Amanat Alasimah','Amanat Alasimah',246),
 	 (3819,9645387,'28','Soqatra','Soqatra',246),
-	 (3820,7521421,'97601','Acoua','Acoua',247);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3820,7521421,'97601','Acoua','Acoua',247),
 	 (3821,7521422,'97602','Bandraboua','Bandraboua',247),
 	 (3822,7521423,'97603','Bandrele','Bandrele',247),
 	 (3823,7521424,'97604','Bouéni','Boueni',247),
@@ -4210,8 +3831,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3827,7521428,'97608','Dzaoudzi','Dzaoudzi',247),
 	 (3828,7521429,'97609','Kani-Kéli','Kani-Keli',247),
 	 (3829,7521430,'97610','Koungou','Koungou',247),
-	 (3830,7521431,'97611','Mamoudzou','Mamoudzou',247);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3830,7521431,'97611','Mamoudzou','Mamoudzou',247),
 	 (3831,7521432,'97612','Mtsamboro','Mtsamboro',247),
 	 (3832,7521433,'97613','M''Tsangamouji','M''Tsangamouji',247),
 	 (3833,7521434,'97614','Ouangani','Ouangani',247),
@@ -4221,8 +3841,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3837,967573,'03','Free State','Free State',248),
 	 (3838,972062,'02','KwaZulu-Natal','KwaZulu-Natal',248),
 	 (3839,1085593,'05','Eastern Cape','Eastern Cape',248),
-	 (3840,1085594,'06','Gauteng','Gauteng',248);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3840,1085594,'06','Gauteng','Gauteng',248),
 	 (3841,1085595,'07','Mpumalanga','Mpumalanga',248),
 	 (3842,1085596,'08','Northern Cape','Northern Cape',248),
 	 (3843,1085597,'09','Limpopo','Limpopo',248),
@@ -4232,8 +3851,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3847,896972,'07','Southern Province','Southern Province',249),
 	 (3848,900594,'06','North-Western','North-Western',249),
 	 (3849,900601,'05','Northern Province','Northern Province',249),
-	 (3850,909129,'09','Lusaka Province','Lusaka Province',249);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3850,909129,'09','Lusaka Province','Lusaka Province',249),
 	 (3851,909845,'04','Luapula Province','Luapula Province',249),
 	 (3852,917388,'03','Eastern Province','Eastern Province',249),
 	 (3853,917524,'08','Copperbelt','Copperbelt',249),
@@ -4243,8 +3861,7 @@ INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,countr
 	 (3857,886747,'07','Matabeleland South Province','Matabeleland South Province',250),
 	 (3858,886748,'06','Matabeleland North','Matabeleland North',250),
 	 (3859,886761,'08','Masvingo Province','Masvingo Province',250),
-	 (3860,886841,'05','Mashonaland West','Mashonaland West',250);
-INSERT INTO subdivision (subdivision_id,geoname_id,code,"name",ascii_name,country_id) VALUES
+	 (3860,886841,'05','Mashonaland West','Mashonaland West',250),
 	 (3861,886842,'04','Mashonaland East Province','Mashonaland East Province',250),
 	 (3862,886843,'03','Mashonaland Central','Mashonaland Central',250),
 	 (3863,887358,'01','Manicaland','Manicaland',250),
