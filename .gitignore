@@ -29,4 +29,5 @@ LoungeGet_FrontEnd/.node_modules/
 LoungeGet_FrontEnd/.env
 typings/
 .env
+.env.*
 !.env.example
