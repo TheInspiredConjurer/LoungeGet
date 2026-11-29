@@ -19,7 +19,7 @@ logs
 .idea
 
 # Local env files
-loungeget-env/
+LoungeGet_Backend/.venv/
 __pycache__/
 *.py[cod]
 *.pyo

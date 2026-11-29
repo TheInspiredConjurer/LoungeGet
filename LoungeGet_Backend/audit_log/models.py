@@ -38,13 +38,13 @@ class AuditLog(models.Model):
     auditlog_id = models.BigAutoField(
         primary_key=True, editable=False, verbose_name="Audit Log ID"
     )
-    modelType = models.CharField(
+    entity_type = models.CharField(
         max_length=20,
         choices=MODEL_TYPE_CHOICES,
         verbose_name="Entity Type",
         db_comment="Airport, Terminal, Lounge, etc.",
     )
-    modelId = models.CharField(
+    entity_id = models.CharField(
         max_length=255,
         verbose_name="Affected Entity ID",
         db_comment="ID of model changed:- AirportId, LoungeId, TerminalId, etc.",

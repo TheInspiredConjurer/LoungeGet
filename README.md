@@ -44,37 +44,44 @@ The project will follow a standard monorepo-style structure, separating the fron
 The project will follow the following schema:
 
 ```mermaid
+---
+title: LOUNGGET E-R DIAGRAM
+---
+
 erDiagram
 
-    USER ||--|| USER_PROFILE : has
-    USER_PROFILE }|--|| ROLE : has
-    AIRPORT ||--o{ TERMINAL : has
-    TERMINAL ||--o{ LOUNGE : has
-    LOUNGE }o--o{ AMENITY : provides
-    AIRPORT ||--o{ AIRPORT_IMAGES : has
-    LOUNGE ||--o{ LOUNGE_IMAGES : has
-    TERMINAL ||--o{ TERMINAL_IMAGES : has
-    AMENITY ||--o{ AMENITY_IMAGES : has
-    PROFILE ||--o{ BLOG_POST : makes
-    BLOG_POST ||--|{ COMMENT : has
-    BLOG_POST }o--o{ BLOG_CATEGORY : belongs_to
-    BLOG_POST ||--o{ BLOG_POST_IMAGE : has
-    COMMENT ||--|{ COMMENT : replies_to
-    COMMENT ||--|{ COMMENT_FLAG : flagged_by
-    COMMENT ||--|| COMMENT_MODERATION : moderated_by
+    USER 1--1 PROFILE : has
+    USER 1+--1+ GROUPS : has
+    COUNTRY 1--0+ SUBDIVISION : "can have"
+    SUBDIVISION 1..0+ CITY : "can have"
+    COUNTRY 1--0+ CITY : "can have"
+    AIRPORT 1--0+ TERMINAL : has
+    TERMINAL 1--0+ LOUNGE : has
+    LOUNGE 0+--0+ AMENITY : provides
+    AIRPORT 1--0+ AIRPORT_IMAGES : has
+    LOUNGE 1--0+ LOUNGE_IMAGES : has
+    TERMINAL 1--0+ TERMINAL_IMAGES : has
+    AMENITY 1--0+ AMENITY_IMAGES : has
+    PROFILE 1--0+ BLOG_POST : makes
+    BLOG_POST 1--1+ COMMENT : has
+    BLOG_POST 0+--0+ BLOG_CATEGORY : belongs_to
+    BLOG_POST 1--0+ BLOG_POST_IMAGE : has
+    COMMENT 1--1+ COMMENT : replies_to
+    COMMENT 1--1+ COMMENT_FLAG : flagged_by
+    COMMENT 1--1 COMMENT_MODERATION : moderated_by
 
-    PROFILE ||--|{ COMMENT : writes
-    PROFILE ||--|{ COMMENT_FLAG : flags
-    PROFILE ||--|{ COMMENT_MODERATION : moderates
-    PROFILE ||--|{ AUDIT_LOG : performs
+    PROFILE 1--0+ COMMENT : writes
+    PROFILE 1--1+ COMMENT_FLAG : flags
+    PROFILE 1--1+ COMMENT_MODERATION : moderates
 
-    USER ||--o{ PASSWORD_RESET_TOKEN : requests
+    USER 1--0+ PASSWORD_RESET_TOKEN : requests
 
     USER {
         uuidv7 user_id
         varchar email
-        varchar password_hash
         boolean is_email_verified
+        boolean is_active
+        boolean is_staff
         timestamp last_login "with time zone (provided by django)"
         timestamp created_at "with time zone"
         timestamp updated_at "with time zone"
@@ -92,9 +99,9 @@ erDiagram
         timestamp updated_at "with time zone"
     }
 
-    ROLE {
-        smallint role_id
-        varchar role "USER / ADMIN"
+    GROUPS {
+        smallint group_id
+        varchar name "USER / ADMIN"
     }
 
     PASSWORD_RESET_TOKEN {
@@ -111,7 +118,55 @@ erDiagram
         timestamp revoked_at "with time zone"
         varchar request_ip_address
         varchar request_user_agent
-}
+    }
+
+    COUNTRY {
+        long country_id
+        int geoname_id
+        varchar iso2 
+        varchar iso3
+        positiveint iso_numeric
+        varchar name
+        varchar capital
+        varchar continent
+        float area_sq_km
+        float population
+        varchar tld "Top-Level Domain"
+        varchar currency_code
+        varchar currency_name
+        varchar phone_prefix
+        json languages
+        json neighbours
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
+    }
+
+    SUBDIVISION {
+        long subdivision_id
+        int geoname_id
+        long country_id
+        varchar code 
+        varchar name
+        varchar ascii_name
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
+    }
+
+    CITY {
+        long city_id
+        long subdivision_id
+        long country_id
+        int geoname_id
+        varchar name
+        varchar ascii_name
+        float latitude
+        float longitude
+        float population 
+        varchar timezone
+        varchar feature_code
+        timestamp created_at "with time zone"
+        timestamp updated_at "with time zone"
+    }
 
     AIRPORT {
         uuidv7 airport_id
@@ -265,13 +320,13 @@ erDiagram
     }
 
     AUDIT_LOG {
-        uuidv7 audit_log_id
-        uuidv7 actor_profile_id "who performed the action"
+        bigint audit_log_id
         varchar entity_type "AIRPORT / LOUNGE / BLOG_POST / COMMENT, etc."
-        varchar action_type "CREATE / UPDATE / DELETE / APPROVE / FLAG, etc."
-        uuid entity_id "primary key of the affected record"
-        json metadata "details, before/after values, optional"
+        varchar entity_id "primary key of the affected record"
+        varchar actor_type "who performed the action (USER or SYSTEM)"
+        varchar action_type "what happened CREATE / UPDATE / DELETE / APPROVE / FLAG, etc."
+        varchar actor_email "Email ID of user, if user performed the action, otherwise Null, in case of SYSTEM"
+        json changes "details, (old + new) values"
         timestamp created_at "with time zone"
     }
-
 ```
