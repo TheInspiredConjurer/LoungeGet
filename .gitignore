@@ -20,7 +20,7 @@ logs
 
 # Local env files
 LoungeGet_Backend/.venv/
-__pycache__/
+**/__pycache__/
 *.py[cod]
 *.pyo
 typings/
