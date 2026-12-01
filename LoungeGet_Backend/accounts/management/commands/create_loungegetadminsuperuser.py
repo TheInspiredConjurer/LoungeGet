@@ -6,9 +6,9 @@ from django.core.validators import RegexValidator, EmailValidator
 from django.core.exceptions import ValidationError
 from django.db.utils import IntegrityError
 from accounts.models import Profile
-from utils.auditlogger import createLog
 import datetime
 import getpass
+import json
 
 USER_PERMISSION_CODENAMES = [
     "change_profile",
@@ -89,16 +89,7 @@ class Command(BaseCommand):
                 admin_last_name=admin_last_name,
                 password=password,
             )
-            createLog(
-                {
-                    "modelType":"User", 
-                    "modelId":str(admin_user.pk),
-                    "actor":"User",
-                    "action_type":"Created",
-                    "actor_email":admin_user.email,
-                    "changes":{"old": None, "new": str(admin_user.pk)},
-                }
-            )
+            
 
             self.stdout.write(
                 self.style.SUCCESS(

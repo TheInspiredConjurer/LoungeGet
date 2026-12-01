@@ -109,9 +109,7 @@ def GetCombinedSubdivisionsAndCitiesList(request, country_id):
                 status=status.HTTP_200_OK,
             )
         else:
-            subdivision_data = Subdivision.objects.filter(
-                country__pk=country_id
-            )
+            subdivision_data = Subdivision.objects.filter(country__pk=country_id)
             city_data = City.objects.filter(
                 country__pk=country_id,
                 subdivision__pk=None,
@@ -156,6 +154,7 @@ class CountryViewSet(viewsets.ModelViewSet):
             return CountryCreateOrUpdateSerializer
 
     def get_queryset(self):
+        print("Inside get queryset method")
         if self.action == "list":
             queryset = Country.objects.annotate(
                 subdivision_count=Count("subdivisions", distinct=True),
@@ -166,26 +165,86 @@ class CountryViewSet(viewsets.ModelViewSet):
         return queryset
 
     def perform_create(self, serializer):
-        print("Inside perform create mehod")
-        # TODO: Need to eventually wrap this in a transaction so we can store in log model when new country is created
         with transaction.atomic():
             instance = serializer.save()
-            model = AuditLog(
-                modelType="AIRPORT",
-                modelId=instance.pk,
-                actor="USER",
-                action_type="CREATED",
-                actor_email = self.request.user.email,
-                changes=f"{'old': NULL, 'new': instance.pk }"
+            createLog(
+                {
+                    "entity_type": "COUNTRY",
+                    "entity_id": instance.pk,
+                    "actor": "USER",
+                    "action_type": "CREATED",
+                    "actor_email": self.request.user.email,
+                    "changes": {
+                        "country": {
+                            "old": None,
+                            "new": instance.name,
+                        }
+                    },
+                }
             )
-            modelData = AuditLogCreationSerializer(model)
-            createLog(model, modelData)
             # Ensure the old cached country data is invalidated only if the new country ia successfully added to the database
             transaction.on_commit(lambda: cache.delete(self.COUNTRY_LIST_CACHE_KEY))
 
     def perform_update(self, serializer):
-        # TODO: Need to eventually wrap this in a transaction so we can store in log model when new country is created
+        print("inside perform update method")
         COUNTRY_LIST_CACHE_KEY = "reference:countries"
-        serializer.save()
-        # Ensure the old cached country data is invalidated only if the new country is successfully added to the database
+        with transaction.atomic():
+            instance = self.get_object()
+            changes = {}
+
+            for attr, new_value in serializer.validated_data.items():
+
+                old_value = getattr(instance, attr)
+
+                # Store only fields whose values have actually changed
+                if old_value != new_value:
+                    changes[attr] = {"old": str(old_value), "new": str(new_value)}
+
+            serializer.save()
+
+            if bool(changes):
+                createLog(
+                    {
+                        "entity_type": "AIRPORT",
+                        "entity_id": instance.pk,
+                        "actor": "SYSTEM",
+                        "action_type": "UPDATED",
+                        "actor_email": None,
+                        "changes": changes,
+                    }
+                )
+
+        # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
+        transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
+
+    def perform_destroy(self, instance):
+        print("inside perform update method")
+        COUNTRY_LIST_CACHE_KEY = "reference:countries"
+        with transaction.atomic():
+            instance = self.get_object()
+            changes = {}
+
+            for attr, new_value in serializer.validated_data.items():
+
+                old_value = getattr(instance, attr)
+
+                # Store only fields whose values have actually changed
+                if old_value != new_value:
+                    changes[attr] = {"old": str(old_value), "new": str(new_value)}
+
+            serializer.save()
+
+            if bool(changes):
+                createLog(
+                    {
+                        "entity_type": "AIRPORT",
+                        "entity_id": instance.pk,
+                        "actor": "SYSTEM",
+                        "action_type": "UPDATED",
+                        "actor_email": None,
+                        "changes": changes,
+                    }
+                )
+
+        # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
         transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))

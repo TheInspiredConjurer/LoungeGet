@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, EmailValidator
 from django.contrib.auth.password_validation import validate_password
 import uuid
+from utils.auditlogger import createLog
 
 # Create your models here.
 
@@ -84,14 +85,49 @@ class LoungegetUserManager(BaseUserManager):
             raise ValueError("A user with this email already exists.")
         else:
             user.save(using=self._db)
+            createLog(
+                {
+                    "entity_type": "USER",
+                    "entity_id": str(user.pk),
+                    "actor": "USER",
+                    "action_type": "CREATED",
+                    "actor_email": user.email,
+                    "changes": {"user_id": {"old": None, "new": str(user.pk)}},
+                }
+            )
             user_group, created = Group.objects.get_or_create(name="USER")
             if created:
+                createLog(
+                    {
+                        "entity_type": "ROLE",
+                        "entity_id": str(user_group.pk),
+                        "actor": "USER",
+                        "action_type": "CREATED",
+                        "actor_email": user.email,
+                        "changes": {"role": {"old": None, "new": "USER"}},
+                    }
+                )
                 user_perms = Permission.objects.filter(
                     codename__in=USER_PERMISSION_CODENAMES
                 )
                 user_group.permissions.set(user_perms)
             user.groups.set([user_group])
             user_group.save()
+            createLog(
+                {
+                    "entity_type": "USER",
+                    "entity_id": str(user.pk),
+                    "actor": "USER",
+                    "action_type": "UPDATED",
+                    "actor_email": user.email,
+                    "changes": {
+                        "user": {
+                            "role": {"old": None, "new": "USER"},
+                        },
+                    },
+                }
+            )
+
             return user
 
     def create_superuser(
@@ -109,6 +145,16 @@ class LoungegetUserManager(BaseUserManager):
             raise ValueError("Superuser must have is_superuser=True")
 
         admin_user.save(using=self._db)
+        createLog(
+            {
+                "entity_type": "USER",
+                "entity_id": str(admin_user.pk),
+                "actor": "USER",
+                "action_type": "CREATED",
+                "actor_email": admin_user.email,
+                "changes": {"user_id": {"old": None, "new": str(admin_user.pk)}},
+            }
+        )
         admin_profile = Profile.objects.create(
             user=admin_user,
             first_name=admin_first_name,
@@ -121,9 +167,48 @@ class LoungegetUserManager(BaseUserManager):
             profile_picture=None,
             about=None,
         )
+        createLog(
+            {
+                "entity_type": "PROFILE",
+                "entity_id": str(admin_profile.pk),
+                "actor": "USER",
+                "action_type": "CREATED",
+                "actor_email": admin_user.email,
+                "changes": {"profile_id": {"old": None, "new": str(admin_profile.pk)}},
+            }
+        )
         admin_group, created = Group.objects.get_or_create(name="ADMIN")
+        if created:
+            createLog(
+                {
+                    "entity_type": "ROLE",
+                    "entity_id": str(admin_group.pk),
+                    "actor": "USER",
+                    "action_type": "CREATED",
+                    "actor_email": admin_user.email,
+                    "changes": {
+                        "user": {
+                            "role": {"old": None, "new": "ADMIN"},
+                        }
+                    },
+                }
+            )
         admin_user.groups.set([admin_group], clear=True)
         admin_group.permissions.set(Permission.objects.all())
+        createLog(
+            {
+                "entity_type": "USER",
+                "entity_id": str(admin_user.pk),
+                "actor": "USER",
+                "action_type": "UPDATED",
+                "actor_email": admin_user.email,
+                "changes": {
+                    "user": {
+                        "role": {"old": None, "new": "ADMIN"},
+                    }
+                },
+            }
+        )
 
         return admin_user
 

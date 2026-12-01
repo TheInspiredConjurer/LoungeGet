@@ -1,6 +1,5 @@
 from django.db import models
 import uuid
-from accounts.models import Profile
 
 # Create your models here.
 
@@ -9,6 +8,7 @@ class AuditLog(models.Model):
     MODEL_TYPE_CHOICES = [
         ("USER", "User"),
         ("PROFILE", "Profile"),
+        ("ROLE", "Role"),
         ("TOKEN", "Token"),
         ("AIRPORT", "Airport"),
         ("TERMINAL", "Terminal"),
@@ -31,8 +31,11 @@ class AuditLog(models.Model):
         ("UPDATED", "Updated"),
         ("DELETED", "Deleted"),
         ("REMOVED", "Removed"),
+        ("LOGGED IN", "Logged In"),
+        ("LOGGED OUT", "Logged Out"),
         ("UNDER_REVIEW", "Under Review"),
         ("REINSTATED", "Reinstated"),
+        ("REVOKED", "Revoked"),
     ]
 
     auditlog_id = models.BigAutoField(
@@ -46,6 +49,7 @@ class AuditLog(models.Model):
     )
     entity_id = models.CharField(
         max_length=255,
+        null=True,
         verbose_name="Affected Entity ID",
         db_comment="ID of model changed:- AirportId, LoungeId, TerminalId, etc.",
     )
@@ -63,8 +67,10 @@ class AuditLog(models.Model):
     )
     actor_email = models.CharField(
         max_length=100,
+        null=True,
         verbose_name="Actor",
         db_comment="The actual entity that performed the action (UserEmail) or NULL in case of System",
+
     )
     changes = models.JSONField(
         null=True,

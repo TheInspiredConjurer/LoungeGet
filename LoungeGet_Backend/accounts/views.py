@@ -28,8 +28,8 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.core.cache import cache
 from django.core.mail import send_mail
-from django.utils import timezone
 from django.db import transaction
+from functools import partial
 import hashlib
 import secrets
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -39,7 +39,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import AuthenticationFailed
 from django.contrib.auth.models import Group
 from django.utils import timezone
-from django.contrib.auth.signals import user_logged_in
+from utils.auditlogger import createLog
 
 User = get_user_model()
 
@@ -47,10 +47,8 @@ User = get_user_model()
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def RegisterUser(request):
-    print(request.data)
     serializer = UserSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
-    print(serializer.validated_data)
     try:
         with transaction.atomic():
             u = User.objects.create_user(
@@ -89,18 +87,48 @@ def RequestPasswordReset(request):
         now = timezone.now()
         expires_at = now + settings.PASSWORD_RESET_TOKEN_LIFETIME
 
-        PasswordResetToken.objects.filter(
+        old_tokens = PasswordResetToken.objects.filter(
             user=user,
             used_at__isnull=True,
             revoked_at__isnull=True,
-        ).update(revoked_at=now)
+        )
 
-        PasswordResetToken.objects.create(
+        for old_token in old_tokens:
+            old_token.revoked_at = now
+            old_token.save(update_fields=["revoked_at"])
+            createLog(
+                {
+                    "entity_type": "TOKEN",
+                    "entity_id": str(old_token.pk),
+                    "actor": "USER",
+                    "action_type": "REVOKED",
+                    "actor_email": user.email,
+                    "changes": {
+                        "revoked_at": {
+                            "old": None,
+                            "new": now.isoformat(),
+                        }
+                    },
+                }
+            )
+
+        newToken = PasswordResetToken.objects.create(
             user=user,
             token_hash=hashlib.sha256(raw_token.encode("utf-8")).hexdigest(),
             expires_at=expires_at,
             request_ip_address=request.META.get("REMOTE_ADDR"),
             user_agent=request.META.get("HTTP_USER_AGENT"),
+        )
+
+        createLog(
+            {
+                "entity_type": "TOKEN",
+                "entity_id": str(newToken.pk),
+                "actor": "USER",
+                "action_type": "CREATED",
+                "actor_email": user.email,
+                "changes": {"token": {"old": None, "new": str(newToken.pk)}},
+            }
         )
 
         reset_url = (
@@ -139,14 +167,30 @@ def AuthenticateUser(request):
         Profile.objects.select_related("user").prefetch_related("user__groups"),
         user__email=request.data["email"],
     )
-    profilesrlzr = ProfileSerializer(profile_data)
 
-    user_logged_in.send(
-        sender=profile_data.user.__class__,
-        request=request,
-        user=profile_data.user,
+    new_login_time = timezone.now()
+    old_login_time = profile_data.user.last_login
+    profile_data.user.last_login = new_login_time
+    profile_data.user.save(update_fields=["last_login"])
+
+    createLog(
+        {
+            "entity_type": "USER",
+            "entity_id": str(profile_data.user.pk),
+            "actor": "USER",
+            "action_type": "LOGGED IN",
+            "actor_email": profile_data.user.email,
+            "changes": {
+                "login": {
+                    "old": old_login_time.isoformat() if old_login_time else None,
+                    "new": new_login_time.isoformat(),
+                },
+                "token_type": "access"
+            },
+        }
     )
 
+    profilesrlzr = ProfileSerializer(profile_data)
     response = Response()
     response.data = {
         "message": "Login Successful",
@@ -205,6 +249,7 @@ def GetProfileData(request):
     profile_cache_key = f"profile-{request.user.profile.profile_id}"
     cached_data = cache.get(profile_cache_key)
     if cached_data is not None:
+        
         return Response(
             data={
                 "message": "Profile data fetched successfully",
@@ -234,7 +279,11 @@ def AuthenticateAdmin(request):
         Profile.objects.select_related("user").prefetch_related("user__groups"),
         user__email=request.data["adminEmail"],
     )
-    serialized_profile = AdminSerializer(profile_data)
+    new_login_time = timezone.now()
+    old_login_time = profile_data.user.last_login
+    profile_data.user.last_login = new_login_time
+    profile_data.user.save(update_fields=["last_login"])
+
     if not profile_data.user.is_active:
         raise AuthenticationFailed("User is not active", code=403)
 
@@ -250,6 +299,24 @@ def AuthenticateAdmin(request):
 
     refresh_token = RefreshToken.for_user(profile_data.user)
     access_token = refresh_token.access_token
+    
+    createLog(
+        {
+            "entity_type": "USER",
+            "entity_id": str(profile_data.user.pk),
+            "actor": "USER",
+            "action_type": "LOGGED IN",
+            "actor_email": profile_data.user.email,
+            "changes": {
+                "login": {
+                    "old": old_login_time.isoformat() if old_login_time else None,
+                    "new": new_login_time.isoformat(),
+                }
+            },
+        }
+    )
+
+    serialized_profile = AdminSerializer(profile_data)
 
     response = Response()
     response.data = {
@@ -286,7 +353,7 @@ def TokenRefresh(request):
 
         try:
             serializer.is_valid(raise_exception=True)
-        except (TokenError, InvalidToken):
+        except TokenError:
             return Response(
                 {"message": "Invalid or expired refresh token"},
                 status=status.HTTP_401_UNAUTHORIZED,
@@ -294,6 +361,22 @@ def TokenRefresh(request):
 
         validated_data = serializer.validated_data
         new_access_token = validated_data["access"]
+        createLog(
+            {
+                "entity_type": "TOKEN",
+                "entity_id": "(new access token ID)",
+                "actor": "SYSTEM",
+                "action_type": "CREATED",
+                "actor_email": None,
+                "changes": {
+                    "token": {
+                        "old": "old_token",
+                        "new": "new_token",
+                    },
+                    "token_type": "access",
+                },
+            }
+        )
         response = Response(
             {"access": new_access_token},
             status=status.HTTP_200_OK,
@@ -309,6 +392,38 @@ def TokenRefresh(request):
             max_age=int(settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()),
         )
 
+    createLog(
+        {
+            "entity_type": "TOKEN",
+            "entity_id": str(new_access_token.pk),
+            "actor": "SYSTEM",
+            "action_type": "CREATED",
+            "actor_email": None,
+            "changes": {
+                "token": {
+                    "old": "NA",
+                    "new": str(new_access_token.pk),
+                },
+                "token_type": "access",
+            },
+        }
+    )
+    createLog(
+        {
+            "entity_type": "TOKEN",
+            "entity_id": str(new_access_token.pk),
+            "actor": "SYSTEM",
+            "action_type": "CREATED",
+            "actor_email": None,
+            "changes": {
+                "token": {
+                    "old": "NA",
+                    "new": str(new_access_token.pk),
+                },
+                "token_type": "access",
+            },
+        }
+    )
     return response
 
 
@@ -328,6 +443,17 @@ def LogOut(request):
 
         profile_cache_key = f"profile-{profile_id}"
         cache.delete(profile_cache_key)
+
+        createLog(
+            {
+                "entity_type": "USER",
+                "entity_id": str(request.user.pk),
+                "actor": "USER",
+                "action_type": "LOGGED OUT",
+                "actor_email": str(request.user.email),
+                "changes": None,
+            }
+        )
 
         # Clear authentication-related cookies
         response = Response(status=status.HTTP_204_NO_CONTENT)

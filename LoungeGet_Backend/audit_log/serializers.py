@@ -8,8 +8,8 @@ class ReadOnlyAuditLogSerializer(serializers.ModelSerializer):
         model = AuditLog
         fields = [
             "auditlog_id",
-            "modelType",
-            "modelId",
+            "entity_id",
+            "entity_type",
             "actor",
             "action_type",
             "actor_email",
@@ -24,8 +24,8 @@ class AuditLogCreationSerializer(serializers.ModelSerializer):
     class Meta:
         model = AuditLog
         fields = [
-            "modelType",
-            "modelId",
+            "entity_type",
+            "entity_id",
             "actor",
             "action_type",
             "actor_email",
