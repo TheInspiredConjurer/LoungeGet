@@ -81,7 +81,7 @@ class AuditLog(models.Model):
 
     class Meta:
         db_table = "auditlog"
-        ordering = ["-created_at"]
+        ordering = ["pk"]
 
     def __str__(self) -> str:
         return f"{self.modelType} => {self.action_type if self.action_type != "Under Review" else 'Has put under review' } with ID {self.modelId} => by {self.actor_email if self.actor_email is not None else 'SYSTEM'}"

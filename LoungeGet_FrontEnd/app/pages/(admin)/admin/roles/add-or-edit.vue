@@ -91,7 +91,7 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import { ModalsAdminConfirmationModal } from "#components";
+import { ModalsConfirmationModal } from "#components";
 import * as z from "zod";
 
 definePageMeta({ layout: "admin-facing" });
@@ -159,7 +159,7 @@ const clearAllInputs = () => {
 
 const deleteRole = async (ObjectID: any = 1) => {
 	const overlay = useOverlay()
-		.create(ModalsAdminConfirmationModal)
+		.create(ModalsConfirmationModal)
 		.open({ id: ObjectID, model: "Role" });
 
 	const result = await overlay.result;

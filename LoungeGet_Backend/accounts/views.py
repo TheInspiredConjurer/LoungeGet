@@ -280,7 +280,7 @@ def AuthenticateAdmin(request):
         user__email=request.data["adminEmail"],
     )
     new_login_time = timezone.now()
-    old_login_time = profile_data.user.last_login
+    old_login_time = profile_data.user.last_login   
     profile_data.user.last_login = new_login_time
     profile_data.user.save(update_fields=["last_login"])
 
@@ -395,14 +395,14 @@ def TokenRefresh(request):
     createLog(
         {
             "entity_type": "TOKEN",
-            "entity_id": str(new_access_token.pk),
+            "entity_id": "(new access token ID)",
             "actor": "SYSTEM",
             "action_type": "CREATED",
             "actor_email": None,
             "changes": {
                 "token": {
                     "old": "NA",
-                    "new": str(new_access_token.pk),
+                    "new": "(new access token ID)",
                 },
                 "token_type": "access",
             },
@@ -411,16 +411,16 @@ def TokenRefresh(request):
     createLog(
         {
             "entity_type": "TOKEN",
-            "entity_id": str(new_access_token.pk),
+            "entity_id": "(new refresh token ID)",
             "actor": "SYSTEM",
             "action_type": "CREATED",
             "actor_email": None,
             "changes": {
                 "token": {
                     "old": "NA",
-                    "new": str(new_access_token.pk),
+                    "new": "(new refresh token ID)",
                 },
-                "token_type": "access",
+                "token_type": "refresh",
             },
         }
     )
@@ -452,6 +452,23 @@ def LogOut(request):
                 "action_type": "LOGGED OUT",
                 "actor_email": str(request.user.email),
                 "changes": None,
+            }
+        )
+
+        createLog(
+            {
+                "entity_type": "TOKEN",
+                "entity_id": "(current user's access token ID)",
+                "actor": "SYSTEM",
+                "action_type": "DELETED",
+                "actor_email": None,
+                "changes": {
+                    "token": {
+                        "old": "(new refresh token ID)",
+                        "old": "NA",
+                    },
+                    "token_type": "refresh",
+                },
             }
         )
 

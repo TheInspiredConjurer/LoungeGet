@@ -28,7 +28,7 @@ urlpatterns = [
     path("loungegetapi/airlines/", include("airlines.urls")),
     path("loungegetapi/airports/", include("airport.urls")),
     path("loungegetapi/amenities/", include("amenity.urls")),
-    path("loungegetapi/audit_logs/", include("audit_log.urls")),
+    path("loungegetapi/auditlogs/", include("audit_log.urls")),
     path("loungegetapi/blogs/", include("blogs.urls")),
     path("loungegetapi/comments/", include("comment.urls")),
     path("loungegetapi/lounges/", include("lounge.urls")),

@@ -181,7 +181,7 @@ import type {
 	GetModelValue,
 	SelectItem,
 } from "@nuxt/ui";
-import { ModalsAdminConfirmationModal } from "#components";
+import { ModalsConfirmationModal } from "#components";
 import * as z from "zod";
 
 definePageMeta({
@@ -301,7 +301,7 @@ const clearAllInputs = () => {
 
 const deleteBlog = async (ObjectID: any = 1) => {
 	const overlay = useOverlay()
-		.create(ModalsAdminConfirmationModal)
+		.create(ModalsConfirmationModal)
 		.open({ id: ObjectID, model: "Blog" });
 
 	const result = await overlay.result;

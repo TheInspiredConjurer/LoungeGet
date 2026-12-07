@@ -9,6 +9,7 @@ All colors MUST be HSL.
 	:root {
 		--background: 0 0% 100%;
 		--foreground: 222 47% 11%;
+		font-family: 'Inter', sans-serif;
 
 		--card: 0 0% 100%;
 		--card-foreground: 222 47% 11%;

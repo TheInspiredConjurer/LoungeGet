@@ -38,7 +38,12 @@ export const useBreadcrumbs=() => {
 };
 
 function formatLabel(segment: any) {
-	return segment.replace(/\b\w/g, (c: string) =>
-		c.toUpperCase(),
-	);
+	if (segment==='auditlogs') {
+		return segment.replace(segment, "Audit Logs")
+	}
+	else {
+		return segment.replace(/\b\w/g, (c: string) =>
+			c.toUpperCase(),
+		);
+	}
 }

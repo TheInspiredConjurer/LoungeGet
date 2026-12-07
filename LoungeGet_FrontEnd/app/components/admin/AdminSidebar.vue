@@ -38,7 +38,7 @@ const {sidebarCollapsed}=defineProps<{
 	sidebarCollapsed: boolean;
 }>();
 
-const isCurrentPathTheSameAsActiveSidebarMenu=(SidebarMenuParentItemName: "airports"|"terminals"|"lounges"|"amenities"|"reviews"|"blogs"|"users"|"roles"|"reference"|"countries"|"subdivisions"|"cities"|"settings"): ComputedRef<boolean> => {
+const isCurrentPathTheSameAsActiveSidebarMenu=(SidebarMenuParentItemName: "airports"|"terminals"|"lounges"|"amenities"|"reviews"|"blogs"|"users"|"roles"|"reference"|"countries"|"subdivisions"|"cities"|"auditlogs"|"settings"): ComputedRef<boolean> => {
 	return computed(() => route.path.includes(SidebarMenuParentItemName));
 };
 
@@ -263,6 +263,12 @@ const adminNavigationItems=computed<NavigationMenuItem[][]>(() => [
 		},
 	],
 	[
+		{
+			label: "Audit Logs",
+			icon: "material-symbols:switch-account-outline",
+			to: "/admin/auditlogs/",
+			active: isCurrentPathTheSameAsActiveSidebarMenu("auditlogs").value,
+		},
 		{
 			label: "Settings",
 			icon: "i-lucide-settings",

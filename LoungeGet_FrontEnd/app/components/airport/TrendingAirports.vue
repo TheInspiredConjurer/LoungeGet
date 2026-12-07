@@ -82,7 +82,7 @@ const trendingAirports: TrendingAirportsList[] = [
 		code: "ICN",
 		loungeCount: 19,
 		image:
-			"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.landrumbrown.com%2Fwp-content%2Fuploads%2Fsites%2F32%2F2020%2F10%2F02.jpg&f=1&nofb=1&ipt=65b0a4ecaaedd856b60f15a1ae4e321b809f9deff2b75cb70ce303a663981abf",
+			"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fs28477.pcdn.co%2Fwp-content%2Fuploads%2F2017%2F12%2FICN_1-984x554.jpg&f=1&nofb=1&ipt=e253763dd11128c697ab48a2184fb809fba17b6f871fe90d94c9416bfa0fc853&ipo=images",
 		badge: "📈 Trending",
 		link: "#",
 	},
