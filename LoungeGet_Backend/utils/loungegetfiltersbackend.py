@@ -5,7 +5,6 @@ from django.db.models import Q
 class LoungegetFilterBackend(filters.BaseFilterBackend):
 
     def get_allowed_sort_fields_for_viewset_type(self, viewset_name):
-        print(viewset_name)
         AIRPORT_ALLOWED_SORT_FIELDS = {
             "airport_id",
             "name",
@@ -26,10 +25,17 @@ class LoungegetFilterBackend(filters.BaseFilterBackend):
             "name",
         }
 
+        AUDITLOG_ALLOWED_SORT_FIELDS = {
+            "auditlog_id",
+            "entity_type",
+            "action_type",
+        }
+
         SORT_FIELD_DICTIONARY = {
             "airports": AIRPORT_ALLOWED_SORT_FIELDS,
             "terminals": TERMINAL_ALLOWED_SORT_FIELDS,
             "countries": COUNTRIES_ALLOWED_SORT_FIELDS,
+            "auditlogs": AUDITLOG_ALLOWED_SORT_FIELDS,
         }
 
         return SORT_FIELD_DICTIONARY[viewset_name]
@@ -37,10 +43,6 @@ class LoungegetFilterBackend(filters.BaseFilterBackend):
     def filter_queryset(self, request, queryset, view):
         if len(request.query_params) != 0:
             searchParams = request.query_params
-            print("Inside filter queryset: ", searchParams)
-            print("view: ", view.__dict__)
-            print("basename: ", view.basename)
-            print(view.basename == "countries")
             if "q" in searchParams:
                 q = str(searchParams.get("q"))
                 if view.basename == "airports":
@@ -51,6 +53,11 @@ class LoungegetFilterBackend(filters.BaseFilterBackend):
                 elif view.basename == "countries":
                     queryset = queryset.filter(
                         Q(geoname_id__iexact=q) | Q(name__icontains=q)
+                    )
+
+                elif view.basename == "auditlog":
+                    queryset = queryset.filter(
+                        Q(action_type__iexact=q) | Q(entity_type__iexact=q)
                     )
 
             sorting = request.query_params.get("sort")

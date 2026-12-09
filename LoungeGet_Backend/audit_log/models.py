@@ -84,4 +84,4 @@ class AuditLog(models.Model):
         ordering = ["pk"]
 
     def __str__(self) -> str:
-        return f"{self.modelType} => {self.action_type if self.action_type != "Under Review" else 'Has put under review' } with ID {self.modelId} => by {self.actor_email if self.actor_email is not None else 'SYSTEM'}"
+        return f"{self.entity_type} => {self.action_type if self.action_type != "Under Review" else 'Has put under review' } with ID {self.entity_id} => by {self.actor_email if self.actor_email is not None else 'SYSTEM'}"

@@ -65,7 +65,7 @@
 							<UPagination color="info" active-color="info" :sibling-count="2" :page="currentPage"
 								:items-per-page.number="CountryTable?.tableApi?.getState()
 									.pagination.pageSize
-									" :total="totalPages" @update:page="
+									" :total="totalItems" @update:page="
 										(p) => updateTableState('page', p)
 									" />
 						</div>
@@ -85,10 +85,10 @@ import {useRoute} from "#app";
 import type {Country} from "~/types/reference";
 import {FetchError} from "ofetch"
 import type {LocationQueryRaw} from "vue-router";
-useSeoMeta({title: "Countrys List"});
+useSeoMeta({title: "Countries List"});
 
 definePageMeta({
-	title: "country_list",
+	title: "countries_list",
 	layout: "admin-facing",
 });
 
@@ -106,7 +106,7 @@ const selectedSortOrder: Ref<SortingState>=ref([]);
 const countryData: Ref<Country[]|undefined>=
 	ref(undefined);
 
-const totalPages: Ref<number>=ref(0);
+const totalItems: Ref<number>=ref(0);
 
 const CountryTable=useTemplateRef("CountryTable");
 
@@ -663,13 +663,13 @@ const callAPI=async (
 
 		if (response.total_items===0) {
 			countryData.value=undefined;
-			totalPages.value=1;
+			totalItems.value=1;
 
 			tableEmptyMessage.value=
 				"No countrys match the given query. Please refine your query.";
 		} else {
 			countryData.value=response.results;
-			totalPages.value=response.total_pages;
+			totalItems.value=response.total_items	;
 
 			// Clear an old error/empty message.
 			tableEmptyMessage.value="";

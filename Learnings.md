@@ -10,8 +10,8 @@
   
   - The server need not lookup user credentials for authentication everytime the user sends back a request, because the token includes all that information inside itself.<br/>
 
-  - > [!CAUTION]
-    > JWT only signs the token. It means the token is proof that the sender of the token is the client with whom the server is communicating. It DOES NOT encrypt data. All of its data can be changed to raw text by JWT decoding applications easily available on the internet. Hence it is not advisable to store sensitive information like passwords, access codes, etc, in the JWT.
+> [!CAUTION]
+> JWT only signs the token. It means the token is proof that the sender of the token is the client with whom the server is communicating. It DOES NOT encrypt data. All of its data can be changed to raw text by JWT decoding applications easily available on the internet. Hence it is not advisable to store sensitive information like passwords, access codes, etc, in the JWT.
 
 
 2. We need to be able to send the access_token in every request to the server to enable validation. Usually, it can be done by embedding the token in cookies or headers. Whichever one we choose, we need to make sure it is sent to the server on every request. 
@@ -31,6 +31,52 @@
     - The request flow for all of these situations works exactly in the same manner:
       Page refresh / server throws 401 unauthorized error => Refresh token sent to the token refresh endpoint => get new access token => Append the access token and send it to a dedicated endpoint to fetch user details (typically `/profile/me`) => If everything works as expected, redirect back to the page user originally was; otherwise log out the user and redirect to home page.
 
-  - Because this is a typescript project, It is very important to have types for every single variable in the project. This helps avoid compile time errors due to mismatch types.
+3. Because this is a typescript project, It is very important to have types for every single variable in the project. This helps avoid compile time errors due to mismatch types.
 
-  - I am using Nuxt Ui forms using Zod Schema. It is important to have separate input and output schema types. This is because the input value of a form field being sent to the backend may not be the same as the one coming from the backend/database.
+4. I am using Nuxt UI forms using Zod Schema. It is important to have separate input and output schema types. This is because the input value of a form field being sent to the backend may not be the same as the one coming from the backend/database.
+
+
+### MAJOR MILESTONE:
+<ins>_Situation_</ins>:<br/> 
+In the admin-side country listing page, I had to show the list of countries, along with 2 additional data: a particular country has how many subdivisions and how many cities.<br/><br/>For example: USA has 9 subdivisions and 0 cities; while India has 36 subdivisions and over 7000 cities, according to the dataset.
+<br/><br/>Now, I only needed to show this count / number of subdivisions and cities... However, the original queryset I had written for this in the viewset, was joining every single table to calculate the problem.<br/><br/>So, in order to find count the subsivisions and cities for India, Postgres was first fetching the country India from the DB, then fetching its related subdivisions, then fetching its related cities, then performing join operations on them, then finally calculating the subdivision_count and city count.
+This was my initial query:
+```python
+ queryset = Country.objects.annotate(subdivision_count=Count("subdivisions", distinct=True), city_count=Count("cities", distinct=True)).order_by("pk")
+```
+
+This resulted in a 1s query execution time of 10,363.72ms or roughly 10 seocnds, along with temporary storage space of ~ 10GB, due to the intermediate joining tables being created. All of this resulted in an API response time of ~ 16 seconds.
+
+
+<ins>_Task_</ins>:<br/> 
+Originally, this issue was not immediately apprarent. But the API response time was a hige problem. I needed to urgently fix making the response time faster.
+
+
+<ins>_Action_</ins>:<br/>
+Initially,  I began be inspecting the serializers and API responses and changing certain parameters in them, using python's `time` module to measure the time of execution... However, the results did not improve.
+So, I suspected maybe the query was the problem.
+So, I <ins>Collaborated with AI and gave it the context</ins>: : My requirements, The problem I was facing, The result I wanted and the steps I had taken to solve it.
+It analyzed and asked me my query. When I posted it, it was able to pinpoint the exact problem I was facing and the solution. It suggested me to use <ins>independent correlated subqueries</ins> to fetch only the count, and then append them to the Country instance, instead of performing joins. I read about subqueries and correlation and finally, changed by queryset to the following:
+
+```python
+  from django.db.models import OuterRef, Subquery, IntegerField
+
+  queryset = Country.objects.annotate(subdivision_count=Count("subdivisions", distinct=True), city_count=Count("cities", distinct=True)).order_by("pk")
+
+  subdivision_counts = (Subdivision.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total"))
+
+  city_counts = (City.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total"))
+
+  queryset = Country.objects.annotate(subdivision_count=Coalesce(Subquery(subdivision_counts, output_field=IntegerField()) 0, ), city_count=Coalesce((city_counts,output_field=IntegerField()),0,)).order_by("pk")
+```
+
+
+
+<ins>_Result_</ins>:<br/>
+
+
+| Metric | Before | After | Improvement |
+| --- | --- | --- | --- |
+| Database query | 10,363.72ms | 58.6 ms | 176.8% 
+| API Response Time | 15.57s | 96 ms | 162%
+| Additional Temporary storage used | ~ 100GB | 0 | 100%

@@ -286,6 +286,7 @@ const adminNavigationItems=computed<NavigationMenuItem[][]>(() => [
 			label: "Sign Out",
 			icon: "material-symbols:logout-rounded",
 			to: "/admin/logout/",
+			
 		},
 	],
 ]);

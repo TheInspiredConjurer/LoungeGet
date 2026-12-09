@@ -401,8 +401,8 @@ def TokenRefresh(request):
             "actor_email": None,
             "changes": {
                 "token": {
-                    "old": "NA",
-                    "new": "(new access token ID)",
+                    "old": "(old_token)",
+                    "new": "(new_token)",
                 },
                 "token_type": "access",
             },
@@ -417,7 +417,7 @@ def TokenRefresh(request):
             "actor_email": None,
             "changes": {
                 "token": {
-                    "old": "NA",
+                    "old": None,
                     "new": "(new refresh token ID)",
                 },
                 "token_type": "refresh",
@@ -465,7 +465,7 @@ def LogOut(request):
                 "changes": {
                     "token": {
                         "old": "(new refresh token ID)",
-                        "old": "NA",
+                        "old": None,
                     },
                     "token_type": "refresh",
                 },

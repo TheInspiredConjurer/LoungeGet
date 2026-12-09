@@ -64,7 +64,7 @@
 							<UPagination color="info" active-color="info" :sibling-count="2" :page="currentPage"
 								:items-per-page.number="AirportTable?.tableApi?.getState()
 									.pagination.pageSize
-									" :total="totalPages" @update:page="
+									" :total="totalItems" @update:page="
 										(p) => updateTableState('page', p)
 									" />
 						</div>
@@ -105,7 +105,7 @@ const selectedSortOrder: Ref<SortingState>=ref([]);
 const airportData: Ref<Airport[]|undefined>=
 	ref(undefined);
 
-const totalPages: Ref<number>=ref(0);
+const totalItems: Ref<number>=ref(0);
 
 const AirportTable=useTemplateRef("AirportTable");
 
@@ -685,17 +685,17 @@ const callAPI=async (
 			{
 				query,
 			},
-		);
+			);
 
 		if (response.total_items===0) {
 			airportData.value=undefined;
-			totalPages.value=1;
+			totalItems.value=1;
 
 			tableEmptyMessage.value=
 				"No airports match the given query. Please refine your query.";
 		} else {
 			airportData.value=response.results;
-			totalPages.value=response.total_pages;
+			totalItems.value=response.total_items;
 
 			// Clear an old error/empty message.
 			tableEmptyMessage.value="";

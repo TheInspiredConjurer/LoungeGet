@@ -1,4 +1,5 @@
-from django.db.models import Prefetch, Count, Q
+from django.db.models import Prefetch, Count, Q, OuterRef, Subquery, IntegerField
+from django.db.models.functions import Coalesce
 from django.db import transaction
 from django.views.decorators.cache import cache_page
 from django.core.cache import cache
@@ -17,11 +18,13 @@ from rest_framework.response import Response
 from rest_framework import status, viewsets
 from utils.auditlogger import createLog
 
+COUNTRY_LIST_CACHE_KEY = "reference:countries"
+import time
+
 
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def GetCountriesList(request):
-    COUNTRY_LIST_CACHE_KEY = "reference:countries"
     try:
         country_cached_data = cache.get(COUNTRY_LIST_CACHE_KEY)
         if country_cached_data is not None:
@@ -46,7 +49,9 @@ def GetCountriesList(request):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def GetSubdivisionsList(request, country_id):
+
     SUBDIVISIONS_LIST_CACHE_KEY = f"reference:subdivisions:{country_id}"
+
     try:
         subdivision_cached_data = cache.get(SUBDIVISIONS_LIST_CACHE_KEY)
         if subdivision_cached_data is not None:
@@ -71,7 +76,9 @@ def GetSubdivisionsList(request, country_id):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def GetCitiesList(request, subdivision_id):
+
     CITIES_LIST_CACHE_KEY = f"reference:cities:{subdivision_id}"
+
     try:
         cities_cached_data = cache.get(CITIES_LIST_CACHE_KEY)
         if cities_cached_data is not None:
@@ -138,13 +145,6 @@ def GetCombinedSubdivisionsAndCitiesList(request, country_id):
 
 class CountryViewSet(viewsets.ModelViewSet):
 
-    COUNTRY_LIST_CACHE_KEY = "reference:countries"
-
-    ordering_fields = [
-        "geoname_id",
-        "name",
-    ]
-
     def get_serializer_class(self):
         print("Inside get serializer class")
         print("Action: ", self.action)
@@ -155,13 +155,65 @@ class CountryViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         print("Inside get queryset method")
+        COUNTRY_LIST_CACHE_KEY_WITH_NUMBER_OF_DIVISIONS_AND_SUBDIVISIONS = (
+            "reference:countries-with-number-of-subdivisions-and-cities"
+        )
         if self.action == "list":
-            queryset = Country.objects.annotate(
-                subdivision_count=Count("subdivisions", distinct=True),
-                city_count=Count("cities", distinct=True),
-            ).order_by("pk")
+            countries_list_cached_data_for_admin_listing_page = cache.get(
+                COUNTRY_LIST_CACHE_KEY_WITH_NUMBER_OF_DIVISIONS_AND_SUBDIVISIONS
+            )
+            if countries_list_cached_data_for_admin_listing_page is not None:
+                print("cache hit!")
+                return countries_list_cached_data_for_admin_listing_page
+            else:
+                print("cache miss!")
+                # WAY TOO MUCH PROCESSING. NEED TO OPTIMIZE THIS QUERY
+                # queryset = Country.objects.annotate(
+                #     subdivision_count=Count("subdivisions", distinct=True),
+                #     city_count=Count("cities", distinct=True),
+                # ).order_by("pk")
+
+                # OPTIMIZED QUERY => Calculate subdivision counts and city counts separately, then simply add them to Country info
+                subdivision_counts = (
+                    Subdivision.objects.filter(country_id=OuterRef("pk"))
+                    .values("country_id")
+                    .annotate(total=Count("pk"))
+                    .values("total")
+                )
+
+                city_counts = (
+                    City.objects.filter(country_id=OuterRef("pk"))
+                    .values("country_id")
+                    .annotate(total=Count("pk"))
+                    .values("total")
+                )
+
+                queryset = Country.objects.annotate(
+                    subdivision_count=Coalesce(
+                        Subquery(subdivision_counts, output_field=IntegerField()),
+                        0,
+                    ),
+                    city_count=Coalesce(
+                        Subquery(city_counts, output_field=IntegerField()),
+                        0,
+                    ),
+                ).order_by("pk")
+                cache.set(
+                    COUNTRY_LIST_CACHE_KEY_WITH_NUMBER_OF_DIVISIONS_AND_SUBDIVISIONS,
+                    queryset,
+                    settings.REFERENCE_DATA_CACHE_TTL,
+                )
         else:
-            queryset = Country.objects.all()
+            country_cached_data = cache.get(COUNTRY_LIST_CACHE_KEY)
+            if country_cached_data is not None:
+                return country_cached_data
+            else:
+                queryset = countries_list.objects.all()
+                cache.set(
+                    COUNTRY_LIST_CACHE_KEY,
+                    queryset,
+                    settings.REFERENCE_DATA_CACHE_TTL,
+                )
         return queryset
 
     def perform_create(self, serializer):
@@ -205,9 +257,9 @@ class CountryViewSet(viewsets.ModelViewSet):
             if bool(changes):
                 createLog(
                     {
-                        "entity_type": "AIRPORT",
+                        "entity_type": "COUNTRY",
                         "entity_id": instance.pk,
-                        "actor": "SYSTEM",
+                        "actor": "USER",
                         "action_type": "UPDATED",
                         "actor_email": None,
                         "changes": changes,
@@ -218,33 +270,28 @@ class CountryViewSet(viewsets.ModelViewSet):
         transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
 
     def perform_destroy(self, instance):
-        print("inside perform update method")
+        print("inside perform delete method")
+        print("instance: ", instance)
         COUNTRY_LIST_CACHE_KEY = "reference:countries"
         with transaction.atomic():
-            instance = self.get_object()
-            changes = {}
 
-            for attr, new_value in serializer.validated_data.items():
+            instance.delete()
 
-                old_value = getattr(instance, attr)
-
-                # Store only fields whose values have actually changed
-                if old_value != new_value:
-                    changes[attr] = {"old": str(old_value), "new": str(new_value)}
-
-            serializer.save()
-
-            if bool(changes):
-                createLog(
-                    {
-                        "entity_type": "AIRPORT",
-                        "entity_id": instance.pk,
-                        "actor": "SYSTEM",
-                        "action_type": "UPDATED",
-                        "actor_email": None,
-                        "changes": changes,
-                    }
-                )
+            createLog(
+                {
+                    "entity_type": "COUNTRY",
+                    "entity_id": instance.name,
+                    "actor": "USER",
+                    "action_type": "DELETED",
+                    "actor_email": self.request.user.email,
+                    "changes": {
+                        "country": {
+                            "old": instance.name,
+                            "new": None,
+                        }
+                    },
+                }
+            )
 
         # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
         transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))

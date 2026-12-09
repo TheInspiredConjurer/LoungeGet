@@ -100,10 +100,10 @@
 							<h3 class="font-medium">per page</h3>
 						</div>
 						<div>
-							<UPagination color="info" active-color="info" :sibling-count="2" :page="currentPage"
+							<UPagination color="info" active-color="info" :sibling-count="2" :page="currentPage" show-edges
 								:items-per-page.number="LogsTable?.tableApi?.getState()
 									.pagination.pageSize
-									" :total="totalPages" @update:page="
+									" :total="totalItems" @update:page="
 										(p) => updateTableState('page', p)
 									" />
 						</div>
@@ -118,7 +118,6 @@
 import type {TableColumn} from "@nuxt/ui";
 import {h, resolveComponent} from "vue";
 import type {SortingState} from "@tanstack/vue-table";
-import {ModalsConfirmationModal, ModalsPendingModal} from "#components";
 import {useRoute} from "#app";
 import type {AuditLog} from "~/types/auditlogs";
 import {FetchError} from "ofetch"
@@ -130,12 +129,6 @@ definePageMeta({
 	layout: "admin-facing",
 });
 
-const decisionModal=useOverlay().create(
-	ModalsConfirmationModal,
-);
-const toast=useToast();
-const pendingModal=useOverlay().create(ModalsPendingModal);
-
 const route=useRoute();
 const tableDataLoading: Ref<boolean>=ref(false);
 const tableEmptyMessage: Ref<string>=ref("");
@@ -144,7 +137,7 @@ const selectedSortOrder: Ref<SortingState>=ref([]);
 const auditLogsData: Ref<AuditLog[]|undefined>=
 	ref(undefined);
 
-const totalPages: Ref<number>=ref(0);
+const totalItems: Ref<number>=ref(0);
 
 const LogsTable=useTemplateRef("LogsTable");
 
@@ -182,6 +175,37 @@ const AuditLogDataColumns: TableColumn<AuditLog>[]=[
 		},
 	},
 	{
+		accessorKey: "entity_type",
+		header: ({column}) => {
+			const isSorted=column.getIsSorted();
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Entity Type",
+				icon: isSorted==="asc"
+					? "i-lucide-arrow-up-narrow-wide"
+					:isSorted==="desc"
+						? "i-lucide-arrow-down-wide-narrow"
+						:"i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () => {
+					if (isSorted==="desc") {
+						column.clearSorting();
+					} else {
+						column.toggleSorting(isSorted==="asc");
+					}
+					updateTableState('sort', selectedSortOrder.value[0]);
+				},
+			});
+		},
+		meta: {
+			class: {
+				th: "pe-30",
+				td: "font-medium text-xl pe-30",
+			},
+		},
+	},
+	{
 		accessorKey: "entity_id",
 		header: "Entity ID",
 		cell: ({row}) => row.getValue("entity_id")??"-",
@@ -204,7 +228,28 @@ const AuditLogDataColumns: TableColumn<AuditLog>[]=[
 	},
 	{
 		accessorKey: "action_type",
-		header: "Action Type",
+		header: ({column}) => {
+			const isSorted=column.getIsSorted();
+			return h(resolveComponent("UButton"), {
+				color: "neutral",
+				variant: "ghost",
+				label: "Action Type",
+				icon: isSorted==="asc"
+					? "i-lucide-arrow-up-narrow-wide"
+					:isSorted==="desc"
+						? "i-lucide-arrow-down-wide-narrow"
+						:"i-lucide-arrow-up-down",
+				class: "-mx-2.5",
+				onClick: () => {
+					if (isSorted==="desc") {
+						column.clearSorting();
+					} else {
+						column.toggleSorting(isSorted==="asc");
+					}
+					updateTableState('sort', selectedSortOrder.value[0]);
+				},
+			});
+		},
 		meta: {
 			class: {
 				th: "pe-30",
@@ -228,8 +273,11 @@ const AuditLogDataColumns: TableColumn<AuditLog>[]=[
 		header: "Changes",
 		cell: ({row}) => {
 			console.log(row.getValue("changes"));
-			const numberOfChanges=Object.keys(row.getValue("changes")).length
-			return `${numberOfChanges} ${(numberOfChanges<=1)||(numberOfChanges!==null)||(numberOfChanges!==undefined)? 'change':'changes'}`
+			if (row.getValue("changes")) {
+				const numberOfChanges=Number(Object.keys(row.getValue("changes"))?.length)
+				return `${numberOfChanges} ${(numberOfChanges<=1)? 'change':'changes'}`
+			}
+			else return "-";
 		},
 
 		meta: {
@@ -549,16 +597,18 @@ const callAPI=async (
 				query,
 			},
 		);
+		console.log(response);
 
 		if (response.total_items===0) {
 			auditLogsData.value=undefined;
-			totalPages.value=1;
+			totalItems.value=1;
 
 			tableEmptyMessage.value=
 				"No logs match the given query. Please refine your query.";
 		} else {
 			auditLogsData.value=response.results;
-			totalPages.value=response.total_pages;
+			totalItems.value=response.total_items;
+			console.log(totalItems.value);
 
 			// Clear an old error/empty message.
 			tableEmptyMessage.value="";
