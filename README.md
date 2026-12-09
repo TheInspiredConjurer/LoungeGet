@@ -333,5 +333,5 @@ erDiagram
 
 
 ## :brain: Design Decisions
-[Design Decisions.md](/Design%20Decisions.md) - What drove me to choose the way the project was made?
+[Design Decisions.md](/Design%20Decisions.md) - What drove me to choose the way the project was made?  
 [Design Decisions.md](/Learnings.md) - A collection my learnings during the course of development of this project.
