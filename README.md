@@ -330,3 +330,7 @@ erDiagram
         timestamp created_at "with time zone"
     }
 ```
+
+
+## 🛢 Design Decisions
+What drove me to choose the way the project was made? Please refer to [Design Decisions.md](/Design%20Decisions.md)
