@@ -242,7 +242,7 @@
 							'justify-center lg:justify-start',
 					}">
 						<UInput v-model="CountryFormData.languages"
-							placeholder="Enter Languages spoken in the country, as an array of strings" color="info" size="lg"
+							placeholder="Enter Languages spoken in the country, as an array of strings. E.g. ['HI', 'EN']" color="info" size="lg"
 							class="w-full" :ui="{trailing: 'pe-1'}">
 							<template v-if="CountryFormData.languages" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"
@@ -258,7 +258,7 @@
 							'justify-center lg:justify-start',
 					}">
 						<UInput v-model="CountryFormData.neighbours"
-							placeholder="Enter neighbouring country ISO codes, as an array of strings" color="info" size="lg"
+							placeholder="Enter neighbouring country ISO codes, as an array of strings. E.g. ['PA', 'US']" color="info" size="lg"
 							class="w-full" :ui="{trailing: 'pe-1'}">
 							<template v-if="CountryFormData.neighbours" #trailing>
 								<UButton color="info" variant="subtle" size="sm" icon="i-lucide-circle-x" aria-label="Clear input"

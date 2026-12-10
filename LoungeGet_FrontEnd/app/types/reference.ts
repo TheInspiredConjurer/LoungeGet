@@ -21,9 +21,11 @@ export type Country={
 
 
 export type Subdivision={
+  subdivision_id: number;
   geoname_id: number;
   name: string;
-  country: {geoname_id: string, name: string};
+  country: string;
+  cities_count: number;
   code?: string;
   ascii_name?: string;
 };
@@ -62,6 +64,18 @@ export type CountryResponse={
   phone_prefix?: string|undefined;
   languages?: string[]|undefined;
   neighbours?: string[]|undefined;
+};
+
+
+
+export type SubdivisionResponse={
+  subdivision_id: number;
+  geoname_id: number;
+  name: string;
+  country: number;
+  cities_count: number;
+  code?: string;
+  ascii_name?: string;
 };
 
 

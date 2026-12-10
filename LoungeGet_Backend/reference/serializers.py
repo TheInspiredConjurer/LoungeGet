@@ -76,3 +76,37 @@ class CountryCreateOrUpdateSerializer(serializers.ModelSerializer):
             "neighbours",
         ]
         read_only_fields = ["country_id"]
+
+
+class SubdivisionListSerializer(serializers.ModelSerializer):
+    cities_count = serializers.IntegerField()
+    country = serializers.CharField(source='country.name')
+    class Meta:
+        model = Subdivision
+        fields = [
+            "subdivision_id",
+            "geoname_id",
+            "country",
+            "cities_count",
+            "name",
+            "code",
+            "ascii_name",
+        ]
+        read_only_fields = fields
+
+
+class SubdivisionCreateOrUpdateSerializer(serializers.ModelSerializer):
+    # country = CountrySerializer(read_only=True)
+    # cities = CitySerializer(many=True, read_only=True)
+    class Meta:
+        model = Subdivision
+        fields = [
+            "subdivision_id",
+            "geoname_id",
+            "name",
+            "code",
+            "ascii_name",
+            "country",
+            "cities"
+        ]
+        read_only_fields = ["subdivision_id"]

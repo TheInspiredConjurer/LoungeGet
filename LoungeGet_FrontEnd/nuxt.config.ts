@@ -149,6 +149,18 @@ export default defineNuxtConfig({
 				file: '~/pages/(admin)/admin/reference/countries/add-or-edit.vue',
 				meta: {addMode: false, editMode: true},
 			})
+			pages.push({
+				name: 'admin-reference-subdivision-add',
+				path: '/admin/reference/subdivisions/add',
+				file: '~/pages/(admin)/admin/reference/subdivisions/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-reference-subdivision-edit',
+				path: '/admin/reference/subdivisions/:subdivisionId',
+				file: '~/pages/(admin)/admin/reference/subdivisions/add-or-edit.vue',
+				meta: {addMode: false, editMode: true},
+			})
 		}
 	},
 	vite: {

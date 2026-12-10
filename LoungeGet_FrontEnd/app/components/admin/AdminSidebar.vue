@@ -237,7 +237,7 @@ const adminNavigationItems=computed<NavigationMenuItem[][]>(() => [
 						{
 							label: "Add Subdivisiom",
 							icon: "i-lucide-circle-plus",
-							to: "/admin/reference/subdivision/add/",
+							to: "/admin/reference/subdivisions/add/",
 						}
 					]
 				},

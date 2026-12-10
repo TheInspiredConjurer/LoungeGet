@@ -13,13 +13,16 @@ from .serializers import (
     CitySerializer,
     CountryListSerializer,
     CountryCreateOrUpdateSerializer,
+    SubdivisionListSerializer,
+    SubdivisionCreateOrUpdateSerializer
 )
 from rest_framework.response import Response
 from rest_framework import status, viewsets
 from utils.auditlogger import createLog
 
 COUNTRY_LIST_CACHE_KEY = "reference:countries"
-import time
+SUBDIVISION_LIST_CACHE_KEY = "reference:subdivisions"
+CITY_LIST_CACHE_KEY = "reference:cities"
 
 
 @api_view(["GET"])
@@ -208,7 +211,7 @@ class CountryViewSet(viewsets.ModelViewSet):
             if country_cached_data is not None:
                 return country_cached_data
             else:
-                queryset = countries_list.objects.all()
+                queryset = Country.objects.all()
                 cache.set(
                     COUNTRY_LIST_CACHE_KEY,
                     queryset,
@@ -235,7 +238,7 @@ class CountryViewSet(viewsets.ModelViewSet):
                 }
             )
             # Ensure the old cached country data is invalidated only if the new country ia successfully added to the database
-            transaction.on_commit(lambda: cache.delete(self.COUNTRY_LIST_CACHE_KEY))
+            transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
 
     def perform_update(self, serializer):
         print("inside perform update method")
@@ -280,7 +283,185 @@ class CountryViewSet(viewsets.ModelViewSet):
             createLog(
                 {
                     "entity_type": "COUNTRY",
-                    "entity_id": instance.name,
+                    "entity_id": instance.pk,
+                    "actor": "USER",
+                    "action_type": "DELETED",
+                    "actor_email": self.request.user.email,
+                    "changes": {
+                        "country": {
+                            "old": instance.name,
+                            "new": None,
+                        }
+                    },
+                }
+            )
+
+        # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
+        transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
+
+    
+
+    
+
+
+class SubdivisionViewSet(viewsets.ModelViewSet):
+
+    def get_serializer_class(self):
+        print("Inside get serializer class")
+        print("Action: ", self.action)
+        if self.action == "list":
+            return SubdivisionListSerializer
+        else:
+            return SubdivisionCreateOrUpdateSerializer
+
+    def get_queryset(self):
+        print("Inside get queryset method")
+        SUBDIVISION_LIST_CACHE_KEY_WITH_PARENT_COUNTRY_NAME_AND_NUMBER_OF_CITIES = (
+            "reference:subdivisions-with-parent-country-name-and-number-of-cities"
+        )
+        if self.action == "list":
+            subdivision_list_cached_data_for_admin_listing_page = cache.get(
+                SUBDIVISION_LIST_CACHE_KEY_WITH_PARENT_COUNTRY_NAME_AND_NUMBER_OF_CITIES
+            )
+            if subdivision_list_cached_data_for_admin_listing_page is not None:
+                print("cache hit!")
+                return subdivision_list_cached_data_for_admin_listing_page
+            else:
+                # Original query
+                # print("Not Coalescing city count")
+                # queryset = Subdivision.objects.select_related('country').annotate(cities_count=Count("cities"))
+                # print("analysis: ", queryset.explain(analyze=True, buffers=True))
+
+
+                # optimization using subqueries
+                # print("Coalescing city count")
+                
+                # cities_count = (
+                #     City.objects.filter(subdivision_id=OuterRef("pk"))
+                #     .order_by()
+                #     .values("subdivision_id")
+                #     .annotate(total=Count("pk"))
+                #     .values("total")
+                # )
+
+                # queryset = (
+                #     Subdivision.objects.select_related("country")
+                #     .annotate(
+                #         cities_count=Coalesce(
+                #             Subquery(cities_count, output_field=IntegerField()),
+                #             0,
+                #         )
+                #     )
+                #     .order_by("pk")
+                # )
+                # print("analysis: ", queryset.explain(analyze=True, buffers=True))
+
+               
+                
+                # cache.set(
+                #     SUBDIVISION_LIST_CACHE_KEY_WITH_PARENT_COUNTRY_NAME_AND_NUMBER_OF_CITIES,
+                #     queryset,
+                #     settings.REFERENCE_DATA_CACHE_TTL,
+                # )
+
+                # print("Version 3 with annotating entire count instead of only pk")
+                cities_count = (
+                    City.objects.filter(subdivision_id=OuterRef("pk"))
+                    .order_by()
+                    .values("subdivision_id")
+                    .annotate(total=Count("*"))
+                    .values("total")
+                )
+                queryset = (
+                    Subdivision.objects.select_related("country")
+                    .annotate(
+                        cities_count=Coalesce(
+                            Subquery(cities_count, output_field=IntegerField()),
+                            0,
+                        )
+                    )
+                    .order_by("pk")
+                )
+                # print("analysis: ", queryset.explain(analyze=True, buffers=True))
+        else:
+            subdivision_cached_data = cache.get(SUBDIVISION_LIST_CACHE_KEY)
+            if subdivision_cached_data is not None:
+                return subdivision_cached_data
+            else:
+                queryset = Subdivision.objects.all()
+                cache.set(
+                    SUBDIVISION_LIST_CACHE_KEY,
+                    queryset,
+                    settings.REFERENCE_DATA_CACHE_TTL,
+                )
+        return queryset
+
+    def perform_create(self, serializer):
+        print(serializer.validated_data)
+        # with transaction.atomic():
+        #     instance = serializer.save()
+        #     createLog(
+        #         {
+        #             "entity_type": "SUBDIVISION",
+        #             "entity_id": instance.pk,
+        #             "actor": "USER",
+        #             "action_type": "CREATED",
+        #             "actor_email": self.request.user.email,
+        #             "changes": {
+        #                 "country": {
+        #                     "old": None,
+        #                     "new": instance.name,
+        #                 }
+        #             },
+        #         }
+        #     )
+        #     # Ensure the old cached country data is invalidated only if the new country ia successfully added to the database
+        #     transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
+
+    def perform_update(self, serializer):
+        print("inside perform update method")
+        COUNTRY_LIST_CACHE_KEY = "reference:countries"
+        with transaction.atomic():
+            instance = self.get_object()
+            changes = {}
+
+            for attr, new_value in serializer.validated_data.items():
+
+                old_value = getattr(instance, attr)
+
+                # Store only fields whose values have actually changed
+                if old_value != new_value:
+                    changes[attr] = {"old": str(old_value), "new": str(new_value)}
+
+            serializer.save()
+
+            if bool(changes):
+                createLog(
+                    {
+                        "entity_type": "SUBDIVISION",
+                        "entity_id": instance.pk,
+                        "actor": "USER",
+                        "action_type": "UPDATED",
+                        "actor_email": None,
+                        "changes": changes,
+                    }
+                )
+
+        # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
+        transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
+
+    def perform_destroy(self, instance):
+        print("inside perform delete method")
+        print("instance: ", instance)
+        COUNTRY_LIST_CACHE_KEY = "reference:countries"
+        with transaction.atomic():
+
+            instance.delete()
+
+            createLog(
+                {
+                    "entity_type": "COUNTRY",
+                    "entity_id": instance.pk,
                     "actor": "USER",
                     "action_type": "DELETED",
                     "actor_email": self.request.user.email,
