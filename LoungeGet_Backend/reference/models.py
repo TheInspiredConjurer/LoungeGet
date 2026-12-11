@@ -153,7 +153,7 @@ class City(models.Model):
 
     subdivision = models.ForeignKey(
         Subdivision,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         related_name="cities",
         null=True,
         verbose_name="Subdivision",

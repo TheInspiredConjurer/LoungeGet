@@ -111,8 +111,8 @@
 						labelWrapper:
 							'justify-center lg:justify-start',
 					}">
-						<USelectMenu v-model="SubdivisionFormData.country" size="xl" color="info" :items="countryList" value-key="country.id"
-							label-key="name" clear clear-icon="material-symbols:delete-forever-outline"
+						<USelectMenu v-model="SubdivisionFormData.country" size="xl" color="info" :items="countryList"
+							value-key="country_id" label-key="name" clear clear-icon="material-symbols:delete-forever-outline"
 							icon="material-symbols:globe-uk-sharp" :search-input="{icon: 'i-lucide-search'}"
 							placeholder="Select parent country" class="w-full"
 							@clear="() => {SubdivisionFormData.country=undefined; SubdivisionFormRef?.clear('country')}" :ui="{
@@ -149,7 +149,7 @@ const confirmationModal=useOverlay().create(ModalsConfirmationModal);
 const route=useRoute();
 const subdivisionId=Number(route.params.subdivisionId);
 
-const findErrors = (error:any) => {
+const findErrors=(error: any) => {
 	console.log("Hi");
 	console.log(SubdivisionFormData.value.country);
 	console.log(error)
@@ -181,7 +181,7 @@ const NewSubdivisionAddSchema=z.object({
 		.trim()
 		.min(2, "ASCII Name must be at least 2 characters"),
 
-	country: z.number("Geoname ID is required and must be a number"),
+	country: z.number("Country is required and must be a number"),
 
 	cities: z.array(z.object({
 		city_id: z.number(),
@@ -501,7 +501,7 @@ onMounted(async () => {
 		country_id: number;
 		name: string;
 	}[]=await useClientSideFetch(
-		`/references/countrieslist/`);
+		`/references/countries/countrieslist/`);
 	countryList.value=countryListResponse;
 	console.log(countryList.value);
 	if (!(route.meta.addMode)&&(route.meta.editMode)) {

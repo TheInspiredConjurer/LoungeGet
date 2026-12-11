@@ -4,7 +4,7 @@ from django.db import transaction
 from django.views.decorators.cache import cache_page
 from django.core.cache import cache
 from django.conf import settings
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, action
 from rest_framework.permissions import AllowAny
 from .models import Country, City, Subdivision
 from .serializers import (
@@ -23,57 +23,6 @@ from utils.auditlogger import createLog
 COUNTRY_LIST_CACHE_KEY = "reference:countries"
 SUBDIVISION_LIST_CACHE_KEY = "reference:subdivisions"
 CITY_LIST_CACHE_KEY = "reference:cities"
-
-
-@api_view(["GET"])
-@permission_classes([AllowAny])
-def GetCountriesList(request):
-    try:
-        country_cached_data = cache.get(COUNTRY_LIST_CACHE_KEY)
-        if country_cached_data is not None:
-            return Response(data=country_cached_data, status=status.HTTP_200_OK)
-
-        else:
-            data = Country.objects.all().order_by("name")
-            serializer = CountrySerializer(data, many=True)
-            cache.set(
-                COUNTRY_LIST_CACHE_KEY,
-                serializer.data,
-                settings.REFERENCE_DATA_CACHE_TTL,
-            )
-            return Response(data=serializer.data, status=status.HTTP_200_OK)
-    except Exception as e:
-        return Response(
-            {"error": "Internal Server Error"},
-            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )
-
-
-@api_view(["GET"])
-@permission_classes([AllowAny])
-def GetSubdivisionsList(request, country_id):
-
-    SUBDIVISIONS_LIST_CACHE_KEY = f"reference:subdivisions:{country_id}"
-
-    try:
-        subdivision_cached_data = cache.get(SUBDIVISIONS_LIST_CACHE_KEY)
-        if subdivision_cached_data is not None:
-            return Response(data=subdivision_cached_data, status=status.HTTP_200_OK)
-
-        else:
-            data = Subdivision.objects.filter(country__pk=country_id)
-            serializer = SubdivisionSerializer(data, many=True)
-            cache.set(
-                SUBDIVISIONS_LIST_CACHE_KEY,
-                serializer.data,
-                settings.REFERENCE_DATA_CACHE_TTL,
-            )
-            return Response(data=serializer.data, status=status.HTTP_200_OK)
-    except Exception as e:
-        return Response(
-            {"error": "Internal Server Error"},
-            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )
 
 
 @api_view(["GET"])
@@ -165,47 +114,49 @@ class CountryViewSet(viewsets.ModelViewSet):
             countries_list_cached_data_for_admin_listing_page = cache.get(
                 COUNTRY_LIST_CACHE_KEY_WITH_NUMBER_OF_DIVISIONS_AND_SUBDIVISIONS
             )
-            if countries_list_cached_data_for_admin_listing_page is not None:
-                print("cache hit!")
-                return countries_list_cached_data_for_admin_listing_page
-            else:
-                print("cache miss!")
-                # WAY TOO MUCH PROCESSING. NEED TO OPTIMIZE THIS QUERY
-                # queryset = Country.objects.annotate(
-                #     subdivision_count=Count("subdivisions", distinct=True),
-                #     city_count=Count("cities", distinct=True),
-                # ).order_by("pk")
+            # if countries_list_cached_data_for_admin_listing_page is not None:
+            #     print("cache hit!")
+            #     return countries_list_cached_data_for_admin_listing_page
+            # else:
+            #     print("cache miss!")
+            # WAY TOO MUCH PROCESSING, JUST TO RETURN COUNTS. NEED TO OPTIMIZE THIS QUERY
+            # queryset = Country.objects.annotate(
+            #     subdivision_count=Count("subdivisions", distinct=True),
+            #     city_count=Count("cities", distinct=True),
+            # ).order_by("pk")
+            # print(queryset.explain(verbose=True, analyze=True))
 
-                # OPTIMIZED QUERY => Calculate subdivision counts and city counts separately, then simply add them to Country info
-                subdivision_counts = (
-                    Subdivision.objects.filter(country_id=OuterRef("pk"))
-                    .values("country_id")
-                    .annotate(total=Count("pk"))
-                    .values("total")
-                )
+            # OPTIMIZED QUERY => Calculate subdivision counts and city counts separately, then simply add them to Country info
+            subdivision_counts = (
+                Subdivision.objects.filter(country_id=OuterRef("pk"))
+                .values("country_id")
+                .annotate(total=Count("pk"))
+                .values("total")
+            )
 
-                city_counts = (
-                    City.objects.filter(country_id=OuterRef("pk"))
-                    .values("country_id")
-                    .annotate(total=Count("pk"))
-                    .values("total")
-                )
+            city_counts = (
+                City.objects.filter(country_id=OuterRef("pk"))
+                .values("country_id")
+                .annotate(total=Count("pk"))
+                .values("total")
+            )
 
-                queryset = Country.objects.annotate(
-                    subdivision_count=Coalesce(
-                        Subquery(subdivision_counts, output_field=IntegerField()),
-                        0,
-                    ),
-                    city_count=Coalesce(
-                        Subquery(city_counts, output_field=IntegerField()),
-                        0,
-                    ),
-                ).order_by("pk")
-                cache.set(
-                    COUNTRY_LIST_CACHE_KEY_WITH_NUMBER_OF_DIVISIONS_AND_SUBDIVISIONS,
-                    queryset,
-                    settings.REFERENCE_DATA_CACHE_TTL,
-                )
+            queryset = Country.objects.annotate(
+                subdivision_count=Coalesce(
+                    Subquery(subdivision_counts, output_field=IntegerField()),
+                    0,
+                ),
+                city_count=Coalesce(
+                    Subquery(city_counts, output_field=IntegerField()),
+                    0,
+                ),
+            ).order_by("pk")
+            print(queryset.explain(verbose=True, analyze=True))
+            cache.set(
+                COUNTRY_LIST_CACHE_KEY_WITH_NUMBER_OF_DIVISIONS_AND_SUBDIVISIONS,
+                queryset,
+                settings.REFERENCE_DATA_CACHE_TTL,
+            )
         else:
             country_cached_data = cache.get(COUNTRY_LIST_CACHE_KEY)
             if country_cached_data is not None:
@@ -299,9 +250,33 @@ class CountryViewSet(viewsets.ModelViewSet):
         # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
         transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
 
-    
+    @action(
+        detail=False,
+        methods=["get"],
+        permission_classes=[AllowAny],
+        url_path="countrieslist",
+        url_name="get_country_list",
+    )
+    def GetNonPaginatedCountriesList(self, request):
+        try:
+            country_cached_data = cache.get(COUNTRY_LIST_CACHE_KEY)
+            if country_cached_data is not None:
+                return Response(data=country_cached_data, status=status.HTTP_200_OK)
 
-    
+            else:
+                data = Country.objects.all().order_by("name")
+                serializer = CountrySerializer(data, many=True)
+                cache.set(
+                    COUNTRY_LIST_CACHE_KEY,
+                    serializer.data,
+                    settings.REFERENCE_DATA_CACHE_TTL,
+                )
+                return Response(data=serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response(
+                {"error": "Internal Server Error"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
 
 
 class SubdivisionViewSet(viewsets.ModelViewSet):
@@ -332,10 +307,9 @@ class SubdivisionViewSet(viewsets.ModelViewSet):
                 # queryset = Subdivision.objects.select_related('country').annotate(cities_count=Count("cities"))
                 # print("analysis: ", queryset.explain(analyze=True, buffers=True))
 
-
                 # optimization using subqueries
                 # print("Coalescing city count")
-                
+
                 # cities_count = (
                 #     City.objects.filter(subdivision_id=OuterRef("pk"))
                 #     .order_by()
@@ -356,8 +330,6 @@ class SubdivisionViewSet(viewsets.ModelViewSet):
                 # )
                 # print("analysis: ", queryset.explain(analyze=True, buffers=True))
 
-               
-                
                 # cache.set(
                 #     SUBDIVISION_LIST_CACHE_KEY_WITH_PARENT_COUNTRY_NAME_AND_NUMBER_OF_CITIES,
                 #     queryset,
@@ -476,3 +448,34 @@ class SubdivisionViewSet(viewsets.ModelViewSet):
 
         # Ensure the old cached country data is invalidated only if the updated country data is successfully added to the database
         transaction.on_commit(lambda: cache.delete(COUNTRY_LIST_CACHE_KEY))
+
+    @action(
+        detail=False,
+        methods=["get"],
+        permission_classes=[AllowAny],
+        url_path=r"subdivisionsforcountry/(?P<country_id>\d+)",
+        url_name="get_subdivisions_list",
+    )
+    def GetSubdivisionsList(self, request, country_id):
+
+        SUBDIVISIONS_LIST_CACHE_KEY = f"reference:subdivisions:{country_id}"
+
+        try:
+            subdivision_cached_data = cache.get(SUBDIVISIONS_LIST_CACHE_KEY)
+            if subdivision_cached_data is not None:
+                return Response(data=subdivision_cached_data, status=status.HTTP_200_OK)
+
+            else:
+                data = Subdivision.objects.filter(country__pk=country_id)
+                serializer = SubdivisionSerializer(data, many=True)
+                cache.set(
+                    SUBDIVISIONS_LIST_CACHE_KEY,
+                    serializer.data,
+                    settings.REFERENCE_DATA_CACHE_TTL,
+                )
+                return Response(data=serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response(
+                {"error": "Internal Server Error"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
