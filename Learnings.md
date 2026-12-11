@@ -161,7 +161,7 @@ Now that I knew about subqueries and coalescing, I just needed to apply it to al
 <br/><br/>Now, As before, I only needed to show the count of cities it had, but I also needed to show the parent country it belonged to... So, I began working on it. The original queryset I had written for this in the viewset, was making subqueries to return the counts.<br/><br/>
 This was my initial query:
 ```python
- cities_count = (City.objects.filter(subdivision_id=OuterRef("pk")).order_by().values("subdivision_id").annotate(total=Count("pk")).values("total"))
+cities_count = (City.objects.filter(subdivision_id=OuterRef("pk")).order_by().values("subdivision_id").annotate(total=Count("pk")).values("total"))
 
 queryset = (Subdivision.objects.select_related("country").annotate(cities_count=Coalesce(Subquery(cities_count, output_field=IntegerField()),0)).order_by("pk"))
 ```

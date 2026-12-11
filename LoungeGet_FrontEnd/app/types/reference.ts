@@ -34,15 +34,14 @@ export type Subdivision={
 export type City={
   geoname_id: number;
   name: string;
-  country: {geoname_id: string, name: string};
-  subdivision: {geoname_id: string, name: string};
-  code?: string;
   ascii_name: string;
   latitiude: string;
   longitude: string;
-  population: string;
+  population: number;
   timezone: string;
   feature_code: string;
+  country: string;
+  subdivision: string|null;
 };
 
 
@@ -78,4 +77,17 @@ export type SubdivisionResponse={
   ascii_name?: string;
 };
 
+export type CityResponse={
+  city_id: number;
+  geoname_id: number;
+  name: string;
+  ascii_name: string;
+  latitiude: number;
+  longitude: number;
+  population: number;
+  timezone: string;
+  feature_code: string;
+  country: number;
+  subdivision: number|undefined;
+};
 

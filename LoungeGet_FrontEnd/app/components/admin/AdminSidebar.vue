@@ -252,9 +252,9 @@ const adminNavigationItems=computed<NavigationMenuItem[][]>(() => [
 							to: "/admin/reference/cities/",
 						},
 						{
-							label: "Add Subdivisiom",
+							label: "Add City",
 							icon: "i-lucide-circle-plus",
-							to: "/admin/reference/city/add/",
+							to: "/admin/reference/cities/add/",
 						}
 					]
 				},

@@ -161,6 +161,18 @@ export default defineNuxtConfig({
 				file: '~/pages/(admin)/admin/reference/subdivisions/add-or-edit.vue',
 				meta: {addMode: false, editMode: true},
 			})
+			pages.push({
+				name: 'admin-reference-city-add',
+				path: '/admin/reference/cities/add',
+				file: '~/pages/(admin)/admin/reference/cities/add-or-edit.vue',
+				meta: {addMode: true, editMode: false}
+			})
+			pages.push({
+				name: 'admin-reference-city-edit',
+				path: '/admin/reference/cities/:subdivisionId',
+				file: '~/pages/(admin)/admin/reference/cities/add-or-edit.vue',
+				meta: {addMode: false, editMode: true},
+			})
 		}
 	},
 	vite: {
