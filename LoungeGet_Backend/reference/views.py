@@ -278,6 +278,37 @@ class CountryViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
+    @action(
+        detail=False,
+        methods=["get"],
+        permission_classes=[AllowAny],
+        url_path=r"subdivisionsforcountry/(?P<country_id>\d+)",
+        url_name="get_subdivisions_list",
+    )
+    def GetSubdivisionsList(self, request, country_id):
+
+        SUBDIVISIONS_LIST_CACHE_KEY_FOR_PARTICULAR_COUNTRY = f"reference:subdivisions:{country_id}"
+
+        try:
+            subdivision_cached_data = cache.get(SUBDIVISIONS_LIST_CACHE_KEY_FOR_PARTICULAR_COUNTRY)
+            if subdivision_cached_data is not None:
+                return Response(data=subdivision_cached_data, status=status.HTTP_200_OK)
+
+            else:
+                data = Subdivision.objects.filter(country__pk=country_id)
+                serializer = SubdivisionSerializer(data, many=True)
+                cache.set(
+                    SUBDIVISIONS_LIST_CACHE_KEY_FOR_PARTICULAR_COUNTRY,
+                    serializer.data,
+                    settings.REFERENCE_DATA_CACHE_TTL,
+                )
+                return Response(data=serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response(
+                {"error": "Internal Server Error"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
+
 
 class SubdivisionViewSet(viewsets.ModelViewSet):
 
@@ -453,23 +484,23 @@ class SubdivisionViewSet(viewsets.ModelViewSet):
         detail=False,
         methods=["get"],
         permission_classes=[AllowAny],
-        url_path=r"subdivisionsforcountry/(?P<country_id>\d+)",
-        url_name="get_subdivisions_list",
+        url_path=r"citiesforsubdivision/(?P<subdivision_id>\d+)",
+        url_name="get_cities_list",
     )
-    def GetSubdivisionsList(self, request, country_id):
+    def GetCitiesList(request, subdivision_id):
 
-        SUBDIVISIONS_LIST_CACHE_KEY = f"reference:subdivisions:{country_id}"
+        CITIES_LIST_CACHE_KEY = f"reference:cities:{subdivision_id}"
 
         try:
-            subdivision_cached_data = cache.get(SUBDIVISIONS_LIST_CACHE_KEY)
-            if subdivision_cached_data is not None:
-                return Response(data=subdivision_cached_data, status=status.HTTP_200_OK)
+            cities_cached_data = cache.get(CITIES_LIST_CACHE_KEY)
+            if cities_cached_data is not None:
+                return Response(data=cities_cached_data, status=status.HTTP_200_OK)
 
             else:
-                data = Subdivision.objects.filter(country__pk=country_id)
-                serializer = SubdivisionSerializer(data, many=True)
+                data = City.objects.filter(subdivision__pk=subdivision_id)
+                serializer = CitySerializer(data, many=True)
                 cache.set(
-                    SUBDIVISIONS_LIST_CACHE_KEY,
+                    CITIES_LIST_CACHE_KEY,
                     serializer.data,
                     settings.REFERENCE_DATA_CACHE_TTL,
                 )

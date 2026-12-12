@@ -212,13 +212,8 @@ It analyzed and asked me my query. When I posted it, it was able to pinpoint the
 ```python
   from django.db.models import OuterRef, Subquery, IntegerField
 
-  queryset = Country.objects.annotate(subdivision_count=Count("subdivisions", distinct=True), city_count=Count("cities", distinct=True)).order_by("pk")
-
-  subdivision_counts = (Subdivision.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total"))
-
-  city_counts = (City.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total"))
-
-  queryset = Country.objects.annotate(subdivision_count=Coalesce(Subquery(subdivision_counts, output_field=IntegerField()) 0, ), city_count=Coalesce((city_counts,output_field=IntegerField()),0,)).order_by("pk")
+  cities_count = (City.objects.filter(subdivision_id=OuterRef("pk")).order_by().values("subdivision_id").annotate(total=Count("*")).values("total"))
+  queryset = (Subdivision.objects.select_related("country").annotate(cities_count=Coalesce(Subquery(cities_count, output_field=IntegerField()),0)).order_by("pk"))
 ```
 
 
