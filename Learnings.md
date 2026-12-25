@@ -42,7 +42,7 @@
 
 4. I am using Nuxt UI forms using Zod Schema. It is important to have separate input and output schema types. This is because the input value of a form field being sent to the backend may not be the same as the one coming from the backend/database.There might be transformations we need to do between the data being sent. For example, we maybe receiving the country as an object, but need to send only the country id back.
 
-5. Similar to forms, I found it much useful to separate serializers that perform safe and non-safe operations, analogous to HTTP methods. "Safe" operations do not change the data in any way, and are simply responsible for reading it. Obviously, "Unsafe" operations can potentially change data; such as creating a new instance, updating or deleting existing instances. Thus every model's data that I wanted to serializer and deserialize had 2 serializers. A ReadSerializer/ListSerializer and a CreateUpdateSerializer. The ReadSerializer/ListSerializer, as the name suggests, simply reads the data or lists it. Since it is safe, all fields of the serializer were set to `read_only=True`. This ensures that even if someone tries to send new data via that serializer, it will simply be ignored. Similarly, the CreateUpdateSerializer is used to create new instances or update existing instances. This gives me flexibility, because now my operations are not tied to the view. I can make as many serializers as I want and expose or restrict as many fields as I want. Moreover, since the serializers come with their own validation, there is less risk of exposing unwanted data to the client.
+5. Similar to forms, I found it much more useful to separate serializers that perform safe and non-safe operations, analogous to HTTP methods. "Safe" operations do not change the data in any way, and are simply responsible for reading it. Obviously, "Unsafe" operations can potentially change data; such as creating a new instance, updating or deleting existing instances. Thus every model's data that I wanted to serializer and deserialize had 2 serializers. A ReadSerializer/ListSerializer and a CreateUpdateSerializer. The ReadSerializer/ListSerializer, as the name suggests, simply reads the data or lists it. Since it is safe, all fields of the serializer were set to `read_only=True`. This ensures that even if someone tries to send new data via that serializer, it will simply be ignored. Similarly, the CreateUpdateSerializer is used to create new instances or update existing instances. This gives me flexibility, because now my operations are not tied to the view. I can make as many serializers as I want and expose or restrict as many fields as I want. Moreover, since the serializers come with their own validation, there is less risk of exposing unwanted data to the client.
 
 6. Viewsets and Routers are an amazing combination provided by DRF. Instead of writing repetitive code for every single feature (just like I did in the `accounts` module related to authentication and user identity), all I did was customize specific portions of the viewset to fit my needs (such as adding additional routes, which were not provided by the ModelViewSet via `@action`, Overriding the serializer to change the shape in which responses were sent back, etc.) and bind the viewset to the router, and the rest just fell into place. I used it in the `reference` app.
 
@@ -302,45 +302,7 @@ cities_count = (City.objects.filter(subdivision_id=OuterRef("pk")).order_by().va
 
 queryset = (Subdivision.objects.select_related("country").annotate(cities_count=Coalesce(Subquery(cities_count, output_field=IntegerField()),0)).order_by("pk"))
 ```
-Notice this part: `.annotate(total=Count("pk"))`
 
-This tells PostgreSQL to use the field "pk" while counting records. But this field does not exist on the index. Hence
-
-A simple analogy for this:
-Just like before, assume I have 5 books, each having 10 chapters. Every book has an index/table of contents, but the index only contains chapter names. Something like:-
-```
-- (Name of chapter 1)
-- (Name of chapter 2)
-- (Name of chapter 3)
-```
-Now, assume every chapter has a small, one-line summary written at the beginning of the chapter. However, these summaries are NOT included in the index.
-Something like:
-```
-Ch 1: Coding
-*How we talk with computers*
-```
-Imagine you ask me: How many chapters have a summary?
-
-Even though I have the index, I cannot answer this simply by counting the entries in the index. I need to visit each individual chapter to check whether it has a summary.
-
-This is the equivalent to COUNT(pk) in our case. The index doesn't contain the primary key, so PostgreSQL needs to visit the actual table rows to retrieve it.
-
-Now, imagine the one-line summaries were also included in the index, right below their respective chapter names. Something like:
-```
-- (Name of chapter 1)
-    - (summary of Ch 1)
-- (Name of chapter 2)
-    - (summary of Ch 2)
-- (Name of chapter 3)
-    - (summary of Ch 3)
-```
-
-Now if you ask me the same question, I no longer need to visit the individual chapters. I can get the answer directly from the index.
-This is equivalent to an Index Only Scan.
-
-Similarly, if you simply ask me about how many chapters are there?, I can answer that by counting the entries in the index itself. I don't need to visit the actual chapters.
-
-This is equivalent to COUNT(*).
 
 My original subquery count was already optimized enough, but since the number of records in subdivisions is more than that of countries and the number of records of cities is more than double that of subdivisions, I wanted to test if I could optimize it further.
 
@@ -449,7 +411,7 @@ That's 1 unnecessary traversal. I saw a potential opportunity for optimization.
 
 
 So, I <ins>Collaborated with AI and gave it the context</ins>: : My requirements, The problem I was facing, The result I wanted and the steps I had taken to solve it.
-I asked if we could optimize it using `COUNT(*)`. It analyzed and asked me to experiment on it. When I posted the results, it was able to tell me that my optimization worked. Following it, I changed by queryset to the following:
+I asked if we could optimize it using `COUNT(*)`. It analyzed and asked me to experiment on it. When I posted the results, it was able to tell me that my optimization worked. Following it, I changed my queryset to the following:
 
 ```python
   from django.db.models import OuterRef, Subquery, IntegerField
