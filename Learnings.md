@@ -13,11 +13,9 @@
   
   - The server need not lookup user credentials for authentication everytime the user sends back a request, because the token includes all that information inside itself.  However, it may still require database lookups for authorization, token revocation, etc.
       
-  Which architecture to use depends on the business requirements. Both have their pros and cons. Server-side architecture is easier to develop as we do not need to write client-specific code; but this puts more load on the server, as it has to now handle tons of extra resources, such as pre-rendering pages. On the contrary, Client-side architecture means the server has less pressure since most of the rendering work is done on the client. The downside is that it is bad for SEO (Search Engine Optimization) and may not work well on clients which are less powerful.
-  <br/>
-
-  - When using server-only architecture: we use a "SESSION ID" that is stored on the client and is sent back on every request. The server then validates the user using the SESSION ID.<br/>In client-server architecture where frontend and backend both can be used for data manipulation and transmission, we use JWTs(JSON Web Tokens). Then, the server, after successful authentication by the client, sends back a JWT. This JWT is stored as a httpOnly cookie on the frontend, and is sent back on EVERY request.<br/>
-
+ *__Rendering vs. Authentication (Two Separate Decisions):__*<br/>
+ - Server-Side Rendering (SSR) vs. Client-Side Rendering (CSR) determines where UI pages are rendered. SSR reduces client compute and improves SEO at the cost of higher server CPU/memory load; CSR offloads rendering to the browser at the cost of initial load and SEO trade-offs.
+ - Session-Based vs. Token-Based Auth determines how user identity is verified across requests. Traditional server-rendered apps typically pair session IDs (stored in HttpOnly cookies) with a server-side session store. Decoupled client-server APIs often use short-lived JWT access tokens paired with refresh tokens—sent either via HttpOnly cookies or an Authorization: Bearer <token> header (in this project, I used Authorization headers for access tokens and a database-backed refresh/revocation flow).
 
 > [!CAUTION]
 > JWT only signs the token. It means the token is proof that the sender of the token was issued by a trusted issuer and hasn't been modified or tampered with. It DOES NOT encrypt data. All of its data can be changed to raw text by JWT decoding applications easily available on the internet. Hence it is not advisable to store sensitive information like passwords, access codes, etc, in the JWT.
@@ -44,7 +42,7 @@
 
 4. I am using Nuxt UI forms using Zod Schema. It is important to have separate input and output schema types. This is because the input value of a form field being sent to the backend may not be the same as the one coming from the backend/database.There might be transformations we need to do between the data being sent. For example, we maybe receiving the country as an object, but need to send only the country id back.
 
-5. Similar to forms, I found it much useful to separate to separate serializers that perform safe and non-safe operations, analogous to HTTP methods. "Safe" operations do not change the data in any way, and are simply responsible for reading it. Obviously, "Unsafe" operations can potentially change data; such as creating a new instance, updating or deleting existing instances. Thus every model's data that I wanted to serializer and deserialize had 2 serializers. A ReadSerializer/ListSerializer and a CreateUpdateSerializer. The ReadSerializer/ListSerializer, as the name suggests, simply reads the data or lists it. Since it is safe, all fields of the serializer were set to `read_only=True`. This ensures that even if someone tries to send new data via that serializer, it will simply be ignored. Similarly, the CreateUpdateSerializer is used to create new instances or update existing instances. This gives me flexibility, because now my operations are not tied to the view. I can make as many serializers as I want and expose or restrict as many fields as I want. Moreover, since the serializers come with their own validation, there is less risk of exposing unwanted data to the client.
+5. Similar to forms, I found it much useful to separate serializers that perform safe and non-safe operations, analogous to HTTP methods. "Safe" operations do not change the data in any way, and are simply responsible for reading it. Obviously, "Unsafe" operations can potentially change data; such as creating a new instance, updating or deleting existing instances. Thus every model's data that I wanted to serializer and deserialize had 2 serializers. A ReadSerializer/ListSerializer and a CreateUpdateSerializer. The ReadSerializer/ListSerializer, as the name suggests, simply reads the data or lists it. Since it is safe, all fields of the serializer were set to `read_only=True`. This ensures that even if someone tries to send new data via that serializer, it will simply be ignored. Similarly, the CreateUpdateSerializer is used to create new instances or update existing instances. This gives me flexibility, because now my operations are not tied to the view. I can make as many serializers as I want and expose or restrict as many fields as I want. Moreover, since the serializers come with their own validation, there is less risk of exposing unwanted data to the client.
 
 6. Viewsets and Routers are an amazing combination provided by DRF. Instead of writing repetitive code for every single feature (just like I did in the `accounts` module related to authentication and user identity), all I did was customize specific portions of the viewset to fit my needs (such as adding additional routes, which were not provided by the ModelViewSet via `@action`, Overriding the serializer to change the shape in which responses were sent back, etc.) and bind the viewset to the router, and the rest just fell into place. I used it in the `reference` app.
 
@@ -55,18 +53,18 @@
 ### MAJOR MILESTONE 1:
 <ins>_Situation_</ins>:<br/> 
 In the admin-side country listing page, I had to show the list of countries, along with 2 additional data: a particular country has how many subdivisions and how many cities.<br/><br/>For example: USA has 9 subdivisions and 0 cities; while India has 36 subdivisions and over 7000 cities, according to the dataset.
-<br/><br/>Now, I only needed to show this count / number of subdivisions and cities... However, the original queryset I had written for this in the viewset, was joining every single table, generating intermediate rows, sorting them and then counting them.<br/><br/>For example, in order to find the count of subsivisions and cities for India, Postgres was first fetching the country India from the DB, then fetching its related subdivisions, then fetching its related cities, then performing join operations on them, then sorting the rows, then finally calculating the subdivisioncount and city count.
+<br/><br/>Now, I only needed to show this count / number of subdivisions and cities... However, the original queryset I had written for this in the viewset, was joining every single table, generating intermediate rows, sorting them and then counting them.<br/><br/>For example, in order to find the count of subdivisions and cities for India, Postgres was first fetching the country India from the DB, then fetching its related subdivisions, then fetching its related cities, then performing join operations on them, then sorting the rows, then finally calculating the subdivisioncount and city count.
 
 This was my initial query:
 ```python
  queryset = Country.objects.annotate(subdivision_count=Count("subdivisions", distinct=True), city_count=Count("cities", distinct=True)).order_by("pk")
 ```
 
-This resulted in a query execution time of 64,244.919ms or roughly 64 seocnds, along with temporary storage space of ~ 111MB, due to the intermediate joining tables being created, thereby resulting in an API response time of ~ 64 seconds.
+This resulted in a query execution time of 64,244.919ms or roughly 64 seconds, along with temporary storage space of ~ 111MB, due to the intermediate joining tables being created, thereby resulting in an API response time of ~ 64 seconds.
 
 
 <ins>_Task_</ins>:<br/> 
-Originally, this issue was not immediately apprarent. But the API response time was unacceptable. I needed to urgently fix making the response time faster.
+Originally, this issue was not immediately apparent. But the API response time was unacceptable. I needed to urgently fix making the response time faster.
 
 
 <ins>_Action_</ins>:<br/>
@@ -175,12 +173,11 @@ It analyzed and asked me my query. When I posted it, it was able to pinpoint the
 ```python
   from django.db.models import OuterRef, Subquery, IntegerField
 
-  subdivision_counts = (Subdivision.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total"))
+  subdivision_counts = Subdivision.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total")
 
-  city_counts = (City.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total"))
+  city_counts = City.objects.filter(country_id=OuterRef("pk")).values("country_id").annotate(total=Count("pk")).values("total")
 
-  queryset = Country.objects.annotate(subdivision_count=Coalesce(Subquery(subdivision_counts, output_field=IntegerField()) 0, ), city_count=Coalesce((city_counts,output_field=IntegerField()),0,)).order_by("pk")
-
+  queryset = Country.objects.annotate(subdivision_count=Coalesce(Subquery(subdivision_counts, output_field=IntegerField()), 0),city_count=Coalesce(Subquery(city_counts, output_field=IntegerField()), 0)).order_by("pk")
 ```
 
 The equivalent query:
@@ -326,7 +323,7 @@ Imagine you ask me: How many chapters have a summary?
 
 Even though I have the index, I cannot answer this simply by counting the entries in the index. I need to visit each individual chapter to check whether it has a summary.
 
-This is the equivalent to COUNT(pk) in our case. The index doesn't contain the primary key, so Postgre needs to visit the actual table rows to retrieve it.
+This is the equivalent to COUNT(pk) in our case. The index doesn't contain the primary key, so PostgreSQL needs to visit the actual table rows to retrieve it.
 
 Now, imagine the one-line summaries were also included in the index, right below their respective chapter names. Something like:
 ```
@@ -545,9 +542,13 @@ so...
 ```sql
 SELECT COUNT(*) FROM city WHERE subdivision_id = 10;
 ```
-This means, `COUNT(*)` did not need to retrieve any specific column like the `city_id` or `pk`... All it needed to do was to count all the matching rows.... and we already had that mapping in the index.
 
-Therefore, it did not need to visit the heap again to find matching rows. It was able to find the information in the heap itself.
+We need to understand why exactly changing from `COUNT(pk)` to `COUNT(*)` enabled an index-only scan.
+In PostgreSQL, `COUNT(column)` must verify that column is `NOT NULL` for every matching row, whereas `COUNT(*)` counts all matching rows directly without evaluating any column value. Even though `city_id` is the primary key (and its tuple identifier points to the heap), switching to `Count("*")` allowed the planner to satisfy the query purely from the `city_subdivision_id` B-tree index and the table's visibility map—without visiting the heap at all.
+
+As a result, PostgreSQL switched from an `Index Scan (54,492 shared buffer hits)` to an `Index Only Scan with Heap Fetches: 0 (7,753 shared buffer hits)`, reading the answer directly from the index and visibility map rather than fetching heap pages.
+
+Therefore, it did not need to visit the heap again to find matching rows. It was able to find the information in the index itself.
 
 Therefore, `heap fetches: 0`
 
